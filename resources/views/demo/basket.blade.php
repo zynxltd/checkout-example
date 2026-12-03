@@ -15,7 +15,7 @@
     $isEmpty = !empty($cart['is_empty']);
     $subtotal = (float) ($cart['subtotal'] ?? 0);
     $delivery = (float) ($cart['delivery'] ?? 0);
-    $savings = (float) ($cart['your_savings'] ?? $cart['savings_from_was'] ?? 0);
+    $savings = (float) ($cart['total_savings'] ?? $cart['your_savings'] ?? $cart['savings_from_was'] ?? 0);
     $orderTotal = (float) ($cart['total'] ?? ($subtotal + $delivery));
     $clubSavings = (float) ($cart['club_savings'] ?? 0);
     $showClub = $clubSavings > 0 && empty($cart['club_in_cart']) && empty($cart['club_member']);
@@ -30,7 +30,7 @@
     $boost = $cart['root_boost'] ?? null;
     $showSpfEligible = $boost && empty($boost['in_basket']);
     $showSpf = $showSpfEligible && ($basketSpfDesk || $basketSpfMob);
-    $spfLogo = asset('ce/basket-club/assets/yg-blooming-fast-logo-72.png');
+    $spfLogo = asset('ce/basket-club/assets/yg-blooming-fast-logo.png');
     $ymal = array_slice($cart['upsells'] ?? [], 0, 8);
 @endphp
 
@@ -163,7 +163,8 @@
                                         <div class="singleWasPrice">was <span>£{{ number_format($was, 2) }}</span></div>
                                     @endif
                                     @if($lineSaving > 0)
-                                        <div class="saving">Saving: £{{ number_format($lineSaving, 2) }}</div>
+                                        {{-- Sits under the unit price, so show the per-item saving (was: whole-line saving) --}}
+                                        <div class="saving">Saving: £{{ number_format($qty > 0 ? $lineSaving / $qty : $lineSaving, 2) }}@if($qty > 1) each @endif</div>
                                     @endif
                                 </td>
                                 <td>

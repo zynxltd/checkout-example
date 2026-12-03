@@ -3160,3 +3160,59 @@ body.yg-drawer-open {
         height: 28px;
     }
 }
+
+/* ============================================================================
+   Basket / checkout flow fixes (Dec 2026)
+   ============================================================================ */
+
+/* Apple Pay gets [hidden] where unsupported, but display:flex beat it — it showed in
+   Chrome and left an empty gap on mobile checkout */
+.co-express-btn[hidden],
+[data-express][hidden] {
+    display: none !important;
+}
+
+/* Checkout field errors (validateCheckout in yg-checkout.js) */
+.co-field-error {
+    margin: 6px 0 0;
+    color: #b3261e;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.co-field__input[aria-invalid="true"],
+.co-postcode-row__input[aria-invalid="true"] {
+    border-color: #b3261e !important;
+    box-shadow: 0 0 0 3px rgba(179, 38, 30, 0.14) !important;
+}
+
+/* Basket page: dim controls while an update is running (demo-basket-page.js) */
+body.is-basket-updating [data-basket-qty],
+body.is-basket-updating [data-basket-qty-delta],
+body.is-basket-updating [data-basket-remove] {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* Drawer offer code: busy + error state */
+#yg-cart-drawer [data-apply-code][aria-busy="true"] {
+    opacity: 0.7;
+    cursor: progress;
+}
+
+#yg-cart-drawer .yg-code-row input[aria-invalid="true"] {
+    border-color: #b3261e !important;
+}
+
+/* iPhone zooms the page when a focused input is under 16px */
+@media (max-width: 767px) {
+    .co-field__input,
+    .co-postcode-row__input,
+    #yg-cart-drawer input[type="text"],
+    #yg-cart-drawer input[type="number"],
+    .updateQty-input,
+    .offerInput {
+        font-size: 16px !important;
+    }
+}

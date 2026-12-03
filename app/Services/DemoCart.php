@@ -2200,6 +2200,8 @@ class DemoCart
             'item_count' => $itemCount,
             'subtotal' => round($subtotal, 2),
             'your_savings' => $yourSavings,
+            // Shown as "Total Saving" in the drawer + basket page; includes offer code / voucher
+            'total_savings' => round($yourSavings + $offerDiscount + $voucherDiscount, 2),
             'savings_from_was' => $savingsFromWas,
             'delivery' => round($delivery, 2),
             'basket_total' => $basketTotal,

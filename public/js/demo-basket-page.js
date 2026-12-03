@@ -36,17 +36,57 @@
         window.location.reload();
     }
 
+    let busy = false;
+    const qtyTimers = {};
+
+    function qtyInputFor(sku) {
+        return document.querySelector(`[data-basket-qty][data-sku="${CSS.escape(sku)}"]`);
+    }
+
+    function setBusy(on) {
+        busy = on;
+        document.body.classList.toggle('is-basket-updating', on);
+        document.querySelector('main')?.setAttribute('aria-busy', on ? 'true' : 'false');
+    }
+
+    /* One basket update at a time; tell the shopper if it fails instead of doing nothing */
+    async function send(url, body, onFail) {
+        if (busy) return;
+        setBusy(true);
+        try {
+            const res = await post(url, body);
+            if (res.ok) {
+                reload(); // stay "busy" until the page reloads
+                return;
+            }
+            const data = await res.json().catch(() => ({}));
+            alert(data.error || 'Sorry, we could not update your basket. Please try again.');
+        } catch (_) {
+            alert('Sorry, we could not update your basket. Please check your connection and try again.');
+        }
+        setBusy(false);
+        if (onFail) onFail();
+    }
+
     async function setQty(sku, qty) {
         if (!routes.qty || !sku) return;
-        qty = Math.max(0, parseInt(qty, 10) || 0);
-        const res = await post(routes.qty, { sku, qty });
-        if (res.ok) reload();
+        const input = qtyInputFor(sku);
+        const parsed = parseInt(String(qty).trim(), 10);
+        // Empty or non-numeric quantity: put the old value back (it used to remove the item)
+        if (!Number.isFinite(parsed)) {
+            if (input) input.value = input.defaultValue;
+            return;
+        }
+        const next = Math.min(999, Math.max(0, parsed));
+        if (input) input.value = String(next);
+        await send(routes.qty, { sku, qty: next }, () => {
+            if (input) input.value = input.defaultValue;
+        });
     }
 
     async function removeItem(sku) {
         if (!routes.remove || !sku) return;
-        const res = await post(routes.remove, { sku });
-        if (res.ok) reload();
+        await send(routes.remove, { sku });
     }
 
     document.addEventListener('click', (e) => {
@@ -56,8 +96,13 @@
             const sku = deltaEl.getAttribute('data-sku');
             const delta = parseInt(deltaEl.getAttribute('data-basket-qty-delta'), 10) || 0;
             const input = document.querySelector(`[data-basket-qty][data-sku="${CSS.escape(sku)}"]`);
+            if (busy) return;
             const current = parseInt(input?.value || '1', 10) || 1;
-            setQty(sku, current + delta);
+            const next = Math.max(0, current + delta);
+            if (input) input.value = String(next);
+            // Short pause so quick repeated taps are sent as one update
+            clearTimeout(qtyTimers[sku]);
+            qtyTimers[sku] = setTimeout(() => setQty(sku, next), 350);
             return;
         }
 
@@ -79,8 +124,26 @@
     document.addEventListener('change', (e) => {
         const input = e.target.closest('[data-basket-qty]');
         if (!input) return;
-        setQty(input.getAttribute('data-sku'), input.value);
+        const sku = input.getAttribute('data-sku');
+        clearTimeout(qtyTimers[sku]);
+        setQty(sku, input.value);
     });
+
+    /* Apple Pay: only show where the browser can actually use it (same rule as checkout) */
+    (function syncApplePay() {
+        let capable = false;
+        try {
+            capable = typeof window.ApplePaySession !== 'undefined'
+                && typeof ApplePaySession.canMakePayments === 'function'
+                && ApplePaySession.canMakePayments();
+        } catch (_) {
+            capable = false;
+        }
+        if (capable) return;
+        document.querySelectorAll('.co-express-btn--apple, [data-express="apple"]').forEach((el) => {
+            el.hidden = true;
+        });
+    })();
 
     const OFFER_JUST_APPLIED_KEY = 'yg-basket-offer-just-applied';
 

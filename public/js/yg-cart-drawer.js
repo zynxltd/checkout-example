@@ -261,11 +261,40 @@
             });
 
             document.addEventListener('keydown', (e) => {
+                const drawer = document.getElementById('yg-cart-drawer');
+                if (!drawer || !drawer.classList.contains('is-open')) {
+                    return;
+                }
+
                 if (e.key === 'Escape') {
-                    if (this.activeExtend) {
+                    // Mobile: Escape closes an open sheet first. Otherwise close the drawer.
+                    if (this.activeExtend && this.isMobileDrawer()) {
                         this.closeExtend();
-                    } else {
-                        this.close();
+                        return;
+                    }
+                    this.close();
+                    return;
+                }
+
+                // aria-modal drawer: keep keyboard focus inside it
+                if (e.key === 'Tab') {
+                    const focusables = [...drawer.querySelectorAll(
+                        'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+                    )].filter((el) => el.offsetParent !== null || el === document.activeElement);
+                    if (!focusables.length) {
+                        return;
+                    }
+                    const first = focusables[0];
+                    const last = focusables[focusables.length - 1];
+                    if (!drawer.contains(document.activeElement)) {
+                        e.preventDefault();
+                        first.focus();
+                    } else if (e.shiftKey && document.activeElement === first) {
+                        e.preventDefault();
+                        last.focus();
+                    } else if (!e.shiftKey && document.activeElement === last) {
+                        e.preventDefault();
+                        first.focus();
                     }
                 }
             });
@@ -428,6 +457,10 @@
                 return;
             }
 
+            if (!drawer.classList.contains('is-open')) {
+                this.lastFocus = document.activeElement;
+            }
+
             drawer.hidden = false;
             this.applyRecoHiddenState();
             this.primeRecoForDrawerOpen();
@@ -436,6 +469,7 @@
                 drawer.classList.add('is-open');
                 document.body.classList.add('yg-drawer-open');
                 this.fitToVisualViewport();
+                drawer.querySelector('.yg-drawer__close')?.focus({ preventScroll: true });
 
                 requestAnimationFrame(() => {
                     document.getElementById('yg-reco-panel')?.classList.remove('yg-extend--no-transition');
@@ -483,10 +517,21 @@
                 return;
             }
 
+            const wasOpen = drawer.classList.contains('is-open');
             drawer.classList.remove('is-open');
             document.body.classList.remove('yg-drawer-open');
             this.fitToVisualViewport();
-            this.closeExtend();
+            // Closing the whole drawer is not the same as hiding recommendations
+            this.closeExtend({ persist: false });
+
+            if (wasOpen && this.lastFocus && document.contains(this.lastFocus)) {
+                try {
+                    this.lastFocus.focus({ preventScroll: true });
+                } catch (e) {
+                    // ignore
+                }
+            }
+            this.lastFocus = null;
 
             setTimeout(() => {
                 if (!drawer.classList.contains('is-open')) {
@@ -554,13 +599,13 @@
             document.getElementById('yg-cart-drawer')?.classList.toggle('yg-drawer--sheet-open', open);
         },
 
-        closeExtend() {
+        closeExtend({ persist = true } = {}) {
             if (this.extendCloseTimer) {
                 clearTimeout(this.extendCloseTimer);
                 this.extendCloseTimer = null;
             }
 
-            if (this.activeExtend === 'reco') {
+            if (persist && this.activeExtend === 'reco') {
                 // User explicitly hid recommendations; persist this choice.
                 this.setRecoHidden(true);
             }
@@ -682,7 +727,7 @@
                 return;
             }
 
-            this.closeExtend();
+            this.closeExtend({ persist: false });
 
             if (!panel) {
                 return;
@@ -973,15 +1018,7 @@
             this.bindReturningNoteDismiss(root);
             this.bindSubtotalBreakdown(root);
 
-            root.querySelectorAll('[data-drawer-close]').forEach((btn) => {
-                btn.addEventListener('click', () => {
-                    if (this.activeExtend && this.isMobileDrawer()) {
-                        this.closeExtend();
-                        return;
-                    }
-                    this.close();
-                });
-            });
+            // [data-drawer-close] is handled once by the delegated listener in bindGlobal().
 
             root.querySelectorAll('[data-extend-open]').forEach((btn) => {
                 btn.addEventListener('click', (e) => {
@@ -996,7 +1033,7 @@
 
             root.querySelectorAll('[data-reco-checkout]').forEach((btn) => {
                 btn.addEventListener('click', () => {
-                    this.closeExtend();
+                    this.closeExtend({ persist: false });
                     this.goToCheckout();
                 });
             });
@@ -1067,14 +1104,39 @@
                     return;
                 }
 
-                const res = await post(window.YG_DEMO_ROUTES.qty, { sku, qty });
-                if (!res.ok) {
-                    const data = await res.json().catch(() => ({}));
-                    alert(data.error || 'Could not update quantity.');
-                    if (input) {
-                        input.value = input.defaultValue;
-                    }
+                // Show the new number straight away so the next tap counts from it
+                if (input) {
+                    input.value = String(qty);
+                }
+
+                this.qtyQueue = this.qtyQueue || {};
+                if (this.qtyQueue[sku]) {
+                    // A request for this item is already running: send the latest value when it finishes
+                    this.qtyQueue[sku].next = qty;
                     return;
+                }
+                this.qtyQueue[sku] = { next: null };
+
+                let target = qty;
+                try {
+                    for (;;) {
+                        const res = await post(window.YG_DEMO_ROUTES.qty, { sku, qty: target });
+                        if (!res.ok) {
+                            const data = await res.json().catch(() => ({}));
+                            alert(data.error || 'Could not update quantity.');
+                            break;
+                        }
+                        const next = this.qtyQueue[sku].next;
+                        if (next === null || next === target) {
+                            break;
+                        }
+                        target = next;
+                        this.qtyQueue[sku].next = null;
+                    }
+                } catch (err) {
+                    console.error('[demo] qty update failed', err);
+                } finally {
+                    delete this.qtyQueue[sku];
                 }
 
                 await this.refresh();
@@ -1151,29 +1213,66 @@
                 });
             });
 
+            const codeError = root.querySelector('#yg-code-error');
+            if (codeError) {
+                codeError.setAttribute('role', 'alert');
+            }
+
             root.querySelectorAll('[data-apply-code]').forEach((btn) => {
                 btn.addEventListener('click', async () => {
+                    if (btn.disabled) {
+                        return;
+                    }
                     const type = btn.getAttribute('data-apply-code');
                     const row = btn.closest('.yg-code-row');
                     const input = row?.querySelector('input');
                     const err = root.querySelector('#yg-code-error');
-                    const res = await post(window.YG_DEMO_ROUTES.code, {
-                        type,
-                        code: input?.value || '',
-                    });
-                    const data = await res.json();
-                    if (!res.ok) {
+
+                    btn.disabled = true;
+                    btn.setAttribute('aria-busy', 'true');
+                    try {
+                        const res = await post(window.YG_DEMO_ROUTES.code, {
+                            type,
+                            code: (input?.value || '').trim(),
+                        });
+                        const data = await res.json().catch(() => ({}));
+                        if (!res.ok) {
+                            if (err) {
+                                err.textContent = data.error || 'Could not apply code.';
+                                err.hidden = false;
+                            }
+                            input?.setAttribute('aria-invalid', 'true');
+                            input?.focus();
+                            return;
+                        }
                         if (err) {
-                            err.textContent = data.error || 'Could not apply code.';
+                            err.hidden = true;
+                        }
+                        input?.removeAttribute('aria-invalid');
+
+                        await this.refresh();
+                    } catch (e) {
+                        console.error('[demo] apply code failed', e);
+                        if (err) {
+                            err.textContent = 'Could not apply code. Please try again.';
                             err.hidden = false;
                         }
-                        return;
+                    } finally {
+                        btn.disabled = false;
+                        btn.removeAttribute('aria-busy');
                     }
-                    if (err) {
-                        err.hidden = true;
-                    }
+                });
+            });
 
-                    await this.refresh();
+            root.querySelectorAll('.yg-code-row input').forEach((input) => {
+                input.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        input.closest('.yg-code-row')?.querySelector('[data-apply-code]')?.click();
+                    }
+                });
+                input.addEventListener('input', () => {
+                    input.removeAttribute('aria-invalid');
                 });
             });
 

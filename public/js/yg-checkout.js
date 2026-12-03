@@ -323,13 +323,21 @@
                 }
             };
 
+            // Only fill name/phone if empty, so the lookup never overwrites what the shopper typed
+            const setIfEmpty = (key, value) => {
+                const el = field(key);
+                if (el && !el.value.trim()) {
+                    el.value = value;
+                }
+            };
+
             set('postcode', entry.postcode);
-            set('first-name', entry.firstName);
-            set('last-name', entry.lastName);
+            setIfEmpty('first-name', entry.firstName);
+            setIfEmpty('last-name', entry.lastName);
             set('address1', entry.address1);
             set('address2', entry.address2);
             set('city', entry.city);
-            set('phone', entry.phone);
+            setIfEmpty('phone', entry.phone);
             showManual(true);
             hideList();
         };
@@ -696,6 +704,137 @@
         syncViewport();
     }
 
+    /* ---------- client-side checks before Pay now ---------- */
+
+    function isVisible(el) {
+        return !!el && el.offsetParent !== null && !el.closest('[hidden]');
+    }
+
+    // Card fields have no name/id, so fall back to the autocomplete token for a unique key
+    function fieldKey(input) {
+        return input.name || input.id || input.getAttribute('autocomplete') || '';
+    }
+
+    function clearFieldError(input) {
+        if (!input) {
+            return;
+        }
+        input.removeAttribute('aria-invalid');
+        const err = input.closest('.co-field, .co-postcode-row, label')?.parentElement
+            ?.querySelector(`.co-field-error[data-for="${fieldKey(input)}"]`);
+        err?.remove();
+    }
+
+    function setFieldError(input, message) {
+        if (!input) {
+            return;
+        }
+        clearFieldError(input);
+        input.setAttribute('aria-invalid', 'true');
+        const anchor = input.closest('.co-postcode-row') || input.closest('.co-field') || input;
+        const err = document.createElement('p');
+        err.className = 'co-field-error';
+        err.setAttribute('data-for', fieldKey(input));
+        err.setAttribute('role', 'alert');
+        err.textContent = message;
+        anchor.insertAdjacentElement('afterend', err);
+        input.addEventListener('input', () => clearFieldError(input), { once: true });
+    }
+
+    function luhnOk(digits) {
+        let sum = 0;
+        let dbl = false;
+        for (let i = digits.length - 1; i >= 0; i -= 1) {
+            let d = Number(digits[i]);
+            if (dbl) {
+                d *= 2;
+                if (d > 9) {
+                    d -= 9;
+                }
+            }
+            sum += d;
+            dbl = !dbl;
+        }
+        return sum % 10 === 0;
+    }
+
+    function validateCheckout(form) {
+        const problems = [];
+        const need = (input, ok, message) => {
+            if (input && isVisible(input) && !ok) {
+                problems.push([input, message]);
+            }
+        };
+
+        form.querySelectorAll('.co-field-error').forEach((el) => el.remove());
+        form.querySelectorAll('[aria-invalid="true"]').forEach((el) => el.removeAttribute('aria-invalid'));
+
+        // Contact
+        const email = document.getElementById('co-guest-email');
+        const emailVal = (email?.value || '').trim();
+        need(email, /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal),
+            emailVal ? 'Please enter a valid email address.' : 'Please enter your email address.');
+
+        // Billing address: found via postcode lookup or typed manually
+        const billingPostcode = document.getElementById('co-billing-postcode');
+        const billingLine1 = document.getElementById('co-billing-address1');
+        if (billingPostcode && !(billingPostcode.value.trim() && (billingLine1?.value || '').trim())) {
+            const msg = billingPostcode.value.trim()
+                ? 'Please choose your address, or enter it manually.'
+                : 'Please enter your postcode and find your address.';
+            need(billingPostcode, false, msg);
+        }
+        ['first-name', 'last-name', 'city'].forEach((key) => {
+            const el = document.getElementById(`co-billing-${key}`);
+            need(el, (el?.value || '').trim().length > 0, 'This field is required.');
+        });
+
+        // Alternative delivery address
+        if (document.getElementById('co-delivery-same-as-billing')?.value === '0') {
+            ['postcode', 'first-name', 'last-name', 'address1', 'city'].forEach((key) => {
+                const el = document.getElementById(`co-delivery-${key}`);
+                need(el, (el?.value || '').trim().length > 0, 'This field is required.');
+            });
+        }
+
+        // Card (only when "Credit card" is the chosen payment method)
+        const method = form.querySelector('input[name="payment_method"]:checked')?.value;
+        if (method === 'card') {
+            const scope = form.querySelector('input[name="card_number"]')?.closest('.co-payopt') || form;
+            const number = scope.querySelector('[autocomplete="cc-number"]');
+            const exp = scope.querySelector('[autocomplete="cc-exp"]');
+            const csc = scope.querySelector('[autocomplete="cc-csc"]');
+            const name = scope.querySelector('[autocomplete="cc-name"]');
+
+            const digits = (number?.value || '').replace(/\D/g, '');
+            need(number, digits.length >= 13 && digits.length <= 19 && luhnOk(digits),
+                digits ? 'Please check your card number.' : 'Please enter your card number.');
+
+            const m = (exp?.value || '').replace(/\s/g, '').match(/^(\d{1,2})\/?(\d{2}|\d{4})$/);
+            let expOk = false;
+            if (m) {
+                const month = Number(m[1]);
+                const year = Number(m[2].length === 2 ? `20${m[2]}` : m[2]);
+                const now = new Date();
+                expOk = month >= 1 && month <= 12
+                    && (year > now.getFullYear() || (year === now.getFullYear() && month >= now.getMonth() + 1));
+            }
+            need(exp, expOk, exp?.value.trim() ? 'Please check the expiry date (MM / YY).' : 'Please enter the expiry date.');
+            need(csc, /^\d{3,4}$/.test((csc?.value || '').trim()), 'Please enter the 3 or 4 digit security code.');
+            need(name, (name?.value || '').trim().length > 1, 'Please enter the name on the card.');
+        }
+
+        problems.forEach(([input, message]) => setFieldError(input, message));
+
+        if (problems.length) {
+            const first = problems[0][0];
+            first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            first.focus({ preventScroll: true });
+            return false;
+        }
+        return true;
+    }
+
     function bindPayNow() {
         const form = document.getElementById('co-form');
         const btn = document.getElementById('co-pay-now');
@@ -707,6 +846,11 @@
         // session handoff to the confirmation page (esp. on multi-instance hosts).
         form.addEventListener('submit', (e) => {
             if (form.classList.contains('is-submitting')) {
+                e.preventDefault();
+                return;
+            }
+
+            if (!validateCheckout(form)) {
                 e.preventDefault();
                 return;
             }

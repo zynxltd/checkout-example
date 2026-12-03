@@ -64,6 +64,24 @@ class CheckoutController extends Controller
                 ->with('checkout_notice', 'Your basket is empty — add items before checkout.');
         }
 
+        // Backstop for the client-side checks in yg-checkout.js: never place an order from an empty form.
+        $problems = self::checkoutProblems($request);
+        if ($problems !== []) {
+            $message = 'Please check your details: '.implode(' ', $problems);
+
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json([
+                    'error' => $message,
+                    'errors' => $problems,
+                    'redirect' => route('demo.checkout'),
+                ], 422);
+            }
+
+            return redirect()
+                ->route('demo.checkout')
+                ->with('checkout_notice', $message);
+        }
+
         try {
             $order = DemoCart::placeOrder($request->all());
         } catch (\Throwable $e) {
@@ -199,6 +217,60 @@ class CheckoutController extends Controller
         session(['demo_voucher_code' => null]);
 
         return response()->json(['ok' => true]);
+    }
+
+    /**
+     * Minimal server-side checkout validation (prototype: card expiry/CVC aren't posted).
+     *
+     * @return list<string>
+     */
+    private static function checkoutProblems(Request $request): array
+    {
+        $problems = [];
+        $loggedIn = DemoAccount::checkoutPrefill() !== null;
+        $value = static fn (string $key): string => trim((string) $request->input($key, ''));
+
+        if (! $loggedIn) {
+            if (! filter_var($value('email'), FILTER_VALIDATE_EMAIL)) {
+                $problems[] = 'Enter a valid email address.';
+            }
+            if ($value('billing_postcode') === '' || $value('billing_address1') === '') {
+                $problems[] = 'Enter your billing address.';
+            }
+        }
+
+        $sameAsBilling = filter_var($request->input('delivery_same_as_billing', true), FILTER_VALIDATE_BOOLEAN);
+        if (! $sameAsBilling && ($value('delivery_postcode') === '' || $value('delivery_address1') === '')) {
+            $problems[] = 'Enter your delivery address.';
+        }
+
+        if ($value('payment_method') === '' || $value('payment_method') === 'card') {
+            $digits = preg_replace('/\D/', '', $value('card_number'));
+            if (strlen($digits) < 13 || strlen($digits) > 19 || ! self::luhn($digits)) {
+                $problems[] = 'Enter a valid card number.';
+            }
+        }
+
+        return $problems;
+    }
+
+    private static function luhn(string $digits): bool
+    {
+        $sum = 0;
+        $double = false;
+        for ($i = strlen($digits) - 1; $i >= 0; $i--) {
+            $d = (int) $digits[$i];
+            if ($double) {
+                $d *= 2;
+                if ($d > 9) {
+                    $d -= 9;
+                }
+            }
+            $sum += $d;
+            $double = ! $double;
+        }
+
+        return $sum % 10 === 0;
     }
 
     private static function receiptCacheKey(string $receipt): string

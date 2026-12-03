@@ -185,13 +185,13 @@ data-co-line-count="{{ count($cart['items']) }}"
                             </div>
                         </div>
                         <label class="co-check">
-                            <input type="checkbox" name="marketing" checked>
+                            <input type="checkbox" name="marketing" value="1">
                             <span>I&rsquo;d like to receive email updates with exclusive offers, new launches and sale early access.</span>
                         </label>
                         @else
                         <div class="co-marketing-optin" id="co-marketing-optins" @if($checkoutAccount) hidden @endif>
                             <label class="co-check co-check--marketing">
-                                <input type="checkbox" name="marketing" value="1" checked>
+                                <input type="checkbox" name="marketing" value="1">
                                 <span class="co-check--marketing__copy">
                                     We would like to tell you about our exclusive offers and new products via email, post and SMS.
                                     To opt out and see further details, <a href="#" data-prototype-link>click here</a>.

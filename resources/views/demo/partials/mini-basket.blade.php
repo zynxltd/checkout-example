@@ -1,4 +1,5 @@
-{{-- YouGarden-style mini basket preview (hover over Your Basket) --}}
+{{-- Mini basket (header v2): trigger opens the drawer; hover shows the preview card when Prototype tools → mini basket is on.
+     Previous version: mini-basket.backup-pre-header-v2.blade.php --}}
 @php
     $miniItems = $cart['items'] ?? [];
     $miniCount = (int) ($cart['item_count'] ?? 0);
@@ -8,7 +9,7 @@
 <div class="yg-mini-basket" data-mini-basket>
     <button
         type="button"
-        class="demo-header__basket demo-header__basket--end"
+        class="yh__util yh__util--basket"
         data-mini-basket-trigger
         data-open-drawer
         aria-label="Your basket, {{ $miniCount }} item(s), £{{ number_format($miniTotal, 2) }}"
@@ -16,21 +17,18 @@
         aria-expanded="false"
         aria-controls="yg-mini-basket-panel"
     >
-        <span class="demo-header__basket-icon" aria-hidden="true">
+        <span class="yh__ico yh__ico--basket" aria-hidden="true">
             <img
-                class="demo-header__basket-img"
                 src="{{ asset('images/icons/icon-wheelbarrow.png') }}?v={{ filemtime(public_path('images/icons/icon-wheelbarrow.png')) }}"
                 alt=""
-                width="48"
-                height="42"
+                width="38"
+                height="32"
             >
+            <span class="yh__badge js-header-cart-count" id="topbar-cart-count" @if ($miniCount < 1) hidden @endif>{{ $miniCount }}</span>
         </span>
-        <span class="demo-header__basket-text">
-            <span class="demo-header__utility-title">Your Basket</span>
-            <span class="demo-header__utility-sub">
-                <span id="topbar-cart-count">{{ $miniCount }}</span> item(s)
-                £<span id="topbar-cart-total">{{ number_format($miniTotal, 2) }}</span>
-            </span>
+        <span class="yh__util-text">
+            <span class="yh__util-label">Basket</span>
+            <span class="yh__util-sub">£<span id="topbar-cart-total">{{ number_format($miniTotal, 2) }}</span></span>
         </span>
     </button>
 
@@ -45,7 +43,7 @@
         <span class="yg-mini-basket__caret" aria-hidden="true"></span>
         <div class="yg-mini-basket__card">
             <div class="yg-mini-basket__head">
-                <p class="yg-mini-basket__heading">Your Basket</p>
+                <p class="yg-mini-basket__heading">Your basket</p>
                 <p class="yg-mini-basket__count">
                     <span id="yg-mini-basket-count-label">{{ $miniCount }}</span> item(s)
                 </p>
@@ -90,7 +88,7 @@
                     Total <strong>£<span data-mini-basket-total>{{ number_format($miniTotal, 2) }}</span></strong>
                 </span>
                 <button type="button" class="yg-mini-basket__cta" data-open-drawer data-mini-basket-cta>
-                    View Basket
+                    View basket &amp; checkout
                 </button>
             </div>
         </div>

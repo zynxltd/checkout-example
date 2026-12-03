@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="{{ asset('css/home-argos-preview.css') }}?v={{ filemtime(public_path('css/home-argos-preview.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/yg-cart-drawer.css') }}?v={{ filemtime(public_path('css/yg-cart-drawer.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/yg-drawer-theme.css') }}?v={{ filemtime(public_path('css/yg-drawer-theme.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/yg-header-v2.css') }}?v={{ filemtime(public_path('css/yg-header-v2.css')) }}">
     @stack('head')
 </head>
 <body class="@yield('body_class') yg-header-argos" @yield('body_attrs')>
@@ -43,6 +44,7 @@
     <script src="{{ asset('js/demo-usp.js') }}?v={{ filemtime(public_path('js/demo-usp.js')) }}" defer></script>
     <script src="{{ asset('js/demo-mobile-nav.js') }}?v={{ filemtime(public_path('js/demo-mobile-nav.js')) }}" defer></script>
     <script src="{{ asset('js/yg-argos-nav.js') }}?v={{ filemtime(public_path('js/yg-argos-nav.js')) }}" defer></script>
+    <script src="{{ asset('js/yg-header-v2.js') }}?v={{ filemtime(public_path('js/yg-header-v2.js')) }}" defer></script>
     @stack('scripts')
 </body>
 </html>
