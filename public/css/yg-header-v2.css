@@ -528,14 +528,15 @@ html.yh-menu-open .yh-backdrop { opacity: 1; visibility: visible; transition-del
 .yh__util-label { font-size: 14px; }
 .yh__util-sub { font-size: 12px; margin-top: 1px; }
 .yh .yh__basket .yh__util--basket {
-  padding: 7px 16px 7px 10px;
+  padding: 7px 12px 7px 8px;
   margin-left: 6px;
-  background: var(--yh-green);
-  color: #fff !important;
-  box-shadow: 0 8px 18px -12px rgba(38, 79, 28, .9);
+  background: transparent;
+  color: var(--yh-green) !important;
+  box-shadow: none;
 }
-.yh .yh__basket .yh__util--basket:hover { background: var(--yh-green-2); }
-.yh .yh__basket .yh__util--basket .yh__util-sub { color: rgba(255, 255, 255, .82); }
+.yh .yh__basket .yh__util--basket:hover { background: var(--yh-cream); }
+.yh .yh__basket .yh__util--basket .yh__util-label { color: var(--yh-green); }
+.yh .yh__basket .yh__util--basket .yh__util-sub { color: var(--yh-ink); font-weight: 700; }
 .yh .yh__basket .yh__util--basket .yh__ico--basket {
   background: #fff;
   border-radius: 50%;
@@ -562,11 +563,11 @@ html.yh-menu-open .yh-backdrop { opacity: 1; visibility: visible; transition-del
 /* open department = white tab that joins the panel below */
 .yh__item.has-panel.is-open .yh__top { background: #fff; color: var(--yh-green) !important; }
 .yh__item.is-open .yh__caret { opacity: 1; }
-.yh__top[aria-current="page"]:not(.yh__item.is-new .yh__top):not(.yh__item.is-sale .yh__top):not(.yh__item.is-xmas .yh__top) {
-  box-shadow: inset 0 -3px 0 var(--yh-leaf);
-}
+/* no active-page marker on the nav (removed by request) */
+.yh__top[aria-current="page"] { box-shadow: none; }
+.yh__top:focus:not(:focus-visible) { outline: none; box-shadow: none; }
 
-/* NEW / Christmas / Sale: slimmer, consistent badges; ring when you're on that page */
+/* NEW / Christmas / Sale: slimmer, consistent badges */
 .yh__item.is-new .yh__top,
 .yh__item.is-sale .yh__top,
 .yh__item.is-xmas .yh__top {
@@ -581,9 +582,7 @@ html.yh-menu-open .yh-backdrop { opacity: 1; visibility: visible; transition-del
 .yh__item.is-new:hover .yh__top,
 .yh__item.is-sale:hover .yh__top,
 .yh__item.is-xmas:hover .yh__top { filter: brightness(1.12); }
-.yh__item.is-new .yh__top[aria-current="page"],
-.yh__item.is-sale .yh__top[aria-current="page"],
-.yh__item.is-xmas .yh__top[aria-current="page"] { box-shadow: 0 0 0 2px var(--yh-green), 0 0 0 4px #fff; }
+
 
 /* ---- mega panel: aligned to the bar, rounded, links in tidy columns + photo card ---- */
 .yh__panel {
