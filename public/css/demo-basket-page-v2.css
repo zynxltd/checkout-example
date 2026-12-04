@@ -996,7 +996,7 @@ body.demo-basket-page--v2 .upsellsWrapper .mainButtonGreen {
 
 /* —— Consistent 8px corners (match basket table) —— */
 /* Drawer footer CTAs stay square — exclude .yg-checkout */
-body.demo-basket-page--v2 button:not(.codeApply):not(#ygspf-cta):not(.yg-spf__cta):not(#ygbc3-atc):not(.yg-checkout),
+body.demo-basket-page--v2 button:not(.codeApply):not(#ygspf-cta):not(.yg-spf__cta):not(#ygbc3-atc):not(.yg-checkout):not(.yh button),
 body.demo-basket-page--v2 .checkoutButton,
 body.demo-basket-page--v2 .remove,
 body.demo-basket-page--v2 .mainButtonGreen,
