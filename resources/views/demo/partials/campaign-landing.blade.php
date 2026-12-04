@@ -26,11 +26,6 @@
             <p class="cl-hero__kicker">{{ $hero['kicker'] }}</p>
             <h1 class="cl-hero__title" id="cl-title">{{ $hero['title'] }}</h1>
             <p class="cl-hero__lede">{{ $hero['lede'] }}</p>
-            @if (! empty($hero['deadline']))
-                <div class="cl-hero__actions">
-                    <span class="cl-countdown" data-cl-deadline="{{ $hero['deadline'] }}" data-cl-deadline-label="{{ $hero['deadline_label'] ?? 'delivery' }}" hidden></span>
-                </div>
-            @endif
             {{-- SEO copy lives in the banner: collapsed to a couple of lines, Read more expands it --}}
             @if (! empty($l['seo']['body']))
                 <div class="cl-hero__seo">
