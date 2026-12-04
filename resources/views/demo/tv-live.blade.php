@@ -111,30 +111,6 @@
                 </a>
             </div>
 
-            {{-- merchandising: what's on the show, buyable without leaving the player --}}
-            @php $onAir = collect($lineup)->where('on_air', true)->values(); @endphp
-            @if ($onAir->isNotEmpty())
-                <div class="tv-onair" aria-labelledby="tv-onair-title">
-                    <div class="tv-onair__head">
-                        <h2 class="tv-onair__title" id="tv-onair-title"><span class="tv-dot" aria-hidden="true"></span> Featured on the show</h2>
-                        <a class="tv-onair__all" href="#tv-shop">See all {{ count($lineup) }} <span aria-hidden="true">→</span></a>
-                    </div>
-                    <ul class="tv-onair__list">
-                        @foreach ($onAir as $item)
-                            <li class="tv-onair__item">
-                                <img src="{{ $item['image'] }}" alt="" width="500" height="500" loading="lazy">
-                                <span class="tv-onair__meta">
-                                    <span class="tv-onair__name">{{ $item['name'] }}</span>
-                                    <span class="tv-onair__price">£{{ number_format(! empty($club_member) ? $item['club_price'] : $item['price'], 2) }}@if (! empty($club_member)) <small>Club</small>@endif</span>
-                                </span>
-                                <button type="button" class="tv-onair__add" data-tv-add data-sku="{{ $item['sku'] }}" data-variant="{{ $item['variant'] }}" aria-label="Add {{ $item['name'] }} to basket">
-                                    <span data-tv-add-label>Add</span>
-                                </button>
-                            </li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
         </section>
 
         {{-- ---------- club strip ---------- --}}
