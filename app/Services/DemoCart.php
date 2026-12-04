@@ -1647,7 +1647,7 @@ class DemoCart
                 'was_price' => self::CLUB_WAS_PRICE,
                 'is_club' => true,
             ],
-        ] + self::listingCatalogueEntries();
+        ] + self::listingCatalogueEntries() + TvLiveShow::catalogueEntries();
     }
 
     public static function hasClubInCart(): bool

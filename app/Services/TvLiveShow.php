@@ -6,7 +6,7 @@ use DateTimeImmutable;
 use DateTimeZone;
 
 /**
- * TV Live show data — mirrors yougarden.com/tv-live with demo basket SKUs.
+ * TV Live show data — mirrors yougarden.com/tv-live (live product codes, prices and photos).
  *
  * @see https://www.yougarden.com/tv-live
  */
@@ -19,7 +19,7 @@ class TvLiveShow
     public const YOUTUBE_CHANNEL_URL = 'https://www.youtube.com/channel/UCLMujNspgKbXY3oAQ4qUvYg';
 
     /** Latest show video featured on yougarden.com/tv-live */
-    public const YOUTUBE_LATEST_VIDEO_ID = '79DFE228lh0';
+    public const YOUTUBE_LATEST_VIDEO_ID = 'sbPREYdmtDk';
 
     /**
      * Weekly slots: Thursday 14:00 and Sunday 11:00 (Europe/London).
@@ -32,54 +32,39 @@ class TvLiveShow
     ];
 
     /**
-     * Current show line-up from yougarden.com/tv-live (titles + prices), mapped to demo SKUs.
+     * Current show line-up from yougarden.com/tv-live (live product codes, titles, prices and S3 photos).
+     * These are also registered in DemoCart::catalogue() so they add to the basket as themselves.
      *
-     * @var list<array{sku: string, title: string, display_price: float, category: string, on_air?: bool, deal?: string}>
+     * @var list<array{sku: string, title: string, display_price: float, category: string, variant: string, on_air?: bool, deal?: string}>
      */
     private const LINEUP = [
-        ['sku' => '404221', 'title' => 'Premium Professional Compost 110 Litre, with Fertiliser', 'display_price' => 29.99, 'category' => 'compost', 'on_air' => true, 'deal' => 'On air'],
-        ['sku' => '501004', 'title' => 'Premium Professional Compost 110 Litre Bundle + Multi Purpose Handy Scoop', 'display_price' => 29.99, 'category' => 'compost', 'on_air' => true, 'deal' => 'Show deal'],
-        ['sku' => '501004', 'title' => 'Blooming Fast Superior Soluble Fertiliser 1.25kg x 2', 'display_price' => 29.98, 'category' => 'feeds', 'on_air' => true, 'deal' => 'On air'],
-        ['sku' => '510317', 'title' => "Harkness Climbing Rose 'New Dawn'", 'display_price' => 22.99, 'category' => 'roses', 'on_air' => true, 'deal' => 'Presenter pick'],
-        ['sku' => '401842', 'title' => "Upright Zonal Geranium 'Parade' Mix", 'display_price' => 9.99, 'category' => 'bedding', 'on_air' => true, 'deal' => 'TV exclusive'],
-        ['sku' => '402156', 'title' => "Eryngium 'Blue Hobbit'", 'display_price' => 14.97, 'category' => 'perennials', 'deal' => '2 for 1'],
-        ['sku' => '403891', 'title' => "Imperata 'Red Baron' — Blood Grass", 'display_price' => 14.97, 'category' => 'grasses', 'on_air' => true],
-        ['sku' => '404220', 'title' => "Pre-Planted 'Summer Sensation' Hanging Baskets", 'display_price' => 24.98, 'category' => 'bedding', 'deal' => 'Show deal'],
-        ['sku' => '510317', 'title' => 'Sicilian Lemon Tree', 'display_price' => 24.99, 'category' => 'fruit', 'on_air' => true, 'deal' => 'Presenter pick'],
-        ['sku' => 'PA255', 'title' => "Petunia 'Easy Wave' Ultimate Mix", 'display_price' => 6.99, 'category' => 'bedding'],
-        ['sku' => '402156', 'title' => "Tree Hydrangea 'Incrediball'", 'display_price' => 24.99, 'category' => 'shrubs'],
-        ['sku' => '401842', 'title' => "Pre-Planted Aster 'Alpha' in Pink Decopots", 'display_price' => 19.98, 'category' => 'bedding'],
-        ['sku' => '401842', 'title' => "Pre-Planted White Aster 'Alpha' in Decopots", 'display_price' => 19.98, 'category' => 'bedding'],
-        ['sku' => '510317', 'title' => "Buddleia 'Butterfly Candy Little Purple' Standard", 'display_price' => 44.99, 'category' => 'shrubs'],
-        ['sku' => '510317', 'title' => "Buddleia 'Butterfly Candy Little Ruby' Standard", 'display_price' => 44.99, 'category' => 'shrubs'],
-        ['sku' => '403891', 'title' => 'Tricolour Hibiscus', 'display_price' => 29.99, 'category' => 'shrubs'],
-        ['sku' => '402156', 'title' => "Tree Fern 'Dicksonia Antarctica'", 'display_price' => 34.99, 'category' => 'trees'],
-        ['sku' => '510317', 'title' => "Wisteria 'Amethyst Falls'", 'display_price' => 24.99, 'category' => 'climbers'],
-        ['sku' => '510317', 'title' => "Citrus 'Lemon' Tree with Fruit", 'display_price' => 39.99, 'category' => 'fruit', 'deal' => 'TV exclusive'],
-        ['sku' => '510317', 'title' => 'Citrus Lime Tree with Fruit', 'display_price' => 44.99, 'category' => 'fruit'],
-        ['sku' => '401842', 'title' => 'Pair of Grape Vines', 'display_price' => 24.98, 'category' => 'fruit'],
-        ['sku' => '401842', 'title' => "Honeyberry 'Altaj'", 'display_price' => 12.99, 'category' => 'fruit'],
-        ['sku' => '510317', 'title' => 'Mini Patio Mango Tree', 'display_price' => 34.99, 'category' => 'fruit'],
-        ['sku' => '401842', 'title' => "Everbearer Strawberry 'Sweet Summer'", 'display_price' => 19.94, 'category' => 'fruit'],
-        ['sku' => '404220', 'title' => "Set of 3 'Tuscany' Roman Round Planters Aged Terracotta", 'display_price' => 23.97, 'category' => 'planters'],
-        ['sku' => '403891', 'title' => 'Azalea Orange 3 x 9cm Pot', 'display_price' => 19.97, 'category' => 'shrubs'],
-        ['sku' => '402156', 'title' => "Lobelia speciosa 'Queen Victoria'", 'display_price' => 14.97, 'category' => 'perennials'],
-        ['sku' => '403891', 'title' => "Molinia caerulea 'Banshee'", 'display_price' => 19.97, 'category' => 'grasses'],
-        ['sku' => '510317', 'title' => "Eucalyptus 'Compact Silver'", 'display_price' => 24.99, 'category' => 'trees'],
-        ['sku' => '402156', 'title' => "Rudbeckia 'Sunbeckia Ophelia'", 'display_price' => 19.99, 'category' => 'perennials'],
-        ['sku' => '402156', 'title' => "Salvia 'Amistad'", 'display_price' => 12.99, 'category' => 'perennials'],
-        ['sku' => '402156', 'title' => "Agapanthus 'Poppin' Purple'", 'display_price' => 19.99, 'category' => 'perennials'],
-        ['sku' => '402156', 'title' => 'Rudbeckia hirta Collection', 'display_price' => 19.97, 'category' => 'perennials'],
-        ['sku' => '403891', 'title' => "Hibiscus 'Pink Chiffon'", 'display_price' => 19.99, 'category' => 'shrubs'],
-        ['sku' => '404220', 'title' => 'Ceramic Look Planter Mottled Blue 39.5cm', 'display_price' => 19.99, 'category' => 'planters'],
-        ['sku' => '404220', 'title' => 'Terracotta-Style Papilio Planter', 'display_price' => 19.99, 'category' => 'planters'],
-        ['sku' => '404220', 'title' => 'Tower Planters with Trellis Frames', 'display_price' => 39.98, 'category' => 'planters'],
-        ['sku' => '404220', 'title' => "Black and Gold 'Pinecone' Planter x 5", 'display_price' => 34.95, 'category' => 'planters'],
-        ['sku' => '404220', 'title' => 'April Indigo Green Round Planters', 'display_price' => 25.98, 'category' => 'planters'],
-        ['sku' => '501001', 'title' => 'Blooming Fast Superior Soluble Plant Food 800g', 'display_price' => 4.99, 'category' => 'feeds'],
-        ['sku' => '501005', 'title' => 'Organic Seaweed Feed', 'display_price' => 6.49, 'category' => 'feeds'],
-        ['sku' => 'PLP001', 'title' => "Hardy Gerbera 'Garvinea' Bright Collection", 'display_price' => 19.99, 'category' => 'perennials', 'deal' => 'Show exclusive'],
-        ['sku' => 'PLP005', 'title' => 'Complete Hardy Garden Perennial Collection', 'display_price' => 29.99, 'category' => 'perennials'],
+        ['sku' => '800362', 'title' => 'Christmas Cactus \'Quartet\'', 'display_price' => 14.99, 'category' => 'christmas', 'variant' => '1 x 13cm pot', 'on_air' => true, 'deal' => 'On air'],
+        ['sku' => '510818', 'title' => 'Christmas Flowering Camellia \'Yuletide\'', 'display_price' => 29.99, 'category' => 'christmas', 'variant' => '1 x 2 litre pot', 'on_air' => true, 'deal' => 'Presenter pick'],
+        ['sku' => '561464', 'title' => 'Hellebore \'Christmas Carol\'', 'display_price' => 14.99, 'category' => 'christmas', 'variant' => '1 x 1 litre pot', 'on_air' => true],
+        ['sku' => '510182', 'title' => 'Standard Holly Tree', 'display_price' => 34.99, 'category' => 'christmas', 'variant' => '1 x 3 litre pot', 'on_air' => true, 'deal' => 'TV exclusive'],
+        ['sku' => '170033', 'title' => 'Fresh Christmas Wreath', 'display_price' => 24.99, 'category' => 'christmas', 'variant' => '1 x 40cm wreath', 'on_air' => true, 'deal' => 'Show deal'],
+        ['sku' => '170034', 'title' => 'Fresh Christmas Garland', 'display_price' => 29.99, 'category' => 'christmas', 'variant' => '1 x 1.8m garland'],
+        ['sku' => '160984', 'title' => 'Victorian Lanterns Classic LED String Lights', 'display_price' => 34.99, 'category' => 'christmas', 'variant' => '1 x 10m string'],
+        ['sku' => '120033', 'title' => 'Pair of Red Handled Bypass Secateurs', 'display_price' => 14.99, 'category' => 'care', 'variant' => '2 x secateurs', 'deal' => 'Gift idea'],
+        ['sku' => '100213', 'title' => 'Premium Professional Compost 110 Litre Bundle + Multi Purpose Handy Scoop', 'display_price' => 29.99, 'category' => 'care', 'variant' => '2 x 55 litre bags + scoop', 'deal' => 'Show deal'],
+        ['sku' => '100149', 'title' => 'Strulch Mineralised Straw Garden Mulch 9kg x2', 'display_price' => 34.96, 'category' => 'care', 'variant' => '2 x 9kg bags'],
+        ['sku' => '100061', 'title' => 'Spruce Bark Mulch', 'display_price' => 22.99, 'category' => 'care', 'variant' => '1 x 70 litre bag'],
+        ['sku' => '540385', 'title' => 'Rose \'Iceberg\'', 'display_price' => 19.99, 'category' => 'shrubs', 'variant' => '1 x 3.5 litre pot'],
+        ['sku' => '510563', 'title' => 'Sarcococca hookeriana \'Winter Gem\'', 'display_price' => 19.99, 'category' => 'shrubs', 'variant' => '1 x 2 litre pot'],
+        ['sku' => '300165', 'title' => 'Duo Fruit Tree - Peach \'Redhaven\' & Apricot \'Early Orange\'', 'display_price' => 24.99, 'category' => 'fruit', 'variant' => '1 x 5 litre pot', 'deal' => '2 fruits, 1 tree'],
+        ['sku' => '300063', 'title' => 'Duo Fruit Tree - Apple \'Bramley\' & \'Braeburn\'', 'display_price' => 24.99, 'category' => 'fruit', 'variant' => '1 x 5 litre pot'],
+        ['sku' => '300065', 'title' => 'Duo Fruit Tree - Cherry \'Stella\' & \'Sunburst\'', 'display_price' => 24.99, 'category' => 'fruit', 'variant' => '1 x 5 litre pot'],
+        ['sku' => '300064', 'title' => 'Duo Fruit Tree - Pear \'Conference\' & \'Concorde\'', 'display_price' => 24.99, 'category' => 'fruit', 'variant' => '1 x 5 litre pot'],
+        ['sku' => '300066', 'title' => 'Duo Fruit Tree - Plum \'Victoria\' & \'Czar\'', 'display_price' => 24.99, 'category' => 'fruit', 'variant' => '1 x 5 litre pot'],
+        ['sku' => '510536', 'title' => 'Chimonanthus \'Wintersweet\'', 'display_price' => 14.99, 'category' => 'shrubs', 'variant' => '1 x 9cm pot'],
+        ['sku' => '560292', 'title' => 'Geranium \'Rozanne\' - RHS Plant of the Centenary', 'display_price' => 12.99, 'category' => 'perennials', 'variant' => '1 x 9cm pot', 'deal' => 'Best seller'],
+        ['sku' => '560592', 'title' => 'Imperata \'Red Baron\' - Blood Grass', 'display_price' => 14.99, 'category' => 'perennials', 'variant' => '3 x 9cm pots'],
+        ['sku' => '510604', 'title' => 'Loropetalum \'Black Pearl\' Chinese Witch Hazel', 'display_price' => 14.99, 'category' => 'shrubs', 'variant' => '1 x 9cm pot'],
+        ['sku' => '510823', 'title' => 'Nandina \'Fire Power\'', 'display_price' => 14.99, 'category' => 'shrubs', 'variant' => '1 x 9cm pot'],
+        ['sku' => '130791', 'title' => 'Aegean Planter Bowls - Powder Blue', 'display_price' => 19.98, 'category' => 'planters', 'variant' => '2 x bowls'],
+        ['sku' => '130793', 'title' => 'Honey Pot Planters - Cream', 'display_price' => 14.98, 'category' => 'planters', 'variant' => '2 x planters'],
+        ['sku' => '130797', 'title' => 'Honey Pot Planters - Speckled Grey', 'display_price' => 14.98, 'category' => 'planters', 'variant' => '2 x planters'],
+        ['sku' => '130795', 'title' => 'Honey Pot Planters - Teal', 'display_price' => 14.98, 'category' => 'planters', 'variant' => '2 x planters'],
     ];
 
     /** @return array{heading: string, intro: string, perks: list<string>} */
@@ -170,38 +155,19 @@ class TvLiveShow
      */
     public static function lineup(): array
     {
-        $bySku = [];
-        foreach (DemoCart::catalogue() as $product) {
-            if (! empty($product['sku'])) {
-                $bySku[$product['sku']] = $product;
-            }
-        }
-
         $categories = self::categoryLabels();
         $items = [];
 
         foreach (self::LINEUP as $index => $row) {
-            $product = $bySku[$row['sku']] ?? null;
-            if (! empty($product['is_club'])) {
-                continue;
-            }
-
-            $image = $product['image']
-                ?? match ($index % 5) {
-                    0 => 'images/products/401842.jpg',
-                    1 => 'images/products/402156.jpg',
-                    2 => 'images/products/403891.jpg',
-                    3 => 'images/products/404220.jpg',
-                    default => 'images/products/510317.png',
-                };
-
+            $price = (float) $row['display_price'];
             $items[] = [
-                'sku' => $product['sku'] ?? $row['sku'],
-                'line_id' => ($product['sku'] ?? $row['sku']).'-'.$index,
+                'sku' => $row['sku'],
+                'line_id' => $row['sku'].'-'.$index,
                 'name' => $row['title'],
-                'variant' => $product['variant'] ?? '',
-                'image' => $image,
-                'price' => (float) $row['display_price'],
+                'variant' => $row['variant'],
+                'image' => self::image($row['sku']),
+                'price' => $price,
+                'club_price' => round($price * 0.85, 2),
                 'was_price' => null,
                 'category' => $row['category'],
                 'category_label' => $categories[$row['category']] ?? ucfirst($row['category']),
@@ -213,6 +179,77 @@ class TvLiveShow
         return $items;
     }
 
+    public static function image(string $sku): string
+    {
+        return 'https://s3.amazonaws.com/YouGarden/Web/500x500/'.$sku.'.jpg';
+    }
+
+    /**
+     * Basket entries for the show products (merged into DemoCart::catalogue()).
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    public static function catalogueEntries(): array
+    {
+        $entries = [];
+        foreach (self::LINEUP as $row) {
+            $price = (float) $row['display_price'];
+            $entries[$row['sku']] = [
+                'sku' => $row['sku'],
+                'name' => $row['title'],
+                'variant' => $row['variant'],
+                'image' => self::image($row['sku']),
+                'price' => $price,
+                'was_price' => null,
+                'club_price' => round($price * 0.85, 2),
+                'club_saving_per_unit' => round($price - round($price * 0.85, 2), 2),
+            ];
+        }
+
+        return $entries;
+    }
+
+    /**
+     * The next show on each weekly slot, soonest first (for the schedule list).
+     *
+     * @return list<array{label: string, day: string, time: string, date: string, iso: string, is_next: bool, is_live: bool}>
+     */
+    public static function upcoming(): array
+    {
+        $tz = new DateTimeZone('Europe/London');
+        $now = new DateTimeImmutable('now', $tz);
+        $rows = [];
+        foreach (self::SHOW_SLOTS as $slot) {
+            for ($week = 0; $week < 3; $week++) {
+                $start = self::slotStart($now, $tz, $slot, $week);
+                $end = $start->modify('+'.self::SHOW_DURATION_MINUTES.' minutes');
+                if ($now < $end) {
+                    $rows[] = [
+                        'start' => $start,
+                        'label' => $slot['label'],
+                        'day' => $start->format('l'),
+                        'time' => $start->format('ga'),
+                        'date' => $start->format('j M'),
+                        'iso' => $start->format(DateTimeImmutable::ATOM),
+                        'is_live' => $now >= $start,
+                        'is_next' => false,
+                    ];
+                    break;
+                }
+            }
+        }
+        usort($rows, static fn (array $a, array $b): int => $a['start'] <=> $b['start']);
+        if ($rows) {
+            $rows[0]['is_next'] = true;
+        }
+
+        return array_map(static function (array $r): array {
+            unset($r['start']);
+
+            return $r;
+        }, $rows);
+    }
+
     /** @return list<array{id: string, label: string}> */
     public static function filterCategories(): array
     {
@@ -221,7 +258,7 @@ class TvLiveShow
             $used[$item['category']] = $item['category_label'];
         }
 
-        $filters = [['id' => 'all', 'label' => 'All']];
+        $filters = [['id' => 'all', 'label' => 'All'], ['id' => 'on-air', 'label' => 'Featured on air']];
         foreach ($used as $id => $label) {
             $filters[] = ['id' => $id, 'label' => $label];
         }
@@ -233,17 +270,12 @@ class TvLiveShow
     public static function categoryLabels(): array
     {
         return [
-            'compost' => 'Compost',
-            'feeds' => 'Feeds',
-            'planters' => 'Planters',
-            'roses' => 'Roses',
-            'fruit' => 'Fruit',
-            'bedding' => 'Bedding',
-            'trees' => 'Trees',
-            'shrubs' => 'Shrubs',
-            'climbers' => 'Climbers',
-            'perennials' => 'Perennials',
-            'grasses' => 'Grasses',
+            'christmas' => 'Christmas',
+            'fruit' => 'Fruit trees',
+            'shrubs' => 'Shrubs & roses',
+            'perennials' => 'Perennials & grasses',
+            'care' => 'Compost & care',
+            'planters' => 'Pots & planters',
         ];
     }
 

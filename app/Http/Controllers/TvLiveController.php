@@ -21,6 +21,7 @@ class TvLiveController extends Controller
             'cart' => DemoCart::state(),
             'copy' => TvLiveShow::pageCopy(),
             'schedule' => $schedule,
+            'upcoming' => TvLiveShow::upcoming(),
             'lineup' => TvLiveShow::lineup(),
             'categories' => TvLiveShow::filterCategories(),
             'youtubeEmbed' => TvLiveShow::youtubeEmbedSrc($schedule['is_live']),
