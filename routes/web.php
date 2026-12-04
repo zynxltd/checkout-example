@@ -16,8 +16,9 @@ Route::post('/login', [PreviewLoginController::class, 'login'])->name('demo.logi
 Route::post('/logout', [PreviewLoginController::class, 'logout'])->name('demo.logout');
 
 Route::middleware(['demo.preview', 'demo.drawer-variant'])->group(function () {
-    Route::get('/', [HomeController::class, 'show'])->name('demo.home');
-    Route::get('/home-classic', [DemoController::class, 'homeArgos'])->name('demo.home.classic');
+    Route::get('/', [DemoController::class, 'homeArgos'])->name('demo.home');
+    Route::get('/home-new', [HomeController::class, 'show'])->name('demo.home.new');
+    Route::get('/home-classic', fn () => redirect()->route('demo.home'))->name('demo.home.classic');
     Route::get('/home-argos-preview', fn () => redirect()->route('demo.home'))->name('demo.home-argos');
     Route::get('/sale', [DemoController::class, 'sale'])->name('demo.sale');
     Route::get('/new', [DemoController::class, 'arrivals'])->name('demo.new');

@@ -7,7 +7,7 @@ use App\Services\DemoCart;
 use App\Support\HomeV2;
 use Illuminate\View\View;
 
-/** Homepage v2 — the previous homepage stays at /home-classic (DemoController::homeArgos). */
+/** New homepage (v2), previewed at /home-new. The default homepage at / is the classic one (DemoController::homeArgos). */
 class HomeController extends Controller
 {
     public function show(): View
