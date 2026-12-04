@@ -376,7 +376,8 @@
 .cl-card__rating .feefo-rating-stars { display: flex; gap: 1px; }
 .cl-card__rating svg { width: 15px; height: 15px; }
 .cl-card__rating .reviews-count { font-size: 12px; color: var(--cl-muted); }
-.cl-card__price { display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 4px 10px; margin-top: auto; padding-top: 4px; }
+.cl-card__rating { display: flex; justify-content: center; min-height: 18px; margin-top: auto; padding-top: 6px; }
+.cl-card__price { display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 4px 10px; margin-top: 2px; padding-top: 2px; }
 .cl-card__now { font-size: 16px; font-weight: 700; color: var(--cl-ink); }
 .cl-card__now strong { font-size: 21px; color: var(--cl-pink); }
 .cl-card__was { font-size: 13px; color: var(--cl-muted); }

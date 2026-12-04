@@ -138,10 +138,13 @@
                                 <span class="cl-card__meta">{{ $p['meta'] }}</span>
                             @endif
                             <span class="cl-card__title">{{ $p['name'] }}</span>
+                            {{-- stars sit directly above the price (live card pattern); the row keeps its height when a product has no reviews yet --}}
                             @if (! empty($p['rating']))
-                                <span class="cl-card__rating" aria-label="{{ number_format($p['rating'], 1) }} out of 5 stars, {{ number_format($p['reviews'] ?? 0) }} reviews">
+                                <span class="cl-card__rating" role="img" aria-label="Rated {{ number_format($p['rating'], 1) }} out of 5 from {{ number_format($p['reviews'] ?? 0) }} {{ ($p['reviews'] ?? 0) === 1 ? 'review' : 'reviews' }}">
                                     @include('demo.partials.feefo-stars', ['rating' => $p['rating'], 'reviews' => $p['reviews'] ?? 0])
                                 </span>
+                            @else
+                                <span class="cl-card__rating cl-card__rating--none" aria-hidden="true"></span>
                             @endif
                             <span class="cl-card__price">
                                 <span class="cl-card__now">{{ $p['price_label'] }} <strong>£{{ number_format($p['price'], 2) }}</strong></span>
@@ -149,9 +152,6 @@
                                     <span class="cl-card__was">was <s>£{{ number_format($p['was_price'], 2) }}</s></span>
                                 @endif
                             </span>
-                            @if ($p['save'] > 0 && ! $oos)
-                                <span class="cl-card__save">Save £{{ number_format($p['save'], 2) }}</span>
-                            @endif
                         </span>
                         <span class="cl-card__cta">{{ $oos ? 'Email when available' : 'View details' }}</span>
                     </a>

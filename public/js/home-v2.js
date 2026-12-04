@@ -95,7 +95,81 @@
         });
     }
 
+    /* ---------- hero carousel: arrows, dots, swipe (scroll-snap), autoplay that pauses on interaction ---------- */
+    function initHero() {
+        var root = document.querySelector('[data-hv-hero]');
+        if (!root) return;
+        var track = root.querySelector('[data-hv-hero-track]');
+        var slides = Array.prototype.slice.call(root.querySelectorAll('[data-hv-slide]'));
+        var dots = Array.prototype.slice.call(root.querySelectorAll('[data-hv-hero-dot]'));
+        var prev = root.querySelector('[data-hv-hero-prev]');
+        var next = root.querySelector('[data-hv-hero-next]');
+        if (!track || slides.length < 2) return;
+
+        var index = 0;
+        var timer = null;
+        var paused = false;
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function go(i) {
+            index = (i + slides.length) % slides.length;
+            track.scrollTo({ left: slides[index].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+            mark();
+        }
+        function mark() {
+            dots.forEach(function (d, k) {
+                var on = k === index;
+                d.classList.toggle('is-active', on);
+                d.setAttribute('aria-selected', on ? 'true' : 'false');
+            });
+            slides.forEach(function (s, k) {
+                s.setAttribute('aria-hidden', k === index ? 'false' : 'true');
+                s.querySelectorAll('a, button').forEach(function (el) {
+                    if (k === index) el.removeAttribute('tabindex'); else el.setAttribute('tabindex', '-1');
+                });
+                var media = s.querySelector('.hv-slide__media');
+                if (media) media.setAttribute('tabindex', '-1');
+            });
+        }
+        function start() {
+            if (reduce) return;
+            stop();
+            timer = window.setInterval(function () { if (!paused && !document.hidden) go(index + 1); }, 6500);
+        }
+        function stop() { if (timer) window.clearInterval(timer); timer = null; }
+
+        if (prev) prev.addEventListener('click', function () { go(index - 1); start(); });
+        if (next) next.addEventListener('click', function () { go(index + 1); start(); });
+        dots.forEach(function (d) {
+            d.addEventListener('click', function () { go(parseInt(d.getAttribute('data-hv-hero-dot'), 10) || 0); start(); });
+        });
+
+        /* keep index in sync when swiping */
+        var t;
+        track.addEventListener('scroll', function () {
+            window.clearTimeout(t);
+            t = window.setTimeout(function () {
+                var i = Math.round(track.scrollLeft / track.clientWidth);
+                if (i !== index && i >= 0 && i < slides.length) { index = i; mark(); }
+            }, 80);
+        }, { passive: true });
+
+        root.addEventListener('mouseenter', function () { paused = true; });
+        root.addEventListener('mouseleave', function () { paused = false; });
+        root.addEventListener('focusin', function () { paused = true; });
+        root.addEventListener('focusout', function () { paused = false; });
+        track.addEventListener('touchstart', function () { stop(); }, { passive: true });
+        root.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowRight') { go(index + 1); }
+            if (e.key === 'ArrowLeft') { go(index - 1); }
+        });
+
+        mark();
+        start();
+    }
+
     function boot() {
+        initHero();
         initRails();
         initAdd();
         initMore();

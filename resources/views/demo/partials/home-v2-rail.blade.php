@@ -34,6 +34,13 @@
                     </span>
                     <span class="hv-card__name">{{ $p['name'] }}</span>
                 </a>
+                @if (! empty($p['rating']))
+                    <span class="hv-card__rating" role="img" aria-label="Rated {{ number_format($p['rating']['rating'], 1) }} out of 5 from {{ number_format($p['rating']['reviews']) }} reviews">
+                        @include('demo.partials.feefo-stars', ['rating' => $p['rating']['rating'], 'reviews' => $p['rating']['reviews']])
+                    </span>
+                @else
+                    <span class="hv-card__rating" aria-hidden="true"></span>
+                @endif
                 <p class="hv-card__price">
                     @if ($member)
                         <span class="hv-card__from">From</span> <strong class="hv-card__club-now">£{{ number_format($p['club_price'], 2) }}</strong>

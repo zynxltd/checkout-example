@@ -156,11 +156,13 @@
     function initAdd() {
         document.querySelectorAll('[data-tv-add]').forEach(function (btn) {
             var label = btn.querySelector('[data-tv-add-label]') || btn;
+            var idle = label.textContent.trim() || 'Add to basket';
+            var compact = idle.length < 6;
             btn.addEventListener('click', function () {
                 var routes = window.YG_DEMO_ROUTES || {};
                 if (!routes.add || btn.disabled) return;
                 btn.disabled = true;
-                label.textContent = 'Adding…';
+                label.textContent = compact ? '…' : 'Adding…';
                 var body = { sku: btn.getAttribute('data-sku'), qty: 1 };
                 var variant = btn.getAttribute('data-variant');
                 if (variant) body.variant = variant;
@@ -171,7 +173,7 @@
                     })
                     .then(function (r) {
                         if (!r.ok) throw new Error((r.data && r.data.error) || 'Could not add');
-                        label.textContent = 'Added ✓';
+                        label.textContent = compact ? '✓' : 'Added ✓';
                         btn.classList.add('is-added');
                         var drawer = window.YGCartDrawer;
                         var done = drawer && drawer.refresh ? Promise.resolve(drawer.refresh()) : Promise.resolve();
@@ -181,11 +183,11 @@
                     })
                     .catch(function (err) {
                         console.error('[tv-live] add failed', err);
-                        label.textContent = 'Try again';
+                        label.textContent = compact ? '!' : 'Try again';
                     })
                     .then(function () {
                         window.setTimeout(function () {
-                            label.textContent = 'Add to basket';
+                            label.textContent = idle;
                             btn.classList.remove('is-added');
                             btn.disabled = false;
                         }, 1800);

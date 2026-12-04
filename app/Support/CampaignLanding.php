@@ -29,6 +29,10 @@ class CampaignLanding
         $price = (float) ($p['price'] ?? 0);
         $was = isset($p['was']) && (float) $p['was'] > $price ? (float) $p['was'] : null;
         $discount = (int) ($p['discount'] ?? ($was ? floor((1 - $price / $was) * 100) : 0));
+        if (empty($p['rating']) && ($live = ProductRatings::forUrl($p['url'] ?? null))) {
+            $p['rating'] = $live['rating'];
+            $p['reviews'] = $live['reviews'];
+        }
 
         return [
             'name' => (string) $p['name'],

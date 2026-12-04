@@ -6,7 +6,7 @@
 
 @push('head')
     <meta name="description" content="Easy-to-grow plants, trees, bulbs and Christmas favourites delivered to your door, with a free 30 day refund and our double guarantee on hardy plants.">
-    <link rel="preload" as="image" href="{{ $hero[0]['image'] }}">
+    <link rel="preload" as="image" href="{{ asset($hero[0]['photo']) }}" fetchpriority="high">
     <link rel="stylesheet" href="{{ asset('css/yg-drawer-theme.css') }}?v={{ filemtime(public_path('css/yg-drawer-theme.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/demo-pdp-reviews-footer.css') }}?v={{ filemtime(public_path('css/demo-pdp-reviews-footer.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/home-v2.css') }}?v={{ filemtime(public_path('css/home-v2.css')) }}">
@@ -26,40 +26,51 @@
     ])
 
     <main class="hv" id="main">
-        {{-- ---------- hero: one clear seasonal message + the three live offers ---------- --}}
-        <section class="hv-hero" aria-labelledby="hv-hero-title">
-            <div class="hv-hero__main">
-                <div class="hv-hero__copy">
-                    <p class="hv-kicker">The Christmas Shop</p>
-                    <h1 class="hv-hero__title" id="hv-hero-title">Bring Christmas magic to your home and garden</h1>
-                    <p class="hv-hero__lede">Real Christmas trees, holly standards, wreaths and festive plants, delivered straight to your door.</p>
-                    <div class="hv-hero__actions">
-                        <a class="hv-btn hv-btn--light" href="{{ route('demo.christmas') }}">Shop Christmas</a>
-                        <a class="hv-link hv-link--light" href="{{ route('demo.sale') }}">See all offers</a>
-                    </div>
-                </div>
-                <a class="hv-hero__feature" href="{{ $main['href'] }}">
-                    <img src="{{ $main['image'] }}" alt="{{ $main['name'] }}" width="500" height="500" fetchpriority="high">
-                    <span class="hv-tag">
-                        <span class="hv-tag__save">Save {{ $money($main['save']) }}</span>
-                        <span class="hv-tag__name">{{ $main['name'] }}</span>
-                        <span class="hv-tag__price"><strong>{{ $money($main['price']) }}</strong> <s>RRP {{ $money($main['rrp']) }}</s></span>
-                    </span>
-                </a>
+        {{-- ---------- hero: one wide banner, 3 product slides (live homepage offers), swipe / arrows / dots, autoplay ---------- --}}
+        <section class="hv-hero" aria-roledescription="carousel" aria-label="Featured offers" data-hv-hero>
+            <div class="hv-hero__track" data-hv-hero-track aria-live="off">
+                @foreach ($hero as $i => $slide)
+                    <article class="hv-slide hv-slide--{{ $slide['theme'] }}" id="hv-slide-{{ $i }}" role="group" aria-roledescription="slide" aria-label="{{ $i + 1 }} of {{ count($hero) }}: {{ $slide['name'] }}" data-hv-slide>
+                        <div class="hv-slide__copy">
+                            <p class="hv-slide__kicker">{{ $slide['kicker'] }}</p>
+                            @if ($i === 0)
+                                <h1 class="hv-slide__title">{{ $slide['name'] }}</h1>
+                            @else
+                                <h2 class="hv-slide__title">{{ $slide['name'] }}</h2>
+                            @endif
+                            <p class="hv-slide__line">{{ $slide['line'] }}</p>
+                            <p class="hv-slide__price">
+                                <strong>{{ $money($slide['price']) }}</strong>
+                                <s>RRP {{ $money($slide['rrp']) }}</s>
+                                @if ($member)
+                                    <span class="hv-slide__club">Club {{ $money(round($slide['price'] * 0.85, 2)) }}</span>
+                                @endif
+                            </p>
+                            <p class="hv-slide__variant">{{ $slide['variant'] }}</p>
+                            <div class="hv-slide__actions">
+                                <button type="button" class="hv-btn hv-btn--primary" data-hv-add data-sku="{{ $slide['sku'] }}"><span data-hv-add-label>Add to basket</span></button>
+                                <a class="hv-link" href="{{ $slide['href'] }}">View details <span aria-hidden="true">→</span></a>
+                            </div>
+                        </div>
+                        <a class="hv-slide__media" href="{{ $slide['href'] }}" tabindex="-1" aria-hidden="true">
+                            <img src="{{ asset($slide['photo']) }}" alt="" width="1030" height="600" @if ($i === 0) fetchpriority="high" @else loading="lazy" @endif>
+                            <span class="hv-roundel"><small>Save</small>£{{ rtrim(rtrim(number_format($slide['save'], 2), '0'), '.') }}</span>
+                        </a>
+                    </article>
+                @endforeach
             </div>
 
-            <div class="hv-hero__side">
-                @foreach ($side as $offer)
-                    <a class="hv-offer" href="{{ $offer['href'] }}">
-                        <img src="{{ $offer['image'] }}" alt="" width="500" height="500" loading="eager">
-                        <span class="hv-offer__body">
-                            <span class="hv-offer__save">Save {{ $money($offer['save']) }}</span>
-                            <span class="hv-offer__name">{{ $offer['name'] }}</span>
-                            <span class="hv-offer__meta">{{ $offer['variant'] }}</span>
-                            <span class="hv-offer__price"><strong>{{ $money($offer['price']) }}</strong> <s>RRP {{ $money($offer['rrp']) }}</s></span>
-                            <span class="hv-offer__cta">Shop now <span aria-hidden="true">→</span></span>
-                        </span>
-                    </a>
+            <button type="button" class="hv-hero__arrow hv-hero__arrow--prev" data-hv-hero-prev aria-label="Previous offer">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <button type="button" class="hv-hero__arrow hv-hero__arrow--next" data-hv-hero-next aria-label="Next offer">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+            <div class="hv-hero__dots" role="tablist" aria-label="Choose an offer">
+                @foreach ($hero as $i => $slide)
+                    <button type="button" class="hv-hero__dot{{ $i === 0 ? ' is-active' : '' }}" role="tab" aria-selected="{{ $i === 0 ? 'true' : 'false' }}" aria-controls="hv-slide-{{ $i }}" data-hv-hero-dot="{{ $i }}">
+                        <span class="visually-hidden">{{ $slide['name'] }}</span>
+                    </button>
                 @endforeach
             </div>
         </section>

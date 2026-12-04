@@ -14,9 +14,9 @@ class HomeV2
 
     /** Hero offers (live homepage carousel, prices from each product page). */
     private const HERO = [
-        ['sku' => '511603', 'name' => "Standard Holly Trees with 'Pinecone' Planters", 'variant' => '2 x 65-90cm standards with 2 x 34cm pots', 'price' => 54.96, 'rrp' => 99.96, 'url' => '/item-p-511603/standard-holly-trees-with-premium-pinecone-planters'],
-        ['sku' => '170020', 'name' => 'Potted Norway Spruce Christmas Tree', 'variant' => '1 x 80-100cm potted tree', 'price' => 34.99, 'rrp' => 39.99, 'url' => '/item-p-170020/potted-norway-spruce-christmas-tree'],
-        ['sku' => '530199', 'name' => 'Premium Patio Standard Roses Collection', 'variant' => '4 x bare roots', 'price' => 29.96, 'rrp' => 79.96, 'url' => '/item-p-530199/premium-patio-standard-roses-collection'],
+        ['sku' => '170020', 'name' => 'Potted Norway Spruce Christmas Tree', 'variant' => '1 x 80-100cm potted tree', 'price' => 34.99, 'rrp' => 39.99, 'url' => '/item-p-170020/potted-norway-spruce-christmas-tree', 'photo' => 'images/home-v2/christmas-tree.webp', 'line' => 'The Christmas centrepiece you\'ll be happy to bring back every year', 'kicker' => 'The Christmas Shop', 'theme' => 'red'],
+        ['sku' => '511603', 'name' => "Standard Holly Trees with 'Pinecone' Planters", 'variant' => '2 x 65-90cm standards with 2 x 34cm pots', 'price' => 54.96, 'rrp' => 99.96, 'url' => '/item-p-511603/standard-holly-trees-with-premium-pinecone-planters', 'photo' => 'images/home-v2/holly-door.webp', 'line' => 'Welcome your Christmas guests in style with this exquisite pair', 'kicker' => '2 x trees with planters', 'theme' => 'green'],
+        ['sku' => '530199', 'name' => 'Premium Patio Standard Roses Collection', 'variant' => '4 x bare roots', 'price' => 29.96, 'rrp' => 79.96, 'url' => '/item-p-530199/premium-patio-standard-roses-collection', 'photo' => 'images/home-v2/patio-roses.webp', 'line' => 'Four premium roses for summer-long displays, year after year', 'kicker' => '4 x standard bare roots', 'theme' => 'cream'],
     ];
 
     /** "Top Picks — most popular" rail. off = % off shown on live. img = S3 code when it differs from the SKU. */
@@ -85,6 +85,7 @@ class HomeV2
             'price' => (float) $p['price'],
             'club_price' => round($p['price'] * 0.85, 2),
             'off' => (int) $p['off'],
+            'rating' => ProductRatings::forUrl($p['url']),
         ];
     }
 
