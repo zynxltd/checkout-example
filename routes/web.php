@@ -4,6 +4,7 @@ use App\Http\Controllers\AccountController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\DemoController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PlantFinderController;
 use App\Http\Controllers\ListingController;
 use App\Http\Controllers\PreviewLoginController;
@@ -15,7 +16,8 @@ Route::post('/login', [PreviewLoginController::class, 'login'])->name('demo.logi
 Route::post('/logout', [PreviewLoginController::class, 'logout'])->name('demo.logout');
 
 Route::middleware(['demo.preview', 'demo.drawer-variant'])->group(function () {
-    Route::get('/', [DemoController::class, 'homeArgos'])->name('demo.home');
+    Route::get('/', [HomeController::class, 'show'])->name('demo.home');
+    Route::get('/home-classic', [DemoController::class, 'homeArgos'])->name('demo.home.classic');
     Route::get('/home-argos-preview', fn () => redirect()->route('demo.home'))->name('demo.home-argos');
     Route::get('/sale', [DemoController::class, 'sale'])->name('demo.sale');
     Route::get('/new', [DemoController::class, 'arrivals'])->name('demo.new');
