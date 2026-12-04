@@ -1,6 +1,6 @@
 {{--
     Campaign landing (/new, /christmas, /sale) — live YouGarden category pattern, enhanced:
-    compact campaign hero → "shop by" roundels (filters) → toolbar (count, in-stock, sort) → product grid → SEO copy.
+    compact campaign hero → "shop by" roundels (filters) → toolbar (count, in-stock, sort) → product grid (SEO copy sits inside the hero).
     Data: App\Support\CampaignLanding · Styles: public/css/campaign-landing.css · Behaviour: public/js/campaign-landing.js
 --}}
 @php
@@ -26,17 +26,22 @@
             <p class="cl-hero__kicker">{{ $hero['kicker'] }}</p>
             <h1 class="cl-hero__title" id="cl-title">{{ $hero['title'] }}</h1>
             <p class="cl-hero__lede">{{ $hero['lede'] }}</p>
-            <div class="cl-hero__actions">
-                <a class="cl-btn cl-btn--light" href="#cl-grid">{{ $hero['cta'] }}</a>
-                @if (! empty($hero['deadline']))
+            @if (! empty($hero['deadline']))
+                <div class="cl-hero__actions">
                     <span class="cl-countdown" data-cl-deadline="{{ $hero['deadline'] }}" data-cl-deadline-label="{{ $hero['deadline_label'] ?? 'delivery' }}" hidden></span>
-                @endif
-            </div>
-            <ul class="cl-hero__points">
-                @foreach ($hero['points'] as $point)
-                    <li>{{ $point }}</li>
-                @endforeach
-            </ul>
+                </div>
+            @endif
+            {{-- SEO copy lives in the banner: collapsed to a couple of lines, Read more expands it --}}
+            @if (! empty($l['seo']['body']))
+                <div class="cl-hero__seo">
+                    <div class="cl-seo__body" id="cl-seo-body" data-collapsed="true">
+                        @foreach ($l['seo']['body'] as $para)
+                            <p>{{ $para }}</p>
+                        @endforeach
+                    </div>
+                    <button type="button" class="cl-seo__toggle" data-cl-more aria-expanded="false" aria-controls="cl-seo-body">Read more</button>
+                </div>
+            @endif
         </div>
         <div class="cl-hero__media" aria-hidden="true">
             @foreach (array_slice($hero['mosaic'], 0, 3) as $i => $src)
@@ -168,14 +173,4 @@
         </div>
     </section>
 
-    {{-- ---------- SEO copy (live pattern: title + description + Read more) ---------- --}}
-    <section class="cl-seo" aria-labelledby="cl-seo-title">
-        <h2 class="cl-seo__title" id="cl-seo-title">{{ $l['seo']['title'] }}</h2>
-        <div class="cl-seo__body" id="cl-seo-body" data-collapsed="true">
-            @foreach ($l['seo']['body'] as $para)
-                <p>{{ $para }}</p>
-            @endforeach
-        </div>
-        <button type="button" class="cl-seo__toggle" data-cl-more aria-expanded="false" aria-controls="cl-seo-body">Read more</button>
-    </section>
 </div>

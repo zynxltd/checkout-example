@@ -434,38 +434,31 @@
 .cl-empty p { margin: 0 0 14px; font-size: 16px; }
 
 /* ---------- SEO copy ---------- */
-.cl-seo {
-  max-width: 860px;
-  margin: 56px auto 0;
-  padding-top: 32px;
-  border-top: 1px solid var(--cl-line);
-  text-align: center;
+/* SEO copy inside the hero banner */
+.cl-hero__seo { max-width: 60ch; }
+.cl-hero .cl-seo__body { color: var(--cl-hero-soft); font-size: 14.5px; line-height: 1.6; }
+.cl-hero .cl-seo__body p { margin: 0 0 10px; }
+.cl-hero .cl-seo__body p:last-child { margin-bottom: 0; }
+.cl-hero .cl-seo__body[data-collapsed="true"] {
+  max-height: 4.8em;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000 45%, transparent);
+  mask-image: linear-gradient(#000 45%, transparent);
 }
-.cl-seo__title { margin: 0 0 12px; font-family: var(--cl-heading); font-size: 24px; font-weight: 700; color: var(--cl-green); }
-.cl-seo__body { position: relative; color: var(--cl-muted); font-size: 15px; line-height: 1.65; }
-.cl-seo__body p { margin: 0 0 12px; }
-.cl-seo__body[data-collapsed="true"] { max-height: 5.2em; overflow: hidden; }
-.cl-seo__body[data-collapsed="true"]::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2.4em;
-  background: linear-gradient(rgba(255, 255, 255, 0), #fff);
-}
-.cl-seo__toggle {
-  margin-top: 6px;
-  padding: 6px 4px;
+.cl-hero .cl-seo__toggle {
+  margin-top: 4px;
+  padding: 4px 0;
   border: 0;
   background: none;
-  color: var(--cl-green);
-  font-size: 15px;
+  color: var(--cl-hero-ink);
+  font: inherit;
+  font-size: 14px;
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
 }
+.cl-hero .cl-seo__toggle:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 4px; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 1100px) {
@@ -520,7 +513,6 @@
   .cl-roundel { top: 8px; right: 8px; width: 48px; height: 48px; font-size: 9.5px; }
   .cl-roundel strong { font-size: 14px; }
   .cl-card__qv { display: none; }
-  .cl-seo { margin-top: 40px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
