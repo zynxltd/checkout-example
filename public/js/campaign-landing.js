@@ -119,7 +119,8 @@
     var more = root.querySelector('[data-cl-more]');
     var body = document.getElementById('cl-seo-body');
     if (more && body) {
-        more.addEventListener('click', function () {
+        more.addEventListener('click', function (e) {
+            if (e.detail > 0) { more.blur(); } /* mouse/touch: no lingering focus box; keyboard keeps its ring */
             var collapsed = body.getAttribute('data-collapsed') !== 'false';
             body.setAttribute('data-collapsed', collapsed ? 'false' : 'true');
             more.setAttribute('aria-expanded', collapsed ? 'true' : 'false');
