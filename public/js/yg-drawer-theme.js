@@ -11,7 +11,7 @@
         { key: 'mutedText', var: '--yg-theme-muted-text', label: 'Muted text', default: '#7a726c' },
         { key: 'accentText', var: '--yg-theme-accent-text', label: 'Accent text', default: '#264f1c' },
         { key: 'price', var: '--yg-theme-price', label: 'Prices', default: '#e3185d' },
-        { key: 'itemBg', var: '--yg-theme-item-bg', label: 'Product cards', default: '#ffffff' },
+        { key: 'itemBg', var: '--yg-theme-item-bg', label: 'Product cards', default: '#faf6f0' },
         { key: 'qtyBg', var: '--yg-theme-qty-bg', label: 'Quantity buttons', default: '#fafafa' },
         { key: 'qtyIcon', var: '--yg-theme-qty-icon', label: 'Quantity text', default: '#264f1c' },
         { key: 'clubBg', var: '--yg-theme-club-bg', label: 'Club banner', default: '#812881' },
@@ -24,7 +24,7 @@
         { key: 'checkoutSecondaryBg', var: '--yg-theme-checkout-secondary-bg', label: 'View Basket button', default: '#fafafa' },
         { key: 'checkoutSecondaryText', var: '--yg-theme-checkout-secondary-text', label: 'View Basket text', default: '#474747' },
         { key: 'recoHeading', var: '--yg-theme-reco-heading', label: 'Recommendations title', default: '#264f1c' },
-        { key: 'summaryBg', var: '--yg-theme-summary-bg', label: 'Summary area', default: '#ffffff' },
+        { key: 'summaryBg', var: '--yg-theme-summary-bg', label: 'Summary area', default: '#faf6f0' },
     ];
 
     const defaults = Object.fromEntries(FIELDS.map((f) => [f.key, f.default]));
@@ -56,6 +56,13 @@
                 parsed.checkoutBg = '#264f1c';
                 parsed.checkoutText = '#ffffff';
             }
+            // Cards and summary moved from white to the checkout's warm grey (08/12/2026)
+            ['itemBg', 'summaryBg'].forEach((key) => {
+                const v = String(parsed[key] || '').toLowerCase();
+                if (v === '#ffffff' || v === '#fff') {
+                    parsed[key] = '#faf6f0';
+                }
+            });
             return { ...defaults, ...parsed };
         } catch {
             return { ...defaults };

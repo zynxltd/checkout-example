@@ -3603,3 +3603,31 @@ body.is-basket-updating [data-basket-remove] {
 @media (max-width: 380px) {
     #yg-cart-drawer.yg-drawer--club-v1 .yg-club-bar--add { --yg-club-badge-h: 50px; }
 }
+
+/* ===== Drawer aligned with checkout (08/12/2026) =====
+   Products as warm-grey cards on the cream drawer, like the checkout section cards. */
+#yg-cart-drawer {
+    --yg-theme-item-bg: #faf6f0;
+    --yg-theme-summary-bg: #faf6f0;
+}
+
+#yg-cart-drawer .yg-drawer__items {
+    gap: 10px;
+    padding: 12px 12px 0;
+}
+
+#yg-cart-drawer .yg-item,
+#yg-cart-drawer .yg-item--club {
+    border: 1px solid var(--yg-border, #e0d6cb);
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(72, 63, 58, 0.06);
+}
+
+#yg-cart-drawer .yg-item__img {
+    border-radius: 8px;
+    background: #fff;
+}
+
+#yg-cart-drawer .yg-drawer__summary {
+    border-top: 1px solid var(--yg-border, #e0d6cb);
+}
