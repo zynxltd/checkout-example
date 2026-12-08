@@ -591,8 +591,8 @@ data-co-line-count="{{ count($cart['items']) }}"
                 </ul>
 
                 @if($showJoinClub)
-                {{-- Same Club bar as the slide-out drawer (badge + one sentence + Add to basket); follows the drawer's V1/V2 badge setting --}}
-                <div class="co-club-join co-club-join--v{{ \App\Support\DemoDrawerVariant::clubBannerStyle() }}">
+                {{-- Same Club bar as the slide-out drawer (badge + one sentence + Add to basket), always with the larger badge --}}
+                <div class="co-club-join co-club-join--v1">
                     <div class="yg-club-bar yg-club-bar--add" role="group" aria-label="YouGarden Discount Club">
                         <div class="yg-club-bar__info">
                             <img class="yg-club-bar__logo" src="{{ asset('ce/basket-club/assets/yg-club-logo.png') }}" alt="YouGarden Discount Club" width="368" height="274">
