@@ -25,8 +25,8 @@ class DemoDrawerVariant
     /** Bumped key so older sessions that defaulted club-off pick up the new default-on. */
     public const SESSION_SHOW_CLUB_KEY = 'demo_drawer_club_banner_v2';
 
-    /** Club badge style: 1 = larger overhang, 2 = smaller with padding. Bumped key so older V1 sessions pick up default V2. */
-    public const SESSION_CLUB_STYLE_KEY = 'demo_drawer_club_style_v2';
+    /** Club badge style: 1 = larger overhang, 2 = smaller with padding (default). Bumped key so older V1 sessions pick up default V2. */
+    public const SESSION_CLUB_STYLE_KEY = 'demo_drawer_club_style_v3';
 
     /** @var list<string> */
     public const CLUB_STYLES = ['1', '2'];

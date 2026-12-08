@@ -3410,16 +3410,16 @@ body.is-basket-updating [data-basket-remove] {
     }
 }
 
-/* Club bar: same height as the Plant Food bar; badge can overhang (leaves) without growing the bar */
+/* Club bar (default = V2): smaller badge with padding above/below inside the bar */
 #yg-cart-drawer .yg-club-bar--add {
     --yg-club-pad-y: 6px;
-    --yg-club-badge-h: 60px;
+    --yg-club-badge-h: 44px;
     box-sizing: border-box;
     height: calc(var(--yg-cta-h) + var(--yg-club-pad-y) * 2);
     min-height: 0;
     padding-top: 0;
     padding-bottom: 0;
-    padding-left: var(--yg-club-logo-x, 6px);
+    padding-left: var(--yg-club-logo-x, 10px);
     align-items: center;
     overflow: visible;
 }
@@ -3460,15 +3460,15 @@ body.is-basket-updating [data-basket-remove] {
 @media (max-width: 767px) {
     #yg-cart-drawer .yg-club-bar--add {
         --yg-club-pad-y: 5px;
-        --yg-club-badge-h: 54px;
-        --yg-club-logo-x: 4px;
+        --yg-club-badge-h: 38px;
+        --yg-club-logo-x: 6px;
     }
     #yg-cart-drawer .yg-club-bar--add .yg-club-bar__info { gap: 8px; }
     #yg-cart-drawer .yg-club-bar--add .yg-club-bar__text { font-size: 14px; }
     #yg-cart-drawer .yg-club-bar--add .yg-club-bar__text .yg-club-bar__save { font-size: 18px; }
 }
 @media (max-width: 380px) {
-    #yg-cart-drawer .yg-club-bar--add { --yg-club-badge-h: 50px; }
+    #yg-cart-drawer .yg-club-bar--add { --yg-club-badge-h: 36px; }
     #yg-cart-drawer .yg-club-bar--add .yg-club-bar__info { gap: 6px; }
     #yg-cart-drawer .yg-club-bar--add .yg-club-bar__text { font-size: 13px; }
     #yg-cart-drawer .yg-club-bar--add .yg-club-bar__text .yg-club-bar__save { font-size: 16px; }
@@ -3583,23 +3583,23 @@ body.is-basket-updating [data-basket-remove] {
     #yg-cart-drawer .yg-club-bar__btn.yg-drawer-cta { gap: 5px; }
 }
 
-/* Club badge V1: larger badge, nudged up so it clears the Plant Food bar */
-#yg-cart-drawer .yg-club-bar--add .yg-club-bar__logo { transform: translateY(-8px); }
+/* Club badge V2 (default): slight nudge so the badge body centres on the copy */
+#yg-cart-drawer .yg-club-bar--add .yg-club-bar__logo { transform: translateY(-3px); }
 
-/* Club badge V2: smaller badge with padding above and below inside the bar */
-#yg-cart-drawer.yg-drawer--club-v2 .yg-club-bar--add {
-    --yg-club-badge-h: 44px;
-    padding-left: var(--yg-club-logo-x, 10px);
+/* Club badge V1: larger overhanging badge */
+#yg-cart-drawer.yg-drawer--club-v1 .yg-club-bar--add {
+    --yg-club-badge-h: 60px;
+    padding-left: var(--yg-club-logo-x, 6px);
 }
-#yg-cart-drawer.yg-drawer--club-v2 .yg-club-bar--add .yg-club-bar__logo {
-    transform: translateY(-3px);
+#yg-cart-drawer.yg-drawer--club-v1 .yg-club-bar--add .yg-club-bar__logo {
+    transform: translateY(-8px);
 }
 @media (max-width: 767px) {
-    #yg-cart-drawer.yg-drawer--club-v2 .yg-club-bar--add {
-        --yg-club-badge-h: 38px;
-        --yg-club-logo-x: 6px;
+    #yg-cart-drawer.yg-drawer--club-v1 .yg-club-bar--add {
+        --yg-club-badge-h: 54px;
+        --yg-club-logo-x: 4px;
     }
 }
 @media (max-width: 380px) {
-    #yg-cart-drawer.yg-drawer--club-v2 .yg-club-bar--add { --yg-club-badge-h: 36px; }
+    #yg-cart-drawer.yg-drawer--club-v1 .yg-club-bar--add { --yg-club-badge-h: 50px; }
 }
