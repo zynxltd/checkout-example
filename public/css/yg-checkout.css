@@ -2822,3 +2822,43 @@ body.co-club-modal-open {
     text-align: right;
     white-space: nowrap;
 }
+
+/* Club saving bar: bigger badge (like the drawer's V1) — leaves rise above the bar, bar height unchanged */
+.co-club-savings {
+    overflow: visible;
+    margin-top: 14px;
+}
+
+.co-club-savings__logo {
+    height: 58px;
+    margin: -16px 0 -2px;
+}
+
+@media (max-width: 480px) {
+    .co-club-savings {
+        column-gap: 10px;
+        padding: 9px 12px 9px 10px;
+    }
+
+    .co-club-savings__logo {
+        height: 54px;
+        margin: -14px 0 -2px;
+    }
+
+    .co-club-savings__label,
+    .co-club-savings__note {
+        white-space: nowrap;
+    }
+
+    .co-club-savings__label {
+        font-size: 10.5px;
+    }
+
+    .co-club-savings__note {
+        font-size: 11px;
+    }
+
+    .co-club-savings__amount {
+        font-size: 22px;
+    }
+}
