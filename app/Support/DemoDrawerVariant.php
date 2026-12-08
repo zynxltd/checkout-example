@@ -25,8 +25,8 @@ class DemoDrawerVariant
     /** Bumped key so older sessions that defaulted club-off pick up the new default-on. */
     public const SESSION_SHOW_CLUB_KEY = 'demo_drawer_club_banner_v2';
 
-    /** Club badge style: 1 = larger overhang, 2 = smaller with padding. */
-    public const SESSION_CLUB_STYLE_KEY = 'demo_drawer_club_style';
+    /** Club badge style: 1 = larger overhang, 2 = smaller with padding. Bumped key so older V1 sessions pick up default V2. */
+    public const SESSION_CLUB_STYLE_KEY = 'demo_drawer_club_style_v2';
 
     /** @var list<string> */
     public const CLUB_STYLES = ['1', '2'];
@@ -106,7 +106,7 @@ class DemoDrawerVariant
     public static function setClubBannerStyle(string $style): void
     {
         if (! in_array($style, self::CLUB_STYLES, true)) {
-            $style = '1';
+            $style = '2';
         }
 
         session([self::SESSION_CLUB_STYLE_KEY => $style]);
@@ -114,9 +114,9 @@ class DemoDrawerVariant
 
     public static function clubBannerStyle(): string
     {
-        $style = (string) session(self::SESSION_CLUB_STYLE_KEY, '1');
+        $style = (string) session(self::SESSION_CLUB_STYLE_KEY, '2');
 
-        return in_array($style, self::CLUB_STYLES, true) ? $style : '1';
+        return in_array($style, self::CLUB_STYLES, true) ? $style : '2';
     }
 
     public static function setShowRootBoost(bool $enabled): void
