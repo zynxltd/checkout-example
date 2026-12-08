@@ -613,10 +613,10 @@ data-co-line-count="{{ count($cart['items']) }}"
                 <div class="co-club-savings" role="status">
                     <img class="co-club-savings__logo" src="{{ asset('ce/basket-club/assets/yg-club-logo.png') }}" alt="YouGarden Discount Club" width="368" height="274">
                     <div class="co-club-savings__body">
-                        <p class="co-club-savings__label">Your Club Member saving</p>
+                        <p class="co-club-savings__label">Your Club saving</p>
                         <p class="co-club-savings__amount">£{{ number_format($clubSavingsAmount, 2) }}</p>
-                        <p class="co-club-savings__note">Member prices are already included in your subtotal.</p>
                     </div>
+                    <p class="co-club-savings__note">Member prices are included in your subtotal</p>
                 </div>
                 @endif
 

@@ -2641,3 +2641,71 @@ body.co-club-modal-open {
     flex-direction: column;
     justify-content: center;
 }
+
+/* Club saving card v2: badge + saving on one row, note as a footer strip */
+.co-club-savings {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 18px;
+    row-gap: 0;
+    padding: 16px 20px 0;
+    overflow: hidden;
+}
+
+.co-club-savings__logo {
+    height: 70px;
+}
+
+.co-club-savings__body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+}
+
+.co-club-savings__label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.co-club-savings__amount {
+    margin: 0;
+    font-size: 40px;
+    line-height: 1;
+}
+
+.co-club-savings__note {
+    grid-column: 1 / -1;
+    margin: 14px -20px 0;
+    padding: 9px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(0, 0, 0, 0.12);
+    font-size: 12.5px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+@media (max-width: 380px) {
+    .co-club-savings {
+        column-gap: 14px;
+        padding: 14px 16px 0;
+    }
+
+    .co-club-savings__logo {
+        height: 58px;
+    }
+
+    .co-club-savings__amount {
+        font-size: 34px;
+    }
+
+    .co-club-savings__note {
+        margin: 12px -16px 0;
+        padding: 8px 16px;
+        font-size: 12px;
+    }
+}
