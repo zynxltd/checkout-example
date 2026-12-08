@@ -2610,7 +2610,8 @@ body.co-club-modal-open {
 /* Club membership line in the order summary: soft purple row, centred, so it reads as a perk */
 .co-summary-item--club {
     align-items: center;
-    margin: 0 0 16px;
+    /* negative margin = padding, so thumb, text and price line up with the items above */
+    margin: 0 -10px 16px;
     padding: 10px;
     border: 1px solid #ead7ea;
     border-radius: 12px;
