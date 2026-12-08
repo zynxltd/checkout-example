@@ -2495,3 +2495,16 @@ body.co-club-modal-open {
 .co-codes--express.co-codes--ticket {
     border: 2px dashed #c9bba9;
 }
+
+/* Apply buttons (offer code / voucher): forest green like the other checkout buttons */
+.co-code-row__btn {
+    border: none;
+    background: var(--co-forest, #264f1c);
+    color: #fff;
+    font-weight: 700;
+}
+
+.co-code-row__btn:hover {
+    background: #1c3c15;
+    color: #fff;
+}
