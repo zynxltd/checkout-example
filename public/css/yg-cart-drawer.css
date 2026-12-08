@@ -71,7 +71,7 @@ body.yg-drawer-open {
     --yg-theme-club-btn: var(--yg-rose);
     --yg-theme-apply-btn-bg: var(--yg-green-header);
     --yg-theme-apply-btn-text: #ffffff;
-    --yg-theme-checkout-bg: #53b71d;
+    --yg-theme-checkout-bg: #264f1c; /* matches Apply code green (was #53b71d) */
     --yg-theme-checkout-text: #ffffff;
     --yg-theme-checkout-secondary-bg: #fafafa;
     --yg-theme-checkout-secondary-text: #474747;
@@ -3216,3 +3216,369 @@ body.is-basket-updating [data-basket-remove] {
         font-size: 16px !important;
     }
 }
+
+/* ==========================================================================
+   Cart drawer — Miro notes (08/12/2026)
+   1. Club bar: Club logo + one sentence ("Join the Club and Save £X!"); CTA "Add to basket"
+      adds the £10 auto-renewal membership straight to the basket (logo/text still open info).
+   2. The three drawer CTAs (Club, Plant Food, Apply code) share one size and one right edge.
+   3. Offer code: no "Have an offer code?" label; placeholder "Enter your offer code here".
+   4. Checkout button uses the Apply code green.
+   ========================================================================== */
+#yg-cart-drawer {
+    /* one size for all three CTAs; right edge = the Apply code button's
+       (summary padding + 1px field border + 4px field padding) */
+    --yg-cta-w: 132px;
+    --yg-cta-h: 40px;
+    --yg-cta-font: 14px;
+    --yg-cta-right: calc(var(--yg-summary-x, 14px) + 5px);
+}
+
+#yg-cart-drawer .yg-drawer-cta {
+    flex: 0 0 var(--yg-cta-w) !important;
+    width: var(--yg-cta-w) !important;
+    min-width: var(--yg-cta-w) !important;
+    max-width: var(--yg-cta-w) !important;
+    height: var(--yg-cta-h) !important;
+    min-height: var(--yg-cta-h) !important;
+    margin: 0 !important;
+    padding: 0 10px !important;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 0;
+    border-radius: 999px !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: var(--yg-cta-font) !important;
+    font-weight: 700 !important;
+    line-height: 1.1 !important;
+    white-space: nowrap;
+    text-align: center;
+    cursor: pointer;
+}
+
+/* --- 1. Club bar --- */
+#yg-cart-drawer .yg-club-bar--add {
+    cursor: default;
+    gap: 10px;
+    padding: 10px var(--yg-cta-right) 10px var(--yg-summary-x, 14px);
+}
+
+#yg-cart-drawer .yg-club-bar__info {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+#yg-cart-drawer .yg-club-bar__info:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+#yg-cart-drawer .yg-club-bar__logo {
+    flex: 0 0 auto;
+    display: block;
+    width: auto;
+    height: 34px;
+}
+
+#yg-cart-drawer .yg-club-bar__text {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-family: var(--yg-heading);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+#yg-cart-drawer .yg-club-bar__text .yg-club-bar__save {
+    display: inline;
+    padding: 0;
+    font-size: inherit;
+    font-weight: 700;
+    font-style: italic;
+    white-space: nowrap;
+}
+
+#yg-cart-drawer .yg-club-bar__btn.yg-drawer-cta {
+    pointer-events: auto;
+    background: var(--yg-theme-club-btn);
+    color: var(--yg-theme-club-text);
+}
+
+#yg-cart-drawer .yg-club-bar__btn.yg-drawer-cta:hover {
+    filter: brightness(0.94);
+}
+
+#yg-cart-drawer .yg-club-bar__btn.yg-drawer-cta:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+/* --- 2. Plant Food CTA: right edge in line with the others --- */
+#yg-cart-drawer .yg-spf__action {
+    justify-content: flex-end;
+    padding: 6px var(--yg-cta-right) 6px 8px;
+}
+
+#yg-cart-drawer .yg-spf__cta.yg-drawer-cta {
+    color: #111;
+}
+
+#yg-cart-drawer .yg-spf__cta.yg-drawer-cta .yg-spf__plus {
+    width: 16px;
+    height: 16px;
+    font-size: 18px;
+}
+
+#yg-cart-drawer .yg-spf__cta.yg-drawer-cta .yg-spf__cta-line {
+    font-weight: 400;
+}
+
+/* --- 2./3. Offer code --- */
+#yg-cart-drawer .yg-codes__offer .yg-code-row button[data-apply-code].yg-drawer-cta {
+    background: var(--yg-theme-apply-btn-bg);
+    color: var(--yg-theme-apply-btn-text);
+}
+
+#yg-cart-drawer .yg-codes__offer .yg-code-row input::placeholder {
+    font-size: 14px;
+}
+
+/* --- 4. Checkout in the Apply code green: set at the top (--yg-theme-checkout-bg: #264f1c) --- */
+
+/* Phones: smaller shared CTA; logo and sentence stay on the left */
+@media (max-width: 767px) {
+    #yg-cart-drawer {
+        --yg-cta-w: 112px;
+        --yg-cta-h: 36px;
+        --yg-cta-font: 13px;
+    }
+
+    #yg-cart-drawer .yg-club-bar--add {
+        gap: 8px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+
+    #yg-cart-drawer .yg-club-bar__info {
+        gap: 8px;
+    }
+
+    #yg-cart-drawer .yg-club-bar__logo {
+        height: 28px;
+    }
+
+    #yg-cart-drawer .yg-club-bar__text {
+        font-size: 13px;
+    }
+
+    #yg-cart-drawer .yg-spf__action {
+        padding: 5px var(--yg-cta-right) 5px 6px;
+    }
+
+    #yg-cart-drawer .yg-codes__offer .yg-code-row input::placeholder {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 380px) {
+    #yg-cart-drawer {
+        --yg-cta-w: 100px;
+        --yg-cta-font: 12px;
+    }
+
+    #yg-cart-drawer .yg-club-bar__logo {
+        height: 24px;
+    }
+
+    #yg-cart-drawer .yg-club-bar__text {
+        font-size: 12px;
+    }
+}
+
+/* Club bar: same height as the Plant Food bar; badge sits inside it like the Blooming Fast logo */
+#yg-cart-drawer .yg-club-bar--add {
+    --yg-club-pad-y: 6px;
+    --yg-club-badge-h: 44px;
+    box-sizing: border-box;
+    height: calc(var(--yg-cta-h) + var(--yg-club-pad-y) * 2);
+    min-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-left: var(--yg-club-logo-x, 10px);
+    align-items: center;
+}
+#yg-cart-drawer .yg-club-bar--add .yg-club-bar__info {
+    align-self: stretch;
+    align-items: center;
+    gap: 10px;
+}
+#yg-cart-drawer .yg-club-bar--add .yg-club-bar__logo {
+    height: var(--yg-club-badge-h);
+    width: auto;
+    flex: 0 0 auto;
+    filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);
+}
+#yg-cart-drawer .yg-club-bar--add .yg-club-bar__text {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 16px;
+    line-height: 1.1;
+    white-space: nowrap;
+}
+#yg-cart-drawer .yg-club-bar--add .yg-club-bar__text .yg-club-bar__save {
+    display: block;
+    align-self: center;
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    font-size: 21px;
+    line-height: 1.05;
+    letter-spacing: .01em;
+}
+@media (max-width: 767px) {
+    #yg-cart-drawer .yg-club-bar--add {
+        --yg-club-pad-y: 5px;
+        --yg-club-badge-h: 38px;
+        --yg-club-logo-x: 6px;
+    }
+    #yg-cart-drawer .yg-club-bar--add .yg-club-bar__info { gap: 8px; }
+    #yg-cart-drawer .yg-club-bar--add .yg-club-bar__text { font-size: 14px; }
+    #yg-cart-drawer .yg-club-bar--add .yg-club-bar__text .yg-club-bar__save { font-size: 18px; }
+}
+@media (max-width: 380px) {
+    #yg-cart-drawer .yg-club-bar--add { --yg-club-badge-h: 36px; }
+    #yg-cart-drawer .yg-club-bar--add .yg-club-bar__info { gap: 6px; }
+    #yg-cart-drawer .yg-club-bar--add .yg-club-bar__text { font-size: 13px; }
+    #yg-cart-drawer .yg-club-bar--add .yg-club-bar__text .yg-club-bar__save { font-size: 16px; }
+}
+
+/* Plant Food bar: all green, logo and text in the same positions as the Club bar */
+#yg-cart-drawer .yg-spf {
+    --yg-spf-pad-y: 6px;
+    --yg-spf-logo: 44px;
+    --yg-spf-logo-box: 59px; /* = Club badge width (368x274 at 44px tall) */
+    --yg-spf-logo-x: 10px;
+    --yg-spf-gap: 10px;
+}
+#yg-cart-drawer .yg-spf__inner {
+    height: calc(var(--yg-cta-h) + var(--yg-spf-pad-y) * 2);
+    min-height: 0;
+    background: var(--ygspf-green);
+}
+#yg-cart-drawer .yg-spf__brand {
+    flex: 1 1 auto;
+    width: auto;
+    max-width: none;
+    padding: 0 0 0 var(--yg-spf-logo-x);
+    gap: var(--yg-spf-gap);
+    border-radius: 0;
+    background: transparent;
+}
+#yg-cart-drawer .yg-spf__logo {
+    width: var(--yg-spf-logo);
+    height: var(--yg-spf-logo);
+    margin: 0 calc((var(--yg-spf-logo-box) - var(--yg-spf-logo)) / 2);
+}
+#yg-cart-drawer .yg-spf__copy {
+    flex: 1 1 auto;
+    align-items: center;
+    text-align: center;
+    gap: 2px;
+}
+#yg-cart-drawer .yg-spf__title {
+    flex: 0 0 auto;
+    padding: 0;
+    font-size: 16px;
+    line-height: 1.1;
+}
+#yg-cart-drawer .yg-spf__msg {
+    font-size: 14px;
+    line-height: 1.1;
+    text-align: center;
+}
+#yg-cart-drawer .yg-spf__action {
+    flex: 0 0 auto;
+    padding-left: 10px;
+    background: transparent;
+}
+@media (max-width: 767px) {
+    #yg-cart-drawer .yg-spf {
+        --yg-spf-pad-y: 5px;
+        --yg-spf-logo: 38px;
+        --yg-spf-logo-box: 51px;
+        --yg-spf-logo-x: 6px;
+        --yg-spf-gap: 8px;
+    }
+    #yg-cart-drawer .yg-spf__action { padding-left: 8px; }
+    #yg-cart-drawer .yg-spf__title { font-size: 14px; }
+    #yg-cart-drawer .yg-spf__msg { font-size: 12px; }
+}
+@media (max-width: 380px) {
+    #yg-cart-drawer .yg-spf {
+        --yg-spf-logo: 36px;
+        --yg-spf-logo-box: 48px;
+        --yg-spf-gap: 6px;
+    }
+    #yg-cart-drawer .yg-spf__title { font-size: 12.5px; }
+    #yg-cart-drawer .yg-spf__msg { font-size: 11px; }
+}
+@media (max-width: 340px) {
+    #yg-cart-drawer .yg-spf__title { font-size: 11.5px; }
+    #yg-cart-drawer .yg-spf__msg { font-size: 9.5px; }
+}
+
+/* Club + Plant Food bars: only the buttons are clickable */
+#yg-cart-drawer .yg-club-bar--add .yg-club-bar__info,
+#yg-cart-drawer .yg-spf__brand { cursor: default; }
+#yg-cart-drawer .yg-club-bar--add .yg-club-bar__text { margin: 0; }
+
+/* Plant Food logo: Blooming Fast, square (not round) */
+#yg-cart-drawer .yg-spf__logo {
+    border-radius: 6px;
+    background: #fff;
+    object-fit: contain;
+    padding: 2px;
+}
+
+/* Club CTA: "+ Add for £10", same layout as the Plant Food CTA */
+#yg-cart-drawer .yg-club-bar__btn.yg-drawer-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+#yg-cart-drawer .yg-club-bar__btn.yg-drawer-cta .yg-spf__plus {
+    width: 16px;
+    height: 16px;
+    font-size: 18px;
+}
+#yg-cart-drawer .yg-club-bar__btn.yg-drawer-cta .yg-spf__cta-line {
+    font-weight: 400;
+}
+@media (max-width: 767px) {
+    #yg-cart-drawer .yg-club-bar__btn.yg-drawer-cta { gap: 5px; }
+}
+
+/* Club badge: nudge up so the badge body (not the leaves) centres on the text */
+#yg-cart-drawer .yg-club-bar--add .yg-club-bar__logo { transform: translateY(-3px); }

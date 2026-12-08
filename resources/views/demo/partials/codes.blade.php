@@ -21,17 +21,16 @@
     </div>
     @elseif($offerMode !== 'hidden')
     <div class="yg-codes__offer">
-        <p class="yg-codes__label" id="yg-codes-label">Have an offer code?</p>
         <div class="yg-code-row">
             <input
                 id="yg-input-offer"
                 type="text"
                 name="offer"
-                placeholder="Offer code"
+                placeholder="Enter your offer code here"
                 autocomplete="off"
-                aria-labelledby="yg-codes-label"
+                aria-label="Offer code"
             >
-            <button type="button" data-apply-code="offer">Apply code</button>
+            <button type="button" class="yg-drawer-cta" data-apply-code="offer">Apply code</button>
         </div>
     </div>
     @endif

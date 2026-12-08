@@ -31,13 +31,6 @@
 <div class="yg-drawer yg-drawer--v2 @if(!empty($drawerVariant21)) yg-drawer--v-2-1 @if($showClubSavings || !empty($cart['club_in_cart'])) yg-drawer--v-2-1-club @endif @endif @if($drawerV30) yg-drawer--v-3-0 @endif @if($drawerV40) yg-drawer--v-4-0 @endif @if($cart['wide_drawer']) yg-drawer--wide @endif @if(!$cart['show_free_delivery_bar']) yg-drawer--no-delivery @endif @if(!$showReco) yg-drawer--no-reco @endif @if($isEmpty) yg-drawer--empty @endif {{ $drawerExtraClass }}" id="yg-cart-drawer" style="--yg-drawer-w: {{ (int) ($cart['drawer_width'] ?? 495) }}px;" role="dialog" aria-modal="true" aria-labelledby="yg-drawer-title" hidden>
     <div class="yg-drawer__overlay" data-drawer-close></div>
 
-    @if($showClub)
-    <aside class="yg-extend yg-extend--club" id="yg-club-panel" hidden aria-label="YG Discount Club membership">
-        <button type="button" class="yg-extend__close" data-extend-close aria-label="Close">@include('demo.partials.icon', ['name' => 'close'])</button>
-        @include('demo.partials.club-panel', ['cart' => $cart])
-    </aside>
-    @endif
-
     <div class="yg-drawer__stage" id="yg-drawer-stage">
         @if($showReco)
         <aside class="yg-extend yg-extend--reco yg-reco--{{ ($cart['reco_variant'] ?? 'rows') === 'tiles' ? 'tiles' : 'rows' }}" id="yg-reco-panel" hidden aria-label="Recommendations">
@@ -211,14 +204,14 @@
 
             <div class="yg-drawer__summary">
                 @if($showClub)
-                <button type="button" class="yg-club-bar" data-extend-open="club" aria-label="Join the Club and save £{{ number_format($cart['club_savings'], 2) }} — more information">
-                    <span class="yg-club-bar__lead">
-                        <span class="yg-club-bar__lead-line">Join the</span>
-                        <span class="yg-club-bar__lead-line">Club &amp;</span>
-                    </span>
-                    <span class="yg-club-bar__save">Save £{{ number_format($cart['club_savings'], 2) }}!</span>
-                    <span class="yg-club-bar__btn">More Info</span>
-                </button>
+                {{-- Club bar: logo + one-sentence offer. Only the CTA is clickable: it adds the £10 auto-renewal membership straight to the basket. --}}
+                <div class="yg-club-bar yg-club-bar--add" role="group" aria-label="YouGarden Discount Club">
+                    <div class="yg-club-bar__info">
+                        <img class="yg-club-bar__logo" src="{{ asset('ce/basket-club/assets/yg-club-logo.png') }}" alt="YouGarden Discount Club" width="368" height="274">
+                        <p class="yg-club-bar__text">Join the Club &amp; <span class="yg-club-bar__save">Save £{{ number_format($cart['club_savings'], 2) }}!</span></p>
+                    </div>
+                    <button type="button" class="yg-club-bar__btn yg-drawer-cta" data-club-add data-club-sku="{{ \App\Services\DemoCart::CLUB_SKU_AUTO }}" aria-label="Add YouGarden Discount Club membership, £{{ number_format($cart['club_price'], 0) }} a year, to basket">Add to basket</button>
+                </div>
                 @endif
 
                 @if($showRootBoost)

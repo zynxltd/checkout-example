@@ -1,7 +1,7 @@
 @php
     $boost = $cart['root_boost'] ?? null;
     $inBasket = !empty($boost['in_basket']);
-    $logo = asset('ce/basket-club/assets/yg-blooming-fast-logo-72.png');
+    $logo = asset('ce/basket-club/assets/yg-blooming-fast-logo.png');
 @endphp
 @if($boost && ! $inBasket)
 <div class="yg-spf" data-root-boost id="yg-drawer-spf">
@@ -11,8 +11,8 @@
                 class="yg-spf__logo"
                 src="{{ $logo }}"
                 alt="Blooming Fast"
-                width="32"
-                height="32"
+                width="72"
+                height="72"
                 loading="lazy"
             >
             <div class="yg-spf__copy">
@@ -23,7 +23,7 @@
         <div class="yg-spf__action">
             <button
                 type="button"
-                class="yg-spf__cta"
+                class="yg-spf__cta yg-drawer-cta"
                 data-root-boost-add="{{ $boost['sku'] }}"
                 aria-label="Add Superior Plant Food Plus to basket for £1"
             >

@@ -19,7 +19,7 @@
         { key: 'clubBtn', var: '--yg-theme-club-btn', label: 'Club button', default: '#e3185d' },
         { key: 'applyBtnBg', var: '--yg-theme-apply-btn-bg', label: 'Apply code button', default: '#264f1c' },
         { key: 'applyBtnText', var: '--yg-theme-apply-btn-text', label: 'Apply code text', default: '#ffffff' },
-        { key: 'checkoutBg', var: '--yg-theme-checkout-bg', label: 'Checkout button', default: '#53b71d' },
+        { key: 'checkoutBg', var: '--yg-theme-checkout-bg', label: 'Checkout button', default: '#264f1c' },
         { key: 'checkoutText', var: '--yg-theme-checkout-text', label: 'Checkout text', default: '#ffffff' },
         { key: 'checkoutSecondaryBg', var: '--yg-theme-checkout-secondary-bg', label: 'View Basket button', default: '#fafafa' },
         { key: 'checkoutSecondaryText', var: '--yg-theme-checkout-secondary-text', label: 'View Basket text', default: '#474747' },
@@ -53,7 +53,7 @@
                 parsed.headerBadgeText = '#ffffff';
             }
             if (!parsed.checkoutBg || String(parsed.checkoutBg).toLowerCase() === '#f2e7d8') {
-                parsed.checkoutBg = '#53b71d';
+                parsed.checkoutBg = '#264f1c';
                 parsed.checkoutText = '#ffffff';
             }
             return { ...defaults, ...parsed };
