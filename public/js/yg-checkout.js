@@ -824,7 +824,13 @@
         err.setAttribute('data-for', fieldKey(input));
         err.setAttribute('role', 'alert');
         err.textContent = message;
-        anchor.insertAdjacentElement('afterend', err);
+        // In a two-column row (expiry / security code) keep the message inside its own cell,
+        // otherwise it becomes an extra grid item and pushes the next field onto a new line.
+        if (anchor.matches('.co-field') && anchor.parentElement?.classList.contains('co-field-row')) {
+            anchor.appendChild(err);
+        } else {
+            anchor.insertAdjacentElement('afterend', err);
+        }
         input.addEventListener('input', () => clearFieldError(input), { once: true });
     }
 

@@ -482,7 +482,7 @@ data-co-line-count="{{ count($cart['items']) }}"
                                 </label>
                                 <div class="co-field-row">
                                     <label class="co-field">
-                                        <span class="co-field__label">Expiration date (MM / YY)</span>
+                                        <span class="co-field__label">Expiry date (MM / YY)</span>
                                         <input type="text" class="co-field__input" autocomplete="cc-exp" inputmode="numeric" maxlength="7" placeholder=" ">
                                     </label>
                                     <label class="co-field">

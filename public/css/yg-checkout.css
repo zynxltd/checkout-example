@@ -2448,3 +2448,38 @@ body.co-club-modal-open {
         font-size: 12px;
     }
 }
+
+/* Card details: tidy two-column row and mobile layout (08/12/2026) */
+.co-field-row {
+    align-items: start;
+}
+
+.co-payopt__panel .co-field-row .co-field__label {
+    white-space: nowrap;
+}
+
+.co-field-row .co-field .co-field-error {
+    display: block;
+    margin: 6px 0 0;
+}
+
+@media (max-width: 767px) {
+    /* Full-width card fields: no 46px indent under the radio button */
+    .co-payopt__panel {
+        padding: 14px 14px 4px;
+    }
+
+    .co-payopt__row {
+        padding: 14px;
+    }
+
+    .co-payopt__panel .co-field-row {
+        gap: 10px;
+    }
+
+    .co-payopt__panel .co-field-row .co-field__label {
+        min-height: 0;
+        font-size: 13px;
+    }
+}
+
