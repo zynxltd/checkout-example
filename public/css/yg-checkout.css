@@ -2521,3 +2521,8 @@ body.co-club-modal-open {
     background: #1c3c15;
     color: #fff;
 }
+
+/* Card fields: breathing room under the selected "Credit card" row (desktop had none) */
+.co-payopt__panel {
+    padding-top: 16px;
+}
