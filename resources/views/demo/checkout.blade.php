@@ -535,12 +535,6 @@ data-co-line-count="{{ count($cart['items']) }}"
                     <span>Pay now · £{{ number_format($cart['total'], 2) }}</span>
                 </button>
 
-                <ul class="co-trust" aria-label="Why shop with YouGarden">
-                    <li>Secure, encrypted payment</li>
-                    <li>Free 30 Day Refund &amp; Replacement</li>
-                    <li>Double Guarantee On Hardy Plants</li>
-                </ul>
-
                 <p class="co-legal">
                     <a href="#" data-prototype-link>Privacy policy</a>
                     <span aria-hidden="true">·</span>

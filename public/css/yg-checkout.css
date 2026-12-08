@@ -2065,7 +2065,7 @@ body.co-club-modal-open {
     background-position: center;
 }
 
-/* Pay now: lock icon + trust line */
+/* Pay now: lock icon */
 .co-pay-now {
     display: flex;
     align-items: center;
@@ -2078,31 +2078,6 @@ body.co-club-modal-open {
 
 .co-pay-now__lock {
     flex: 0 0 auto;
-}
-
-.co-trust {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 6px 16px;
-    margin: 14px 0 0;
-    padding: 0;
-    list-style: none;
-    font-size: 13px;
-    color: #483f3a;
-}
-
-.co-trust li {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-}
-
-/* No tick icons — three short lines of plain centred text */
-.co-trust {
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
 }
 
 /* Mobile: read-only order summary above Pay now (built by JS, like Shopify 1-page checkout) */
