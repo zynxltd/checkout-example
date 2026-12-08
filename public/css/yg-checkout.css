@@ -2526,3 +2526,16 @@ body.co-club-modal-open {
 .co-payopt__panel {
     padding-top: 16px;
 }
+
+/* "Choose alternative delivery address": solid forest green like the other checkout buttons */
+.co-address-toggle {
+    border-color: var(--co-forest, #264f1c);
+    background: var(--co-forest, #264f1c);
+    color: #fff;
+}
+
+.co-address-toggle:hover {
+    border-color: #1c3c15;
+    background: #1c3c15;
+    color: #fff;
+}
