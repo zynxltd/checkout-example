@@ -2508,3 +2508,16 @@ body.co-club-modal-open {
     background: #1c3c15;
     color: #fff;
 }
+
+/* "Log in to your account": solid forest green like the other checkout buttons */
+.co-login-cta {
+    border-color: var(--co-forest, #264f1c);
+    background: var(--co-forest, #264f1c);
+    color: #fff;
+}
+
+.co-login-cta:hover {
+    border-color: #1c3c15;
+    background: #1c3c15;
+    color: #fff;
+}
