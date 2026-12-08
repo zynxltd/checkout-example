@@ -3410,17 +3410,18 @@ body.is-basket-updating [data-basket-remove] {
     }
 }
 
-/* Club bar: same height as the Plant Food bar; badge sits inside it like the Blooming Fast logo */
+/* Club bar: same height as the Plant Food bar; badge can overhang (leaves) without growing the bar */
 #yg-cart-drawer .yg-club-bar--add {
     --yg-club-pad-y: 6px;
-    --yg-club-badge-h: 52px;
+    --yg-club-badge-h: 60px;
     box-sizing: border-box;
     height: calc(var(--yg-cta-h) + var(--yg-club-pad-y) * 2);
     min-height: 0;
     padding-top: 0;
     padding-bottom: 0;
-    padding-left: var(--yg-club-logo-x, 8px);
+    padding-left: var(--yg-club-logo-x, 6px);
     align-items: center;
+    overflow: visible;
 }
 #yg-cart-drawer .yg-club-bar--add .yg-club-bar__info {
     align-self: stretch;
@@ -3459,32 +3460,33 @@ body.is-basket-updating [data-basket-remove] {
 @media (max-width: 767px) {
     #yg-cart-drawer .yg-club-bar--add {
         --yg-club-pad-y: 5px;
-        --yg-club-badge-h: 46px;
-        --yg-club-logo-x: 5px;
+        --yg-club-badge-h: 54px;
+        --yg-club-logo-x: 4px;
     }
     #yg-cart-drawer .yg-club-bar--add .yg-club-bar__info { gap: 8px; }
     #yg-cart-drawer .yg-club-bar--add .yg-club-bar__text { font-size: 14px; }
     #yg-cart-drawer .yg-club-bar--add .yg-club-bar__text .yg-club-bar__save { font-size: 18px; }
 }
 @media (max-width: 380px) {
-    #yg-cart-drawer .yg-club-bar--add { --yg-club-badge-h: 44px; }
+    #yg-cart-drawer .yg-club-bar--add { --yg-club-badge-h: 50px; }
     #yg-cart-drawer .yg-club-bar--add .yg-club-bar__info { gap: 6px; }
     #yg-cart-drawer .yg-club-bar--add .yg-club-bar__text { font-size: 13px; }
     #yg-cart-drawer .yg-club-bar--add .yg-club-bar__text .yg-club-bar__save { font-size: 16px; }
 }
 
-/* Plant Food bar: all green, logo and text in the same positions as the Club bar */
+/* Plant Food bar: keep V2 logo size for both Club V1 and V2 */
 #yg-cart-drawer .yg-spf {
     --yg-spf-pad-y: 6px;
     --yg-spf-logo: 44px;
-    --yg-spf-logo-box: 70px; /* = Club badge width (368x274 at 52px tall) */
-    --yg-spf-logo-x: 8px;
+    --yg-spf-logo-box: 59px; /* = Club V2 badge width (368x274 at 44px tall) */
+    --yg-spf-logo-x: 10px;
     --yg-spf-gap: 10px;
 }
 #yg-cart-drawer .yg-spf__inner {
     height: calc(var(--yg-cta-h) + var(--yg-spf-pad-y) * 2);
     min-height: 0;
     background: var(--ygspf-green);
+    overflow: visible;
 }
 #yg-cart-drawer .yg-spf__brand {
     flex: 1 1 auto;
@@ -3496,6 +3498,7 @@ body.is-basket-updating [data-basket-remove] {
     background: transparent;
 }
 #yg-cart-drawer .yg-spf__logo {
+    /* V1: circular logo, centred in the Club badge column */
     width: var(--yg-spf-logo);
     height: var(--yg-spf-logo);
     margin: 0 calc((var(--yg-spf-logo-box) - var(--yg-spf-logo)) / 2);
@@ -3526,8 +3529,8 @@ body.is-basket-updating [data-basket-remove] {
     #yg-cart-drawer .yg-spf {
         --yg-spf-pad-y: 5px;
         --yg-spf-logo: 38px;
-        --yg-spf-logo-box: 62px; /* = Club badge width (368x274 at 46px tall) */
-        --yg-spf-logo-x: 5px;
+        --yg-spf-logo-box: 51px;
+        --yg-spf-logo-x: 6px;
         --yg-spf-gap: 8px;
     }
     #yg-cart-drawer .yg-spf__action { padding-left: 8px; }
@@ -3537,7 +3540,7 @@ body.is-basket-updating [data-basket-remove] {
 @media (max-width: 380px) {
     #yg-cart-drawer .yg-spf {
         --yg-spf-logo: 36px;
-        --yg-spf-logo-box: 59px; /* = Club badge width (368x274 at 44px tall) */
+        --yg-spf-logo-box: 48px;
         --yg-spf-gap: 6px;
     }
     #yg-cart-drawer .yg-spf__title { font-size: 12.5px; }
@@ -3553,9 +3556,9 @@ body.is-basket-updating [data-basket-remove] {
 #yg-cart-drawer .yg-spf__brand { cursor: default; }
 #yg-cart-drawer .yg-club-bar--add .yg-club-bar__text { margin: 0; }
 
-/* Plant Food logo: Blooming Fast, square (not round) */
+/* Plant Food logo: Blooming Fast — circle on Club V1 and V2 */
 #yg-cart-drawer .yg-spf__logo {
-    border-radius: 6px;
+    border-radius: 50%;
     background: #fff;
     object-fit: contain;
     padding: 2px;
@@ -3580,5 +3583,23 @@ body.is-basket-updating [data-basket-remove] {
     #yg-cart-drawer .yg-club-bar__btn.yg-drawer-cta { gap: 5px; }
 }
 
-/* Club badge: nudge up so the badge body (not the leaves) centres on the text */
-#yg-cart-drawer .yg-club-bar--add .yg-club-bar__logo { transform: translateY(-3px); }
+/* Club badge V1: larger badge, nudged up so it clears the Plant Food bar */
+#yg-cart-drawer .yg-club-bar--add .yg-club-bar__logo { transform: translateY(-8px); }
+
+/* Club badge V2: smaller badge with padding above and below inside the bar */
+#yg-cart-drawer.yg-drawer--club-v2 .yg-club-bar--add {
+    --yg-club-badge-h: 44px;
+    padding-left: var(--yg-club-logo-x, 10px);
+}
+#yg-cart-drawer.yg-drawer--club-v2 .yg-club-bar--add .yg-club-bar__logo {
+    transform: translateY(-3px);
+}
+@media (max-width: 767px) {
+    #yg-cart-drawer.yg-drawer--club-v2 .yg-club-bar--add {
+        --yg-club-badge-h: 38px;
+        --yg-club-logo-x: 6px;
+    }
+}
+@media (max-width: 380px) {
+    #yg-cart-drawer.yg-drawer--club-v2 .yg-club-bar--add { --yg-club-badge-h: 36px; }
+}

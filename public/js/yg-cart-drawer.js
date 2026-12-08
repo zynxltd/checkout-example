@@ -73,6 +73,7 @@
             this.bindGlobal();
             this.bindDrawerWidth();
             this.bindDrawerTestVariant();
+            this.bindClubBannerStyle();
             this.bindVisualViewport();
             if (this.mount) {
                 this.wireDrawer(this.mount);
@@ -385,6 +386,40 @@
                         }
                     } catch (err) {
                         console.error('[demo] drawer test variant failed', err);
+                    }
+                });
+            });
+        },
+
+        bindClubBannerStyle() {
+            const buttons = document.querySelectorAll('[data-club-banner-style]');
+            if (!buttons.length) {
+                return;
+            }
+
+            buttons.forEach((btn) => {
+                btn.addEventListener('click', async () => {
+                    const variant = btn.getAttribute('data-club-banner-style') || '1';
+                    buttons.forEach((el) => {
+                        const active = el === btn;
+                        el.classList.toggle('is-active', active);
+                        el.setAttribute('aria-pressed', active ? 'true' : 'false');
+                    });
+
+                    const wasOpen = document.getElementById('yg-cart-drawer')?.classList.contains('is-open');
+                    const preserveExtend = this.preserveExtendOnRefresh();
+
+                    try {
+                        const res = await post(window.YG_DEMO_ROUTES.toggleOption, {
+                            key: 'drawer_club_style',
+                            variant,
+                        });
+                        const data = await res.json().catch(() => ({}));
+                        if (data.html) {
+                            this.applyCartResponse(data, { preserveExtend, keepOpen: wasOpen });
+                        }
+                    } catch (err) {
+                        console.error('[demo] club banner style failed', err);
                     }
                 });
             });

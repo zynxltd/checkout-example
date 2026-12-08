@@ -1738,6 +1738,10 @@ class DemoCart
             DemoDrawerVariant::setShowClub(true);
         }
 
+        if (! session()->has(DemoDrawerVariant::SESSION_CLUB_STYLE_KEY)) {
+            DemoDrawerVariant::setClubBannerStyle('1');
+        }
+
         if (! session()->has(DemoDrawerVariant::SESSION_SHOW_SPF_KEY)) {
             DemoDrawerVariant::setShowRootBoost(true);
         }

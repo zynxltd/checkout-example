@@ -1,6 +1,7 @@
 @php
     $drawerWidth = \App\Services\DemoCart::drawerWidth();
     $showClub = \App\Support\DemoDrawerVariant::showClubBanner();
+    $clubStyle = \App\Support\DemoDrawerVariant::clubBannerStyle();
     $showSpf = \App\Support\DemoDrawerVariant::showRootBoost();
     $showOffer = \App\Support\DemoDrawerVariant::showOfferCode();
     $showReco = (bool) session('demo_show_upsells', false);
@@ -135,6 +136,24 @@
                     >
                     <span>Recommendations</span>
                 </label>
+            </div>
+        </div>
+
+        <div class="demo-controls__block">
+            <p class="demo-controls__label">Club banner style</p>
+            <div class="demo-variant-toggle" role="group" aria-label="Club banner style">
+                <button
+                    type="button"
+                    class="demo-variant-toggle__btn{{ $clubStyle === '1' ? ' is-active' : '' }}"
+                    data-club-banner-style="1"
+                    aria-pressed="{{ $clubStyle === '1' ? 'true' : 'false' }}"
+                >V1</button>
+                <button
+                    type="button"
+                    class="demo-variant-toggle__btn{{ $clubStyle === '2' ? ' is-active' : '' }}"
+                    data-club-banner-style="2"
+                    aria-pressed="{{ $clubStyle === '2' ? 'true' : 'false' }}"
+                >V2</button>
             </div>
         </div>
     </section>
