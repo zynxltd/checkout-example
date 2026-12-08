@@ -591,13 +591,13 @@ data-co-line-count="{{ count($cart['items']) }}"
                 </ul>
 
                 @if($showJoinClub)
-                <div class="co-club-join">
-                    <div class="yg-club-bar">
-                        <p class="yg-club-bar__lead">
-                            <span class="yg-club-bar__lead-line">Join Our Club</span>
-                            <span class="yg-club-bar__lead-line">Today &amp;</span>
-                        </p>
-                        <p class="yg-club-bar__save">Save £{{ number_format($cart['club_savings'], 2) }}!</p>
+                {{-- Same Club bar as the slide-out drawer (badge + one sentence + Add to basket); follows the drawer's V1/V2 badge setting --}}
+                <div class="co-club-join co-club-join--v{{ \App\Support\DemoDrawerVariant::clubBannerStyle() }}">
+                    <div class="yg-club-bar yg-club-bar--add" role="group" aria-label="YouGarden Discount Club">
+                        <div class="yg-club-bar__info">
+                            <img class="yg-club-bar__logo" src="{{ asset('ce/basket-club/assets/yg-club-logo.png') }}" alt="YouGarden Discount Club" width="368" height="274">
+                            <p class="yg-club-bar__text">Join the Club &amp; <span class="yg-club-bar__save">Save £{{ number_format($cart['club_savings'], 2) }}!</span></p>
+                        </div>
                         <button
                             type="button"
                             class="yg-club-bar__btn"

@@ -2304,3 +2304,147 @@ body.co-club-modal-open {
 .co-bottom-summary {
     background: var(--co-stone-soft);
 }
+
+/* ===== Checkout Club bar = drawer Club bar (08/12/2026) =====
+   Same badge, sentence and Add to basket button as the slide-out drawer.
+   .co-club-join--v1 / --v2 follow the drawer's badge setting (prototype tools). */
+.co-club-join .yg-club-bar--add {
+    --co-club-cta-w: 132px;
+    --co-club-cta-h: 40px;
+    --co-club-pad-y: 6px;
+    --co-club-badge-h: 44px;
+    --co-club-badge-lift: 3px;
+    gap: 10px;
+    height: calc(var(--co-club-cta-h) + var(--co-club-pad-y) * 2);
+    padding: 0 18px 0 10px;
+    overflow: visible;
+}
+
+.co-club-join--v1 .yg-club-bar--add {
+    --co-club-badge-h: 60px;
+    --co-club-badge-lift: 8px;
+    padding-left: 6px;
+}
+
+.co-club-join .yg-club-bar__info {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    align-self: stretch;
+    gap: 10px;
+}
+
+.co-club-join .yg-club-bar__logo {
+    flex: 0 0 auto;
+    display: block;
+    width: auto;
+    height: var(--co-club-badge-h);
+    transform: translateY(calc(var(--co-club-badge-lift) * -1));
+    filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);
+}
+
+.co-club-join .yg-club-bar__text {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    font-family: var(--yg-font-heading, Georgia, serif);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.1;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.co-club-join .yg-club-bar__text .yg-club-bar__save {
+    display: block;
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 0;
+    font-size: 21px;
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+}
+
+.co-club-join .yg-club-bar--add .yg-club-bar__btn {
+    flex: 0 0 var(--co-club-cta-w);
+    width: var(--co-club-cta-w);
+    height: var(--co-club-cta-h);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 10px;
+    border-radius: 999px;
+    background: var(--yg-rose, #e3185d);
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.co-club-join .yg-club-bar--add .yg-club-bar__btn:hover {
+    filter: brightness(0.94);
+}
+
+@media (max-width: 767px) {
+    .co-club-join .yg-club-bar--add {
+        --co-club-cta-w: 112px;
+        --co-club-cta-h: 36px;
+        --co-club-pad-y: 5px;
+        --co-club-badge-h: 38px;
+        gap: 8px;
+        padding: 0 14px 0 6px;
+    }
+
+    .co-club-join--v1 .yg-club-bar--add {
+        --co-club-badge-h: 54px;
+        padding-left: 4px;
+    }
+
+    .co-club-join .yg-club-bar__info {
+        gap: 8px;
+    }
+
+    .co-club-join .yg-club-bar__text {
+        font-size: 14px;
+    }
+
+    .co-club-join .yg-club-bar__text .yg-club-bar__save {
+        font-size: 18px;
+    }
+
+    .co-club-join .yg-club-bar--add .yg-club-bar__btn {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 380px) {
+    .co-club-join .yg-club-bar--add {
+        --co-club-cta-w: 100px;
+        --co-club-badge-h: 36px;
+        gap: 6px;
+    }
+
+    .co-club-join--v1 .yg-club-bar--add {
+        --co-club-badge-h: 50px;
+    }
+
+    .co-club-join .yg-club-bar__text {
+        font-size: 13px;
+    }
+
+    .co-club-join .yg-club-bar__text .yg-club-bar__save {
+        font-size: 16px;
+    }
+
+    .co-club-join .yg-club-bar--add .yg-club-bar__btn {
+        font-size: 12px;
+    }
+}
