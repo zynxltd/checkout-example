@@ -22,8 +22,8 @@ class DemoDrawerVariant
 
     public const SESSION_TEST_KEY = 'demo_drawer_test_variant';
 
-    /** Club banner off unless prototype toggle turns it on. */
-    public const SESSION_SHOW_CLUB_KEY = 'demo_drawer_club_banner';
+    /** Bumped key so older sessions that defaulted club-off pick up the new default-on. */
+    public const SESSION_SHOW_CLUB_KEY = 'demo_drawer_club_banner_v2';
 
     public const SESSION_SHOW_SPF_KEY = 'demo_drawer_show_spf';
 
