@@ -7,14 +7,14 @@
         class="co-express-btn co-express-btn--paypal"
         data-express="paypal"
         aria-label="PayPal"
-        style="--co-express-bg: url('{{ $expressPay('paypal-button.svg') }}')"
+        style="--co-express-bg: url('{{ $expressPay('paypal-mark.svg') }}')"
     ></button>
     <button
         type="button"
         class="co-express-btn co-express-btn--amazon"
         data-express="amazon"
         aria-label="Amazon Pay"
-        style="--co-express-bg: url('{{ $expressPay('amazon-pay-button.svg') }}')"
+        style="--co-express-bg: url('{{ $expressPay('amazon-pay-mark.svg') }}')"
     ></button>
     @if(($cart['show_apple_pay'] ?? true))
     <button

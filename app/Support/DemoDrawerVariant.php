@@ -22,8 +22,8 @@ class DemoDrawerVariant
 
     public const SESSION_TEST_KEY = 'demo_drawer_test_variant';
 
-    /** Bumped key so older sessions that defaulted club-off pick up the new default-on. */
-    public const SESSION_SHOW_CLUB_KEY = 'demo_drawer_club_banner_v2';
+    /** Bumped key so existing sessions pick up the new default (Club banner off). */
+    public const SESSION_SHOW_CLUB_KEY = 'demo_drawer_club_banner_v3';
 
     /** Club badge style: 1 = larger overhang, 2 = smaller with padding (default). Bumped key so older V1 sessions pick up default V2. */
     public const SESSION_CLUB_STYLE_KEY = 'demo_drawer_club_style_v3';
@@ -97,10 +97,10 @@ class DemoDrawerVariant
 
     public static function showClubBanner(): bool
     {
-        // Default on — the prototype tool can switch it off.
+        // Default off — the prototype tool can switch it on.
         return session()->has(self::SESSION_SHOW_CLUB_KEY)
             ? (bool) session(self::SESSION_SHOW_CLUB_KEY)
-            : true;
+            : false;
     }
 
     public static function setClubBannerStyle(string $style): void

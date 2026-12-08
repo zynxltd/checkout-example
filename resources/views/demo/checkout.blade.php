@@ -9,8 +9,8 @@ data-co-line-count="{{ count($cart['items']) }}"
 @endsection
 
 @push('head')
-    <link rel="stylesheet" href="{{ asset('css/yg-checkout.css') }}?v={{ filemtime(public_path('css/yg-checkout.css')) }}">
-    <link rel="stylesheet" href="{{ asset('css/yg-cart-drawer.css') }}?v={{ filemtime(public_path('css/yg-cart-drawer.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/yg-checkout.css') }}?v={{ \App\Support\AssetVersion::of('css/yg-checkout.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/yg-cart-drawer.css') }}?v={{ \App\Support\AssetVersion::of('css/yg-cart-drawer.css') }}">
     <style>
         .co--loading .co-content{visibility:hidden}
         .co--loading .co-notice{display:none}
@@ -67,6 +67,7 @@ data-co-line-count="{{ count($cart['items']) }}"
         <a href="{{ route('demo.home') }}" class="co-header__logo" aria-label="YouGarden home">
             <img src="{{ asset('images/yougarden-logo.png') }}" alt="YouGarden" width="180" height="48">
         </a>
+        <span class="co-header__secure"><svg class="co-header__lock" aria-hidden="true" viewBox="0 0 448 512" width="11" height="13"><path fill="currentColor" d="M400 224h-24v-72C376 68.2 307.8 0 224 0S72 68.2 72 152v72H48c-26.5 0-48 21.5-48 48v192c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V272c0-26.5-21.5-48-48-48zm-104 0H152v-72c0-39.7 32.3-72 72-72s72 32.3 72 72v72z"/></svg>Secure checkout</span>
         <a href="{{ route('demo.home') }}" class="co-header__cart" aria-label="Return to shop">
             @include('demo.partials.icon', ['name' => 'cart', 'width' => 24, 'height' => 24])
         </a>
@@ -131,7 +132,7 @@ data-co-line-count="{{ count($cart['items']) }}"
                     <div id="co-contact-guest">
                         <label class="co-field">
                             <span class="co-field__label">Email</span>
-                            <input type="email" name="email" id="co-guest-email" class="co-field__input" autocomplete="email" placeholder=" " value="{{ old('email', $checkoutAccount['email'] ?? '') }}">
+                            <input type="email" name="email" id="co-guest-email" class="co-field__input" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder=" " value="{{ old('email', $checkoutAccount['email'] ?? '') }}">
                         </label>
                         @unless($v40)
                         <label class="co-check co-check--account">
@@ -477,16 +478,16 @@ data-co-line-count="{{ count($cart['items']) }}"
                             <div class="co-payopt__panel" id="co-payopt-card">
                                 <label class="co-field">
                                     <span class="co-field__label">Card number</span>
-                                    <input type="text" name="card_number" class="co-field__input" inputmode="numeric" autocomplete="cc-number" placeholder=" ">
+                                    <input type="text" name="card_number" class="co-field__input" inputmode="numeric" autocomplete="cc-number" maxlength="23" placeholder=" ">
                                 </label>
                                 <div class="co-field-row">
                                     <label class="co-field">
                                         <span class="co-field__label">Expiration date (MM / YY)</span>
-                                        <input type="text" class="co-field__input" autocomplete="cc-exp" placeholder=" ">
+                                        <input type="text" class="co-field__input" autocomplete="cc-exp" inputmode="numeric" maxlength="7" placeholder=" ">
                                     </label>
                                     <label class="co-field">
                                         <span class="co-field__label">Security code</span>
-                                        <input type="text" class="co-field__input" autocomplete="cc-csc" placeholder=" ">
+                                        <input type="text" class="co-field__input" autocomplete="cc-csc" inputmode="numeric" maxlength="4" placeholder=" ">
                                     </label>
                                 </div>
                                 <label class="co-field">
@@ -530,8 +531,15 @@ data-co-line-count="{{ count($cart['items']) }}"
                 </section>
 
                 <button type="submit" class="co-pay-now" id="co-pay-now">
-                    Pay now · £{{ number_format($cart['total'], 2) }}
+                    <svg class="co-pay-now__lock" aria-hidden="true" viewBox="0 0 448 512" width="13" height="15"><path fill="currentColor" d="M400 224h-24v-72C376 68.2 307.8 0 224 0S72 68.2 72 152v72H48c-26.5 0-48 21.5-48 48v192c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V272c0-26.5-21.5-48-48-48zm-104 0H152v-72c0-39.7 32.3-72 72-72s72 32.3 72 72v72z"/></svg>
+                    <span>Pay now · £{{ number_format($cart['total'], 2) }}</span>
                 </button>
+
+                <ul class="co-trust" aria-label="Why shop with YouGarden">
+                    <li>Secure, encrypted payment</li>
+                    <li>Free 30 Day Refund &amp; Replacement</li>
+                    <li>Double Guarantee On Hardy Plants</li>
+                </ul>
 
                 <p class="co-legal">
                     <a href="#" data-prototype-link>Privacy policy</a>
@@ -549,16 +557,25 @@ data-co-line-count="{{ count($cart['items']) }}"
                 </div>
                 @endunless
             </form>
+
+            {{-- Mobile: sticky Pay now once the customer reaches Payment (hidden while the real button is on screen) --}}
+            <div class="co-sticky-pay" id="co-sticky-pay" hidden>
+                <div class="co-sticky-pay__total">
+                    <span class="co-sticky-pay__label">Total</span>
+                    <strong class="co-sticky-pay__amount">£{{ number_format($cart['total'], 2) }}</strong>
+                </div>
+                <button type="submit" form="co-form" class="co-sticky-pay__btn"><svg class="co-pay-now__lock" aria-hidden="true" viewBox="0 0 448 512" width="12" height="14"><path fill="currentColor" d="M400 224h-24v-72C376 68.2 307.8 0 224 0S72 68.2 72 152v72H48c-26.5 0-48 21.5-48 48v192c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V272c0-26.5-21.5-48-48-48zm-104 0H152v-72c0-39.7 32.3-72 72-72s72 32.3 72 72v72z"/></svg><span>Pay now</span></button>
+            </div>
             </div>{{-- /.co-content --}}
         </main>
 
-        <aside class="co-summary" id="co-summary" aria-label="Order summary">
+        <aside class="co-summary is-expanded" id="co-summary" aria-label="Order summary">
             @include('demo.partials.checkout-skeleton-summary')
             <button
                 type="button"
                 class="co-summary__toggle"
                 id="co-summary-toggle"
-                aria-expanded="false"
+                aria-expanded="true"
                 aria-controls="co-summary-panel"
             >
                 <span class="co-summary__toggle-left">
@@ -691,6 +708,6 @@ data-co-line-count="{{ count($cart['items']) }}"
         window.__YG_CHECKOUT_ACCOUNT = @json($checkoutAccountJs);
     </script>
     @endif
-    <script src="{{ asset('js/demo-prototype-stack.js') }}?v={{ filemtime(public_path('js/demo-prototype-stack.js')) }}" defer></script>
-    <script src="{{ asset('js/yg-checkout.js') }}?v={{ filemtime(public_path('js/yg-checkout.js')) }}" defer></script>
+    <script src="{{ asset('js/demo-prototype-stack.js') }}?v={{ \App\Support\AssetVersion::of('js/demo-prototype-stack.js') }}" defer></script>
+    <script src="{{ asset('js/yg-checkout.js') }}?v={{ \App\Support\AssetVersion::of('js/yg-checkout.js') }}" defer></script>
 @endpush

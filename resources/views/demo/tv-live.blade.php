@@ -5,10 +5,10 @@
 @section('body_class', 'demo-tv-live')
 
 @push('head')
-    <link rel="stylesheet" href="{{ asset('css/yg-drawer-theme.css') }}?v={{ filemtime(public_path('css/yg-drawer-theme.css')) }}">
-    <link rel="stylesheet" href="{{ asset('css/demo-pdp-reviews-footer.css') }}?v={{ filemtime(public_path('css/demo-pdp-reviews-footer.css')) }}">
-    <link rel="stylesheet" href="{{ asset('css/demo-listing.css') }}?v={{ filemtime(public_path('css/demo-listing.css')) }}">
-    <link rel="stylesheet" href="{{ asset('css/tv-live.css') }}?v={{ filemtime(public_path('css/tv-live.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/yg-drawer-theme.css') }}?v={{ \App\Support\AssetVersion::of('css/yg-drawer-theme.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/demo-pdp-reviews-footer.css') }}?v={{ \App\Support\AssetVersion::of('css/demo-pdp-reviews-footer.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/demo-listing.css') }}?v={{ \App\Support\AssetVersion::of('css/demo-listing.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/tv-live.css') }}?v={{ \App\Support\AssetVersion::of('css/tv-live.css') }}">
 @endpush
 
 @section('content')
@@ -251,6 +251,6 @@
 
 @push('scripts')
     <script>window.__YG_CART_DRAWER_ENABLED = true;</script>
-    <script src="{{ asset('js/tv-live.js') }}?v={{ filemtime(public_path('js/tv-live.js')) }}" defer></script>
-    <script src="{{ asset('js/demo-listing-quick-view.js') }}?v={{ filemtime(public_path('js/demo-listing-quick-view.js')) }}" defer></script>
+    <script src="{{ asset('js/tv-live.js') }}?v={{ \App\Support\AssetVersion::of('js/tv-live.js') }}" defer></script>
+    <script src="{{ asset('js/demo-listing-quick-view.js') }}?v={{ \App\Support\AssetVersion::of('js/demo-listing-quick-view.js') }}" defer></script>
 @endpush

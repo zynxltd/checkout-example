@@ -5,8 +5,8 @@
 @section('body_class', 'demo-club-pdp')
 
 @push('head')
-    <link rel="stylesheet" href="{{ asset('css/yg-drawer-theme.css') }}?v={{ filemtime(public_path('css/yg-drawer-theme.css')) }}">
-    <link rel="stylesheet" href="{{ asset('css/demo-club-pdp.css') }}?v={{ filemtime(public_path('css/demo-club-pdp.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/yg-drawer-theme.css') }}?v={{ \App\Support\AssetVersion::of('css/yg-drawer-theme.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/demo-club-pdp.css') }}?v={{ \App\Support\AssetVersion::of('css/demo-club-pdp.css') }}">
 @endpush
 
 @section('content')

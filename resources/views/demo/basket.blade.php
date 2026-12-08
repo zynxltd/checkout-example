@@ -402,15 +402,15 @@
         </div>
     </div>
 </div>
-<script src="{{ asset('js/demo-prototype-stack.js') }}?v={{ filemtime(public_path('js/demo-prototype-stack.js')) }}" defer></script>
-<script src="{{ asset('js/demo-basket-page.js') }}?v={{ filemtime(public_path('js/demo-basket-page.js')) }}" defer></script>
+<script src="{{ asset('js/demo-prototype-stack.js') }}?v={{ \App\Support\AssetVersion::of('js/demo-prototype-stack.js') }}" defer></script>
+<script src="{{ asset('js/demo-basket-page.js') }}?v={{ \App\Support\AssetVersion::of('js/demo-basket-page.js') }}" defer></script>
 @endsection
 
 @push('head')
-<link rel="stylesheet" href="{{ asset('css/demo-site-footer.css') }}?v={{ filemtime(public_path('css/demo-site-footer.css')) }}">
-<link rel="stylesheet" href="{{ asset('css/demo-basket-page.css') }}?v={{ filemtime(public_path('css/demo-basket-page.css')) }}">
+<link rel="stylesheet" href="{{ asset('css/demo-site-footer.css') }}?v={{ \App\Support\AssetVersion::of('css/demo-site-footer.css') }}">
+<link rel="stylesheet" href="{{ asset('css/demo-basket-page.css') }}?v={{ \App\Support\AssetVersion::of('css/demo-basket-page.css') }}">
 @if($basketVisual === '2')
-<link rel="stylesheet" href="{{ asset('css/demo-basket-page-v2.css') }}?v={{ filemtime(public_path('css/demo-basket-page-v2.css')) }}">
+<link rel="stylesheet" href="{{ asset('css/demo-basket-page-v2.css') }}?v={{ \App\Support\AssetVersion::of('css/demo-basket-page-v2.css') }}">
 @endif
 <script>
     document.documentElement.setAttribute('data-basket-club-desk', @json($basketClubDesk ? '1' : '0'));
@@ -437,6 +437,6 @@
     })();
     @endif
 </script>
-<link rel="stylesheet" href="{{ asset('ce/basket-club/'.$clubPromo.'.css') }}?v={{ filemtime(public_path('ce/basket-club/'.$clubPromo.'.css')) }}">
+<link rel="stylesheet" href="{{ asset('ce/basket-club/'.$clubPromo.'.css') }}?v={{ \App\Support\AssetVersion::of('ce/basket-club/'.$clubPromo.'.css') }}">
 @endif
 @endpush

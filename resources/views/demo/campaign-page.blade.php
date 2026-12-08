@@ -4,9 +4,9 @@
 @section('body_class', 'demo-listing demo-campaign demo-campaign--'.$landing['key'])
 
 @push('head')
-    <link rel="stylesheet" href="{{ asset('css/demo-pdp-reviews-footer.css') }}?v={{ filemtime(public_path('css/demo-pdp-reviews-footer.css')) }}">
-    <link rel="stylesheet" href="{{ asset('css/demo-listing.css') }}?v={{ filemtime(public_path('css/demo-listing.css')) }}">
-    <link rel="stylesheet" href="{{ asset('css/campaign-landing.css') }}?v={{ filemtime(public_path('css/campaign-landing.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/demo-pdp-reviews-footer.css') }}?v={{ \App\Support\AssetVersion::of('css/demo-pdp-reviews-footer.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/demo-listing.css') }}?v={{ \App\Support\AssetVersion::of('css/demo-listing.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/campaign-landing.css') }}?v={{ \App\Support\AssetVersion::of('css/campaign-landing.css') }}">
 @endpush
 
 @section('content')
@@ -49,7 +49,7 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('js/demo-prototype-stack.js') }}?v={{ filemtime(public_path('js/demo-prototype-stack.js')) }}" defer></script>
-    <script src="{{ asset('js/demo-listing-quick-view.js') }}?v={{ filemtime(public_path('js/demo-listing-quick-view.js')) }}" defer></script>
-    <script src="{{ asset('js/campaign-landing.js') }}?v={{ filemtime(public_path('js/campaign-landing.js')) }}" defer></script>
+    <script src="{{ asset('js/demo-prototype-stack.js') }}?v={{ \App\Support\AssetVersion::of('js/demo-prototype-stack.js') }}" defer></script>
+    <script src="{{ asset('js/demo-listing-quick-view.js') }}?v={{ \App\Support\AssetVersion::of('js/demo-listing-quick-view.js') }}" defer></script>
+    <script src="{{ asset('js/campaign-landing.js') }}?v={{ \App\Support\AssetVersion::of('js/campaign-landing.js') }}" defer></script>
 @endpush

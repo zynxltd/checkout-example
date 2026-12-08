@@ -1735,7 +1735,7 @@ class DemoCart
         }
 
         if (! session()->has(DemoDrawerVariant::SESSION_SHOW_CLUB_KEY)) {
-            DemoDrawerVariant::setShowClub(true);
+            DemoDrawerVariant::setShowClub(false);
         }
 
         if (! session()->has(DemoDrawerVariant::SESSION_CLUB_STYLE_KEY)) {

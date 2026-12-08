@@ -19,7 +19,7 @@
     >
         <span class="yh__ico yh__ico--basket" aria-hidden="true">
             <img
-                src="{{ asset('images/icons/icon-wheelbarrow.png') }}?v={{ filemtime(public_path('images/icons/icon-wheelbarrow.png')) }}"
+                src="{{ asset('images/icons/icon-wheelbarrow.png') }}?v={{ \App\Support\AssetVersion::of('images/icons/icon-wheelbarrow.png') }}"
                 alt=""
                 width="38"
                 height="32"

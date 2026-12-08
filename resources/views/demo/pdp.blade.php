@@ -5,11 +5,11 @@
 @section('body_class', 'demo-pdp demo-pdp--yg-live')
 
 @push('head')
-    <link rel="stylesheet" href="{{ asset('css/yg-live-pdp.css') }}?v={{ filemtime(public_path('css/yg-live-pdp.css')) }}">
-    <link rel="stylesheet" href="{{ asset('css/yg-drawer-theme.css') }}?v={{ filemtime(public_path('css/yg-drawer-theme.css')) }}">
-    <link rel="stylesheet" href="{{ asset('css/demo-pdp-plant-calendar.css') }}?v={{ filemtime(public_path('css/demo-pdp-plant-calendar.css')) }}">
-    <link rel="stylesheet" href="{{ asset('css/demo-pdp-content.css') }}?v={{ filemtime(public_path('css/demo-pdp-content.css')) }}">
-    <link rel="stylesheet" href="{{ asset('css/demo-pdp-reviews-footer.css') }}?v={{ filemtime(public_path('css/demo-pdp-reviews-footer.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/yg-live-pdp.css') }}?v={{ \App\Support\AssetVersion::of('css/yg-live-pdp.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/yg-drawer-theme.css') }}?v={{ \App\Support\AssetVersion::of('css/yg-drawer-theme.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/demo-pdp-plant-calendar.css') }}?v={{ \App\Support\AssetVersion::of('css/demo-pdp-plant-calendar.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/demo-pdp-content.css') }}?v={{ \App\Support\AssetVersion::of('css/demo-pdp-content.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/demo-pdp-reviews-footer.css') }}?v={{ \App\Support\AssetVersion::of('css/demo-pdp-reviews-footer.css') }}">
 @endpush
 
 @section('content')
@@ -308,8 +308,8 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('js/yg-live-pdp.js') }}?v={{ filemtime(public_path('js/yg-live-pdp.js')) }}" defer></script>
-    <script src="{{ asset('js/demo-prototype-stack.js') }}?v={{ filemtime(public_path('js/demo-prototype-stack.js')) }}" defer></script>
+    <script src="{{ asset('js/yg-live-pdp.js') }}?v={{ \App\Support\AssetVersion::of('js/yg-live-pdp.js') }}" defer></script>
+    <script src="{{ asset('js/demo-prototype-stack.js') }}?v={{ \App\Support\AssetVersion::of('js/demo-prototype-stack.js') }}" defer></script>
     <script>
         document.querySelectorAll('[data-prototype-link]').forEach((el) => {
             el.addEventListener('click', (e) => {

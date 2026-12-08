@@ -69,10 +69,11 @@
     }
 
     function syncExpressButtons() {
-        // Only show Apple Pay when the browser/device can actually use it.
+        // Prototype: show Apple Pay in every browser by default (the prototype toggle can hide it).
+        // A live build would also check isApplePayCapable().
         const applePayDemoEnabled = document.getElementById('demo-show-apple-pay')?.value !== '0';
         document.querySelectorAll('[data-express="apple"]').forEach((btn) => {
-            btn.hidden = !applePayDemoEnabled || !isApplePayCapable();
+            btn.hidden = !applePayDemoEnabled;
         });
     }
 
@@ -685,13 +686,14 @@
             toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
         };
 
+        // Open by default on every viewport; on mobile the customer can still collapse it.
         const syncViewport = () => {
             if (mq.matches) {
-                setExpanded(false);
                 return;
             }
             setExpanded(true);
         };
+        setExpanded(true);
 
         toggle.addEventListener('click', () => {
             if (!mq.matches) {
@@ -702,6 +704,48 @@
 
         mq.addEventListener('change', syncViewport);
         syncViewport();
+    }
+
+    /* ---------- mobile sticky Pay now ---------- */
+
+    function bindStickyPay() {
+        const bar = document.getElementById('co-sticky-pay');
+        const payNow = document.getElementById('co-pay-now');
+        const payment = document.querySelector('.co-section--payment');
+        if (!bar || !payNow || !payment) {
+            return;
+        }
+
+        const mq = window.matchMedia('(max-width: 999px)');
+        let ticking = false;
+
+        const update = () => {
+            ticking = false;
+            if (!mq.matches) {
+                bar.hidden = true;
+                document.body.classList.remove('co-has-sticky-pay');
+                return;
+            }
+            const vh = window.innerHeight || document.documentElement.clientHeight;
+            const reachedPayment = payment.getBoundingClientRect().top < vh * 0.85;
+            const r = payNow.getBoundingClientRect();
+            const payNowVisible = r.top < vh && r.bottom > 0;
+            const show = reachedPayment && !payNowVisible;
+            bar.hidden = !show;
+            document.body.classList.toggle('co-has-sticky-pay', show);
+        };
+
+        const queue = () => {
+            if (!ticking) {
+                ticking = true;
+                window.requestAnimationFrame(update);
+            }
+        };
+
+        window.addEventListener('scroll', queue, { passive: true });
+        window.addEventListener('resize', queue);
+        mq.addEventListener('change', queue);
+        update();
     }
 
     /* ---------- client-side checks before Pay now ---------- */
@@ -1087,6 +1131,7 @@
         bindApplyOffer();
         bindPaymentOptions();
         bindPayNow();
+        bindStickyPay();
         bindSummaryRemove();
         bindClubJoinModal();
     });

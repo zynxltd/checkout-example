@@ -7,9 +7,9 @@
 @push('head')
     <meta name="description" content="Easy-to-grow plants, trees, bulbs and Christmas favourites delivered to your door, with a free 30 day refund and our double guarantee on hardy plants.">
     <link rel="preload" as="image" href="{{ asset($hero[0]['photo']) }}" fetchpriority="high">
-    <link rel="stylesheet" href="{{ asset('css/yg-drawer-theme.css') }}?v={{ filemtime(public_path('css/yg-drawer-theme.css')) }}">
-    <link rel="stylesheet" href="{{ asset('css/demo-pdp-reviews-footer.css') }}?v={{ filemtime(public_path('css/demo-pdp-reviews-footer.css')) }}">
-    <link rel="stylesheet" href="{{ asset('css/home-v2.css') }}?v={{ filemtime(public_path('css/home-v2.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/yg-drawer-theme.css') }}?v={{ \App\Support\AssetVersion::of('css/yg-drawer-theme.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/demo-pdp-reviews-footer.css') }}?v={{ \App\Support\AssetVersion::of('css/demo-pdp-reviews-footer.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/home-v2.css') }}?v={{ \App\Support\AssetVersion::of('css/home-v2.css') }}">
 @endpush
 
 @section('content')
@@ -229,5 +229,5 @@
 
 @push('scripts')
     <script>window.__YG_CART_DRAWER_ENABLED = true;</script>
-    <script src="{{ asset('js/home-v2.js') }}?v={{ filemtime(public_path('js/home-v2.js')) }}" defer></script>
+    <script src="{{ asset('js/home-v2.js') }}?v={{ \App\Support\AssetVersion::of('js/home-v2.js') }}" defer></script>
 @endpush

@@ -5,9 +5,9 @@
 @section('body_class', 'demo-account demo-account--secured')
 
 @push('head')
-    <link rel="stylesheet" href="{{ asset('css/yg-drawer-theme.css') }}?v={{ filemtime(public_path('css/yg-drawer-theme.css')) }}">
-    <link rel="stylesheet" href="{{ asset('css/demo-account.css') }}?v={{ filemtime(public_path('css/demo-account.css')) }}">
-    <link rel="stylesheet" href="{{ asset('css/demo-account-dashboard.css') }}?v={{ filemtime(public_path('css/demo-account-dashboard.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/yg-drawer-theme.css') }}?v={{ \App\Support\AssetVersion::of('css/yg-drawer-theme.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/demo-account.css') }}?v={{ \App\Support\AssetVersion::of('css/demo-account.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/demo-account-dashboard.css') }}?v={{ \App\Support\AssetVersion::of('css/demo-account-dashboard.css') }}">
 @endpush
 
 @section('content')
@@ -92,5 +92,5 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('js/demo-account-loading.js') }}?v={{ filemtime(public_path('js/demo-account-loading.js')) }}" defer></script>
+    <script src="{{ asset('js/demo-account-loading.js') }}?v={{ \App\Support\AssetVersion::of('js/demo-account-loading.js') }}" defer></script>
 @endpush

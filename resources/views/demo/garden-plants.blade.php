@@ -5,10 +5,10 @@
 @section('body_class', 'demo-listing demo-garden-plants')
 
 @push('head')
-    <link rel="stylesheet" href="{{ asset('css/yg-drawer-theme.css') }}?v={{ filemtime(public_path('css/yg-drawer-theme.css')) }}">
-    <link rel="stylesheet" href="{{ asset('css/demo-pdp-reviews-footer.css') }}?v={{ filemtime(public_path('css/demo-pdp-reviews-footer.css')) }}">
-    <link rel="stylesheet" href="{{ asset('css/demo-listing.css') }}?v={{ filemtime(public_path('css/demo-listing.css')) }}">
-    <link rel="stylesheet" href="{{ asset('css/demo-garden-plants.css') }}?v={{ filemtime(public_path('css/demo-garden-plants.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/yg-drawer-theme.css') }}?v={{ \App\Support\AssetVersion::of('css/yg-drawer-theme.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/demo-pdp-reviews-footer.css') }}?v={{ \App\Support\AssetVersion::of('css/demo-pdp-reviews-footer.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/demo-listing.css') }}?v={{ \App\Support\AssetVersion::of('css/demo-listing.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/demo-garden-plants.css') }}?v={{ \App\Support\AssetVersion::of('css/demo-garden-plants.css') }}">
 @endpush
 
 @section('content')
@@ -125,7 +125,7 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('js/demo-prototype-stack.js') }}?v={{ filemtime(public_path('js/demo-prototype-stack.js')) }}" defer></script>
+    <script src="{{ asset('js/demo-prototype-stack.js') }}?v={{ \App\Support\AssetVersion::of('js/demo-prototype-stack.js') }}" defer></script>
     <script>
     (function () {
         var intro = document.getElementById('listing-seo-intro');

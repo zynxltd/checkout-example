@@ -5,8 +5,8 @@
 @section('body_class', 'demo-confirmation-page' . (\App\Support\DemoDrawerVariant::isV40Active() ? ' cr--v-4-0' : ''))
 
 @push('head')
-    <link rel="stylesheet" href="{{ asset('css/yg-checkout.css') }}?v={{ filemtime(public_path('css/yg-checkout.css')) }}">
-    <link rel="stylesheet" href="{{ asset('css/yg-confirmation.css') }}?v={{ filemtime(public_path('css/yg-confirmation.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/yg-checkout.css') }}?v={{ \App\Support\AssetVersion::of('css/yg-checkout.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/yg-confirmation.css') }}?v={{ \App\Support\AssetVersion::of('css/yg-confirmation.css') }}">
 @endpush
 
 @section('content')

@@ -1612,3 +1612,24 @@ body.demo-basket-page .upsellsWrapper .mainButtonGreen:disabled {
         display: none !important;
     }
 }
+
+/* Basket CTA + Plant Food (08/12/2026) */
+body.demo-basket-page .checkoutButton {
+    padding: 24px 0;
+}
+
+/* Mobile Plant Food strip: all green, no purple CTA panel or curved green pill */
+@media (max-width: 767px) {
+    body.demo-basket-page #ygspf-inner {
+        background: var(--ygspf-green) !important;
+    }
+
+    body.demo-basket-page #ygspf-brand {
+        flex: 1 1 auto !important;
+        width: auto !important;
+        max-width: none !important;
+        padding-right: 8px !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+    }
+}

@@ -5,9 +5,9 @@
 @section('body_class', 'demo-about-us')
 
 @push('head')
-    <link rel="stylesheet" href="{{ asset('css/yg-drawer-theme.css') }}?v={{ filemtime(public_path('css/yg-drawer-theme.css')) }}">
-    <link rel="stylesheet" href="{{ asset('css/demo-pdp-reviews-footer.css') }}?v={{ filemtime(public_path('css/demo-pdp-reviews-footer.css')) }}">
-    <link rel="stylesheet" href="{{ asset('css/demo-about-us.css') }}?v={{ filemtime(public_path('css/demo-about-us.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/yg-drawer-theme.css') }}?v={{ \App\Support\AssetVersion::of('css/yg-drawer-theme.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/demo-pdp-reviews-footer.css') }}?v={{ \App\Support\AssetVersion::of('css/demo-pdp-reviews-footer.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/demo-about-us.css') }}?v={{ \App\Support\AssetVersion::of('css/demo-about-us.css') }}">
 @endpush
 
 @section('content')

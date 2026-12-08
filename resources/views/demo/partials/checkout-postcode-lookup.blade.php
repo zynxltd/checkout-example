@@ -17,6 +17,8 @@
                 id="co-{{ $prefix }}-postcode"
                 class="co-field__input co-postcode-row__input"
                 autocomplete="{{ $autocomplete }}"
+                autocapitalize="characters"
+                spellcheck="false"
                 value="{{ $postcode ?? '' }}"
                 role="combobox"
                 aria-expanded="false"

@@ -13,11 +13,11 @@ data-favourites-width="full" data-favourites-bg="stone" data-favourites-waves="o
         $heroPreload = $hero_slides[0]['image'] ?? $hero_slides[0]['poster'] ?? null;
     @endphp
     @if ($heroPreload)
-        <link rel="preload" as="image" href="{{ asset($heroPreload) }}?v={{ filemtime(public_path($heroPreload)) }}" fetchpriority="high">
+        <link rel="preload" as="image" href="{{ asset($heroPreload) }}?v={{ \App\Support\AssetVersion::of($heroPreload) }}" fetchpriority="high">
     @endif
-    <link rel="stylesheet" href="{{ asset('css/yg-drawer-theme.css') }}?v={{ filemtime(public_path('css/yg-drawer-theme.css')) }}">
-    <link rel="stylesheet" href="{{ asset('css/demo-pdp-reviews-footer.css') }}?v={{ filemtime(public_path('css/demo-pdp-reviews-footer.css')) }}">
-    <link rel="stylesheet" href="{{ asset('css/home-argos-preview.css') }}?v={{ filemtime(public_path('css/home-argos-preview.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/yg-drawer-theme.css') }}?v={{ \App\Support\AssetVersion::of('css/yg-drawer-theme.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/demo-pdp-reviews-footer.css') }}?v={{ \App\Support\AssetVersion::of('css/demo-pdp-reviews-footer.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/home-argos-preview.css') }}?v={{ \App\Support\AssetVersion::of('css/home-argos-preview.css') }}">
 @endpush
 
 @section('content')
@@ -48,7 +48,7 @@ data-favourites-width="full" data-favourites-bg="stone" data-favourites-waves="o
                                 @else
                                     <span class="yg-cat-strip__thumb">
                                         <img
-                                            src="{{ asset($category['image']) }}?v={{ filemtime(public_path($category['image'])) }}"
+                                            src="{{ asset($category['image']) }}?v={{ \App\Support\AssetVersion::of($category['image']) }}"
                                             alt=""
                                             width="208"
                                             height="208"
@@ -89,7 +89,7 @@ data-favourites-width="full" data-favourites-bg="stone" data-favourites-waves="o
                                 @endphp
                                 <div
                                     class="yg-hero-argos__banner yg-hero-argos__banner--full yg-hero-argos__banner--video yg-hero-argos__banner--card"
-                                    style="--yg-hero-video-poster: url('{{ asset($posterPath) }}?v={{ filemtime(public_path($posterPath)) }}')"
+                                    style="--yg-hero-video-poster: url('{{ asset($posterPath) }}?v={{ \App\Support\AssetVersion::of($posterPath) }}')"
                                 >
                                     <div class="yg-hero-argos__video-wrap" data-hero-video-rotator>
                                         @foreach ($videoClips as $clipIndex => $clip)
@@ -101,7 +101,7 @@ data-favourites-width="full" data-favourites-bg="stone" data-favourites-waves="o
                                                 class="yg-hero-argos__video yg-hero-argos__video-layer{{ $clipIndex === 0 ? ' is-active' : '' }}"
                                                 width="1920"
                                                 height="600"
-                                                poster="{{ asset($clipPoster) }}?v={{ filemtime(public_path($clipPoster)) }}"
+                                                poster="{{ asset($clipPoster) }}?v={{ \App\Support\AssetVersion::of($clipPoster) }}"
                                                 muted
                                                 loop
                                                 playsinline
@@ -110,7 +110,7 @@ data-favourites-width="full" data-favourites-bg="stone" data-favourites-waves="o
                                                 data-hero-video
                                                 data-hero-video-layer
                                             >
-                                                <source data-src="{{ asset($clipVideo) }}?v={{ filemtime(public_path($clipVideo)) }}" type="video/mp4">
+                                                <source data-src="{{ asset($clipVideo) }}?v={{ \App\Support\AssetVersion::of($clipVideo) }}" type="video/mp4">
                                             </video>
                                         @endforeach
                                     </div>
@@ -148,7 +148,7 @@ data-favourites-width="full" data-favourites-bg="stone" data-favourites-waves="o
                                     @if ($index !== 0) tabindex="-1" @endif
                                 >
                                     <img
-                                        src="{{ asset($slide['image']) }}?v={{ filemtime(public_path($slide['image'])) }}"
+                                        src="{{ asset($slide['image']) }}?v={{ \App\Support\AssetVersion::of($slide['image']) }}"
                                         alt="{{ $slide['alt'] }}"
                                         width="1920"
                                         height="600"
@@ -306,7 +306,7 @@ data-favourites-width="full" data-favourites-bg="stone" data-favourites-waves="o
                 <div class="yg-home-philosophy__intro">
                     <span class="yg-home-philosophy__leaf yg-home-philosophy__leaf--left" aria-hidden="true">
                         <img
-                            src="{{ asset('images/home-preview/philosophy-leaf-left.png') }}?v={{ filemtime(public_path('images/home-preview/philosophy-leaf-left.png')) }}"
+                            src="{{ asset('images/home-preview/philosophy-leaf-left.png') }}?v={{ \App\Support\AssetVersion::of('images/home-preview/philosophy-leaf-left.png') }}"
                             alt=""
                             width="153"
                             height="59"
@@ -318,7 +318,7 @@ data-favourites-width="full" data-favourites-bg="stone" data-favourites-waves="o
                     </div>
                     <span class="yg-home-philosophy__leaf yg-home-philosophy__leaf--right" aria-hidden="true">
                         <img
-                            src="{{ asset('images/home-preview/philosophy-leaf-right.png') }}?v={{ filemtime(public_path('images/home-preview/philosophy-leaf-right.png')) }}"
+                            src="{{ asset('images/home-preview/philosophy-leaf-right.png') }}?v={{ \App\Support\AssetVersion::of('images/home-preview/philosophy-leaf-right.png') }}"
                             alt=""
                             width="152"
                             height="59"
@@ -471,7 +471,7 @@ data-favourites-width="full" data-favourites-bg="stone" data-favourites-waves="o
 @endsection
 
 @push('scripts')
-<script src="{{ asset('js/demo-prototype-stack.js') }}?v={{ filemtime(public_path('js/demo-prototype-stack.js')) }}" defer></script>
+<script src="{{ asset('js/demo-prototype-stack.js') }}?v={{ \App\Support\AssetVersion::of('js/demo-prototype-stack.js') }}" defer></script>
 <script>
 (function () {
     var strip = document.querySelector('[data-cat-strip]');

@@ -24,7 +24,7 @@
         'chev' => '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
         'arrow' => '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     ];
-    $yhWheelbarrow = asset('images/icons/icon-wheelbarrow.png').'?v='.filemtime(public_path('images/icons/icon-wheelbarrow.png'));
+    $yhWheelbarrow = asset('images/icons/icon-wheelbarrow.png').'?v='.\App\Support\AssetVersion::of('images/icons/icon-wheelbarrow.png');
     $yhLogo = asset('images/yougarden-logo.png');
 
     // Category bar: same order and labels as the live site; panels come from the shop menu data
@@ -226,25 +226,25 @@
             <div class="usp-track" id="usp-track">
                 <div class="usp-box">
                     <div class="usp-text">
-                        <img src="{{ asset('images/usp_bar/icon_1_YG.png') }}?v={{ filemtime(public_path('images/usp_bar/icon_1_YG.png')) }}" class="usp-icon" height="26" width="26" alt="">
+                        <img src="{{ asset('images/usp_bar/icon_1_YG.png') }}?v={{ \App\Support\AssetVersion::of('images/usp_bar/icon_1_YG.png') }}" class="usp-icon" height="26" width="26" alt="">
                         Free 30 Day Refund &amp; Replacement
                     </div>
                 </div>
                 <div class="usp-box">
                     <div class="usp-text">
-                        <img src="{{ asset('images/usp_bar/icon_2_YG.png') }}?v={{ filemtime(public_path('images/usp_bar/icon_2_YG.png')) }}" class="usp-icon" height="26" width="26" alt="">
+                        <img src="{{ asset('images/usp_bar/icon_2_YG.png') }}?v={{ \App\Support\AssetVersion::of('images/usp_bar/icon_2_YG.png') }}" class="usp-icon" height="26" width="26" alt="">
                         Affordable Plants Straight to Your Door
                     </div>
                 </div>
                 <div class="usp-box">
                     <div class="usp-text">
-                        <img src="{{ asset('images/usp_bar/icon_3_YG.png') }}?v={{ filemtime(public_path('images/usp_bar/icon_3_YG.png')) }}" class="usp-icon" height="26" width="26" alt="">
+                        <img src="{{ asset('images/usp_bar/icon_3_YG.png') }}?v={{ \App\Support\AssetVersion::of('images/usp_bar/icon_3_YG.png') }}" class="usp-icon" height="26" width="26" alt="">
                         Double Guarantee On Hardy Plants
                     </div>
                 </div>
                 <div class="usp-box usp-box--right">
                     <div class="usp-text">
-                        <img src="{{ asset('images/usp_bar/icon_4_YG.png') }}?v={{ filemtime(public_path('images/usp_bar/icon_4_YG.png')) }}" class="usp-icon usp-icon--feefo" height="26" width="78" alt="feefo">
+                        <img src="{{ asset('images/usp_bar/icon_4_YG.png') }}?v={{ \App\Support\AssetVersion::of('images/usp_bar/icon_4_YG.png') }}" class="usp-icon usp-icon--feefo" height="26" width="78" alt="feefo">
                         10 Years Of Trusted Service Award
                     </div>
                 </div>

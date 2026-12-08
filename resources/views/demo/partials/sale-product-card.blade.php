@@ -24,7 +24,7 @@
     >
         <div class="imgWrapper">
             <img
-                src="{{ asset($deal['image']) }}?v={{ filemtime(public_path($deal['image'])) }}"
+                src="{{ asset($deal['image']) }}?v={{ \App\Support\AssetVersion::of($deal['image']) }}"
                 alt="{{ $deal['name'] }}"
                 width="500"
                 height="500"
@@ -36,7 +36,7 @@
         @if (! empty($deal['bestseller']))
             <img
                 class="overlay"
-                src="{{ asset('images/overlays/BESTSELLER.png') }}?v={{ filemtime(public_path('images/overlays/BESTSELLER.png')) }}"
+                src="{{ asset('images/overlays/BESTSELLER.png') }}?v={{ \App\Support\AssetVersion::of('images/overlays/BESTSELLER.png') }}"
                 alt="Bestseller"
                 width="180"
                 height="50"

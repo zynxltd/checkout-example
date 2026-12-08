@@ -708,3 +708,8 @@ html.yh-menu-open .yh-backdrop { opacity: 1; visibility: visible; transition-del
 /* ---- plain sticky header: the full header stays at the top as it is (no compact bar) ---- */
 .yh { position: -webkit-sticky; position: sticky; top: 0; transition: box-shadow .2s ease; }
 .yh.is-scrolled { box-shadow: 0 6px 18px -8px rgba(20, 30, 16, .35); }
+
+/* Mobile: no category pill row under the search (Christmas / Sale / New / categories) */
+@media (max-width: 1000px) {
+  .yh__chips { display: none !important; }
+}
