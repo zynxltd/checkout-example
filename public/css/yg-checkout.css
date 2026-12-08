@@ -2606,3 +2606,38 @@ body.co-club-modal-open {
         font-size: 27px;
     }
 }
+
+/* Club membership line in the order summary: soft purple row, centred, so it reads as a perk */
+.co-summary-item--club {
+    align-items: center;
+    margin: 0 0 16px;
+    padding: 10px;
+    border: 1px solid #ead7ea;
+    border-radius: 12px;
+    background: #f8eff8;
+}
+
+.co-summary-item--club .co-summary-item__thumb img {
+    padding: 4px;
+    border-color: #ead7ea;
+    background: #fff;
+}
+
+.co-summary-item--club .co-summary-item__name {
+    color: #6c1f6c;
+}
+
+.co-summary-item--club .co-summary-item__end {
+    justify-content: center;
+}
+
+/* Saving card sits flush with the item list and keeps its contents centred on the badge */
+.co-club-savings {
+    align-items: center;
+}
+
+.co-club-savings__body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
