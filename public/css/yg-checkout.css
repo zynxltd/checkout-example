@@ -2098,13 +2098,32 @@ body.co-club-modal-open {
     gap: 6px;
 }
 
-.co-trust li::before {
-    content: '';
-    flex: 0 0 auto;
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: #468900 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.5l4.5-5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 10px no-repeat;
+/* No tick icons — three short lines of plain centred text */
+.co-trust {
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Mobile: read-only order summary above Pay now (built by JS, like Shopify 1-page checkout) */
+.co-bottom-summary {
+    display: none;
+}
+
+@media (max-width: 999px) {
+    .co-bottom-summary {
+        display: block;
+        margin-bottom: 20px;
+    }
+
+    .co-bottom-summary .co-section__title {
+        margin-bottom: 14px;
+    }
+
+    .co-bottom-summary .co-summary__items {
+        max-height: none;
+        overflow: visible;
+    }
 }
 
 /* Sticky Pay now bar (mobile only; JS shows it once Payment is reached) */

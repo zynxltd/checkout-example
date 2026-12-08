@@ -686,14 +686,14 @@
             toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
         };
 
-        // Open by default on every viewport; on mobile the customer can still collapse it.
+        // Like Shopify: collapsed at the top on mobile (tap to open), always open on desktop.
         const syncViewport = () => {
             if (mq.matches) {
                 return;
             }
             setExpanded(true);
         };
-        setExpanded(true);
+        setExpanded(!mq.matches);
 
         toggle.addEventListener('click', () => {
             if (!mq.matches) {
@@ -704,6 +704,49 @@
 
         mq.addEventListener('change', syncViewport);
         syncViewport();
+    }
+
+    /* ---------- mobile: Shopify-style order summary above Pay now ---------- */
+
+    // Shopify's 1-page mobile checkout keeps the collapsed summary at the top and
+    // repeats the full summary (read-only) just above Pay now. Desktop keeps the sidebar.
+    function bindBottomSummary() {
+        const source = document.getElementById('co-summary-panel');
+        const payNow = document.getElementById('co-pay-now');
+        if (!source || !payNow) {
+            return;
+        }
+
+        const box = document.createElement('section');
+        box.className = 'co-section co-bottom-summary';
+        box.id = 'co-bottom-summary';
+        box.setAttribute('aria-label', 'Order summary');
+        payNow.parentNode.insertBefore(box, payNow);
+
+        const render = () => {
+            const parts = source.querySelectorAll('.co-summary__items, .co-summary__totals, .co-summary__tax');
+            const frag = document.createDocumentFragment();
+            const title = document.createElement('h2');
+            title.className = 'co-section__title';
+            title.textContent = 'Order summary';
+            frag.appendChild(title);
+            parts.forEach((el) => {
+                const copy = el.cloneNode(true);
+                copy.classList.remove('co-summary__items--scroll');
+                copy.querySelectorAll('button, input, [id]').forEach((n) => {
+                    if (n.matches('button, input')) {
+                        n.remove();
+                    } else {
+                        n.removeAttribute('id');
+                    }
+                });
+                frag.appendChild(copy);
+            });
+            box.replaceChildren(frag);
+        };
+
+        render();
+        new MutationObserver(render).observe(source, { childList: true, subtree: true, characterData: true });
     }
 
     /* ---------- mobile sticky Pay now ---------- */
@@ -1117,6 +1160,7 @@
         bindExpressButtons();
         syncExpressButtons();
         bindMobileOrderSummary();
+        bindBottomSummary();
         bindPrototypeLinks();
         bindLogin();
         applyLoggedInCheckoutAccount();

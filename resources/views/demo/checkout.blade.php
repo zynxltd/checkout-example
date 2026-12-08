@@ -569,13 +569,13 @@ data-co-line-count="{{ count($cart['items']) }}"
             </div>{{-- /.co-content --}}
         </main>
 
-        <aside class="co-summary is-expanded" id="co-summary" aria-label="Order summary">
+        <aside class="co-summary" id="co-summary" aria-label="Order summary">
             @include('demo.partials.checkout-skeleton-summary')
             <button
                 type="button"
                 class="co-summary__toggle"
                 id="co-summary-toggle"
-                aria-expanded="true"
+                aria-expanded="false"
                 aria-controls="co-summary-panel"
             >
                 <span class="co-summary__toggle-left">
