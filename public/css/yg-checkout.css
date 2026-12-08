@@ -2775,3 +2775,50 @@ body.co-club-modal-open {
     text-align: left;
     color: rgba(255, 255, 255, 0.85);
 }
+
+/* Club saving bar: badge | label + note | amount on the right (lines up with the price column) */
+.co-club-savings {
+    grid-template-columns: auto 1fr auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 14px;
+    row-gap: 1px;
+    padding: 9px 16px 9px 12px;
+}
+
+.co-club-savings__logo {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: center;
+    height: 40px;
+}
+
+.co-club-savings__body {
+    display: contents;
+}
+
+.co-club-savings__label {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.co-club-savings__note {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    line-height: 1.25;
+}
+
+.co-club-savings__amount {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    align-self: center;
+    margin: 0;
+    font-size: 26px;
+    line-height: 1;
+    text-align: right;
+    white-space: nowrap;
+}
