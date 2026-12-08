@@ -616,7 +616,7 @@ data-co-line-count="{{ count($cart['items']) }}"
                         <p class="co-club-savings__label">Your Club saving</p>
                         <p class="co-club-savings__amount">£{{ number_format($clubSavingsAmount, 2) }}</p>
                     </div>
-                    <p class="co-club-savings__note">Member prices are included in your subtotal</p>
+                    <p class="co-club-savings__note">Included in your subtotal</p>
                 </div>
                 @endif
 

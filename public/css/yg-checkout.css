@@ -2735,3 +2735,43 @@ body.co-club-modal-open {
     padding: 6px 14px;
     font-size: 11.5px;
 }
+
+/* Club saving card: compact bar (about the height of the Club bar) on every screen size */
+.co-club-savings {
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 12px;
+    row-gap: 2px;
+    padding: 9px 14px;
+}
+
+.co-club-savings__logo {
+    grid-row: 1 / span 2;
+    height: 40px;
+}
+
+.co-club-savings__body {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: flex-start;
+    gap: 8px;
+}
+
+.co-club-savings__label {
+    font-size: 11px;
+}
+
+.co-club-savings__amount {
+    font-size: 22px;
+}
+
+.co-club-savings__note {
+    grid-column: 2;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 11.5px;
+    text-align: left;
+    color: rgba(255, 255, 255, 0.85);
+}
