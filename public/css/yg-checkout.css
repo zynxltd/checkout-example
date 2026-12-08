@@ -2539,3 +2539,70 @@ body.co-club-modal-open {
     background: #1c3c15;
     color: #fff;
 }
+
+/* Club Member saving: purple Club card with the badge (matches the Club bar) */
+.co-club-savings {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0 0 20px;
+    padding: 16px 18px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #8d2f8d 0%, #6c1f6c 100%);
+    color: #fff;
+    text-align: left;
+    box-shadow: 0 2px 8px rgba(108, 31, 108, 0.25);
+}
+
+.co-club-savings__logo {
+    flex: 0 0 auto;
+    width: auto;
+    height: 64px;
+    filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);
+}
+
+.co-club-savings__body {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.co-club-savings__label {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.co-club-savings__amount {
+    margin: 2px 0 4px;
+    font-family: var(--yg-font-heading, Georgia, serif);
+    font-size: 32px;
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1.05;
+    color: #fff;
+}
+
+.co-club-savings__note {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.35;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+@media (max-width: 380px) {
+    .co-club-savings {
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .co-club-savings__logo {
+        height: 52px;
+    }
+
+    .co-club-savings__amount {
+        font-size: 27px;
+    }
+}
