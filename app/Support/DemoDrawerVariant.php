@@ -91,10 +91,10 @@ class DemoDrawerVariant
 
     public static function showClubBanner(): bool
     {
-        // Default off — only show when prototype tool toggles it on.
+        // Default on — the prototype tool can switch it off.
         return session()->has(self::SESSION_SHOW_CLUB_KEY)
             ? (bool) session(self::SESSION_SHOW_CLUB_KEY)
-            : false;
+            : true;
     }
 
     public static function setShowRootBoost(bool $enabled): void
