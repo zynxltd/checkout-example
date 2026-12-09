@@ -4251,17 +4251,14 @@ body.is-basket-updating [data-basket-remove] {
 }
 
 #yg-cart-drawer .yg-item__price {
-    display: grid;
-    grid-template-columns: auto auto;
-    justify-content: end;
-    align-items: baseline;
-    column-gap: 0.4em;
-    row-gap: 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1px;
     text-align: right;
 }
 
 #yg-cart-drawer .yg-item__now {
-    grid-column: 2;
     font-size: 16px;
     font-weight: 700;
     line-height: 1.3;
@@ -4270,7 +4267,6 @@ body.is-basket-updating [data-basket-remove] {
 }
 
 #yg-cart-drawer .yg-item__club-price {
-    grid-column: 1 / -1;
     margin-top: 0;
     font-size: 12px;
     font-weight: 700;
@@ -4279,15 +4275,14 @@ body.is-basket-updating [data-basket-remove] {
 }
 
 #yg-cart-drawer .yg-item__was-line {
-    grid-column: 1 / -1;
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 1.3;
-    color: var(--yg-pink);
+    display: none;
 }
 
 #yg-cart-drawer .yg-item__saving {
-    display: contents;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.3em;
+    white-space: nowrap;
 }
 
 #yg-cart-drawer .yg-item__saving-label,
@@ -4298,20 +4293,8 @@ body.is-basket-updating [data-basket-remove] {
     color: var(--yg-pink);
 }
 
-#yg-cart-drawer .yg-item__saving-label {
-    grid-column: 1;
-    text-align: right;
-}
-
 #yg-cart-drawer .yg-item__saving-amount {
-    grid-column: 2;
-    text-align: right;
     font-variant-numeric: tabular-nums;
-}
-
-/* Basket lines: no "was" price (saving stays); qty selector sits under the saving, right-aligned */
-#yg-cart-drawer .yg-item__was-line {
-    display: none;
 }
 
 @container yg-items (min-width: 340px) {
