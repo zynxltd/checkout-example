@@ -209,7 +209,13 @@
                                     <span class="yg-item__club-price">Club price</span>
                                     @endif
                                     <span class="yg-item__was-line">was <span class="yg-item__was">£{{ number_format($lineWas, 2) }}</span></span>
-                                    <span class="yg-item__saving">Saving: £{{ number_format($item['line_saving'] ?? 0, 2) }}</span>
+                                    @php $lineSaving = (float) ($item['line_saving'] ?? 0); @endphp
+                                    @if($lineSaving > 0)
+                                    <span class="yg-item__saving">
+                                        <span class="yg-item__saving-label">Saving</span>
+                                        <span class="yg-item__saving-amount">£{{ number_format($lineSaving, 2) }}</span>
+                                    </span>
+                                    @endif
                                 </div>
                             </div>
                         </div>
