@@ -773,3 +773,11 @@ html.yh-menu-open .yh-backdrop { opacity: 1; visibility: visible; transition-del
 @media (min-width: 1001px) {
   .yh .yh__basket.yh__basket--sticky .yh__util-count { display: none; }
 }
+
+/* Header icons a little bigger (09/12/2026) */
+@media (min-width: 1001px) {
+  .yh__util .yh__ico { width: 32px; height: 32px; }
+  .yh__util--club .yh__ico { width: 34px; height: 34px; padding: 7px; }
+  .yh .yh__basket .yh__util--basket .yh__ico--basket { width: 44px !important; height: 37px !important; }
+  .yh .yh__basket .yh__util--basket .yh__ico--basket img { width: 44px; }
+}
