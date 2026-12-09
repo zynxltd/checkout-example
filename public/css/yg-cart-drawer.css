@@ -3272,6 +3272,8 @@ body.is-basket-updating [data-basket-remove] {
     --yg-cta-h: 40px;
     --yg-cta-font: 14px;
     --yg-cta-right: calc(var(--yg-summary-x, 14px) + 5px);
+    /* Shared left inset for Club badge + Blooming Fast logo */
+    --yg-club-logo-x: 6px;
 }
 
 #yg-cart-drawer .yg-drawer-cta {
@@ -3406,6 +3408,7 @@ body.is-basket-updating [data-basket-remove] {
         --yg-cta-w: 112px;
         --yg-cta-h: 36px;
         --yg-cta-font: 13px;
+        --yg-club-logo-x: 8px;
     }
 
     #yg-cart-drawer .yg-spf__action {
@@ -3421,6 +3424,7 @@ body.is-basket-updating [data-basket-remove] {
     #yg-cart-drawer {
         --yg-cta-w: 100px;
         --yg-cta-font: 12px;
+        --yg-club-logo-x: 8px;
     }
 }
 
@@ -3461,7 +3465,7 @@ body.is-basket-updating [data-basket-remove] {
     justify-content: center;
     align-items: center;
     text-align: center;
-    font-size: clamp(13px, 2.6vw, 16px);
+    font-size: clamp(13px, 2.6vw, 15px);
     line-height: 1.15;
     white-space: normal;
     overflow-wrap: anywhere;
@@ -3474,18 +3478,23 @@ body.is-basket-updating [data-basket-remove] {
     margin: 0;
     padding: 0;
     text-align: center;
-    font-size: clamp(15px, 3.2vw, 21px);
+    font-size: clamp(15px, 3.2vw, 20px);
     line-height: 1.1;
     letter-spacing: .01em;
     white-space: normal;
 }
+/* Mobile: Club V2 badge (sits inside the bar) — even if prototype toggle is on V1 */
 @media (max-width: 767px) {
     #yg-cart-drawer .yg-club-bar--add {
         --yg-club-pad-y: 5px;
-        --yg-club-badge-h: 54px;
+        --yg-club-badge-h: 38px;
         --yg-club-logo-x: 8px;
+        overflow: hidden;
     }
     #yg-cart-drawer .yg-club-bar--add .yg-club-bar__info { gap: 8px; }
+    #yg-cart-drawer .yg-club-bar--add .yg-club-bar__logo {
+        transform: translateY(-3px);
+    }
     #yg-cart-drawer .yg-club-bar--add .yg-club-bar__text {
         font-size: 12px;
         line-height: 1.15;
@@ -3494,24 +3503,34 @@ body.is-basket-updating [data-basket-remove] {
         font-size: 14px;
         line-height: 1.1;
     }
+    /* Match Blooming Fast circle to Club V2 badge */
+    #yg-cart-drawer .yg-spf {
+        --yg-spf-logo-x: 8px;
+        --yg-spf-logo: 38px;
+        --yg-spf-gap: 8px;
+    }
 }
 @media (max-width: 380px) {
     #yg-cart-drawer .yg-club-bar--add {
-        --yg-club-badge-h: 50px;
+        --yg-club-badge-h: 36px;
         --yg-club-logo-x: 8px;
     }
     #yg-cart-drawer .yg-club-bar--add .yg-club-bar__info { gap: 6px; }
     #yg-cart-drawer .yg-club-bar--add .yg-club-bar__text { font-size: 11px; }
     #yg-cart-drawer .yg-club-bar--add .yg-club-bar__text .yg-club-bar__save { font-size: 13px; }
+    #yg-cart-drawer .yg-spf {
+        --yg-spf-logo-x: 8px;
+        --yg-spf-logo: 36px;
+        --yg-spf-gap: 6px;
+    }
 }
 
-/* Plant Food bar: keep V2 logo size for both Club V1 and V2.
-   Scale copy from drawer panel width (container), not viewport — 475px+ is fine. */
+/* Plant Food bar: left-align Blooming Fast logo with the Club badge above.
+   Same inset (--yg-spf-logo-x = --yg-club-logo-x); no side-margin “centering” box. */
 #yg-cart-drawer .yg-spf {
     --yg-spf-pad-y: 6px;
     --yg-spf-logo: 44px;
-    --yg-spf-logo-box: 59px; /* = Club V2 badge width (368x274 at 44px tall) */
-    --yg-spf-logo-x: 10px;
+    --yg-spf-logo-x: var(--yg-club-logo-x, 6px);
     --yg-spf-gap: 10px;
 }
 #yg-cart-drawer .yg-spf__inner {
@@ -3530,10 +3549,9 @@ body.is-basket-updating [data-basket-remove] {
     background: transparent;
 }
 #yg-cart-drawer .yg-spf__logo {
-    /* V1: circular logo, centred in the Club badge column */
     width: var(--yg-spf-logo);
     height: var(--yg-spf-logo);
-    margin: 0 calc((var(--yg-spf-logo-box) - var(--yg-spf-logo)) / 2);
+    margin: 0;
 }
 #yg-cart-drawer .yg-spf__copy {
     flex: 1 1 auto;
@@ -3562,9 +3580,7 @@ body.is-basket-updating [data-basket-remove] {
 @container yg-drawer-panel (max-width: 474px) {
     #yg-cart-drawer .yg-spf {
         --yg-spf-pad-y: 5px;
-        --yg-spf-logo: 38px;
-        --yg-spf-logo-box: 51px;
-        --yg-spf-logo-x: 6px;
+        --yg-spf-logo: 40px;
         --yg-spf-gap: 8px;
     }
     #yg-cart-drawer .yg-spf__action { padding-left: 8px; }
@@ -3573,8 +3589,7 @@ body.is-basket-updating [data-basket-remove] {
 }
 @container yg-drawer-panel (max-width: 420px) {
     #yg-cart-drawer .yg-spf {
-        --yg-spf-logo: 36px;
-        --yg-spf-logo-box: 48px;
+        --yg-spf-logo: 38px;
         --yg-spf-gap: 6px;
     }
     #yg-cart-drawer .yg-spf__title { font-size: 12.5px; }
@@ -3621,29 +3636,24 @@ body.is-basket-updating [data-basket-remove] {
     #yg-cart-drawer .yg-club-bar__btn.yg-drawer-cta { gap: 5px; }
 }
 
-/* Club badge V1 (default): nudge up so it clears the Plant Food bar */
-#yg-cart-drawer .yg-club-bar--add .yg-club-bar__logo { transform: translateY(-8px); }
-@media (max-width: 767px) {
-    /* Keep the overhang, but don’t push the badge outside the drawer edge */
-    #yg-cart-drawer .yg-club-bar--add .yg-club-bar__logo { transform: translateY(-6px); }
-}
-
-/* Club badge V2: smaller badge with padding above and below inside the bar */
-#yg-cart-drawer.yg-drawer--club-v2 .yg-club-bar--add {
-    --yg-club-badge-h: 44px;
-    padding-left: var(--yg-club-logo-x, 10px);
-}
-#yg-cart-drawer.yg-drawer--club-v2 .yg-club-bar--add .yg-club-bar__logo {
-    transform: translateY(-3px);
-}
-@media (max-width: 767px) {
-    #yg-cart-drawer.yg-drawer--club-v2 .yg-club-bar--add {
-        --yg-club-badge-h: 38px;
+/* Club badge: V1 on desktop (large, overhangs), V2 on mobile (inside bar).
+   Viewport media queries win over the prototype yg-drawer--club-v* class. */
+@media (min-width: 768px) {
+    #yg-cart-drawer .yg-club-bar--add {
+        --yg-club-pad-y: 6px;
+        --yg-club-badge-h: 60px;
         --yg-club-logo-x: 6px;
+        overflow: visible;
     }
-}
-@media (max-width: 380px) {
-    #yg-cart-drawer.yg-drawer--club-v2 .yg-club-bar--add { --yg-club-badge-h: 36px; }
+
+    #yg-cart-drawer .yg-club-bar--add .yg-club-bar__logo {
+        transform: translateY(-8px);
+    }
+
+    /* SPF circle: align under Club V1 badge face */
+    #yg-cart-drawer .yg-spf {
+        --yg-spf-logo-x: 22px;
+    }
 }
 
 /* ===== Drawer aligned with checkout (08/12/2026) =====
