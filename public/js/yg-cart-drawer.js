@@ -242,6 +242,16 @@
                     return;
                 }
 
+                const collapseBreakdown = e.target.closest('[data-breakdown-collapse]');
+                if (collapseBreakdown) {
+                    e.preventDefault();
+                    const details = collapseBreakdown.closest('details.yg-subtotal-breakdown');
+                    if (details) {
+                        details.open = false;
+                    }
+                    return;
+                }
+
                 const atb = e.target.closest('#demo-add-to-basket');
                 if (atb) {
                     e.preventDefault();
@@ -1023,13 +1033,22 @@
         },
 
         bindSubtotalBreakdown(root) {
-            const key = 'yg_subtotal_breakdown_collapsed';
-            let collapsed = false;
+            const mobile = this.isMobileDrawer();
+            const key = mobile
+                ? 'yg_subtotal_breakdown_collapsed_m'
+                : 'yg_subtotal_breakdown_collapsed_d';
+            // Desktop open by default; mobile collapsed by default.
+            let collapsed = mobile;
 
             try {
-                collapsed = sessionStorage.getItem(key) === '1';
+                const stored = sessionStorage.getItem(key);
+                if (stored === '1') {
+                    collapsed = true;
+                } else if (stored === '0') {
+                    collapsed = false;
+                }
             } catch {
-                collapsed = false;
+                /* keep viewport default */
             }
 
             const panels = root.querySelectorAll('details.yg-subtotal-breakdown');

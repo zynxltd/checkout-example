@@ -1152,6 +1152,8 @@ body.yg-drawer-open {
     overflow: hidden;
     box-shadow: -4px 0 24px rgba(0, 0, 0, 0.15);
     pointer-events: auto;
+    container-type: inline-size;
+    container-name: yg-drawer-panel;
 }
 
 @media (min-width: 768px) {
@@ -2345,7 +2347,52 @@ body.yg-drawer-open {
     line-height: 1.2;
 }
 
-.yg-subtotal-breakdown > summary .yg-subtotal-breakdown__amount {
+.yg-subtotal-breakdown__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.yg-subtotal-breakdown__chev {
+    display: inline-block;
+    font-size: 0.85rem;
+    line-height: 1;
+    transform: rotate(0deg);
+    transition: transform 0.15s ease;
+}
+
+/* Closed: summary Order Total + caret. Open: hide summary, show Order Total last in the panel. */
+#yg-cart-drawer .yg-subtotal-breakdown__order {
+    display: none;
+    width: 100%;
+    margin: 0;
+    padding: 8px 0 0;
+    border: 0;
+    border-top: 1px solid #e0d6cb;
+    margin-top: 4px;
+    background: transparent;
+    font: inherit;
+    color: inherit;
+    text-align: inherit;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+#yg-cart-drawer .yg-subtotal-breakdown[open] > summary.yg-subtotal-breakdown__summary {
+    display: none;
+}
+
+#yg-cart-drawer .yg-subtotal-breakdown[open] .yg-subtotal-breakdown__order {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#yg-cart-drawer .yg-subtotal-breakdown[open] .yg-subtotal-breakdown__chev {
+    transform: rotate(180deg);
+}
+
+.yg-subtotal-breakdown .yg-subtotal-breakdown__amount {
     font-size: 1.05rem;
     font-weight: 700;
     line-height: 1.2;
@@ -2361,13 +2408,6 @@ body.yg-drawer-open {
 
 .yg-subtotal-breakdown__panel {
     padding: 2px 0 6px;
-}
-
-.yg-subtotal-breakdown__order {
-    font-weight: 700;
-    border-top: 1px solid #e0d6cb;
-    margin-top: 4px;
-    padding-top: 8px;
 }
 
 .yg-subtotal-breakdown__panel .yg-totals__row > span:last-child {
@@ -3474,7 +3514,8 @@ body.is-basket-updating [data-basket-remove] {
     #yg-cart-drawer .yg-club-bar--add .yg-club-bar__text .yg-club-bar__save { font-size: 16px; }
 }
 
-/* Plant Food bar: keep V2 logo size for both Club V1 and V2 */
+/* Plant Food bar: keep V2 logo size for both Club V1 and V2.
+   Scale copy from drawer panel width (container), not viewport — 475px+ is fine. */
 #yg-cart-drawer .yg-spf {
     --yg-spf-pad-y: 6px;
     --yg-spf-logo: 44px;
@@ -3525,7 +3566,9 @@ body.is-basket-updating [data-basket-remove] {
     padding-left: 10px;
     background: transparent;
 }
-@media (max-width: 767px) {
+
+/* Narrower than 475px drawer: shrink title + message so they don't clip */
+@container yg-drawer-panel (max-width: 474px) {
     #yg-cart-drawer .yg-spf {
         --yg-spf-pad-y: 5px;
         --yg-spf-logo: 38px;
@@ -3537,7 +3580,7 @@ body.is-basket-updating [data-basket-remove] {
     #yg-cart-drawer .yg-spf__title { font-size: 14px; }
     #yg-cart-drawer .yg-spf__msg { font-size: 12px; }
 }
-@media (max-width: 380px) {
+@container yg-drawer-panel (max-width: 420px) {
     #yg-cart-drawer .yg-spf {
         --yg-spf-logo: 36px;
         --yg-spf-logo-box: 48px;
@@ -3546,9 +3589,13 @@ body.is-basket-updating [data-basket-remove] {
     #yg-cart-drawer .yg-spf__title { font-size: 12.5px; }
     #yg-cart-drawer .yg-spf__msg { font-size: 11px; }
 }
-@media (max-width: 340px) {
+@container yg-drawer-panel (max-width: 380px) {
     #yg-cart-drawer .yg-spf__title { font-size: 11.5px; }
-    #yg-cart-drawer .yg-spf__msg { font-size: 9.5px; }
+    #yg-cart-drawer .yg-spf__msg { font-size: 10px; }
+}
+@container yg-drawer-panel (max-width: 340px) {
+    #yg-cart-drawer .yg-spf__title { font-size: 10.5px; }
+    #yg-cart-drawer .yg-spf__msg { font-size: 9px; }
 }
 
 /* Club + Plant Food bars: only the buttons are clickable */
