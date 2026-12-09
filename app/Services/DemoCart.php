@@ -1702,6 +1702,10 @@ class DemoCart
             session(['demo_basket_visual' => '2']);
         }
 
+        if (! session()->has(DemoDrawerVariant::SESSION_CLUB_STYLE_KEY)) {
+            DemoDrawerVariant::setClubBannerStyle('1');
+        }
+
         if (session()->has('demo_cart_items')) {
             return;
         }
@@ -1736,10 +1740,6 @@ class DemoCart
 
         if (! session()->has(DemoDrawerVariant::SESSION_SHOW_CLUB_KEY)) {
             DemoDrawerVariant::setShowClub(false);
-        }
-
-        if (! session()->has(DemoDrawerVariant::SESSION_CLUB_STYLE_KEY)) {
-            DemoDrawerVariant::setClubBannerStyle('2');
         }
 
         if (! session()->has(DemoDrawerVariant::SESSION_SHOW_SPF_KEY)) {
@@ -2243,9 +2243,11 @@ class DemoCart
             'compact_v21' => DemoDrawerVariant::isActive(),
             'summary_v30' => DemoDrawerVariant::isV30Active(),
             'feedback_v40' => DemoDrawerVariant::isV40Active(),
-            'checkout_codes_top' => (bool) session('demo_checkout_codes_top', false),
-            'checkout_codes_ticket' => (bool) session('demo_checkout_codes_ticket', false),
-            'checkout_express_row' => (bool) session('demo_checkout_express_row', true),
+            // Checkout layout is fixed (prototype toggles removed 09/12/2026):
+            // codes stay in the summary sidebar, plain border, express buttons on one row.
+            'checkout_codes_top' => false,
+            'checkout_codes_ticket' => false,
+            'checkout_express_row' => true,
             'upsells' => self::upsellsForDrawer(),
             'test_variant' => DemoDrawerVariant::testVariant(),
             'test_config' => DemoDrawerVariant::testConfig(),

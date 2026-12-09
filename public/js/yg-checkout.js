@@ -858,7 +858,9 @@
                 return;
             }
 
-            if (!validateCheckout(form)) {
+            // Prototype tools "Skip to order confirmation" bypasses the checks
+            const skip = e.submitter && e.submitter.name === 'prototype_skip';
+            if (!skip && !validateCheckout(form)) {
                 e.preventDefault();
                 return;
             }

@@ -65,7 +65,8 @@ class CheckoutController extends Controller
         }
 
         // Backstop for the client-side checks in yg-checkout.js: never place an order from an empty form.
-        $problems = self::checkoutProblems($request);
+        // Prototype tools "Skip to order confirmation" places the order without the form checks.
+        $problems = $request->boolean('prototype_skip') ? [] : self::checkoutProblems($request);
         if ($problems !== []) {
             $message = 'Please check your details: '.implode(' ', $problems);
 

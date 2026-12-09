@@ -696,3 +696,117 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* ===== Match the checkout's YouGarden look (09/12/2026) =====
+   Same palette, cream cards, warm borders and Gelica forest headings as yg-checkout.css. */
+.demo-confirmation-page {
+    --co-forest: #264f1c;
+    --co-stone: #f2e7d8;
+    --co-stone-soft: #faf6f0;
+    --co-pebble: #483f3a;
+    --co-border: #e0d6cb;
+    --co-moss-surface: #e5efd0;
+}
+
+/* Cards: cream with a warm border, like the checkout sections */
+.demo-confirmation-page .cr-next__card,
+.demo-confirmation-page .cr-track-card,
+.demo-confirmation-page .cr-details,
+.demo-confirmation-page .cr-recos,
+.demo-confirmation-page .cr-create-account {
+    background: var(--co-stone-soft);
+    border: 1px solid var(--co-border);
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(72, 63, 58, 0.06);
+}
+
+.demo-confirmation-page .cr-next__card,
+.demo-confirmation-page .cr-details,
+.demo-confirmation-page .cr-recos,
+.demo-confirmation-page .cr-create-account {
+    padding: 20px;
+}
+
+.demo-confirmation-page .cr-track-card__map {
+    background: var(--co-moss-surface);
+}
+
+/* Headings: Gelica, forest green — same as checkout section titles */
+.demo-confirmation-page .cr-status__title,
+.demo-confirmation-page .cr-next__title,
+.demo-confirmation-page .cr-details__title,
+.demo-confirmation-page .cr-recos__title,
+.demo-confirmation-page .cr-create-account__title,
+.demo-confirmation-page .cr-summary__title {
+    font-family: var(--yg-font-heading, Georgia, serif);
+    font-weight: 700;
+    color: var(--co-forest);
+    letter-spacing: 0.005em;
+}
+
+.demo-confirmation-page .cr-next__title,
+.demo-confirmation-page .cr-details__title,
+.demo-confirmation-page .cr-recos__title,
+.demo-confirmation-page .cr-create-account__title,
+.demo-confirmation-page .cr-summary__title {
+    font-size: 22px;
+}
+
+.demo-confirmation-page .cr-status__title {
+    font-size: clamp(1.75rem, 3.4vw, 2rem);
+}
+
+/* Order summary sidebar: cream, warm divider (desktop and mobile) */
+.demo-confirmation-page .cr-summary {
+    background: var(--co-stone-soft);
+    border-left-color: var(--co-border);
+}
+
+@media (max-width: 999px) {
+    .demo-confirmation-page .cr-summary {
+        background: var(--co-stone-soft);
+        border-top-color: var(--co-border);
+    }
+}
+
+.demo-confirmation-page .co-summary__totals,
+.demo-confirmation-page .co-summary__row--total {
+    border-color: var(--co-border);
+}
+
+/* Product cards inside the recommendations */
+.demo-confirmation-page .cr-reco-card {
+    border-color: var(--co-border);
+    border-radius: 10px;
+}
+
+/* Buttons: primary = checkout Pay now green; secondary = forest outline like checkout's address toggle */
+.demo-confirmation-page .cr-btn {
+    border-radius: 6px;
+    font-weight: 700;
+}
+
+.demo-confirmation-page .cr-btn--secondary {
+    background: #fff;
+    color: var(--co-forest);
+    border: 2px solid var(--co-forest);
+}
+
+.demo-confirmation-page .cr-btn--secondary:hover {
+    background: var(--co-forest);
+    color: #fff;
+    border-color: var(--co-forest);
+}
+
+
+/* Fields: warm border, forest focus */
+.demo-confirmation-page .cr-create-account__input {
+    border-color: #d8cdc1;
+    background: #fff;
+}
+
+.demo-confirmation-page .cr-create-account__input:focus {
+    outline: none;
+    border-color: var(--co-forest);
+    box-shadow: 0 0 0 1px var(--co-forest);
+}

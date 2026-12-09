@@ -1658,3 +1658,24 @@ a.demo-header__icon {
     width: 22px;
     height: 22px;
 }
+
+/* Prototype tools: full-width action button (checkout "Skip to order confirmation") */
+.demo-controls__action {
+    display: block;
+    width: 100%;
+    margin: 4px 0 8px;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 8px;
+    background: #6aa84f;
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.demo-controls__action:hover,
+.demo-controls__action:focus-visible {
+    background: #5a9441;
+}
