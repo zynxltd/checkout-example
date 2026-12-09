@@ -706,91 +706,6 @@
         syncViewport();
     }
 
-    /* ---------- mobile: Shopify-style order summary above Pay now ---------- */
-
-    // Shopify's 1-page mobile checkout keeps the collapsed summary at the top and
-    // repeats the full summary (read-only) just above Pay now. Desktop keeps the sidebar.
-    function bindBottomSummary() {
-        const source = document.getElementById('co-summary-panel');
-        const payNow = document.getElementById('co-pay-now');
-        if (!source || !payNow) {
-            return;
-        }
-
-        const box = document.createElement('section');
-        box.className = 'co-section co-bottom-summary';
-        box.id = 'co-bottom-summary';
-        box.setAttribute('aria-label', 'Order summary');
-        payNow.parentNode.insertBefore(box, payNow);
-
-        const render = () => {
-            const parts = source.querySelectorAll('.co-summary__items, .co-summary__totals, .co-summary__tax');
-            const frag = document.createDocumentFragment();
-            const title = document.createElement('h2');
-            title.className = 'co-section__title';
-            title.textContent = 'Order summary';
-            frag.appendChild(title);
-            parts.forEach((el) => {
-                const copy = el.cloneNode(true);
-                copy.classList.remove('co-summary__items--scroll');
-                copy.querySelectorAll('button, input, [id]').forEach((n) => {
-                    if (n.matches('button, input')) {
-                        n.remove();
-                    } else {
-                        n.removeAttribute('id');
-                    }
-                });
-                frag.appendChild(copy);
-            });
-            box.replaceChildren(frag);
-        };
-
-        render();
-        new MutationObserver(render).observe(source, { childList: true, subtree: true, characterData: true });
-    }
-
-    /* ---------- mobile sticky Pay now ---------- */
-
-    function bindStickyPay() {
-        const bar = document.getElementById('co-sticky-pay');
-        const payNow = document.getElementById('co-pay-now');
-        const payment = document.querySelector('.co-section--payment');
-        if (!bar || !payNow || !payment) {
-            return;
-        }
-
-        const mq = window.matchMedia('(max-width: 999px)');
-        let ticking = false;
-
-        const update = () => {
-            ticking = false;
-            if (!mq.matches) {
-                bar.hidden = true;
-                document.body.classList.remove('co-has-sticky-pay');
-                return;
-            }
-            const vh = window.innerHeight || document.documentElement.clientHeight;
-            const reachedPayment = payment.getBoundingClientRect().top < vh * 0.85;
-            const r = payNow.getBoundingClientRect();
-            const payNowVisible = r.top < vh && r.bottom > 0;
-            const show = reachedPayment && !payNowVisible;
-            bar.hidden = !show;
-            document.body.classList.toggle('co-has-sticky-pay', show);
-        };
-
-        const queue = () => {
-            if (!ticking) {
-                ticking = true;
-                window.requestAnimationFrame(update);
-            }
-        };
-
-        window.addEventListener('scroll', queue, { passive: true });
-        window.addEventListener('resize', queue);
-        mq.addEventListener('change', queue);
-        update();
-    }
-
     /* ---------- client-side checks before Pay now ---------- */
 
     function isVisible(el) {
@@ -1166,7 +1081,6 @@
         bindExpressButtons();
         syncExpressButtons();
         bindMobileOrderSummary();
-        bindBottomSummary();
         bindPrototypeLinks();
         bindLogin();
         applyLoggedInCheckoutAccount();
@@ -1181,7 +1095,6 @@
         bindApplyOffer();
         bindPaymentOptions();
         bindPayNow();
-        bindStickyPay();
         bindSummaryRemove();
         bindClubJoinModal();
     });

@@ -777,6 +777,12 @@
     flex-shrink: 0;
 }
 
+/* PayPal's wordmark is wide and padded, so it needs more room than the card marks */
+.co-payopt[data-payopt="paypal"] .co-payopt__logo {
+    height: 34px;
+    max-width: 64px;
+}
+
 .co-payopt__klarna-wrap {
     display: flex;
     flex-direction: column;
