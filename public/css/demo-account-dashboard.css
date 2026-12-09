@@ -3677,3 +3677,190 @@ body.demo-account--secured {
 .demo-account-secure-footer__item a:hover {
     text-decoration-color: #fff;
 }
+
+/* =====================================================================
+   Sign in / Create account / Forgotten password — match the account portal
+   (09/12/2026): white panel on the stone page, cream inner cards, Gelica
+   forest headings, warm-bordered fields with forest focus, forest buttons.
+   ===================================================================== */
+.demo-account-main .demo-account-card {
+    border-color: var(--acc-border);
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(72, 63, 58, 0.06);
+}
+
+/* Tabs: cream bar, active tab white with a forest underline */
+.demo-account-main .demo-account-card__tabs {
+    background: var(--acc-cream);
+    border-bottom-color: var(--acc-border);
+}
+
+.demo-account-main .demo-account-card__tab {
+    padding: 16px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--acc-muted);
+}
+
+.demo-account-main .demo-account-card__tab:hover {
+    color: var(--acc-forest);
+    background: #fff;
+}
+
+.demo-account-main .demo-account-card__tab.is-active {
+    color: var(--acc-forest);
+    background: #fff;
+    border-bottom-color: var(--acc-forest);
+}
+
+/* Headings */
+.demo-account-main .demo-account-card__title {
+    font-size: clamp(1.5rem, 3.2vw, 1.9rem);
+    font-weight: 700;
+    color: var(--acc-forest);
+}
+
+.demo-account-main .demo-account-card__lead {
+    color: var(--acc-pebble);
+}
+
+.demo-account-main .demo-account-fieldset__legend,
+.demo-account-main .demo-account-birthday__title {
+    font-family: var(--yg-heading, Georgia, serif);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--acc-forest);
+}
+
+/* Fields */
+.demo-account-main .demo-account-label {
+    font-weight: 700;
+    color: var(--acc-pebble);
+}
+
+.demo-account-main .demo-account-input,
+.demo-account-main .demo-account-select {
+    min-height: 48px;
+    border: 1px solid #d8cdc1;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.demo-account-main .demo-account-input:focus,
+.demo-account-main .demo-account-select:focus {
+    outline: none;
+    border-color: var(--acc-forest);
+    box-shadow: 0 0 0 1px var(--acc-forest);
+}
+
+.demo-account-main .demo-account-check input {
+    accent-color: var(--acc-forest);
+}
+
+/* Links */
+.demo-account-main .demo-account-forgot,
+.demo-account-main .demo-account-switch a,
+.demo-account-main .demo-account-check a {
+    color: var(--acc-forest);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Primary button: forest, like the portal and drawer */
+.demo-account-main .demo-account-submit {
+    min-height: 50px;
+    border-radius: 8px;
+    background: var(--acc-forest);
+    font-weight: 700;
+}
+
+.demo-account-main .demo-account-submit:hover {
+    background: var(--acc-forest-dark);
+}
+
+/* Demo logins: cream card */
+.demo-account-main .demo-account-demo-login {
+    border: 1px solid var(--acc-border);
+    border-radius: 12px;
+    background: var(--acc-cream);
+}
+
+.demo-account-main .demo-account-demo-login__title {
+    color: var(--acc-forest);
+}
+
+.demo-account-main .demo-account-demo-login__link:hover {
+    color: var(--acc-forest);
+}
+
+/* Errors */
+.demo-account-main .demo-account-errors {
+    border-radius: 8px;
+}
+
+/* "Why sign in?" — cream card with forest ticks */
+.demo-account-main .demo-account-perks {
+    padding: 20px 22px;
+    border: 1px solid var(--acc-border);
+    border-radius: 12px;
+    background: var(--acc-cream);
+    box-shadow: 0 1px 2px rgba(72, 63, 58, 0.06);
+}
+
+.demo-account-main .demo-account-perks__title {
+    margin: 0 0 12px;
+    font-family: var(--yg-heading, Georgia, serif);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--acc-forest);
+}
+
+.demo-account-main .demo-account-perks ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.demo-account-main .demo-account-perks li {
+    position: relative;
+    padding-left: 26px;
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--acc-pebble);
+}
+
+.demo-account-main .demo-account-perks li + li {
+    margin-top: 10px;
+}
+
+.demo-account-main .demo-account-perks li::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 0;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--acc-moss-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2 7 10.6l4.6-5' fill='none' stroke='%23264f1c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+
+/* Desktop sign-in: form card and "Why sign in?" side by side */
+@media (min-width: 900px) {
+    .demo-account-main--wide:has(.demo-account-perks) {
+        max-width: 980px;
+    }
+
+    .demo-account-main__content:has(> .demo-account-perks) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 300px;
+        gap: 24px;
+        align-items: start;
+    }
+
+    .demo-account-main__content:has(> .demo-account-perks) .demo-account-perks {
+        margin-top: 0;
+        position: sticky;
+        top: 24px;
+    }
+}
