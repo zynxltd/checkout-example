@@ -3746,3 +3746,108 @@ body.is-basket-updating [data-basket-remove] {
     background: var(--yg-forest);
     color: #fff;
 }
+
+/* Recommendation cards laid out like basket lines (09/12/2026):
+   Product No. / name / variant on top, Add button bottom-left, price · was · saving bottom-right. */
+#yg-cart-drawer .yg-reco--rows .yg-reco-card {
+    grid-template-columns: 88px auto minmax(0, 1fr);
+    grid-template-areas:
+        "media info info"
+        "media add price";
+    align-items: start;
+    row-gap: 8px;
+}
+
+#yg-cart-drawer .yg-reco--rows .yg-reco-card__media {
+    align-self: start;
+}
+
+#yg-cart-drawer .yg-reco--rows .yg-reco-card__info {
+    grid-area: info;
+    min-width: 0;
+}
+
+#yg-cart-drawer .yg-reco--rows .yg-reco-card__sku {
+    margin: 0;
+    font-family: var(--yg-body);
+    font-size: 11px;
+    color: var(--yg-theme-muted-text, var(--yg-muted));
+}
+
+#yg-cart-drawer .yg-reco--rows .yg-reco-card__sku strong {
+    font-weight: 700;
+    color: var(--yg-theme-body-text, var(--yg-text));
+}
+
+#yg-cart-drawer .yg-reco--rows .yg-reco-card__name {
+    margin: 3px 0 0;
+}
+
+#yg-cart-drawer .yg-reco--rows .yg-reco-card__variant {
+    margin: 2px 0 0;
+    font-family: var(--yg-body);
+    font-size: 13px;
+    color: var(--yg-theme-muted-text, var(--yg-muted));
+}
+
+#yg-cart-drawer .yg-reco--rows .yg-reco-card__add {
+    align-self: end;
+    margin-top: 0;
+}
+
+#yg-cart-drawer .yg-reco--rows .yg-reco-card__price {
+    grid-area: price;
+    align-self: end;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1px;
+    text-align: right;
+    font-family: var(--yg-body);
+}
+
+#yg-cart-drawer .yg-reco--rows .yg-reco-card__amount {
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--yg-theme-price, #d1185f);
+}
+
+#yg-cart-drawer .yg-reco--rows .yg-reco-card__from {
+    display: inline;
+    margin-right: 3px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--yg-theme-muted-text, var(--yg-muted));
+}
+
+#yg-cart-drawer .yg-reco--rows .yg-reco-card__was,
+#yg-cart-drawer .yg-reco--rows .yg-reco-card__saving {
+    font-size: 12px;
+    line-height: 1.35;
+    color: #888;
+}
+
+/* Tile layout (prototype option): keep the new info/price blocks centred and the extras hidden */
+.yg-reco--tiles .yg-reco-card__sku,
+.yg-reco--tiles .yg-reco-card__was,
+.yg-reco--tiles .yg-reco-card__saving {
+    display: none;
+}
+
+/* Narrow panel (default 320px): compact Add button, prices never wrap */
+#yg-cart-drawer .yg-reco--rows .yg-reco-card {
+    column-gap: 12px;
+}
+
+#yg-cart-drawer .yg-reco--rows .yg-reco-card__add {
+    min-width: 0;
+    padding: 8px 16px;
+}
+
+#yg-cart-drawer .yg-reco--rows .yg-reco-card__amount,
+#yg-cart-drawer .yg-reco--rows .yg-reco-card__was,
+#yg-cart-drawer .yg-reco--rows .yg-reco-card__saving {
+    white-space: nowrap;
+}

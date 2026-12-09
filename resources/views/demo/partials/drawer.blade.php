@@ -44,18 +44,28 @@
                             <div class="yg-reco-card__media">
                                 <img class="yg-reco-card__img" src="{{ asset($upsell['image']) }}" alt="" width="120" height="120" loading="lazy">
                             </div>
-                            <p class="yg-reco-card__name">{{ $upsell['name'] }}</p>
-                            <p class="yg-reco-card__price">
-                                @if(!empty($upsell['from']))
-                                <span class="yg-reco-card__from">FROM</span>
+                            <div class="yg-reco-card__info">
+                                <p class="yg-reco-card__sku">Product No. <strong>{{ $upsell['sku'] }}</strong></p>
+                                <p class="yg-reco-card__name">{{ $upsell['name'] }}</p>
+                                @if(!empty($upsell['variant']))
+                                <p class="yg-reco-card__variant">{{ $upsell['variant'] }}</p>
                                 @endif
-                                <span class="yg-reco-card__amount">£{{ number_format($upsell['price'], 2) }}</span>
-                            </p>
+                            </div>
+                            <div class="yg-reco-card__price">
+                                <span class="yg-reco-card__amount">
+                                    @if(!empty($upsell['from']))<span class="yg-reco-card__from">From</span>@endif
+                                    £{{ number_format($upsell['price'], 2) }}
+                                </span>
+                                @if(!empty($upsell['was_price']))
+                                <span class="yg-reco-card__was">was <s>£{{ number_format($upsell['was_price'], 2) }}</s></span>
+                                <span class="yg-reco-card__saving">Saving: £{{ number_format($upsell['was_price'] - $upsell['price'], 2) }}</span>
+                                @endif
+                            </div>
                             <button type="button"
                                 class="yg-reco-card__add @if(!empty($upsell['in_basket'])) is-added @endif"
                                 data-reco-add="{{ $upsell['sku'] ?? '' }}"
                                 @if(!empty($upsell['in_basket'])) disabled @endif>
-                                {{ !empty($upsell['in_basket']) ? 'Added to basket' : 'Add' }}
+                                {{ !empty($upsell['in_basket']) ? 'Added' : 'Add' }}
                             </button>
                         </li>
                         @endforeach

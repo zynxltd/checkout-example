@@ -1914,9 +1914,16 @@ class DemoCart
     public static function upsellsForDrawer(): array
     {
         $inCart = collect(session('demo_cart_items', []))->pluck('sku')->flip();
+        $catalogue = self::catalogue();
 
-        return array_map(function (array $upsell) use ($inCart) {
+        return array_map(function (array $upsell) use ($inCart, $catalogue) {
             $upsell['in_basket'] = $inCart->has($upsell['sku']);
+
+            // Fill variant / was price from the catalogue so the cards read like basket lines
+            $product = $catalogue[$upsell['sku']] ?? [];
+            $upsell['variant'] = $upsell['variant'] ?? ($product['variant'] ?? null);
+            $was = (float) ($product['was_price'] ?? 0);
+            $upsell['was_price'] = $was > (float) $upsell['price'] ? $was : null;
 
             return $upsell;
         }, array_slice(self::upsellProducts(), 0, 6));

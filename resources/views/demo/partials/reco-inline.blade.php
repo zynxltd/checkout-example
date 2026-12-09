@@ -20,7 +20,7 @@
                         class="yg-reco-inline-card__add @if(!empty($upsell['in_basket'])) is-added @endif"
                         data-reco-add="{{ $upsell['sku'] ?? '' }}"
                         @if(!empty($upsell['in_basket'])) disabled @endif>
-                        {{ !empty($upsell['in_basket']) ? 'Added to basket' : 'Add' }}
+                        {{ !empty($upsell['in_basket']) ? 'Added' : 'Add' }}
                     </button>
                 </article>
             </li>

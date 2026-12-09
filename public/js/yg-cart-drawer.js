@@ -30,7 +30,7 @@
     }
 
     function markRecoAdded(btn) {
-        btn.textContent = 'Added to basket';
+        btn.textContent = 'Added';
         btn.classList.add('is-added');
         btn.disabled = true;
         btn.setAttribute('aria-disabled', 'true');
