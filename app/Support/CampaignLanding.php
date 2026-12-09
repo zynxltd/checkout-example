@@ -29,7 +29,8 @@ class CampaignLanding
         $price = (float) ($p['price'] ?? 0);
         $was = isset($p['was']) && (float) $p['was'] > $price ? (float) $p['was'] : null;
         $discount = (int) ($p['discount'] ?? ($was ? floor((1 - $price / $was) * 100) : 0));
-        if (empty($p['rating']) && ($live = ProductRatings::forUrl($p['url'] ?? null))) {
+        $ratingSource = $p['live_url'] ?? $p['url'] ?? null;
+        if (empty($p['rating']) && ($live = ProductRatings::forUrl($ratingSource))) {
             $p['rating'] = $live['rating'];
             $p['reviews'] = $live['reviews'];
         }
@@ -64,7 +65,6 @@ class CampaignLanding
     /** @return array<string, mixed> */
     public static function newArrivals(): array
     {
-        $yg = 'https://www.yougarden.com';
         $rows = [
             // code, name, path, label, price, rrp, tags, added
             ['510424', "Hydrangea paniculata 'Littlelight' Standard", '/item-p-510424/hydrangea-paniculata-littlelight-standard', 'Just', 39.99, 44.99, ['trees'], 'This week'],
@@ -85,13 +85,14 @@ class CampaignLanding
             ['120121', 'Four Tier Garden Shelf', '/item-p-120121/four-tier-garden-shelf', 'Just', 17.99, null, ['kit'], 'This month'],
         ];
 
-        $products = array_map(static function (array $r, int $i) use ($yg): array {
+        $products = array_map(static function (array $r, int $i): array {
             [$code, $name, $path, $label, $price, $rrp, $tags, $added] = $r;
             $tags[] = $added === 'This week' ? 'week' : 'earlier';
 
             return self::card([
                 'name' => $name,
-                'url' => $yg.$path,
+                'url' => route('demo.pdp'),
+                'live_url' => $path,
                 'image' => self::s3($code),
                 'price_label' => $label,
                 'price' => $price,
@@ -147,7 +148,6 @@ class CampaignLanding
     /** @return array<string, mixed> */
     public static function christmas(): array
     {
-        $yg = 'https://www.yougarden.com';
         $rows = [
             // code, name, path, price, rrp, tags, flag
             ['170020', 'Potted Norway Spruce Christmas Tree', '/item-p-170020/potted-norway-spruce-christmas-tree', 34.99, 39.99, ['trees'], ['Real tree', 'xmas']],
@@ -168,12 +168,13 @@ class CampaignLanding
             ['160906', 'Christmas Tree Stand', '/item-p-160906/christmas-tree-stand', 9.99, 29.99, ['trees', 'decor'], null],
         ];
 
-        $products = array_map(static function (array $r, int $i) use ($yg): array {
+        $products = array_map(static function (array $r, int $i): array {
             [$code, $name, $path, $price, $rrp, $tags, $flag] = $r;
 
             return self::card([
                 'name' => $name,
-                'url' => $yg.$path,
+                'url' => route('demo.pdp'),
+                'live_url' => $path,
                 'image' => self::s3($code),
                 'price_label' => 'Just',
                 'price' => $price,
@@ -232,7 +233,6 @@ class CampaignLanding
      */
     public static function perennials(): array
     {
-        $yg = 'https://www.yougarden.com';
         $rows = [
             // code, name, path, label, price, % off (live), group, position, season, colour, new
             ['PA153', "Geranium 'Rozanne' - RHS Plant of the Centenary", '/item-s-pa153/geranium-rozanne--rhs-plant-of-the-centenary', 'From', 9.99, 33, 'geraniums', ['sun', 'part'], ['summer', 'autumn'], ['blue'], false],
@@ -257,13 +257,14 @@ class CampaignLanding
             ['580107', "Gypsophila paniculata 'Baby's Breath'", '/item-p-580107/gypsophila-paniculata-babys-breath', 'Just', 9.99, 23, 'summer', ['sun'], ['summer'], ['white'], false],
         ];
 
-        $products = array_map(static function (array $r, int $i) use ($yg): array {
+        $products = array_map(static function (array $r, int $i): array {
             [$code, $name, $path, $label, $price, $pct, $group, $pos, $season, $colour, $isNew] = $r;
             $was = $pct > 0 ? round($price / (1 - $pct / 100), 2) : null;
 
             return self::card([
                 'name' => $name,
-                'url' => $yg.$path,
+                'url' => route('demo.pdp'),
+                'live_url' => $path,
                 'image' => self::s3($code),
                 'price_label' => $label,
                 'price' => $price,

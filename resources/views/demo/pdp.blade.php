@@ -6,6 +6,7 @@
 
 @push('head')
     <link rel="stylesheet" href="{{ asset('css/yg-live-pdp.css') }}?v={{ \App\Support\AssetVersion::of('css/yg-live-pdp.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/yg-pdp-601.css') }}?v={{ \App\Support\AssetVersion::of('css/yg-pdp-601.css') }}">
     <link rel="stylesheet" href="{{ asset('css/yg-drawer-theme.css') }}?v={{ \App\Support\AssetVersion::of('css/yg-drawer-theme.css') }}">
     <link rel="stylesheet" href="{{ asset('css/demo-pdp-plant-calendar.css') }}?v={{ \App\Support\AssetVersion::of('css/demo-pdp-plant-calendar.css') }}">
     <link rel="stylesheet" href="{{ asset('css/demo-pdp-content.css') }}?v={{ \App\Support\AssetVersion::of('css/demo-pdp-content.css') }}">
@@ -18,6 +19,8 @@
         ?? collect($product['variants'])->first(fn ($v) => empty($v['out_of_stock']))
         ?? $product['variants'][0];
     $clubLogo = asset('images/club/discount-club-logo.png');
+    $vimeoId = $product['vimeo_id'] ?? null;
+    $alsoBought = $product['also_bought'] ?? [];
 @endphp
 
 <div class="demo-site">
@@ -26,6 +29,22 @@
         'show_trust' => true,
         'search_placeholder' => 'Allium',
     ])
+
+    <div class="breadcrumb-wrapper">
+        <div class="centralWrapper">
+            <div id="breadCrumbWrapper" aria-label="Breadcrumb">
+                <div>
+                    <a class="breadcrumbs__item__link" href="{{ route('demo.home') }}"><span class="bcText">Home</span></a>
+                </div>
+                <div>
+                    <a class="breadcrumbs__item__link" href="{{ route('demo.listing.perennials') }}"><span class="bcText">Garden Plants</span></a>
+                </div>
+                <div class="breadcrumbs__item__active">
+                    <span class="bcText"><strong>{{ $product['title'] }}</strong></span>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <div class="product-top-wrapper">
         <div class="centralWrapper">
@@ -42,7 +61,16 @@
                         <div class="live-pdp-main-track" data-live-main-track>
                             @foreach ($product['gallery'] as $i => $slide)
                                 @if (($slide['type'] ?? '') === 'video')
-                                    <div class="video{{ $i === 0 ? ' is-active' : '' }}" data-live-main-slide="{{ $i }}" data-live-video>
+                                    @php $slideVimeo = $slide['vimeo_id'] ?? $vimeoId; @endphp
+                                    <div
+                                        class="video{{ $i === 0 ? ' is-active' : '' }}"
+                                        data-live-main-slide="{{ $i }}"
+                                        data-live-video
+                                        @if ($slideVimeo)
+                                            data-vimeo-id="{{ $slideVimeo }}"
+                                            onclick="showVideo('{{ $slideVimeo }}');"
+                                        @endif
+                                    >
                                         <div class="play-icon"><div class="arrow"></div></div>
                                         <img src="{{ $slide['image'] }}" alt="{{ $slide['alt'] }}" loading="{{ $i === 0 ? 'eager' : 'lazy' }}" width="640" height="360">
                                     </div>
@@ -278,6 +306,45 @@
                         </ul>
                     </div>
                 @endif
+
+                @if (count($alsoBought) > 0)
+                    <div class="linked-items-wrapper" aria-label="Customers also bought">
+                        <div class="linked-heading">Customers Also Bought</div>
+                        @foreach ($alsoBought as $item)
+                            <div class="linked-item" id="item_{{ $item['sku'] }}">
+                                <div class="image-wrapper">
+                                    <a href="{{ $item['url'] ?? '#' }}" aria-label="{{ $item['name'] }}">
+                                        <img
+                                            src="{{ $item['image'] }}"
+                                            alt="{{ $item['name'] }}"
+                                            width="100"
+                                            height="100"
+                                            loading="lazy"
+                                        >
+                                    </a>
+                                </div>
+                                <div class="text-wrapper">
+                                    <div class="title">
+                                        {{ $item['name'] }}
+                                        @if (! empty($item['variant']))
+                                            - {{ $item['variant'] }} -
+                                        @endif
+                                        <span class="price">£{{ number_format((float) $item['price'], 2) }}</span>
+                                    </div>
+                                    <div class="pno">Item: {{ $item['sku'] }}</div>
+                                </div>
+                                <div
+                                    class="buy add"
+                                    role="button"
+                                    tabindex="0"
+                                    data-linked-add
+                                    data-pdp-sku="{{ $item['sku'] }}"
+                                    data-pdp-variant="{{ $item['variant'] ?? '' }}"
+                                >ADD</div>
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
             </div>
         </div>
     </div>
@@ -309,6 +376,7 @@
 
 @push('scripts')
     <script src="{{ asset('js/yg-live-pdp.js') }}?v={{ \App\Support\AssetVersion::of('js/yg-live-pdp.js') }}" defer></script>
+    <script src="{{ asset('js/yg-pdp-601.js') }}?v={{ \App\Support\AssetVersion::of('js/yg-pdp-601.js') }}" defer></script>
     <script src="{{ asset('js/demo-prototype-stack.js') }}?v={{ \App\Support\AssetVersion::of('js/demo-prototype-stack.js') }}" defer></script>
     <script>
         document.querySelectorAll('[data-prototype-link]').forEach((el) => {

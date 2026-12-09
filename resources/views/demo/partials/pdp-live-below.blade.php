@@ -89,6 +89,18 @@
                 <p>{{ $paragraph }}</p>
             @endforeach
 
+            @if (($section['id'] ?? '') === 'video' && ! empty($product['vimeo_id']))
+                <div class="demo-pdp-video-embed">
+                    <iframe
+                        src="https://player.vimeo.com/video/{{ $product['vimeo_id'] }}?title=0&byline=0&portrait=0"
+                        title="{{ $product['title'] }} video"
+                        allow="autoplay; fullscreen; picture-in-picture"
+                        allowfullscreen
+                        loading="lazy"
+                    ></iframe>
+                </div>
+            @endif
+
             @if (! empty($section['bullets']))
                 <ul>
                     @foreach ($section['bullets'] as $bullet)
@@ -121,7 +133,15 @@
         <h2 class="handpicked-heading" id="handpicked-heading">Handpicked for your garden</h2>
         <div class="offer-carousel" id="offer-carousel">
             @foreach ($handpicked as $item)
-                <a class="offer-box" href="{{ $item['url'] ?? '#' }}">
+                <a
+                    class="offer-box"
+                    href="{{ $item['url'] ?? '#' }}"
+                    data-handpicked-item
+                    data-handpicked-name="{{ $item['name'] }}"
+                    data-handpicked-label="{{ $item['label'] ?? 'From' }}"
+                    data-handpicked-price="{{ $item['price'] ?? '' }}"
+                    data-handpicked-save="{{ $item['save'] ?? '' }}"
+                >
                     <div class="image-wrapper">
                         @if (! empty($item['badge']))
                             <span class="offer-badge-off">{{ $item['badge'] }}</span>

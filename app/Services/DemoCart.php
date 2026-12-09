@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Support\DemoDrawerVariant;
+use App\Support\HomeV2;
 
 class DemoCart
 {
@@ -216,12 +217,6 @@ class DemoCart
                 ['label' => 'Bulbs', 'url' => route('demo.listing.perennials')],
                 ['label' => "Allium 'Purple Sensation'", 'url' => null],
             ],
-            'also_bought' => [
-                'sku' => '501001',
-                'name' => 'Blooming Fast Superior Soluble Plant Food',
-                'price' => 4.99,
-                'image' => 'https://s3.amazonaws.com/YouGarden/Web/500x500/100062.jpg',
-            ],
             'features' => [
                 ['label' => 'RHS Garden Merit', 'icon' => 'easy', 'img' => $icons.'/RHSAGM.png', 'html' => 'RHS Garden<br>Merit'],
                 ['label' => 'RHS Perfect Pollinators', 'icon' => 'wildlife', 'img' => $icons.'/RHSPOL.png', 'html' => 'RHS Perfect<br>Pollinators'],
@@ -247,6 +242,7 @@ class DemoCart
             'low_stock' => true,
             'stock_left' => 8,
             'description_excerpt' => 'Talk about dramatic garden flowers! Allium \'Purple Sensation\' sends up bold, perfectly round globes of violet-purple flowers that hover like fireworks over beds and borders.',
+            'vimeo_id' => '2102043916',
             'gallery' => [
                 ['image' => $s3.'/500x500/PA021.jpg', 'thumb' => $s3.'/100x100/PA021.jpg', 'alt' => 'Allium Purple Sensation'],
                 [
@@ -254,6 +250,7 @@ class DemoCart
                     'thumb' => 'https://i.vimeocdn.com/video/2102043916-96325e8af993b8794eb69688951dd27c0baf0715b61a936a243dd15a53b52577-d_640?region=us',
                     'alt' => 'Allium Purple Sensation video',
                     'type' => 'video',
+                    'vimeo_id' => '2102043916',
                 ],
                 ['image' => $s3.'/500x500/PA021_1.jpg', 'thumb' => $s3.'/100x100/PA021_1.jpg', 'alt' => 'Allium Purple Sensation'],
                 ['image' => $s3.'/500x500/PA021_2.jpg', 'thumb' => $s3.'/100x100/PA021_2.jpg', 'alt' => 'Allium Purple Sensation'],
@@ -460,30 +457,66 @@ class DemoCart
                     ],
                 ],
             ],
+            'also_bought' => [
+                [
+                    'sku' => '400012',
+                    'name' => 'Allium \'Purple Sensation\'',
+                    'variant' => '25 x Bulbs',
+                    'price' => 12.99,
+                    'image' => $s3.'/100x100/PA021.jpg',
+                    'url' => route('demo.pdp'),
+                ],
+                [
+                    'sku' => '401842',
+                    'name' => 'Upright Zonal Geranium \'Parade\' Mix',
+                    'variant' => '12 x plug plants',
+                    'price' => 9.99,
+                    'image' => asset('images/products/401842.jpg'),
+                    'url' => route('demo.listing.perennials'),
+                ],
+                [
+                    'sku' => '404220',
+                    'name' => 'Pre-Planted \'Summer Sensation\' Hanging Baskets',
+                    'variant' => '1 x 35cm basket',
+                    'price' => 24.98,
+                    'image' => asset('images/products/404220.jpg'),
+                    'url' => route('demo.listing.perennials'),
+                ],
+            ],
             'handpicked' => [
                 [
                     'name' => 'Winter Pansy Top Wave',
                     'image' => 'images/products/404220.jpg',
-                    'url' => '#',
+                    'url' => route('demo.listing.perennials'),
                     'badge' => null,
+                    'label' => 'From',
+                    'price' => '£9.99',
                 ],
                 [
                     'name' => 'Wallflower Sugar Rush Mix',
                     'image' => 'images/products/401842.jpg',
-                    'url' => '#',
+                    'url' => route('demo.listing.perennials'),
                     'badge' => null,
+                    'label' => 'From',
+                    'price' => '£7.99',
                 ],
                 [
                     'name' => 'Complete 300 Spring Flowering',
                     'image' => 'images/products/402156.jpg',
-                    'url' => '#',
+                    'url' => route('demo.listing.perennials'),
                     'badge' => '50% OFF',
+                    'label' => 'From',
+                    'price' => '£14.99',
+                    'save' => '50%',
                 ],
                 [
                     'name' => 'The Ultimate Winter Garden Ready',
                     'image' => 'images/products/403891.jpg',
-                    'url' => '#',
+                    'url' => route('demo.listing.perennials'),
                     'badge' => '33% OFF',
+                    'label' => 'From',
+                    'price' => '£19.99',
+                    'save' => '33%',
                 ],
             ],
             'feefo' => [
@@ -667,7 +700,7 @@ class DemoCart
                 'rating' => 4.8,
             ],
             [
-                'name' => "Geranium Rosebud Trailing Collection",
+                'name' => 'Geranium Rosebud Trailing Collection',
                 'price_label' => 'From',
                 'price' => 14.99,
                 'discount' => 37,
@@ -1222,7 +1255,7 @@ class DemoCart
                 'traits' => ['sunshine', 'pots', 'hardy', 'edible', 'wildlife'],
             ],
             [
-                'name' => "Pre-Planted Fuchsia Trailing Hanging Baskets",
+                'name' => 'Pre-Planted Fuchsia Trailing Hanging Baskets',
                 'price_label' => 'Just',
                 'price' => 24.98,
                 'discount' => 37,
@@ -1647,7 +1680,7 @@ class DemoCart
                 'was_price' => self::CLUB_WAS_PRICE,
                 'is_club' => true,
             ],
-        ] + self::listingCatalogueEntries() + TvLiveShow::catalogueEntries() + \App\Support\HomeV2::catalogueEntries();
+        ] + self::listingCatalogueEntries() + TvLiveShow::catalogueEntries() + HomeV2::catalogueEntries();
     }
 
     public static function hasClubInCart(): bool

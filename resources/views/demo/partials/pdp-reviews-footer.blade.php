@@ -92,6 +92,18 @@
             </div>
         </div>
 
+        {{-- Live footerCards sprite row — cloned into PDP 601 Secure checkout --}}
+        <div class="footerMiddle">
+            <div class="footerCards" aria-label="Payment methods">
+                <div class="cards footer-sprite visa" role="img" aria-label="Visa"></div>
+                <div class="cards footer-sprite amex" role="img" aria-label="American Express"></div>
+                <div class="cards footer-sprite mastercard" role="img" aria-label="Mastercard"></div>
+                <div class="cards footer-sprite paypal" role="img" aria-label="PayPal"></div>
+                <div class="cards footer-sprite amz" role="img" aria-label="Amazon Pay"></div>
+                <div class="cards footer-sprite apple" role="img" aria-label="Apple Pay"></div>
+            </div>
+        </div>
+
         <div class="yg-pdp-footer__legal">
             @foreach((array) $footer['legal'] as $line)
             <p>{{ $line }}</p>
