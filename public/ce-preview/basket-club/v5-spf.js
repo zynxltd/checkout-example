@@ -18,7 +18,7 @@
     document.documentElement.getAttribute(ATTR) === "1" &&
     !!document.getElementById("ygspf-root");
   var BASE = "https://yg-cart-drawer-demo.test/ce/basket-club";
-  var LOGO_BF = BASE + "/assets/yg-blooming-fast-logo-72.png";
+  var LOGO_BF = BASE + "/assets/yg-blooming-fast-logo.png";
   var tries = 0;
   var MAX = 40;
   var adding = false;
@@ -140,11 +140,10 @@
       '<div id="ygspf-inner">' +
       '<div id="ygspf-brand">' +
       '<img id="ygspf-logo" src="' + LOGO_BF + '" alt="Blooming Fast" width="44" height="44">' +
-      '<p id="ygspf-title">Superior <strong>Plant Food</strong> Plus</p>' +
+      '<p id="ygspf-title">Superior <strong>Plant Food</strong></p>' +
       "</div>" +
       '<div id="ygspf-msg">For better results, treat your plants before we send them to you.</div>' +
       '<button type="button" id="ygspf-cta">' +
-      '<span class="ygspf-plus" aria-hidden="true">+</span>' +
       '<span class="ygspf-cta-copy">' +
       '<span class="ygspf-cta-line">Add to Basket</span>' +
       '<span class="ygspf-cta-price">for Just £1</span>' +

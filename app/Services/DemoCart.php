@@ -15,7 +15,7 @@ class DemoCart
     /** One-year manual renewal membership (demo) */
     public const CLUB_SKU_MANUAL = '820010';
 
-    /** £1 Superior Plant Food Plus basket upsell (Blooming Fast pre-delivery treatment) */
+    /** £1 Superior Plant Food basket upsell (Blooming Fast pre-delivery treatment) */
     public const ROOT_BOOST_SKU = '100201';
 
     /** @deprecated Use CLUB_SKU_AUTO */
@@ -1512,7 +1512,7 @@ class DemoCart
             self::ROOT_BOOST_SKU => [
                 'sku' => self::ROOT_BOOST_SKU,
                 'name' => 'Blooming Fast Pre-Delivery Plant Treatment',
-                'variant' => 'Superior Plant Food Plus',
+                'variant' => 'Superior Plant Food',
                 'image' => 'https://s3.amazonaws.com/YouGarden/Web/500x500/100062.jpg',
                 'price' => 1.00,
                 'was_price' => 1.00,

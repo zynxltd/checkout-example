@@ -1,0 +1,2523 @@
+/**
+ * Crazy Egg — Basket page redesign — Variant 1
+ * Paste into: Crazy Egg > Variant > Edit CSS   ·   Pair with: basket-redesign-v1.js (Edit Script)
+ *
+ * Page: vieword.csp. Restyles the live basket to match the prototype
+ * (checkout-example…laravel.cloud/basket = resources/views/demo/basket.blade.php +
+ * public/css/demo-basket-page-v2.css), on the live markup – nothing is rebuilt,
+ * so qty / remove / codes / checkout keep the site's own handlers.
+ *
+ *   Part 1  Redesign (from demo-basket-page-v2.css, scoped to html[data-ygbr1="1"])
+ *   Part 2  Club banner – Basket Club V3 (basket-club-variant1-v3.css, unchanged)
+ *
+ * Express PayPal / Amazon / Apple row: styled if present (.payment-grid), but it is
+ * the separate payment-options test – this variant does not add it.
+ */
+
+/* ==========================================================================
+   PART 1 — REDESIGN
+   ========================================================================== */
+html[data-ygbr1="1"] body {
+    --yg-forest: #264f1c;
+    --yg-stone: #f2e7d8;
+    --yg-pebble: #483f3a;
+    --yg-rose: #e3185d;
+    --yg-club-purple: #812881;
+    --yg-checkout: #53b71d;
+    --yg-checkout-dark: #468900;
+    --yg-muted: #7a726c;
+    --yg-border: #e0d6cb;
+    --yg-radius-sm: 8px;
+    /* Brand fonts (Adobe Fonts kit hrf1tkz, loaded by the JS); fall back cleanly */
+    --yg-font-heading: "gelica", "Gelica", Georgia, "Times New Roman", serif;
+    --yg-font-body: "proxima-nova", "Proxima Nova", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    --yg-heading: var(--yg-font-heading);
+    --yg-body: var(--yg-font-body);
+}
+
+html[data-ygbr1="1"] body .centralWrapper.text,
+html[data-ygbr1="1"] body #section2Wrapper,
+html[data-ygbr1="1"] body .viewordLeftWrapper,
+html[data-ygbr1="1"] body .viewordRightWrapper {
+    font-family: var(--yg-body);
+    color: var(--yg-pebble);
+}
+
+html[data-ygbr1="1"] body .h1Wrapper h1 {
+    font-family: var(--yg-heading) !important;
+    font-size: 1.75rem !important;
+    font-weight: 700 !important;
+    color: var(--yg-forest) !important;
+    letter-spacing: 0.01em;
+    margin: 0 0 12px !important;
+}
+
+/* Basket table — polished live table, drawer tokens (not card rows) */
+html[data-ygbr1="1"] body #section2Wrapper {
+    background: transparent;
+    padding: 0;
+    box-sizing: border-box;
+    border-radius: 0;
+}
+
+html[data-ygbr1="1"] body .mainTable {
+    margin: 0 0 16px;
+    padding: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #fff;
+    border: 1px solid var(--yg-border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+html[data-ygbr1="1"] body .mainTable th {
+    background: #f7f3ee;
+    font-family: var(--yg-body);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--yg-muted);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--yg-border);
+}
+
+html[data-ygbr1="1"] body .mainTable th.headItemPrice,
+html[data-ygbr1="1"] body .mainTable th.headQty,
+html[data-ygbr1="1"] body .mainTable th.headTotal {
+    padding: 12px 14px;
+}
+
+html[data-ygbr1="1"] body .mainTable td {
+    padding: 16px 14px;
+    font-family: var(--yg-body);
+    font-size: 14px;
+    color: var(--yg-pebble);
+    border-bottom: 1px solid var(--yg-border);
+    vertical-align: middle;
+    background: #fff;
+}
+
+html[data-ygbr1="1"] body .mainTable tr:last-child td {
+    border-bottom: none;
+}
+
+html[data-ygbr1="1"] body .mainTable .divider {
+    display: none;
+}
+
+html[data-ygbr1="1"] body .mainTable .prodImageWrapper {
+    width: 96px;
+}
+
+html[data-ygbr1="1"] body .mainTable .prodImage {
+    width: 88px;
+    height: 88px;
+    border: none;
+    border-radius: 8px;
+    background: #f7f3ee;
+}
+
+html[data-ygbr1="1"] body .mainTable .descWrapper {
+    width: calc(100% - 110px);
+    padding-left: 4px;
+}
+
+html[data-ygbr1="1"] body .mainTable .desc {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+    padding: 0 0 4px;
+}
+
+html[data-ygbr1="1"] body .mainTable .desc a {
+    color: var(--yg-pebble);
+    font-weight: 700;
+}
+
+html[data-ygbr1="1"] body .mainTable .desc a:hover {
+    color: var(--yg-forest);
+    text-decoration: underline;
+}
+
+html[data-ygbr1="1"] body .mainTable .pno {
+    font-size: 12px;
+    color: var(--yg-muted);
+    margin: 0 0 2px;
+}
+
+html[data-ygbr1="1"] body .mainTable .despatchedFrom {
+    border-top: none;
+    margin: 4px 0 0;
+    padding: 0;
+    font-size: 12px;
+    font-style: normal;
+    color: var(--yg-forest);
+}
+
+html[data-ygbr1="1"] body .mainTable .singlePrice {
+    width: auto;
+    float: none;
+    font-family: var(--yg-body);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--yg-rose);
+    line-height: 1.2;
+}
+
+html[data-ygbr1="1"] body .mainTable .singleWasPrice,
+html[data-ygbr1="1"] body .mainTable .saving {
+    float: none;
+    width: auto;
+    display: block;
+    font-size: 13px;
+    color: var(--yg-muted);
+    padding: 2px 0 0;
+}
+
+html[data-ygbr1="1"] body .mainTable .qtyWrapper {
+    display: inline-flex;
+    align-items: center;
+    float: none;
+    width: auto;
+    height: 36px;
+    margin: 0;
+    background: #fafafa;
+    border: 1px solid var(--yg-border);
+    border-radius: var(--yg-radius-sm, 8px);
+    overflow: hidden;
+}
+
+html[data-ygbr1="1"] body .mainTable .qtyBox {
+    float: none;
+    width: 40px;
+    height: 36px;
+    background: transparent;
+    border: none;
+}
+
+html[data-ygbr1="1"] body .mainTable .qtyBox input {
+    position: static;
+    width: 40px;
+    height: 36px;
+    padding: 0;
+    font-family: var(--yg-body);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--yg-pebble);
+    line-height: 36px;
+}
+
+html[data-ygbr1="1"] body .mainTable .qtyWrapper .qtyMinus,
+html[data-ygbr1="1"] body .mainTable .qtyWrapper .qtyPlus {
+    float: none;
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: transparent;
+}
+
+html[data-ygbr1="1"] body .mainTable .qtyWrapper .qtyMinus:active,
+html[data-ygbr1="1"] body .mainTable .qtyWrapper .qtyPlus:active {
+    background: #f0ebe4;
+}
+
+html[data-ygbr1="1"] body .mainTable .qtyWrapper .qtyMinus::before,
+html[data-ygbr1="1"] body .mainTable .qtyWrapper .qtyPlus::before,
+html[data-ygbr1="1"] body .mainTable .qtyWrapper .qtyPlus::after {
+    background: var(--yg-forest);
+}
+
+html[data-ygbr1="1"] body .mainTable .removeWrapper {
+    float: none;
+    width: auto;
+    margin-top: 10px;
+}
+
+html[data-ygbr1="1"] body .mainTable .remove {
+    width: auto;
+    min-width: 0;
+    padding: 6px 12px;
+    background: transparent;
+    border: 1px solid var(--yg-border);
+    border-radius: var(--yg-radius-sm, 8px);
+    color: var(--yg-muted);
+    font-family: var(--yg-body);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    box-sizing: border-box;
+}
+
+html[data-ygbr1="1"] body .mainTable .remove:hover {
+    background: var(--yg-pebble);
+    border-color: var(--yg-pebble);
+    color: #fff;
+}
+
+html[data-ygbr1="1"] body .mainTable .lineTotalCell {
+    background: #faf8f5 !important;
+    text-align: right;
+    vertical-align: middle;
+}
+
+html[data-ygbr1="1"] body .mainTable .lineTotal {
+    width: auto;
+    padding: 0;
+    font-family: var(--yg-body);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--yg-pebble);
+    text-align: right;
+}
+
+/* —— Right rail summary card —— */
+html[data-ygbr1="1"] body .viewordRightWrapper {
+    background: #fff !important;
+    border: 1px solid var(--yg-border) !important;
+    /* Match checkout CTA radius — was square while the button was 8px */
+    border-radius: var(--yg-radius-sm, 8px) !important;
+    box-shadow: 0 -10px 18px -6px rgba(72, 63, 58, 0.12);
+    padding: 0 !important;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+html[data-ygbr1="1"] body .viewordRightWrapper .buttonsWrapper {
+    float: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+}
+
+html[data-ygbr1="1"] body .viewordRightWrapper .buttonsWrapper a {
+    display: block;
+    text-decoration: none !important;
+}
+
+html[data-ygbr1="1"] body .checkoutButton {
+    float: none !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100% !important;
+    /* Match express PayPal / Amazon / Apple height */
+    height: 48px !important;
+    min-height: 48px !important;
+    box-sizing: border-box;
+    margin: 0 !important;
+    padding: 0 16px !important;
+    border: none !important;
+    border-radius: var(--yg-radius-sm, 8px) !important;
+    background: var(--yg-checkout) !important;
+    color: #fff !important;
+    font-family: var(--yg-heading) !important;
+    font-size: 1.05rem !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    text-transform: none !important;
+    letter-spacing: 0.01em;
+    transition: filter 0.15s ease;
+}
+
+@media (max-width: 599px) {
+    html[data-ygbr1="1"] body .checkoutButton {
+        height: 44px !important;
+        min-height: 44px !important;
+    }
+}
+
+html[data-ygbr1="1"] body .checkoutButton:hover {
+    background: var(--yg-checkout) !important;
+    filter: brightness(0.96);
+    color: #fff !important;
+}
+
+html[data-ygbr1="1"] body .totalsOuterWrapper,
+html[data-ygbr1="1"] body .totalsContainer {
+    background: transparent !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 14px 14px 6px !important;
+    box-shadow: none !important;
+    float: none !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+}
+
+html[data-ygbr1="1"] body .totalsContainer .subTotalsRow {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    border-bottom: 1px solid #eee !important;
+    background: transparent !important;
+    font-family: var(--yg-body);
+    color: var(--yg-pebble);
+    float: none !important;
+    width: 100% !important;
+    height: auto !important;
+    clear: both !important;
+    box-sizing: border-box !important;
+}
+
+html[data-ygbr1="1"] body .totalsContainer .subTotalsRow .head,
+html[data-ygbr1="1"] body .totalsContainer .subTotalsRow .total {
+    float: none !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    /* Match V1 / live summary sizes */
+    font-size: 16px !important;
+}
+
+html[data-ygbr1="1"] body .totalsContainer .subTotalsRow .total.save {
+    color: var(--yg-rose) !important;
+    font-weight: 700 !important;
+}
+
+html[data-ygbr1="1"] body .totalsContainer .subTotalsRow.total {
+    border-bottom: none !important;
+    border-top: none !important;
+    margin: 6px -14px 0 !important;
+    padding: 12px 14px !important;
+    font-weight: 700;
+    /* Match original grey Order Total bar */
+    background: #f1f2f0 !important;
+    border-radius: var(--yg-radius-sm) !important;
+    width: auto !important;
+    box-sizing: border-box !important;
+}
+
+html[data-ygbr1="1"] body .totalsContainer .subTotalsRow.total .head,
+html[data-ygbr1="1"] body .totalsContainer .subTotalsRow.total .total {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    color: var(--yg-pebble) !important;
+}
+
+/* Club member saving — clean purple card, no hairline under header */
+html[data-ygbr1="1"] body .clubSavingWrapper {
+    --yg-club-card: #812881;
+    float: none !important;
+    clear: both !important;
+    display: block !important;
+    width: 100% !important;
+    margin: 12px 0 4px !important;
+    padding: 0 !important;
+    background: var(--yg-club-card) !important;
+    border: none !important;
+    border-radius: var(--yg-radius-sm) !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+
+html[data-ygbr1="1"] body .clubSavingWrapper > a {
+    display: flex !important;
+    flex-direction: column !important;
+    text-decoration: none !important;
+    color: inherit !important;
+    gap: 0 !important;
+}
+
+html[data-ygbr1="1"] body .clubSavingHeader {
+    float: none !important;
+    margin: 0 !important;
+    width: 100% !important;
+    padding: 11px 12px 10px !important;
+    background: var(--yg-club-card) !important;
+    color: #fff !important;
+    font-family: var(--yg-body) !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 1.25 !important;
+    letter-spacing: 0.01em !important;
+    text-align: center !important;
+    border: 0 !important;
+}
+
+html[data-ygbr1="1"] body .clubSavingWrapper .clubSaving {
+    float: none !important;
+    margin: 0 !important;
+    padding: 14px 12px !important;
+    width: 100% !important;
+    background: #fff !important;
+    color: var(--yg-club-card) !important;
+    font-family: var(--yg-body) !important;
+    font-size: 30px !important;
+    font-weight: 700 !important;
+    font-style: normal !important;
+    line-height: 1.1 !important;
+    text-align: center !important;
+    border: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* Avoid double line: club card + offer section border-top */
+html[data-ygbr1="1"] body .clubSavingWrapper + .mediaSelectWrapper {
+    border-top: none !important;
+}
+
+/* Offer + voucher — match live: field + rectangular Apply */
+html[data-ygbr1="1"] body .mediaSelectWrapper,
+html[data-ygbr1="1"] body .voucherWrapper {
+    float: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 14px 14px 8px !important;
+    border: none !important;
+    border-top: 1px solid var(--yg-border) !important;
+    box-sizing: border-box;
+}
+
+/* Live vieword: offer code strip is light grey; voucher stays white */
+html[data-ygbr1="1"] body .mediaSelectWrapper {
+    background: #f1f2f0 !important;
+}
+
+html[data-ygbr1="1"] body .voucherWrapper {
+    padding: 8px 14px 14px !important;
+    background: #fff !important;
+    border-top-color: #f0ebe4 !important;
+}
+
+html[data-ygbr1="1"] body .mediaSelectWrapper .head,
+html[data-ygbr1="1"] body .voucherWrapper .head {
+    float: none !important;
+    margin: 0 0 8px !important;
+    font-family: var(--yg-body) !important;
+    /* Match live basket — same olive as Apply, larger title */
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    color: #7d864f !important;
+}
+
+html[data-ygbr1="1"] body .mediaSelectWrapper form,
+html[data-ygbr1="1"] body .voucherWrapper form {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 1px solid var(--yg-border);
+    /* Match basket table corner radius */
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: none;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+html[data-ygbr1="1"] body .mediaSelectWrapper .offerInput,
+html[data-ygbr1="1"] body .voucherWrapper .offerInput {
+    flex: 1 1 0;
+    min-width: 0;
+    width: 0 !important;
+    height: 40px !important;
+    margin: 0 !important;
+    padding: 8px 12px !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    font-family: var(--yg-body) !important;
+    font-size: 15px !important;
+    color: var(--yg-pebble);
+}
+
+html[data-ygbr1="1"] body .mediaSelectWrapper .offerInput:focus,
+html[data-ygbr1="1"] body .voucherWrapper .offerInput:focus {
+    outline: none !important;
+}
+
+html[data-ygbr1="1"] body .mediaSelectWrapper form:focus-within,
+html[data-ygbr1="1"] body .voucherWrapper form:focus-within {
+    border-color: var(--yg-forest);
+}
+
+html[data-ygbr1="1"] body .mediaSelectWrapper .codeApply,
+html[data-ygbr1="1"] body .voucherWrapper .codeApply {
+    flex: 0 0 auto;
+    float: none !important;
+    width: auto !important;
+    min-width: 72px !important;
+    height: 40px !important;
+    margin: 0 !important;
+    padding: 0 14px !important;
+    border: none !important;
+    border-left: 1px solid var(--yg-border) !important;
+    /* Flush end-cap — same 8px as table, right side only */
+    border-radius: 0 8px 8px 0 !important;
+    background: #7d864f !important;
+    color: #fff !important;
+    font-family: var(--yg-body) !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 40px !important;
+    cursor: pointer;
+    white-space: nowrap;
+    text-align: center;
+    overflow: visible;
+}
+
+html[data-ygbr1="1"] body .mediaSelectWrapper .codeApply:hover,
+html[data-ygbr1="1"] body .voucherWrapper .codeApply:hover {
+    background: #6b5f53 !important;
+    color: #fff !important;
+}
+
+html[data-ygbr1="1"] body .mediaSelectWrapper .codeApply--remove,
+html[data-ygbr1="1"] body .voucherWrapper .codeApply--remove {
+    background: #6b5f53 !important;
+    color: #fff !important;
+}
+
+html[data-ygbr1="1"] body .mediaSelectWrapper .codeApply--remove:hover,
+html[data-ygbr1="1"] body .voucherWrapper .codeApply--remove:hover {
+    background: #574653 !important;
+}
+
+html[data-ygbr1="1"] body .mediaSelectWrapper.is-code-applied .offerInput,
+html[data-ygbr1="1"] body .voucherWrapper.is-code-applied .offerInput {
+    color: var(--yg-forest) !important;
+    font-weight: 600 !important;
+    background: #f7faf3 !important;
+}
+
+html[data-ygbr1="1"] body .mediaSelectWrapper .infoText,
+html[data-ygbr1="1"] body .voucherWrapper .infoText,
+html[data-ygbr1="1"] body .mediaSelectWrapper .codeText {
+    float: none !important;
+    margin: 8px 0 0 !important;
+    font-size: 12px !important;
+    line-height: 1.45;
+    color: var(--yg-muted) !important;
+}
+
+html[data-ygbr1="1"] body .mediaSelectWrapper .codeText.valid {
+    color: var(--yg-forest) !important;
+    font-weight: 600;
+}
+
+html[data-ygbr1="1"] body .mediaSelectWrapper .codeText.is-error,
+html[data-ygbr1="1"] body .voucherWrapper .voucherCodeMsg.is-error {
+    display: block !important;
+    color: #c41450 !important;
+    font-weight: 700 !important;
+}
+
+html[data-ygbr1="1"] body .mediaSelectWrapper form.is-code-invalid,
+html[data-ygbr1="1"] body .voucherWrapper form.is-code-invalid {
+    border-color: #c41450 !important;
+    box-shadow: 0 0 0 1px rgba(196, 20, 80, 0.2);
+}
+
+html[data-ygbr1="1"] body .voucherWrapper .voucherCodeMsg:not(:empty) {
+    display: block;
+    margin-top: 6px;
+}
+
+html[data-ygbr1="1"] body .mediaSelectWrapper.is-offer-valid-anim {
+    animation: yg-offer-valid-flash-v2 0.9s ease;
+}
+
+html[data-ygbr1="1"] body .mediaSelectWrapper form.is-offer-valid-anim {
+    border-color: var(--yg-forest) !important;
+    animation: yg-offer-valid-ring-v2 0.85s ease;
+}
+
+html[data-ygbr1="1"] body .mediaSelectWrapper .codeText.valid.is-offer-valid-anim {
+    color: var(--yg-forest) !important;
+}
+
+@keyframes yg-offer-valid-flash-v2 {
+    0% { background-color: #e5efd0 !important; }
+    100% { background-color: #f1f2f0 !important; }
+}
+
+@keyframes yg-offer-valid-ring-v2 {
+    0% {
+        box-shadow: 0 0 0 0 rgba(38, 79, 28, 0.4);
+        border-color: var(--yg-forest);
+        background-color: #f4f8ec;
+    }
+    70% {
+        box-shadow: 0 0 0 8px rgba(38, 79, 28, 0);
+        border-color: var(--yg-forest);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(38, 79, 28, 0);
+        border-color: var(--yg-border);
+        background-color: #fff;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html[data-ygbr1="1"] body .mediaSelectWrapper.is-offer-valid-anim,
+    html[data-ygbr1="1"] body .mediaSelectWrapper form.is-offer-valid-anim {
+        animation: none;
+    }
+}
+
+/* YMAL heading */
+html[data-ygbr1="1"] body .upsellsWrapper .upsellHeading {
+    font-family: var(--yg-heading) !important;
+    font-size: 1.25rem !important;
+    font-weight: 700 !important;
+    color: var(--yg-forest) !important;
+}
+
+/* YMAL cards — 8px corners (image + ATC clip via overflow) */
+html[data-ygbr1="1"] body .upsell-box {
+    border-radius: var(--yg-radius-sm, 8px);
+    border-color: var(--yg-border);
+    overflow: hidden;
+}
+
+/* ATC flush to card edges — radius comes from the card */
+html[data-ygbr1="1"] body .upsellsWrapper .mainButtonGreen {
+    border-radius: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    text-transform: uppercase;
+}
+
+@media (max-width: 767px) {
+    /*
+     * Compact mobile row (grid):
+     *  [ thumb | title / code / dispatch      ]
+     *  [ thumb | price / saving   | qty       ]
+     *  [ line total ──────────── right        ]
+     */
+    html[data-ygbr1="1"] body .mainTable {
+        border: none;
+        border-radius: 0;
+        background: transparent;
+        overflow: visible;
+        margin-bottom: 8px;
+    }
+
+    html[data-ygbr1="1"] body .mainTable,
+    html[data-ygbr1="1"] body .mainTable tbody {
+        display: block !important;
+        width: 100% !important;
+    }
+
+    html[data-ygbr1="1"] body .mainTable tr {
+        display: grid !important;
+        grid-template-columns: 112px minmax(0, 1fr) auto;
+        grid-template-areas:
+            "img copy copy"
+            "img price qty"
+            "total total total";
+        column-gap: 10px;
+        row-gap: 4px;
+        border: 1px solid var(--yg-border) !important;
+        border-radius: 8px;
+        overflow: hidden;
+        margin: 0 0 10px !important;
+        padding: 10px 10px 0 !important;
+        background: #fff;
+        box-sizing: border-box;
+        align-items: start;
+    }
+
+    html[data-ygbr1="1"] body .mainTable td {
+        display: block !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: auto !important;
+        max-width: none !important;
+        height: auto !important;
+        max-height: none !important;
+        background: transparent !important;
+        overflow: visible !important;
+        float: none !important;
+    }
+
+    /* Cell 1: image + description share the top row */
+    html[data-ygbr1="1"] body .mainTable td:first-child {
+        display: contents !important;
+    }
+
+    html[data-ygbr1="1"] body .mainTable .prodImageWrapper {
+        grid-column: 1;
+        grid-row: 1 / 3; /* beside copy + price/qty row */
+        float: none !important;
+        width: 112px !important;
+        max-width: 112px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        text-align: center;
+        align-self: start;
+    }
+
+    html[data-ygbr1="1"] body .mainTable .prodImage {
+        display: block !important;
+        width: 112px !important;
+        height: 112px !important;
+        max-width: 112px !important;
+        object-fit: cover;
+        border-radius: 6px !important;
+        margin: 0;
+    }
+
+    html[data-ygbr1="1"] body .mainTable .descWrapper {
+        grid-area: copy;
+        float: none !important;
+        width: auto !important;
+        max-width: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        text-align: left !important;
+        align-self: start;
+    }
+
+    html[data-ygbr1="1"] body .mainTable .desc,
+    html[data-ygbr1="1"] body .mainTable .pno,
+    html[data-ygbr1="1"] body .mainTable .despatchedFrom {
+        float: none !important;
+        width: 100% !important;
+        text-align: left !important;
+    }
+
+    html[data-ygbr1="1"] body .mainTable .desc {
+        font-size: 14px !important;
+        line-height: 1.3 !important;
+        padding: 0 0 4px !important;
+    }
+
+    html[data-ygbr1="1"] body .mainTable .pno,
+    html[data-ygbr1="1"] body .mainTable .despatchedFrom {
+        font-size: 12px !important;
+        margin: 0 0 2px !important;
+    }
+
+    html[data-ygbr1="1"] body .mainTable .divider,
+    html[data-ygbr1="1"] body .mainTable .singleWasPrice,
+    html[data-ygbr1="1"] body .mainTable .removeWrapper {
+        display: none !important;
+    }
+
+    /* Price left — qty sits to its right on the same row */
+    html[data-ygbr1="1"] body .mainTable td:nth-child(2) {
+        grid-area: price;
+        padding: 2px 0 8px !important;
+        box-sizing: border-box;
+        align-self: center;
+        min-width: 0;
+    }
+
+    html[data-ygbr1="1"] body .mainTable .singlePrice,
+    html[data-ygbr1="1"] body .mainTable .saving {
+        float: none !important;
+        display: block !important;
+        width: auto !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        text-align: left !important;
+    }
+
+    html[data-ygbr1="1"] body .mainTable .singlePrice {
+        font-size: 18px !important;
+        font-weight: 700 !important;
+        line-height: 1.2 !important;
+        color: var(--yg-rose) !important;
+        border-top: none !important;
+        margin-bottom: 2px !important;
+    }
+
+    html[data-ygbr1="1"] body .mainTable .saving {
+        font-size: 13px !important;
+        color: var(--yg-muted) !important;
+    }
+
+    html[data-ygbr1="1"] body .mainTable td:nth-child(3) {
+        grid-area: qty;
+        padding: 2px 0 8px !important;
+        box-sizing: border-box;
+        align-self: center;
+        justify-self: end;
+        text-align: right;
+    }
+
+    html[data-ygbr1="1"] body .mainTable .qtyWrapper {
+        float: none !important;
+        display: inline-flex !important;
+        width: auto !important;
+        max-width: none !important;
+        margin: 0 !important;
+    }
+
+    /* Full-width grey bar */
+    html[data-ygbr1="1"] body .mainTable .lineTotalCell {
+        grid-area: total;
+        background: #f1f2f0 !important;
+        text-align: right !important;
+        padding: 0 !important;
+        margin: 0 -10px 0 !important;
+        width: calc(100% + 20px) !important;
+    }
+
+    html[data-ygbr1="1"] body .mainTable .lineTotal {
+        float: none !important;
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 10px 12px !important;
+        text-align: right !important;
+        font-size: 18px !important;
+        font-weight: 700 !important;
+        color: var(--yg-pebble) !important;
+        background: transparent !important;
+        box-sizing: border-box;
+    }
+}
+
+/* Desktop only — side-by-side basket + summary (must not fight ≤1000 stack) */
+@media (min-width: 1001px) {
+    html[data-ygbr1="1"] body .h1Wrapper h1 {
+        font-size: 2rem !important;
+    }
+
+    html[data-ygbr1="1"] body #section2Right {
+        width: 320px;
+        max-width: 320px;
+    }
+
+    html[data-ygbr1="1"] body .viewordLeftWrapper {
+        width: calc(100% - 340px);
+        max-width: calc(100% - 340px);
+    }
+
+    html[data-ygbr1="1"] body .viewordRightWrapper {
+        max-width: 320px;
+        /* Align green CTA tops with express PayPal / Amazon / Apple */
+        margin-top: -2px;
+    }
+}
+
+/* Tablet / stacked columns — full-width left then right */
+@media (max-width: 1000px) {
+    html[data-ygbr1="1"] body .viewordLeftWrapper {
+        float: left !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    html[data-ygbr1="1"] body #section2Right,
+    html[data-ygbr1="1"] body .viewordRightWrapper {
+        float: left !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        border-left: none !important;
+        border-right: none !important;
+        box-sizing: border-box !important;
+    }
+
+    html[data-ygbr1="1"] body .mediaSelectWrapper,
+    html[data-ygbr1="1"] body .voucherWrapper,
+    html[data-ygbr1="1"] body .totalsOuterWrapper,
+    html[data-ygbr1="1"] body .totalsContainer {
+        max-width: 100% !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    html[data-ygbr1="1"] body .buttonsWrapper {
+        float: none !important;
+        width: 100% !important;
+        text-align: center;
+    }
+
+    html[data-ygbr1="1"] body .buttonsWrapper a,
+    html[data-ygbr1="1"] body .checkoutButton {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Desktop table on a full-width stack — keep cells from blowing out */
+    html[data-ygbr1="1"] body .mainTable {
+        width: 100% !important;
+        max-width: 100% !important;
+        table-layout: fixed;
+    }
+
+    html[data-ygbr1="1"] body .mainTable .descWrapper {
+        width: auto !important;
+        max-width: 100% !important;
+    }
+
+    html[data-ygbr1="1"] body .mainTable .desc,
+    html[data-ygbr1="1"] body .mainTable .desc a {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    html[data-ygbr1="1"] body .payment-grid-wrap,
+    html[data-ygbr1="1"] body .payment-grid,
+    html[data-ygbr1="1"] body #ygbc3-root,
+    html[data-ygbr1="1"] body .upsellsWrapper {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* Mobile / tablet stack — PayPal + Amazon equal 50/50, Apple full width */
+@media (max-width: 900px) {
+    html[data-ygbr1="1"] body .payment-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+        gap: 8px !important;
+        width: 100% !important;
+    }
+
+    html[data-ygbr1="1"] body .payment-grid .ce-express-slot--paypal,
+    html[data-ygbr1="1"] body .payment-grid .ce-express-slot--amazon {
+        width: 100% !important;
+        max-width: none !important;
+        min-width: 0 !important;
+    }
+
+    html[data-ygbr1="1"] body .payment-grid .ce-express-slot--apple {
+        grid-column: 1 / -1 !important;
+    }
+}
+
+@media (max-width: 767px) {
+    html[data-ygbr1="1"] body .viewordRightWrapper {
+        border-left: none !important;
+        border-right: none !important;
+        max-width: none;
+    }
+
+    /* Card rows own their layout — undo tablet table-layout */
+    html[data-ygbr1="1"] body .mainTable {
+        table-layout: auto;
+    }
+}
+
+/* —— Consistent 8px corners (match basket table) —— */
+/* Drawer footer CTAs stay square — exclude .yg-checkout */
+html[data-ygbr1="1"] body #section2Wrapper button:not(.codeApply):not(#ygspf-cta):not(#ygbc3-atc),
+html[data-ygbr1="1"] body .viewordRightWrapper button:not(.codeApply),
+html[data-ygbr1="1"] body .checkoutButton,
+html[data-ygbr1="1"] body .mainTable .remove,
+html[data-ygbr1="1"] body .mainButtonGreen,
+html[data-ygbr1="1"] body .mainTable .qtyWrapper,
+html[data-ygbr1="1"] body .mainTable .qtyMinus,
+html[data-ygbr1="1"] body .mainTable .qtyPlus,
+html[data-ygbr1="1"] body .ce-express-slot,
+html[data-ygbr1="1"] body .ce-express-face,
+html[data-ygbr1="1"] body .ce-express-face--svg,
+html[data-ygbr1="1"] body .co-express-btn,
+html[data-ygbr1="1"] body .ce-yg-club-promo__atc,
+html[data-ygbr1="1"] body .ce-yg-club-promo__opt,
+html[data-ygbr1="1"] body .ce-yg-club-promo__more {
+    border-radius: var(--yg-radius-sm) !important;
+}
+
+/* Club CE controls — desktop 8px; mobile uses 10px in the mob block above */
+@media (min-width: 768px) {
+    html[data-ygbr1="1"] body #ygbc3-atc,
+    html[data-ygbr1="1"] body button#ygbc3-atc,
+    html[data-ygbr1="1"] body #ygbc3-opt-auto,
+    html[data-ygbr1="1"] body #ygbc3-opt-one {
+        border-radius: var(--yg-radius-sm) !important;
+    }
+}
+
+/* YMAL ATC stays square — card overflow clips the 8px corners */
+html[data-ygbr1="1"] body .upsellsWrapper .mainButtonGreen {
+    border-radius: 0 !important;
+}
+
+/* CE v3 side strip only — classic clubSavingWrapper stays visible */
+html[data-ygbr1="1"] body #ygbc3-side {
+    display: none !important;
+}
+
+/*
+ * Desktop only: tighten SPF + club under the table.
+ * Do NOT touch #ygbc3-top padding on mobile — CE mob layout needs padding:0
+ * and a fixed-height row; desktop leaf-clearance padding collapses it.
+ */
+@media (min-width: 768px) {
+    html[data-ygbr1="1"]:not([data-ygspf="1"]) body .buttonPromoWrapper {
+        margin: 10px 0 0 !important;
+        padding: 0 !important;
+    }
+
+    
+
+    
+
+    html[data-ygbr1="1"] body #ygbc3-root {
+        margin: 8px 0 10px !important;
+    }
+
+    html[data-ygbr1="1"] body #ygbc3-top {
+        padding-top: 36px !important;
+    }
+
+    html[data-ygbr1="1"] body .upsellsWrapper {
+        margin-top: 6px !important;
+        padding-top: 14px !important;
+    }
+}
+
+/* Mobile: leave CE club mob layout alone; light SPF spacing only */
+@media (max-width: 767px) {
+    html[data-ygbr1="1"]:not([data-ygspf="1"]) body .buttonPromoWrapper {
+        margin: 8px 0 0 !important;
+    }
+
+    
+
+    /* Clearance under checkout when SPF is parked below the CTA */
+    
+
+    
+
+    
+
+    
+
+    
+
+    /* Critical: never add desktop leaf padding on mob — collapses the row */
+    html[data-ygbr1="1"] body #ygbc3-top {
+        padding-top: 0 !important;
+    }
+
+    /* Clearance for club leaf overhang; keep badge flush with purple */
+    html[data-ygbc3-layout="mob"][data-ygbr1="1"] body #ygbc3-root,
+    html[data-ygbr1="1"] body #ygbc3-root {
+        margin: 16px 0 8px !important;
+        padding-top: 28px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        overflow: visible !important;
+    }
+
+    html[data-ygbr1="1"] body #ygbc3-body {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Let CE mob radii win over the global 8px control rule */
+    html[data-ygbr1="1"] body #ygbc3-opt-auto,
+    html[data-ygbr1="1"] body #ygbc3-opt-one,
+    html[data-ygbr1="1"] body #ygbc3-atc,
+    html[data-ygbr1="1"] body button#ygbc3-atc {
+        border-radius: 10px !important;
+    }
+
+    html[data-ygbr1="1"] body .upsellsWrapper {
+        margin-top: 4px !important;
+        padding-top: 12px !important;
+    }
+}
+
+/* SPF Add CTA — full pill like design */
+
+
+/* Keep product thumbs a touch softer than controls */
+html[data-ygbr1="1"] body .mainTable .prodImage {
+    border-radius: 8px !important;
+}
+
+/* Radio dots stay circular */
+html[data-ygbr1="1"] body .ygbc3-radio,
+html[data-ygbr1="1"] body .ygbc3-radio::after,
+html[data-ygbr1="1"] body .ce-yg-club-promo__radio {
+    border-radius: 50% !important;
+}
+
+/* ---------- Live-markup fixes (checked on vieword.csp, 27 Nov) ---------- */
+/* Qty: the live +/- are empty divs – draw the signs */
+html[data-ygbr1="1"] body .mainTable .qtyWrapper .qtyMinus,
+html[data-ygbr1="1"] body .mainTable .qtyWrapper .qtyPlus {
+    position: relative !important;
+    flex: 0 0 36px;
+    cursor: pointer;
+    background-image: none !important;
+}
+html[data-ygbr1="1"] body .mainTable .qtyWrapper .qtyMinus::before,
+html[data-ygbr1="1"] body .mainTable .qtyWrapper .qtyPlus::before,
+html[data-ygbr1="1"] body .mainTable .qtyWrapper .qtyPlus::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 50%;
+    top: 50%;
+    width: 12px !important;
+    height: 2px !important;
+    margin: -1px 0 0 -6px;
+    border-radius: 1px;
+    background: var(--yg-forest) !important;
+}
+html[data-ygbr1="1"] body .mainTable .qtyWrapper .qtyPlus::after { transform: rotate(90deg); }
+html[data-ygbr1="1"] body .mainTable .qtyWrapper .qtyMinus:hover,
+html[data-ygbr1="1"] body .mainTable .qtyWrapper .qtyPlus:hover { background-color: #f0ebe4 !important; }
+html[data-ygbr1="1"] body .mainTable .qtyBox input {
+    float: none !important;
+    box-sizing: border-box !important;
+    border: 0 !important;
+    background: transparent !important;
+    text-align: center !important;
+}
+
+/* Line total: the live cell has no class, only an inline grey background */
+html[data-ygbr1="1"] body .mainTable td:last-child { background: #faf8f5 !important; text-align: right; }
+html[data-ygbr1="1"] body .mainTable th:last-child { background: #f7f3ee !important; }
+
+/* Offer + voucher: input + Apply in one bordered row (JS moves the messages/help text out of the form) */
+html[data-ygbr1="1"] body .mediaSelectWrapper form,
+html[data-ygbr1="1"] body .voucherWrapper form { flex-wrap: nowrap !important; font-size: 0; }
+html[data-ygbr1="1"] body .mediaSelectWrapper .offerInput,
+html[data-ygbr1="1"] body .voucherWrapper .offerInput {
+    float: none !important;
+    box-sizing: border-box !important;
+    font-size: 15px !important;
+}
+html[data-ygbr1="1"] body .mediaSelectWrapper .codeApply,
+html[data-ygbr1="1"] body .voucherWrapper .codeApply { box-sizing: border-box !important; }
+/* safety net if the JS tidy hasn't run: keep stray children on their own line */
+html[data-ygbr1="1"] body .mediaSelectWrapper form > .codeText,
+html[data-ygbr1="1"] body .voucherWrapper form > .infoText { display: none !important; }
+html[data-ygbr1="1"] body .mediaSelectWrapper .codeText:empty,
+html[data-ygbr1="1"] body .mediaSelectWrapper .codeText:not(.valid):not(.is-error) { min-height: 0; }
+html[data-ygbr1="1"] body .mediaSelectWrapper > .codeText { padding: 0 !important; font-size: 13px !important; }
+html[data-ygbr1="1"] body .voucherWrapper > .infoText { padding: 0 !important; width: auto !important; }
+
+@media (max-width: 767px) {
+    /* same full-width total bar even before the JS tags the cell */
+    html[data-ygbr1="1"] body .mainTable tr > td:last-child {
+        grid-area: total;
+        padding: 0 !important;
+        margin: 0 -10px 0 !important;
+        width: calc(100% + 20px) !important;
+        background: #f1f2f0 !important;
+    }
+}
+
+
+/* ---------- Layout + spacing pass (checked on vieword.csp at 1440 / 1280 / 1024 / 820 / 375) ---------- */
+
+/* Heading row: "Your Shopping Basket" left, "We accept" right (mock-up); the site's
+   Apple Pay header button keeps its own full-width row underneath */
+@media (min-width: 1001px) {
+    html[data-ygbr1="1"] body .h1Wrapper {
+        display: flex !important;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        column-gap: 24px;
+        float: none !important;
+        width: 100% !important;
+        margin: 0 0 16px !important;
+    }
+    html[data-ygbr1="1"] body .h1Wrapper h1 { float: none !important; order: 1; margin: 0 !important; padding: 0 !important; }
+    html[data-ygbr1="1"] body .h1Wrapper .cards-wrapper { float: none !important; order: 2; margin: 0 0 0 auto !important; }
+    html[data-ygbr1="1"] body .h1Wrapper .apple-pay-button-with-text { order: 3; flex: 0 0 100%; margin: 12px 0 0 !important; border-radius: var(--yg-radius-sm); }
+    html[data-ygbr1="1"] body .h1Wrapper .mobile-top-total { order: 4; }
+}
+
+/* Product cell: thumbnail beside the name at every width above phones */
+@media (min-width: 768px) {
+    html[data-ygbr1="1"] body .mainTable .prodImageWrapper { float: left !important; margin: 0 14px 0 0 !important; }
+    html[data-ygbr1="1"] body .mainTable .descWrapper { float: none !important; overflow: hidden; width: auto !important; padding-left: 0 !important; }
+}
+@media (min-width: 768px) and (max-width: 1200px) {
+    html[data-ygbr1="1"] body .mainTable .prodImageWrapper { width: 72px !important; }
+    html[data-ygbr1="1"] body .mainTable .prodImage { width: 72px !important; height: 72px !important; }
+    html[data-ygbr1="1"] body .mainTable td { padding: 14px 12px !important; }
+}
+
+/* Checkout CTA stays on one line in the narrow 1001–1200 column */
+html[data-ygbr1="1"] body .checkoutButton { white-space: nowrap; }
+@media (min-width: 1001px) and (max-width: 1200px) {
+    html[data-ygbr1="1"] body .checkoutButton { font-size: 15px !important; gap: 8px; padding: 0 10px !important; }
+}
+
+/* Club saving card: "More Information »" as a quiet link, not a grey bar */
+html[data-ygbr1="1"] body .clubSavingWrapper .clubBuyWrapper { float: none !important; width: 100% !important; margin: 0 !important; padding: 0 0 12px !important; background: #fff !important; text-align: center; }
+html[data-ygbr1="1"] body .clubSavingWrapper .clubBuyWrapper a { text-decoration: none !important; }
+html[data-ygbr1="1"] body .clubSavingWrapper .clubBuyWrapper .more {
+    float: none !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: none !important;
+    border: 0 !important;
+    color: var(--yg-club-purple) !important;
+    font-family: var(--yg-body) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+html[data-ygbr1="1"] body .clubSavingWrapper .clubSaving { padding-bottom: 6px !important; }
+
+/* Code boxes: heading lines up with its field */
+html[data-ygbr1="1"] body .mediaSelectWrapper .head,
+html[data-ygbr1="1"] body .voucherWrapper .head { padding: 0 !important; text-align: left !important; }
+
+/* Bottom of the summary card: "Continue To Secure Checkout" full width + flush, same as the
+   top button; Amazon / PayPal sit underneath with even spacing */
+html[data-ygbr1="1"] body .mentionMe:empty { display: none !important; }
+html[data-ygbr1="1"] body .viewordRightWrapper > .buttonsWrapper:not(.top) {
+    display: flex !important;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0 0 14px !important;
+    border: 0 !important;
+    box-sizing: border-box;
+}
+html[data-ygbr1="1"] body .viewordRightWrapper > .buttonsWrapper:not(.top) > * { margin: 0 14px !important; float: none !important; width: auto !important; }
+html[data-ygbr1="1"] body .viewordRightWrapper > .buttonsWrapper:not(.top) > a { margin: 0 !important; }
+html[data-ygbr1="1"] body .viewordRightWrapper > .buttonsWrapper:not(.top) > hr { display: none !important; }
+html[data-ygbr1="1"] body .viewordRightWrapper > .buttonsWrapper:not(.top) > :not(a):not([class*="apple-pay"]) { border-radius: var(--yg-radius-sm); overflow: hidden; }
+
+/* Phones: basket total strip as a soft card */
+@media (max-width: 767px) {
+    html[data-ygbr1="1"] body .mobile-top-total {
+        border-radius: var(--yg-radius-sm);
+        padding: 10px 12px !important;
+        box-sizing: border-box;
+        font-family: var(--yg-body);
+    }
+    html[data-ygbr1="1"] body .viewordLeftWrapper > .buttonsWrapper.top { margin: 0 0 12px !important; }
+}
+
+/* Tablet stack (768–1000): checkout button near the top, like phones */
+@media (min-width: 768px) and (max-width: 1000px) {
+    html[data-ygbr1="1"] body .viewordLeftWrapper > .buttonsWrapper.top.left {
+        display: block !important;
+        float: none !important;
+        width: 100% !important;
+        margin: 0 0 14px !important;
+    }
+    html[data-ygbr1="1"] body .viewordLeftWrapper > .buttonsWrapper.top.left a { display: block; text-decoration: none !important; }
+    html[data-ygbr1="1"] body .viewordRightWrapper > .buttonsWrapper.top { display: none !important; }
+}
+
+/* "You May Also Like" sits below the summary card (after the last checkout button) at every
+   width – the JS moves the block; here it spans the full page width */
+html[data-ygbr1="1"] body .centralWrapper > #upsellsWrapper {
+    clear: both;
+    float: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 32px 0 0 !important;
+    padding-top: 20px !important;
+    border-top: 1px solid var(--yg-border);
+    box-sizing: border-box;
+}
+@media (max-width: 767px) {
+    html[data-ygbr1="1"] body .centralWrapper > #upsellsWrapper { margin-top: 20px !important; padding-top: 14px !important; }
+}
+
+/* Club saving card: no purple seam between the amount and the link */
+html[data-ygbr1="1"] body .clubSavingWrapper .clubSaving { border: 0 !important; margin: 0 !important; }
+html[data-ygbr1="1"] body .clubSavingWrapper { padding: 0 !important; }
+
+
+/* ==========================================================================
+   PART 2 — CLUB BANNER (Basket Club V3, unchanged)
+   ========================================================================== */
+
+#ygbc3-root,
+#ygbc3-root * {
+  box-sizing: border-box;
+}
+
+#ygbc3-root {
+  --ygbc3-purple: #7b277b;
+  --ygbc3-green: #5cb85c;
+  --ygbc3-green-deep: #449d44;
+  --ygbc3-gelica: "gelica", Georgia, "Times New Roman", serif;
+  clear: both;
+  position: relative;
+  width: 100%;
+  margin: 28px 0 16px;
+  padding: 0;
+  overflow: visible !important;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.2;
+  color: #fff;
+  background: transparent;
+  border: 0;
+}
+
+html[data-ygbc3="1"] .viewordLeftWrapper,
+html[data-ygbc3="1"] .buttonPromoWrapper,
+html[data-ygbc3="1"] .viewordLeftWrapper .buttonPromoWrapper {
+  overflow: visible !important;
+}
+
+/* —— Row 1: logo (opaque wrap) then rounded purple banner —— */
+#ygbc3-top {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start; /* tops flush: wrap = banner height */
+  gap: 10px; /* tighter — purple banner wider, closer to design */
+  width: 100%;
+  margin: 0;
+  /* Padding (not margin) so leaf overhang doesn’t collapse into basket table */
+  padding: 52px 0 0;
+  overflow: visible;
+}
+
+/* Opaque wrap = banner height; logo sits on bottom so leaves overhang above */
+#ygbc3-logo-wrap {
+  position: relative;
+  z-index: 4;
+  flex: 0 0 184px;
+  align-self: flex-start;
+  width: 184px;
+  height: 96px; /* = #ygbc3-banner */
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+  overflow: visible;
+  background: #ffffff !important;
+  border-radius: 18px;
+}
+
+#ygbc3-logo {
+  position: absolute;
+  left: 0;
+  /* Nudge down so white badge top aligns with purple banner (leaves still overhang) */
+  bottom: -8px;
+  z-index: 3;
+  width: 184px;
+  height: auto;
+  max-height: none;
+  margin: 0;
+  display: block;
+  border: 0;
+  object-fit: contain;
+  object-position: bottom center;
+}
+
+#ygbc3-banner {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  align-self: flex-start;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* min-height (not a fixed height): if the copy ever needs more room the banner
+     grows instead of clipping text */
+  height: auto;
+  min-height: 96px;
+  max-height: none;
+  margin: 0;
+  /* Side padding keeps long Save £xx amounts breathing room */
+  padding: 16px 28px;
+  border-radius: 14px !important;
+  background: #7b277b !important;
+  overflow: visible;
+}
+
+#ygbc3-copy {
+  width: 100%;
+  max-width: none;
+  text-align: center;
+}
+
+#ygbc3-title {
+  margin: 0 0 6px !important;
+  padding: 0 !important;
+  font-family: var(--ygbc3-gelica) !important;
+  /* Desktop: fills banner without blowing up long live save amounts */
+  font-size: clamp(20px, 1.7vw, 24px) !important;
+  font-weight: 400 !important;
+  line-height: 1.25 !important;
+  letter-spacing: 0.01em;
+  color: #ffffff !important;
+  background: none !important;
+  border: 0 !important;
+}
+
+/* Live club saving (read from the site's club box) — bold, not oversized */
+#ygbc3-save {
+  font-family: var(--ygbc3-gelica) !important;
+  font-weight: 700 !important;
+  font-size: 1.08em !important;
+  color: #ffffff !important;
+  white-space: nowrap;
+  padding: 0 0.12em;
+}
+
+#ygbc3-benefits {
+  margin: 0 !important;
+  padding: 0 !important;
+  display: block;
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: clamp(13px, 1.05vw, 16px) !important;
+  font-weight: 400 !important;
+  line-height: 1.35 !important;
+  color: #ffffff !important;
+  background: none !important;
+}
+
+#ygbc3-benefits span {
+  color: #ffffff !important;
+}
+
+#ygbc3-benefits .ygbc3-sep {
+  display: inline;
+  margin: 0 0.45em;
+  color: #ffffff !important;
+  background: none !important;
+  width: auto;
+  height: auto;
+}
+
+#ygbc3-benefits .ygbc3-sep::before {
+  content: "|";
+  color: #ffffff !important;
+}
+
+/* —— Row 2: 1x3 —— */
+#ygbc3-body {
+  display: grid;
+  grid-template-columns: 1.2fr 1.2fr 0.85fr;
+  gap: 12px;
+  align-items: center;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+#ygbc3-opt-auto,
+#ygbc3-opt-one {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 14px;
+  min-height: 54px;
+  height: auto;
+  border: 2px solid #7b277b !important;
+  border-radius: 10px;
+  background: #ffffff !important;
+  color: #7b277b !important;
+  cursor: pointer;
+  text-align: center;
+}
+
+#ygbc3-opt-auto.ygbc3-is-selected,
+#ygbc3-opt-one.ygbc3-is-selected {
+  border-width: 3px !important;
+  padding: 9px 13px 9px 11px;
+}
+
+#ygbc3-opt-auto input,
+#ygbc3-opt-one input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ygbc3-radio {
+  position: relative;
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+  border: 2px solid #7b277b !important;
+  border-radius: 50%;
+  background: #fff !important;
+}
+
+.ygbc3-is-selected .ygbc3-radio::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  background: #7b277b !important;
+}
+
+.ygbc3-opt-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  text-align: center;
+}
+
+.ygbc3-opt-main {
+  display: block;
+  font-family: var(--ygbc3-gelica) !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  line-height: 1.1 !important;
+  color: #7b277b !important;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.ygbc3-opt-meta {
+  display: block;
+  font-family: var(--ygbc3-gelica) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  line-height: 1.15 !important;
+  color: #7b277b !important;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.ygbc3-was {
+  text-decoration: line-through;
+}
+
+#ygbc3-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+#ygbc3-atc {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  padding: 0 14px !important;
+  border: 0 !important;
+  border-radius: 10px;
+  background: #5cb85c !important;
+  color: #ffffff !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  line-height: 1.1 !important;
+  text-align: center !important;
+  cursor: pointer;
+  text-decoration: none !important;
+}
+
+#ygbc3-atc:hover,
+#ygbc3-atc:focus {
+  background: #449d44 !important;
+  color: #ffffff !important;
+}
+
+#ygbc3-more {
+  display: block;
+  margin: 0;
+  padding: 0;
+  color: #7b277b !important;
+  font-family: var(--ygbc3-gelica) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  text-align: center !important;
+  text-decoration: underline !important;
+  background: none !important;
+  border: 0 !important;
+}
+
+/* Right sidebar: club badge left; purple Save MORE only on the right, flush with badge */
+html[data-ygbc3="1"] .viewordRightWrapper,
+html[data-ygbc3="1"] #ygbc3-side {
+  overflow: visible !important;
+}
+
+#ygbc3-side {
+  position: relative;
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+  padding: 0 !important;
+  margin: 14px 0 10px !important;
+  background: transparent !important;
+  border: 0 !important;
+  overflow: visible !important;
+  float: none !important;
+  clear: both !important;
+}
+
+#ygbc3-side-link {
+  --ygbc3-side-bar-h: 34px;
+  position: relative;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: flex-end !important;
+  justify-content: flex-start !important;
+  gap: 0 !important;
+  width: 100% !important;
+  min-height: calc(var(--ygbc3-side-bar-h) + 12px) !important;
+  padding: 12px 0 0 !important;
+  text-decoration: none !important;
+  overflow: visible !important;
+  line-height: 1 !important;
+  background: transparent !important;
+  box-sizing: border-box !important;
+}
+
+#ygbc3-side-link::before {
+  content: "";
+  position: absolute;
+  left: 32%;
+  right: 0;
+  bottom: 2px; /* flush with badge border bottom */
+  top: auto;
+  height: var(--ygbc3-side-bar-h);
+  margin: 0;
+  background: #7b277b !important;
+  border-radius: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+#ygbc3-side-logo {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  max-width: 58% !important;
+  height: 42px !important;
+  max-height: 42px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: block !important;
+  visibility: visible !important;
+  border: 0 !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  object-fit: contain;
+  object-position: left bottom;
+}
+
+#ygbc3-side-save {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 0% !important;
+  align-self: flex-end !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  min-width: 0 !important;
+  height: var(--ygbc3-side-bar-h) !important;
+  min-height: var(--ygbc3-side-bar-h) !important;
+  margin: 0 0 2px !important; /* match ::before bottom flush */
+  padding: 0 10px 0 6px !important;
+  background: transparent !important;
+  color: #ffffff !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.02em;
+  text-align: center !important;
+  text-transform: none !important;
+  white-space: nowrap !important;
+  line-height: 1 !important;
+}
+
+/* Tablet — larger logo nudged up flush with purple banner */
+@media (max-width: 1024px) and (min-width: 641px) {
+  #ygbc3-top {
+    gap: 10px;
+    align-items: flex-start;
+    padding-top: 36px; /* leaf clearance */
+  }
+
+  #ygbc3-logo-wrap {
+    flex-basis: 156px;
+    width: 156px;
+    height: 80px; /* = tablet banner — tops flush */
+    margin: 0;
+    border-radius: 14px;
+  }
+
+  #ygbc3-logo {
+    width: 168px; /* bigger than wrap — leaves overhang */
+    left: -6px;
+    /* Match desktop: badge top flush with purple banner */
+    bottom: -8px;
+  }
+
+  #ygbc3-banner {
+    height: auto;
+    min-height: 80px;
+    padding: 10px 14px;
+  }
+
+  #ygbc3-title {
+    font-size: 16px !important;
+    margin: 0 0 4px !important;
+  }
+
+  #ygbc3-save {
+    font-size: 1.18em !important;
+  }
+
+  #ygbc3-benefits {
+    font-size: 11.5px !important;
+    line-height: 1.3 !important;
+  }
+
+  #ygbc3-body {
+    gap: 10px;
+  }
+
+  .ygbc3-opt-main {
+    font-size: 15px !important;
+  }
+
+  #ygbc3-side-link {
+    --ygbc3-side-bar-h: 32px;
+    padding-top: 10px;
+  }
+
+  #ygbc3-side-link::before {
+    left: 34%;
+  }
+
+  #ygbc3-side-logo {
+    height: 38px !important;
+    max-height: 38px !important;
+    max-width: 55% !important;
+  }
+
+  #ygbc3-side-save {
+    font-size: 14px !important;
+  }
+}
+
+/* —— Mobile layout (JS sets data-ygbc3-layout="mob", ≤640) —— */
+html[data-ygbc3-layout="mob"] #ygbc3-root {
+  margin: 32px 0 12px !important;
+  padding: 20px 0 0 !important;
+}
+
+html[data-ygbc3-layout="mob"] .viewordLeftWrapper table.mainTable,
+html[data-ygbc3-layout="mob"] table.mainTable {
+  margin-bottom: 12px !important;
+}
+
+html[data-ygbc3-layout="mob"] #ygbc3-top {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 0;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+
+html[data-ygbc3-layout="mob"] #ygbc3-logo-wrap {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 148px;
+  width: 148px;
+  height: 92px;
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+  overflow: visible;
+  background: transparent !important;
+  border-radius: 0;
+}
+
+html[data-ygbc3-layout="mob"] #ygbc3-logo {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 3;
+  width: 148px;
+  height: auto;
+  margin: 0;
+  display: block;
+  border: 0;
+  object-fit: contain;
+  object-position: bottom center;
+}
+
+html[data-ygbc3-layout="mob"] #ygbc3-banner {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  align-self: flex-start;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* grows with the copy – it used to be a fixed 84px with overflow hidden, which cut off the
+     title and the last benefits line on narrow phones */
+  height: auto;
+  min-height: 84px;
+  max-height: none;
+  margin: 6px 0 2px -26px;
+  padding: 8px 12px 8px 34px;
+  border-radius: 0 12px 12px 0 !important;
+  background: #7b277b !important;
+  overflow: visible;
+}
+
+html[data-ygbc3-layout="mob"] #ygbc3-copy {
+  width: 100%;
+  text-align: center;
+}
+
+html[data-ygbc3-layout="mob"] #ygbc3-title {
+  margin: 0 0 4px !important;
+  padding: 0 0 4px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.85) !important;
+  font-family: var(--ygbc3-gelica) !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  line-height: 1.2 !important;
+  color: #ffffff !important;
+  background: none !important;
+}
+
+html[data-ygbc3-layout="mob"] #ygbc3-save {
+  font-family: var(--ygbc3-gelica) !important;
+  font-weight: 700 !important;
+  font-size: 1.15em !important;
+  color: #ffffff !important;
+  white-space: nowrap;
+}
+
+html[data-ygbc3-layout="mob"] #ygbc3-benefits {
+  margin: 0 !important;
+  padding: 0 !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  line-height: 1.35 !important;
+  color: #ffffff !important;
+  text-align: center !important;
+}
+
+html[data-ygbc3-layout="mob"] #ygbc3-benefits span {
+  color: #ffffff !important;
+}
+
+html[data-ygbc3-layout="mob"] #ygbc3-benefits .ygbc3-br {
+  display: block;
+}
+
+html[data-ygbc3-layout="mob"] #ygbc3-benefits .ygbc3-sep {
+  display: inline;
+  margin: 0 0.35em;
+  width: auto;
+  height: auto;
+  background: none !important;
+  color: #ffffff !important;
+}
+
+html[data-ygbc3-layout="mob"] #ygbc3-benefits .ygbc3-sep::before {
+  content: "|";
+  color: #ffffff !important;
+}
+
+html[data-ygbc3-layout="mob"] #ygbc3-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 0.85fr;
+  gap: 8px;
+  align-items: stretch;
+  margin: 10px 0 0;
+  padding: 0;
+}
+
+html[data-ygbc3-layout="mob"] #ygbc3-opt-auto,
+html[data-ygbc3-layout="mob"] #ygbc3-opt-one {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 8px 6px 8px 22px !important;
+  min-height: 58px;
+  height: 100%;
+  border: 2px solid #7b277b !important;
+  border-radius: 10px;
+  background: #ffffff !important;
+  color: #7b277b !important;
+  cursor: pointer;
+  text-align: center;
+  box-sizing: border-box !important;
+  box-shadow: none !important;
+}
+
+html[data-ygbc3-layout="mob"] #ygbc3-opt-auto.ygbc3-is-selected,
+html[data-ygbc3-layout="mob"] #ygbc3-opt-one.ygbc3-is-selected {
+  border-width: 2px !important;
+  padding: 8px 6px 8px 22px !important;
+  box-shadow: 0 0 0 1px #7b277b !important;
+}
+
+html[data-ygbc3-layout="mob"] #ygbc3-opt-auto input,
+html[data-ygbc3-layout="mob"] #ygbc3-opt-one input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+html[data-ygbc3-layout="mob"] .ygbc3-radio {
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  margin-top: -7px !important;
+  width: 14px !important;
+  height: 14px !important;
+  min-width: 14px !important;
+  min-height: 14px !important;
+  max-width: 14px !important;
+  max-height: 14px !important;
+  border: 2px solid #7b277b !important;
+  border-radius: 50% !important;
+  background: #fff !important;
+  box-sizing: border-box !important;
+  flex: none !important;
+  padding: 0 !important;
+}
+
+html[data-ygbc3-layout="mob"] .ygbc3-is-selected .ygbc3-radio::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: #7b277b !important;
+}
+
+html[data-ygbc3-layout="mob"] .ygbc3-opt-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-width: 0;
+  width: 100%;
+  text-align: center;
+}
+
+html[data-ygbc3-layout="mob"] .ygbc3-opt-title {
+  display: block;
+  font-family: var(--ygbc3-gelica) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 1.1 !important;
+  color: #7b277b !important;
+}
+
+html[data-ygbc3-layout="mob"] .ygbc3-opt-price {
+  display: block;
+  font-family: var(--ygbc3-gelica) !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  line-height: 1.05 !important;
+  color: #7b277b !important;
+}
+
+html[data-ygbc3-layout="mob"] .ygbc3-opt-meta {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  font-family: var(--ygbc3-gelica) !important;
+  font-size: 9px !important;
+  font-weight: 500 !important;
+  line-height: 1.2 !important;
+  color: #7b277b !important;
+  white-space: normal;
+  word-break: break-word;
+}
+
+html[data-ygbc3-layout="mob"] #ygbc3-opt-one .ygbc3-opt-meta {
+  font-size: 8.5px !important;
+  padding: 0 2px;
+}
+
+html[data-ygbc3-layout="mob"] .ygbc3-was {
+  text-decoration: line-through;
+}
+
+html[data-ygbc3-layout="mob"] #ygbc3-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+html[data-ygbc3-layout="mob"] #ygbc3-atc,
+html[data-ygbc3-layout="mob"] button#ygbc3-atc {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-height: 40px;
+  margin: 0 !important;
+  padding: 8px 8px !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: #5cb85c !important;
+  color: #ffffff !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  line-height: 1.1 !important;
+  text-align: center !important;
+  cursor: pointer;
+  box-shadow: none !important;
+}
+
+html[data-ygbc3-layout="mob"] #ygbc3-atc:hover,
+html[data-ygbc3-layout="mob"] #ygbc3-atc:focus {
+  background: #449d44 !important;
+  color: #ffffff !important;
+}
+
+html[data-ygbc3-layout="mob"] #ygbc3-more,
+html[data-ygbc3-layout="mob"] a#ygbc3-more {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #7b277b !important;
+  font-family: var(--ygbc3-gelica) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-align: center !important;
+  text-decoration: underline !important;
+  background: none !important;
+  border: 0 !important;
+}
+
+html[data-ygbc3-layout="mob"] #ygbc3-side {
+  margin: 14px 0 10px !important;
+}
+
+html[data-ygbc3-layout="mob"] #ygbc3-side-link {
+  --ygbc3-side-bar-h: 34px;
+  min-height: calc(var(--ygbc3-side-bar-h) + 12px) !important;
+  padding: 12px 0 0 !important;
+}
+
+html[data-ygbc3-layout="mob"] #ygbc3-side-link::before {
+  left: 18%;
+}
+
+html[data-ygbc3-layout="mob"] #ygbc3-side-logo {
+  height: 42px !important;
+  max-height: 42px !important;
+  max-width: 62% !important;
+}
+
+html[data-ygbc3-layout="mob"] #ygbc3-side-save {
+  font-size: 15px !important;
+  padding: 0 12px 0 4px !important;
+}
+
+/* Keyboard focus (radios are visually hidden inside the cards) */
+#ygbc3-opt-auto:focus-within,
+#ygbc3-opt-one:focus-within,
+#ygbc3-atc:focus-visible,
+#ygbc3-more:focus-visible,
+#ygbc3-side-link:focus-visible { outline: 3px solid #5cb85c; outline-offset: 2px; }
+
+/* ==========================================================================
+   RESPONSIVE FIXES (checked 300–1500px, incl. long save amounts like £123.45)
+   ========================================================================== */
+/* keep "Was £20" together */
+.ygbc3-was { white-space: nowrap; }
+
+/* phones ≥340px: keep "2 x Free P&P Vouchers" on one line */
+@media (min-width: 340px) {
+  html[data-ygbc3-layout="mob"] #ygbc3-benefits .ygbc3-br > span { white-space: nowrap; }
+}
+
+/* small phones (≤400px): smaller logo + text so the banner copy fits */
+@media (max-width: 400px) {
+  html[data-ygbc3-layout="mob"] #ygbc3-logo-wrap { flex: 0 0 120px; width: 120px; height: 78px; }
+  html[data-ygbc3-layout="mob"] #ygbc3-logo { width: 120px; }
+  html[data-ygbc3-layout="mob"] #ygbc3-banner { min-height: 72px; margin: 6px 0 0 -20px; padding: 7px 10px 7px 28px; }
+  html[data-ygbc3-layout="mob"] #ygbc3-title { font-size: 14px !important; }
+  html[data-ygbc3-layout="mob"] #ygbc3-benefits { font-size: 10.5px !important; }
+}
+
+/* 1025–1180px: the basket column is narrow here – the title wrapped to 2 lines and overflowed
+   the banner; slightly smaller copy keeps title + benefits on one line each */
+@media (min-width: 1025px) and (max-width: 1180px) {
+  #ygbc3-banner { padding: 12px 22px; }
+  #ygbc3-title { font-size: 18px !important; margin: 0 0 4px !important; }
+  #ygbc3-benefits { font-size: 12.5px !important; line-height: 1.3 !important; }
+}
+@media (min-width: 1025px) and (max-width: 1070px) {
+  #ygbc3-title { font-size: 16.5px !important; }
+  #ygbc3-benefits { font-size: 12px !important; }
+}
+
+
+/* ==========================================================================
+   PART 3 — SUPERIOR PLANT FOOD STRIP
+   Identical to the SPF test (v5-spf.css) so the banner looks the same in both tests.
+   ========================================================================== */
+html[data-ygspf="1"] {
+  --ygspf-green: #5e9b42;
+  --ygspf-purple: #321a4c;
+  --ygspf-cta: #f0d078;
+  --ygspf-gelica: "gelica", Georgia, "Times New Roman", serif;
+}
+
+#ygspf-root,
+#ygspf-root * { box-sizing: border-box; }
+
+#ygspf-root {
+  clear: both;
+  width: 100%;
+  margin: 0 0 12px !important;
+  padding-top: 20px !important;
+  overflow: visible !important;
+  font-family: Arial, Helvetica, sans-serif;
+  background: transparent;
+  border: 0;
+}
+
+html[data-ygspf="1"] .viewordLeftWrapper,
+html[data-ygspf="1"] .buttonPromoWrapper { overflow: visible !important; }
+
+html[data-ygspf="1"] .viewordLeftWrapper table.mainTable,
+html[data-ygspf="1"] table.mainTable { margin-bottom: 16px !important; }
+
+html[data-ygspf="1"] .buttonPromoWrapper {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+}
+
+html[data-ygspf="1"] .buttonPromoWrapper .promoItemWrapper { display: none !important; }
+
+/* —— Superior Plant Food Plus strip (above club bar) —— */
+#ygspf {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+#ygspf-inner {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  width: 100%;
+  min-height: 58px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--ygspf-purple);
+}
+
+#ygspf-brand {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  flex: 0 1 auto;
+  max-width: 42%;
+  /* Flush left — green fills left section; only right edge curves into purple */
+  align-self: stretch;
+  min-height: 0;
+  padding: 6px 32px 6px 10px;
+  margin: 0 -22px 0 0;
+  color: #fff;
+  background: var(--ygspf-green);
+  border-radius: 0 999px 999px 0;
+  overflow: visible;
+}
+
+#ygspf-brand::before,
+#ygspf-brand::after {
+  content: none;
+  display: none;
+}
+
+#ygspf-logo {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  display: block;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  object-fit: cover;
+}
+
+#ygspf-title {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+#ygspf-title strong {
+  font-weight: 800;
+}
+
+#ygspf-msg {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  /* Clear the green curved lobe */
+  padding: 10px 18px 10px 36px;
+  font-family: var(--ygspf-gelica);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #ffffff;
+  text-align: center;
+}
+
+#ygspf-cta,
+html[data-ygspf="1"] button#ygspf-cta {
+  flex: 0 0 auto;
+  align-self: center;
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px;
+  width: auto !important;
+  max-width: none !important;
+  margin: 8px 10px 8px 0 !important;
+  padding: 8px 18px 8px 14px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--ygspf-cta) !important;
+  color: #111 !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 1.15 !important;
+  white-space: nowrap !important;
+  cursor: pointer;
+  box-shadow: none !important;
+}
+
+#ygspf-cta .ygspf-plus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+#ygspf-cta .ygspf-cta-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1px;
+  text-align: left;
+  line-height: 1.15;
+}
+
+#ygspf-cta .ygspf-cta-line {
+  display: block;
+  font-weight: 400;
+}
+
+#ygspf-cta .ygspf-cta-price {
+  display: block;
+  font-weight: 800;
+}
+
+
+@media (max-width: 1100px) {
+  #ygspf-brand {
+    max-width: 38%;
+    padding: 6px 26px 6px 8px;
+    gap: 8px;
+  }
+
+  #ygspf-title {
+    font-size: 16px;
+  }
+
+  #ygspf-msg {
+    padding: 10px 14px 10px 30px;
+    font-size: 14px;
+  }
+
+  #ygspf-cta,
+  html[data-ygspf="1"] button#ygspf-cta {
+    padding: 7px 14px 7px 12px !important;
+    font-size: 12px !important;
+  }
+
+}
+
+@media (max-width: 900px) and (min-width: 641px) {
+  #ygspf-brand {
+    max-width: 40%;
+    padding: 5px 22px 5px 8px;
+    margin: 0 -16px 0 0;
+  }
+
+  #ygspf-logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  #ygspf-title {
+    font-size: 14px;
+  }
+
+  #ygspf-msg {
+    padding: 8px 12px 8px 26px;
+    font-size: 12px;
+  }
+
+  #ygspf-cta,
+  html[data-ygspf="1"] button#ygspf-cta {
+    margin: 6px 8px 6px 0 !important;
+    padding: 6px 12px 6px 10px !important;
+    font-size: 11px !important;
+  }
+
+  #ygspf-cta .ygspf-plus {
+    width: 15px;
+    height: 15px;
+    font-size: 15px;
+  }
+
+}
+
+/* Phones (≤640px): SAME single-row layout as desktop – green logo lobe, message, gold CTA –
+   just scaled down (it used to stack into a separate green strip + purple strip) */
+@media (max-width: 640px) {
+  #ygspf-root { padding-top: 14px !important; }
+  #ygspf { margin: 0 0 8px !important; }
+
+  #ygspf-inner {
+    min-height: 52px;
+    border-radius: 10px;
+  }
+
+  #ygspf-brand {
+    flex: 0 1 auto;
+    max-width: 38%;
+    gap: 6px;
+    padding: 5px 18px 5px 7px;
+    margin: 0 -14px 0 0;
+    border-radius: 0 999px 999px 0;
+  }
+
+  #ygspf-logo {
+    width: 30px;
+    height: 30px;
+  }
+
+  /* title may wrap onto 2 lines on small phones ("Superior / Plant Food") */
+  #ygspf-title {
+    font-size: 12.5px;
+    line-height: 1.1;
+    white-space: normal;
+  }
+  #ygspf-title strong { white-space: nowrap; }
+
+  #ygspf-msg {
+    padding: 6px 8px 6px 22px;
+    font-size: 11.5px;
+    line-height: 1.2;
+  }
+
+  #ygspf-cta,
+  html[data-ygspf="1"] button#ygspf-cta {
+    margin: 6px 7px 6px 0 !important;
+    padding: 5px 10px 5px 8px !important;
+    gap: 5px !important;
+    font-size: 10.5px !important;
+  }
+
+  #ygspf-cta .ygspf-plus {
+    width: 13px;
+    height: 13px;
+    font-size: 15px;
+  }
+
+  #ygspf-cta .ygspf-cta-copy { gap: 0; }
+}
+
+/* small phones (≤400px): a touch smaller again so the message keeps a usable width */
+@media (max-width: 400px) {
+  #ygspf-brand {
+    max-width: 36%;
+    gap: 5px;
+    padding: 4px 16px 4px 6px;
+    margin-right: -12px;
+  }
+  #ygspf-logo { width: 26px; height: 26px; }
+  #ygspf-title { font-size: 11.5px; }
+  #ygspf-msg { padding: 5px 6px 5px 19px; font-size: 10.5px; }
+  #ygspf-cta,
+  html[data-ygspf="1"] button#ygspf-cta {
+    margin: 5px 6px 5px 0 !important;
+    padding: 4px 8px 4px 7px !important;
+    font-size: 10px !important;
+  }
+}

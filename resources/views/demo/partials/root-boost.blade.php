@@ -16,7 +16,7 @@
                 loading="lazy"
             >
             <div class="yg-spf__copy">
-                <p class="yg-spf__title">Superior <strong>Plant&nbsp;Food</strong> Plus</p>
+                <p class="yg-spf__title">Superior <strong>Plant&nbsp;Food</strong></p>
                 <p class="yg-spf__msg">Treat plants before we send them.</p>
             </div>
         </div>
@@ -25,9 +25,8 @@
                 type="button"
                 class="yg-spf__cta yg-drawer-cta"
                 data-root-boost-add="{{ $boost['sku'] }}"
-                aria-label="Add Superior Plant Food Plus to basket for £1"
+                aria-label="Add Superior Plant Food to basket for £1"
             >
-                <span class="yg-spf__plus" aria-hidden="true">+</span>
                 <span class="yg-spf__cta-copy">
                     <span class="yg-spf__cta-line">Add</span>
                     <span class="yg-spf__cta-price"> for £1</span>

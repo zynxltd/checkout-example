@@ -235,7 +235,7 @@
                 <div class="yg-club-bar yg-club-bar--add" role="group" aria-label="YouGarden Discount Club">
                     <div class="yg-club-bar__info">
                         <img class="yg-club-bar__logo" src="{{ asset('ce/basket-club/assets/yg-club-logo.png') }}" alt="YouGarden Discount Club" width="368" height="274">
-                        <p class="yg-club-bar__text">Join the Club &amp; <span class="yg-club-bar__save">Save £{{ number_format($cart['club_savings'], 2) }}!</span></p>
+                        <p class="yg-club-bar__text">Join the Club &amp; <span class="yg-club-bar__save">Save £{{ number_format($cart['club_savings'], 2) }} Today!</span></p>
                     </div>
                     <button type="button" class="yg-club-bar__btn yg-drawer-cta" data-club-add data-club-sku="{{ \App\Services\DemoCart::CLUB_SKU_AUTO }}" aria-label="Add YouGarden Discount Club membership, £{{ number_format($cart['club_price'], 0) }} a year, to basket">Add to basket</button>
                 </div>
