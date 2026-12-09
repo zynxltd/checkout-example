@@ -129,21 +129,7 @@
         setQty(sku, input.value);
     });
 
-    /* Apple Pay: only show where the browser can actually use it (same rule as checkout) */
-    (function syncApplePay() {
-        let capable = false;
-        try {
-            capable = typeof window.ApplePaySession !== 'undefined'
-                && typeof ApplePaySession.canMakePayments === 'function'
-                && ApplePaySession.canMakePayments();
-        } catch (_) {
-            capable = false;
-        }
-        if (capable) return;
-        document.querySelectorAll('.co-express-btn--apple, [data-express="apple"]').forEach((el) => {
-            el.hidden = true;
-        });
-    })();
+    /* Apple Pay: always show on the basket prototype (capability gate removed). */
 
     const OFFER_JUST_APPLIED_KEY = 'yg-basket-offer-just-applied';
 
