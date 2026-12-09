@@ -713,3 +713,63 @@ html.yh-menu-open .yh-backdrop { opacity: 1; visibility: visible; transition-del
 @media (max-width: 1000px) {
   .yh__chips { display: none !important; }
 }
+
+/* =====================================================================================
+   Header sized like yougarden.com (09/12/2026): taller main row, bigger logo + search,
+   large wheelbarrow basket with "Your Basket / N item(s) £x".
+   ===================================================================================== */
+@media (min-width: 1001px) {
+  .yh__main-inner { max-width: 1440px; padding: 20px 28px; gap: 24px; }
+  .yh__logo img { width: 220px; }
+  .yh .yh__search { min-width: 280px; }
+  .yh .yh__util { padding: 8px; }
+
+  .yh .yh__search .demo-header__search-input { height: 54px; font-size: 16px; }
+  .yh .yh__search .demo-header__search-btn { width: 42px; height: 42px; right: 6px; }
+  .yh .yh__search .demo-header__search-btn .yh__ico { width: 19px; height: 19px; }
+
+  .yh__util .yh__ico { width: 28px; height: 28px; }
+  .yh__util--club .yh__ico { width: 30px; height: 30px; }
+  .yh__util-label { font-size: 15px; }
+  .yh__util-sub { font-size: 13px; }
+
+  /* basket: big wheelbarrow, no white disc, count badge sits on the barrow */
+  .yh .yh__basket .yh__util--basket {
+    gap: 10px;
+    padding: 6px 12px 6px 8px;
+  }
+  .yh .yh__basket .yh__util--basket .yh__ico--basket {
+    width: 36px !important;
+    height: 30px !important;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+  }
+  .yh .yh__basket .yh__util--basket .yh__ico--basket img { width: 36px; height: auto; }
+  .yh .yh__basket .yh__badge { top: -8px; right: -10px; min-width: 20px; height: 20px; font-size: 11px; line-height: 16px; }
+  .yh .yh__basket .yh__util--basket .yh__util-label { font-size: 16px; }
+  .yh .yh__basket .yh__util--basket .yh__util-sub { font-size: 14px; font-weight: 400; color: var(--yh-ink); }
+  .yh .yh__basket .yh__util-count { margin-right: 6px; }
+}
+
+@media (min-width: 1001px) and (max-width: 1360px) {
+  .yh__logo img { width: 200px; }
+  .yh .yh__basket .yh__util-count { display: none; }
+}
+
+@media (min-width: 1001px) and (max-width: 1240px) {
+  .yh__main-inner { gap: 20px; padding: 16px 18px; }
+  .yh__logo img { width: 190px; }
+  .yh__util-label { font-size: 14px; }
+  .yh__util-sub { font-size: 12px; }
+  .yh .yh__basket .yh__util-count { display: none; }
+}
+
+/* basket keeps a clean edge after the drawer closes (no browser focus outline on mouse use) */
+.yh .yh__util--basket:focus:not(:focus-visible) { outline: none; box-shadow: none; }
+.yh .yh__util--basket:focus-visible { outline: 2px solid var(--yh-green); outline-offset: 2px; }
+
+/* sticky bar keeps its compact basket */
+@media (min-width: 1001px) {
+  .yh .yh__basket.yh__basket--sticky .yh__util-count { display: none; }
+}

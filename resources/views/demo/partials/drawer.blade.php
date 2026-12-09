@@ -51,21 +51,21 @@
                                 <p class="yg-reco-card__variant">{{ $upsell['variant'] }}</p>
                                 @endif
                             </div>
-                            <div class="yg-reco-card__price">
-                                <span class="yg-reco-card__amount">
-                                    @if(!empty($upsell['from']))<span class="yg-reco-card__from">From</span>@endif
-                                    £{{ number_format($upsell['price'], 2) }}
-                                </span>
+                            <p class="yg-reco-card__price">
+                                <span class="yg-reco-card__amount">@if(!empty($upsell['from']))<span class="yg-reco-card__from">From</span> @endif£{{ number_format($upsell['price'], 2) }}</span>
                                 @if(!empty($upsell['was_price']))
                                 <span class="yg-reco-card__was">was <s>£{{ number_format($upsell['was_price'], 2) }}</s></span>
-                                <span class="yg-reco-card__saving">Saving: £{{ number_format($upsell['was_price'] - $upsell['price'], 2) }}</span>
                                 @endif
-                            </div>
+                            </p>
                             <button type="button"
-                                class="yg-reco-card__add @if(!empty($upsell['in_basket'])) is-added @endif"
+                                class="yg-reco-card__add yg-reco-card__add--icon @if(!empty($upsell['in_basket'])) is-added @endif"
                                 data-reco-add="{{ $upsell['sku'] ?? '' }}"
+                                data-reco-name="{{ $upsell['name'] }}"
+                                aria-label="{{ !empty($upsell['in_basket']) ? 'Added to basket' : 'Add to basket' }}: {{ $upsell['name'] }}"
                                 @if(!empty($upsell['in_basket'])) disabled @endif>
-                                {{ !empty($upsell['in_basket']) ? 'Added' : 'Add' }}
+                                <svg class="yg-reco-card__icon yg-reco-card__icon--add" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5h17l-1.6 9.2a1.5 1.5 0 0 1-1.5 1.3H6.6a1.5 1.5 0 0 1-1.5-1.3L3.5 9.5Z"/><path d="M8 9.5 11 4M16 9.5 13 4"/><path d="M12 12.5v5M9.5 15h5"/></svg>
+                                <svg class="yg-reco-card__icon yg-reco-card__icon--added" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+                                <span class="yg-reco-card__add-label">{{ !empty($upsell['in_basket']) ? 'Added' : 'Add' }}</span>
                             </button>
                         </li>
                         @endforeach
@@ -170,8 +170,14 @@
                             @endif
                             <div class="yg-item__foot">
                                 <div class="yg-item__controls">
+                                    @php $qtyIsOne = (int) ($item['qty'] ?? 1) <= 1; @endphp
                                     <div class="yg-qty">
+                                        @if(empty($item['is_club']) && $qtyIsOne)
+                                        {{-- Qty of 1: "−" removes the line --}}
+                                        <button type="button" class="yg-qty__btn yg-qty__btn--remove" data-remove="{{ $item['sku'] }}" aria-label="Remove {{ $item['name'] }}">@include('demo.partials.icon', ['name' => 'minus'])</button>
+                                        @else
                                         <button type="button" class="yg-qty__btn" data-qty-minus="{{ $item['sku'] }}" aria-label="Decrease quantity" @if(!empty($item['is_club'])) hidden @endif>@include('demo.partials.icon', ['name' => 'minus'])</button>
+                                        @endif
                                         <input
                                             type="number"
                                             class="yg-qty__input"
@@ -185,10 +191,13 @@
                                         >
                                         <button type="button" class="yg-qty__btn" data-qty-plus="{{ $item['sku'] }}" aria-label="Increase quantity" @if(!empty($item['is_club'])) hidden @endif>@include('demo.partials.icon', ['name' => 'plus'])</button>
                                     </div>
+                                    @if(!empty($item['is_club']))
+                                    {{-- Club membership has no qty, so it keeps its own bin --}}
                                     <button type="button" class="yg-item__remove" data-remove="{{ $item['sku'] }}" aria-label="Remove item">
                                         {{-- Delete icon: Flaticon / bqlqn — https://www.flaticon.com/free-icons/delete --}}
                                         @include('demo.partials.icon', ['name' => 'trash'])
                                     </button>
+                                    @endif
                                 </div>
                                 @php
                                     $lineQty = max(1, (int) ($item['qty'] ?? 1));

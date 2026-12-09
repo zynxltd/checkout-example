@@ -3747,15 +3747,23 @@ body.is-basket-updating [data-basket-remove] {
     color: #fff;
 }
 
-/* Recommendation cards laid out like basket lines (09/12/2026):
-   Product No. / name / variant on top, Add button bottom-left, price · was · saving bottom-right. */
+/* Recommendation cards, basket-style (09/12/2026, v3)
+   Image | Product No. · name · variant | price (right) over Add (right).
+   When the card is narrow (default 320px panel) the Add button runs full width underneath. */
+#yg-cart-drawer .yg-reco--rows .yg-reco-panel__list {
+    container-type: inline-size;
+    container-name: yg-reco;
+}
+
 #yg-cart-drawer .yg-reco--rows .yg-reco-card {
-    grid-template-columns: 88px auto minmax(0, 1fr);
+    grid-template-columns: 88px minmax(0, 1fr) auto;
     grid-template-areas:
-        "media info info"
-        "media add price";
-    align-items: start;
+        "media info price"
+        "media info add";
+    align-items: center;
+    column-gap: 14px;
     row-gap: 8px;
+    padding: 12px 14px 12px 12px;
 }
 
 #yg-cart-drawer .yg-reco--rows .yg-reco-card__media {
@@ -3765,12 +3773,14 @@ body.is-basket-updating [data-basket-remove] {
 #yg-cart-drawer .yg-reco--rows .yg-reco-card__info {
     grid-area: info;
     min-width: 0;
+    align-self: center;
 }
 
 #yg-cart-drawer .yg-reco--rows .yg-reco-card__sku {
     margin: 0;
     font-family: var(--yg-body);
     font-size: 11px;
+    line-height: 1.3;
     color: var(--yg-theme-muted-text, var(--yg-muted));
 }
 
@@ -3780,28 +3790,29 @@ body.is-basket-updating [data-basket-remove] {
 }
 
 #yg-cart-drawer .yg-reco--rows .yg-reco-card__name {
-    margin: 3px 0 0;
+    margin: 2px 0 0;
+    font-size: 15px;
+    line-height: 1.3;
 }
 
 #yg-cart-drawer .yg-reco--rows .yg-reco-card__variant {
-    margin: 2px 0 0;
+    margin: 1px 0 0;
     font-family: var(--yg-body);
     font-size: 13px;
+    line-height: 1.35;
     color: var(--yg-theme-muted-text, var(--yg-muted));
 }
 
-#yg-cart-drawer .yg-reco--rows .yg-reco-card__add {
-    align-self: end;
-    margin-top: 0;
-}
-
+/* Price: right-aligned, like the basket lines */
 #yg-cart-drawer .yg-reco--rows .yg-reco-card__price {
     grid-area: price;
     align-self: end;
+    justify-self: end;
     display: flex;
     flex-direction: column;
     align-items: flex-end;
     gap: 1px;
+    margin: 0;
     text-align: right;
     font-family: var(--yg-body);
 }
@@ -3811,43 +3822,299 @@ body.is-basket-updating [data-basket-remove] {
     font-weight: 700;
     line-height: 1.2;
     color: var(--yg-theme-price, #d1185f);
+    white-space: nowrap;
 }
 
 #yg-cart-drawer .yg-reco--rows .yg-reco-card__from {
     display: inline;
-    margin-right: 3px;
+    margin: 0;
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 700;
+    letter-spacing: 0.02em;
     text-transform: uppercase;
     color: var(--yg-theme-muted-text, var(--yg-muted));
 }
 
-#yg-cart-drawer .yg-reco--rows .yg-reco-card__was,
-#yg-cart-drawer .yg-reco--rows .yg-reco-card__saving {
+#yg-cart-drawer .yg-reco--rows .yg-reco-card__was {
     font-size: 12px;
     line-height: 1.35;
     color: #888;
+    white-space: nowrap;
 }
 
-/* Tile layout (prototype option): keep the new info/price blocks centred and the extras hidden */
+#yg-cart-drawer .yg-reco--rows .yg-reco-card__add {
+    grid-area: add;
+    align-self: start;
+    justify-self: end;
+    min-width: 88px;
+    margin: 0;
+    padding: 9px 16px;
+}
+
+/* Narrow cards: price stays right, Add runs full width underneath */
+@container yg-reco (max-width: 400px) {
+    #yg-cart-drawer .yg-reco--rows .yg-reco-card {
+        grid-template-columns: 76px minmax(0, 1fr);
+        grid-template-areas:
+            "media info"
+            "media price"
+            "add add";
+        column-gap: 12px;
+    }
+
+    #yg-cart-drawer .yg-reco--rows .yg-reco-card__media {
+        width: 76px;
+        height: 76px;
+    }
+
+    #yg-cart-drawer .yg-reco--rows .yg-reco-card__add {
+        justify-self: stretch;
+        width: 100%;
+    }
+}
+
+/* Tile layout (prototype option): hide the basket-style extras */
 .yg-reco--tiles .yg-reco-card__sku,
 .yg-reco--tiles .yg-reco-card__was,
 .yg-reco--tiles .yg-reco-card__saving {
     display: none;
 }
 
-/* Narrow panel (default 320px): compact Add button, prices never wrap */
-#yg-cart-drawer .yg-reco--rows .yg-reco-card {
-    column-gap: 12px;
+/* Recommendation cards: larger, easier-to-read type (09/12/2026) */
+#yg-cart-drawer .yg-reco--rows .yg-reco-card__sku {
+    font-size: 12px;
+}
+
+#yg-cart-drawer .yg-reco--rows .yg-reco-card__name {
+    margin-top: 3px;
+    font-size: 16px;
+    line-height: 1.3;
+}
+
+#yg-cart-drawer .yg-reco--rows .yg-reco-card__variant {
+    margin-top: 2px;
+    font-size: 14px;
+}
+
+#yg-cart-drawer .yg-reco--rows .yg-reco-card__amount {
+    font-size: 1.2rem;
+}
+
+#yg-cart-drawer .yg-reco--rows .yg-reco-card__from {
+    font-size: 12px;
+}
+
+#yg-cart-drawer .yg-reco--rows .yg-reco-card__was {
+    font-size: 13px;
 }
 
 #yg-cart-drawer .yg-reco--rows .yg-reco-card__add {
-    min-width: 0;
-    padding: 8px 16px;
+    padding: 10px 18px;
+    font-size: 15px;
 }
 
-#yg-cart-drawer .yg-reco--rows .yg-reco-card__amount,
-#yg-cart-drawer .yg-reco--rows .yg-reco-card__was,
-#yg-cart-drawer .yg-reco--rows .yg-reco-card__saving {
+/* Narrow recommendation cards (default 320px panel): price sits straight under the variant,
+   on one line ("£19.97 was £29.97"), so there's no gap above it; Add runs full width below. */
+@container yg-reco (max-width: 400px) {
+    #yg-cart-drawer .yg-reco--rows .yg-reco-card {
+        grid-template-rows: auto auto auto;
+        align-items: start;
+        row-gap: 0;
+    }
+
+    #yg-cart-drawer .yg-reco--rows .yg-reco-card__info {
+        align-self: start;
+    }
+
+    #yg-cart-drawer .yg-reco--rows .yg-reco-card__price {
+        align-self: start;
+        justify-self: start;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0 8px;
+        margin-top: 6px;
+        text-align: left;
+    }
+
+    #yg-cart-drawer .yg-reco--rows .yg-reco-card__add {
+        margin-top: 12px;
+    }
+}
+
+/* Recommendation cards v4 (09/12/2026): compact add-to-basket icon button on the right.
+   Image | Product No. · name · variant · price line | [basket+] — same at every panel width. */
+#yg-cart-drawer .yg-reco--rows .yg-reco-card {
+    grid-template-columns: 88px minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    grid-template-areas:
+        "media info add"
+        "media price add";
+    align-items: start;
+    column-gap: 14px;
+    row-gap: 0;
+}
+
+#yg-cart-drawer .yg-reco--rows .yg-reco-card__info {
+    align-self: start;
+}
+
+#yg-cart-drawer .yg-reco--rows .yg-reco-card__price {
+    grid-area: price;
+    align-self: start;
+    justify-self: start;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 8px;
+    margin: 6px 0 0;
+    text-align: left;
+}
+
+#yg-cart-drawer .yg-reco--rows .yg-reco-card__add--icon {
+    grid-area: add;
+    align-self: center;
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    min-width: 0;
+    height: 48px;
+    margin: 0;
+    padding: 0;
+    border: 1.5px solid var(--yg-forest);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--yg-forest);
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+#yg-cart-drawer .yg-reco--rows .yg-reco-card__add--icon:hover:not(:disabled):not(.is-added),
+#yg-cart-drawer .yg-reco--rows .yg-reco-card__add--icon:focus-visible {
+    background: var(--yg-forest);
+    color: #fff;
+}
+
+#yg-cart-drawer .yg-reco--rows .yg-reco-card__add--icon:focus-visible {
+    outline: 2px solid var(--yg-forest);
+    outline-offset: 2px;
+}
+
+#yg-cart-drawer .yg-reco--rows .yg-reco-card__add--icon::before {
+    content: none;
+}
+
+#yg-cart-drawer .yg-reco--rows .yg-reco-card__add--icon.is-added,
+#yg-cart-drawer .yg-reco--rows .yg-reco-card__add--icon:disabled {
+    padding: 0;
+    border-color: var(--yg-moss-surface);
+    background: var(--yg-moss-surface);
+    color: var(--yg-forest);
+}
+
+.yg-reco-card__add--icon .yg-reco-card__icon {
+    display: block;
+    width: 24px;
+    height: 24px;
+}
+
+.yg-reco-card__add--icon .yg-reco-card__icon--added,
+.yg-reco-card__add--icon.is-added .yg-reco-card__icon--add {
+    display: none;
+}
+
+.yg-reco-card__add--icon.is-added .yg-reco-card__icon--added {
+    display: block;
+}
+
+.yg-reco-card__add--icon .yg-reco-card__add-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
     white-space: nowrap;
+    border: 0;
+}
+
+/* Narrow panel: same layout, smaller image + button so the name has room */
+@container yg-reco (max-width: 400px) {
+    #yg-cart-drawer .yg-reco--rows .yg-reco-card {
+        grid-template-columns: 64px minmax(0, 1fr) auto;
+        grid-template-areas:
+            "media info add"
+            "media price add";
+        column-gap: 10px;
+        padding: 10px;
+    }
+
+    #yg-cart-drawer .yg-reco--rows .yg-reco-card__media {
+        width: 64px;
+        height: 64px;
+    }
+
+    #yg-cart-drawer .yg-reco--rows .yg-reco-card__add--icon {
+        justify-self: end;
+        width: 42px;
+        height: 42px;
+        margin: 0;
+    }
+
+    #yg-cart-drawer .yg-reco--rows .yg-reco-card__name {
+        font-size: 15px;
+    }
+}
+
+/* Tile layout (prototype option): show the icon button centred */
+.yg-reco--tiles .yg-reco-card__add--icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 8px;
+}
+
+/* Recommendations use the drawer's own theme colours so panel + cards match the basket exactly */
+#yg-cart-drawer .yg-extend--reco,
+#yg-cart-drawer .yg-extend--reco .yg-reco-sheet__footer {
+    background: var(--yg-theme-panel-bg, var(--yg-stone));
+}
+
+#yg-cart-drawer .yg-reco--rows .yg-reco-card {
+    border-color: var(--yg-border, #e0d6cb);
+    background: var(--yg-theme-item-bg, #faf6f0);
+}
+
+/* Icon button: only the SVG tick when added (no extra text tick) */
+#yg-cart-drawer .yg-reco--rows .yg-reco-card__add--icon::before,
+#yg-cart-drawer .yg-reco--rows .yg-reco-card__add--icon.is-added::before,
+#yg-cart-drawer .yg-reco--rows .yg-reco-card__add--icon:disabled::before {
+    content: none;
+    display: none;
+}
+
+/* Recommendation images: same 88px tile as the basket item images, at every panel width */
+#yg-cart-drawer .yg-reco--rows .yg-reco-card {
+    grid-template-columns: 88px minmax(0, 1fr) auto;
+}
+
+#yg-cart-drawer .yg-reco--rows .yg-reco-card__media {
+    width: 88px;
+    height: 88px;
+    border-radius: 8px;
+}
+
+@container yg-reco (max-width: 400px) {
+    #yg-cart-drawer .yg-reco--rows .yg-reco-card {
+        grid-template-columns: 88px minmax(0, 1fr) auto;
+    }
+
+    #yg-cart-drawer .yg-reco--rows .yg-reco-card__media {
+        width: 88px;
+        height: 88px;
+    }
 }

@@ -29,15 +29,27 @@
         });
     }
 
+    // Icon buttons (drawer recommendations) keep their SVGs and only swap the hidden label
+    function setRecoLabel(btn, text) {
+        const label = btn.querySelector('.yg-reco-card__add-label');
+        if (label) {
+            label.textContent = text;
+            const name = btn.dataset.recoName || '';
+            btn.setAttribute('aria-label', name ? `${text === 'Added' ? 'Added to basket' : 'Add to basket'}: ${name}` : text);
+        } else {
+            btn.textContent = text;
+        }
+    }
+
     function markRecoAdded(btn) {
-        btn.textContent = 'Added';
+        setRecoLabel(btn, 'Added');
         btn.classList.add('is-added');
         btn.disabled = true;
         btn.setAttribute('aria-disabled', 'true');
     }
 
     function unmarkRecoAdded(btn) {
-        btn.textContent = 'Add';
+        setRecoLabel(btn, 'Add');
         btn.classList.remove('is-added');
         btn.disabled = false;
         btn.removeAttribute('aria-disabled');
@@ -804,6 +816,10 @@
                 if (el.classList.contains('js-header-cart-count') || el.classList.contains('demo-header__utility-count')) {
                     el.hidden = Number(count) < 1;
                 }
+            });
+
+            document.querySelectorAll('[data-header-item-count]').forEach((el) => {
+                el.textContent = count;
             });
 
             const total = cart?.basket_total;
