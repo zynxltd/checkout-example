@@ -4118,3 +4118,94 @@ body.is-basket-updating [data-basket-remove] {
         height: 88px;
     }
 }
+
+/* =====================================================================================
+   Basket lines (09/12/2026): price top-right beside the name; qty selector under the details.
+   Image | Product No. · name · variant · [− 1 +]  |  price · was · saving (top right)
+   ===================================================================================== */
+#yg-cart-drawer .yg-drawer__items {
+    container-type: inline-size;
+    container-name: yg-items;
+}
+
+@container yg-items (min-width: 340px) {
+    #yg-cart-drawer .yg-item {
+        grid-template-columns: 88px minmax(0, 1fr) auto;
+        grid-template-rows: auto auto auto 1fr;
+        grid-template-areas:
+            "img sku price"
+            "img name price"
+            "img variant price"
+            "img qty qty";
+        align-items: start;
+        column-gap: 14px;
+        row-gap: 0;
+        min-height: 0;
+    }
+
+    #yg-cart-drawer .yg-item__main,
+    #yg-cart-drawer .yg-item__foot {
+        display: contents;
+    }
+
+    #yg-cart-drawer .yg-item__img-link {
+        grid-area: img;
+    }
+
+    #yg-cart-drawer .yg-item__sku {
+        grid-area: sku;
+        padding-right: 0;
+    }
+
+    #yg-cart-drawer .yg-item__name {
+        grid-area: name;
+        padding-right: 0;
+    }
+
+    #yg-cart-drawer .yg-item__variant {
+        grid-area: variant;
+        padding-right: 0;
+    }
+
+    #yg-cart-drawer .yg-item__price {
+        grid-area: price;
+        align-self: start;
+        justify-self: end;
+        padding-top: 1px;
+    }
+
+    #yg-cart-drawer .yg-item__controls {
+        grid-area: qty;
+        align-self: end;
+        justify-self: start;
+        margin-top: 10px;
+    }
+
+    #yg-cart-drawer .yg-item__remove {
+        position: static;
+    }
+}
+
+/* Basket lines: slightly smaller qty pill; clearer was / saving (still smaller than the price) */
+#yg-cart-drawer .yg-item .yg-qty__btn {
+    width: 30px;
+    height: 30px;
+}
+
+#yg-cart-drawer .yg-item .yg-qty__btn .yg-icon {
+    width: 12px;
+    height: 12px;
+}
+
+#yg-cart-drawer .yg-item .yg-qty__input {
+    min-width: 26px;
+    height: 30px;
+    font-size: 14px;
+}
+
+#yg-cart-drawer .yg-item__was-line,
+#yg-cart-drawer .yg-item__saving {
+    font-size: 13px;
+    line-height: 1.35;
+    color: #6f6a66;
+}
