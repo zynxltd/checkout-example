@@ -1664,9 +1664,9 @@ body.yg-drawer-open {
 .yg-item__variant {
     margin: 2px 0 0;
     font-family: var(--yg-body);
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 400;
-    line-height: 1.3;
+    line-height: 1.25;
     color: var(--yg-theme-muted-text);
     padding-right: 38px;
 }
@@ -4205,6 +4205,15 @@ body.is-basket-updating [data-basket-remove] {
 
 #yg-cart-drawer .yg-item__now {
     color: var(--yg-theme-body-text, var(--yg-text));
+}
+
+#yg-cart-drawer .yg-item__club-price {
+    display: block;
+    margin-top: 1px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--yg-club-purple);
 }
 
 #yg-cart-drawer .yg-item__was-line,

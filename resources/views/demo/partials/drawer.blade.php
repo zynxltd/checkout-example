@@ -24,7 +24,7 @@
     $drawerV30 = !empty($drawerVariant30);
     $drawerV40 = !empty($cart['feedback_v40']);
     $showWelcomeBack = !empty($cart['show_welcome_back']);
-    $totalRowLabel = $drawerV30 ? 'Subtotal' : 'Total';
+    $totalRowLabel = $drawerV30 ? 'Order Total' : 'Total';
     $drawerExtraClass = \App\Support\DemoDrawerVariant::drawerClass();
 @endphp
 
@@ -201,9 +201,13 @@
                                     $lineQty = max(1, (int) ($item['qty'] ?? 1));
                                     $lineNow = (float) ($item['line_total'] ?? (($item['unit_price'] ?? $item['price']) * $lineQty));
                                     $lineWas = round((float) ($item['was_price'] ?? 0) * $lineQty, 2);
+                                    $isClubPriced = empty($item['is_club']) && (float) ($item['club_saving'] ?? 0) > 0;
                                 @endphp
                                 <div class="yg-item__price">
                                     <span class="yg-item__now">£{{ number_format($lineNow, 2) }}</span>
+                                    @if($isClubPriced)
+                                    <span class="yg-item__club-price">Club price</span>
+                                    @endif
                                     <span class="yg-item__was-line">was <span class="yg-item__was">£{{ number_format($lineWas, 2) }}</span></span>
                                     <span class="yg-item__saving">Saving: £{{ number_format($item['line_saving'] ?? 0, 2) }}</span>
                                 </div>
