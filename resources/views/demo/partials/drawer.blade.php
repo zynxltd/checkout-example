@@ -172,7 +172,7 @@
                                 <div class="yg-item__controls">
                                     @php $qtyIsOne = (int) ($item['qty'] ?? 1) <= 1; @endphp
                                     <div class="yg-qty">
-                                        @if(empty($item['is_club']) && $qtyIsOne)
+                                        @if(!empty($item['is_club']) || $qtyIsOne)
                                         {{-- Qty of 1: "−" removes the line --}}
                                         <button type="button" class="yg-qty__btn yg-qty__btn--remove" data-remove="{{ $item['sku'] }}" aria-label="Remove {{ $item['name'] }}">@include('demo.partials.icon', ['name' => 'minus'])</button>
                                         @else
@@ -189,15 +189,13 @@
                                             aria-label="Quantity for {{ $item['name'] }}"
                                             @if(!empty($item['is_club'])) readonly tabindex="-1" @endif
                                         >
-                                        <button type="button" class="yg-qty__btn" data-qty-plus="{{ $item['sku'] }}" aria-label="Increase quantity" @if(!empty($item['is_club'])) hidden @endif>@include('demo.partials.icon', ['name' => 'plus'])</button>
+                                        @if(!empty($item['is_club']))
+                                        {{-- Club membership is one per order: "+" shown for consistency but disabled --}}
+                                        <button type="button" class="yg-qty__btn yg-qty__btn--disabled" disabled aria-disabled="true" aria-label="Club membership is limited to one">@include('demo.partials.icon', ['name' => 'plus'])</button>
+                                        @else
+                                        <button type="button" class="yg-qty__btn" data-qty-plus="{{ $item['sku'] }}" aria-label="Increase quantity">@include('demo.partials.icon', ['name' => 'plus'])</button>
+                                        @endif
                                     </div>
-                                    @if(!empty($item['is_club']))
-                                    {{-- Club membership has no qty, so it keeps its own bin --}}
-                                    <button type="button" class="yg-item__remove" data-remove="{{ $item['sku'] }}" aria-label="Remove item">
-                                        {{-- Delete icon: Flaticon / bqlqn — https://www.flaticon.com/free-icons/delete --}}
-                                        @include('demo.partials.icon', ['name' => 'trash'])
-                                    </button>
-                                    @endif
                                 </div>
                                 @php
                                     $lineQty = max(1, (int) ($item['qty'] ?? 1));

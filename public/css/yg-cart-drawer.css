@@ -4285,3 +4285,26 @@ body.is-basket-updating [data-basket-remove] {
     font-size: 1.05rem;
     line-height: 1.2;
 }
+
+/* Club line matches the other basket cards: same background/border, same qty pill
+   ("−" removes, "+" disabled as membership is one per order); purple name + logo kept */
+#yg-cart-drawer .yg-item--club {
+    background: var(--yg-theme-item-bg, #faf6f0);
+    box-shadow: 0 1px 2px rgba(72, 63, 58, 0.06);
+    min-height: 0;
+}
+
+#yg-cart-drawer .yg-qty__btn--disabled,
+#yg-cart-drawer .yg-qty__btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* Basket lines: no flexible (1fr) row — with spanning image/price columns it could
+   inflate taller lines (e.g. the Club card with its 2-line name), leaving a gap at the bottom */
+@container yg-items (min-width: 340px) {
+    #yg-cart-drawer .yg-item {
+        grid-template-rows: auto auto auto;
+        align-content: start;
+    }
+}
