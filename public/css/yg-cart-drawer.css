@@ -2740,10 +2740,6 @@ body.yg-drawer-open {
         padding-bottom: 4px;
     }
 
-    .yg-drawer--v-2-1.yg-drawer--v-2-1-club .yg-item--club .yg-item__sku {
-        display: none;
-    }
-
     .yg-drawer--v-2-1.yg-drawer--v-2-1-club .yg-item--club .yg-item__name {
         font-size: 14px;
         line-height: 1.25;
