@@ -196,7 +196,7 @@ class CartController extends Controller
         }
 
         if ($key === 'drawer_club_style') {
-            DemoDrawerVariant::setClubBannerStyle((string) $request->input('variant', '2'));
+            DemoDrawerVariant::setClubBannerStyle((string) $request->input('variant', '1'));
 
             return $this->fragment($request);
         }

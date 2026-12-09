@@ -24,7 +24,6 @@
                 width="38"
                 height="32"
             >
-            <span class="yh__badge js-header-cart-count" id="topbar-cart-count" @if ($miniCount < 1) hidden @endif>{{ $miniCount }}</span>
         </span>
         <span class="yh__util-text">
             <span class="yh__util-label">Your Basket</span>
