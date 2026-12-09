@@ -1,5 +1,5 @@
 (function () {
-    const STORAGE_KEY = 'yg_drawer_theme_v12';
+    const STORAGE_KEY = 'yg_drawer_theme_v13';
 
     const FIELDS = [
         { key: 'headerBg', var: '--yg-theme-header-bg', label: 'Header background', default: '#ffffff' },
@@ -11,7 +11,7 @@
         { key: 'mutedText', var: '--yg-theme-muted-text', label: 'Muted text', default: '#7a726c' },
         { key: 'accentText', var: '--yg-theme-accent-text', label: 'Accent text', default: '#264f1c' },
         { key: 'price', var: '--yg-theme-price', label: 'Prices', default: '#e3185d' },
-        { key: 'itemBg', var: '--yg-theme-item-bg', label: 'Product cards', default: '#faf6f0' },
+        { key: 'itemBg', var: '--yg-theme-item-bg', label: 'Product cards', default: '#ffffff' },
         { key: 'qtyBg', var: '--yg-theme-qty-bg', label: 'Quantity buttons', default: '#fafafa' },
         { key: 'qtyIcon', var: '--yg-theme-qty-icon', label: 'Quantity text', default: '#264f1c' },
         { key: 'clubBg', var: '--yg-theme-club-bg', label: 'Club banner', default: '#812881' },
@@ -56,13 +56,11 @@
                 parsed.checkoutBg = '#264f1c';
                 parsed.checkoutText = '#ffffff';
             }
-            // Cards and summary moved from white to the checkout's warm grey (08/12/2026)
-            ['itemBg', 'summaryBg'].forEach((key) => {
-                const v = String(parsed[key] || '').toLowerCase();
-                if (v === '#ffffff' || v === '#fff') {
-                    parsed[key] = '#faf6f0';
-                }
-            });
+            // Product cards back to white on the cream drawer (09/12/2026)
+            const itemBg = String(parsed.itemBg || '').toLowerCase();
+            if (itemBg === '#faf6f0' || itemBg === '#f2e7d8' || itemBg === '#faf3e8') {
+                parsed.itemBg = '#ffffff';
+            }
             return { ...defaults, ...parsed };
         } catch {
             return { ...defaults };

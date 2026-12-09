@@ -50,7 +50,7 @@
                 <label class="yg-drawer-theme__label" for="dt-price">Prices</label>
             </li>
             <li class="yg-drawer-theme__field">
-                <input type="color" id="dt-item-bg" data-drawer-theme="itemBg" value="#faf6f0" aria-label="Product cards">
+                <input type="color" id="dt-item-bg" data-drawer-theme="itemBg" value="#ffffff" aria-label="Product cards">
                 <label class="yg-drawer-theme__label" for="dt-item-bg">Product cards</label>
             </li>
             <li class="yg-drawer-theme__field">
