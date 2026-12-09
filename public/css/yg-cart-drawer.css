@@ -3628,8 +3628,10 @@ body.is-basket-updating [data-basket-remove] {
     background: #fff;
 }
 
+/* No top border: it showed as a thin light line above the Club / Plant Food bars.
+   The summary's shadow already separates it from the product list. */
 #yg-cart-drawer .yg-drawer__summary {
-    border-top: 1px solid var(--yg-border, #e0d6cb);
+    border-top: none;
 }
 
 /* ===== "You may also like" panel aligned with drawer + checkout (09/12/2026) =====

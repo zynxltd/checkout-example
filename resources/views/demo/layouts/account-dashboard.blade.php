@@ -14,9 +14,7 @@
         'club_member' => $club_member ?? (! empty($user['club'])),
     ])
 
-    <div class="demo-account-dash demo-account-dash--loading" id="account-dash-root" aria-busy="true">
-        @include('demo.partials.account-dashboard-skeleton')
-
+    <div class="demo-account-dash" id="account-dash-root">
         <div class="demo-account-dash__content">
             @include('demo.partials.account-sidebar', [
                 'active' => $active ?? 'home',

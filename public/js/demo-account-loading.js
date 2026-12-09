@@ -1,10 +1,5 @@
 (function () {
-    const MIN_SKELETON_MS = 220;
     const ASYNC_ACTION_MS = 900;
-
-    function navType() {
-        return performance.getEntriesByType('navigation')[0]?.type || 'navigate';
-    }
 
     function prefersReducedMotion() {
         return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -14,46 +9,6 @@
         const spinner = document.getElementById('demo-account-page-spinner');
         spinner?.setAttribute('hidden', '');
         document.body.classList.remove('demo-account--page-loading');
-    }
-
-    function revealDash(root) {
-        root.classList.remove('demo-account-dash--loading', 'demo-account-dash--nav-loading');
-        root.classList.add('demo-account-dash--ready');
-        root.removeAttribute('aria-busy');
-        root.querySelectorAll('.demo-account-sk').forEach((el) => el.remove());
-        document.getElementById('account-dashboard-main')?.removeAttribute('aria-busy');
-        hidePageSpinner();
-    }
-
-    function scheduleSkeletonReveal(callback) {
-        const minMs = prefersReducedMotion() ? 0 : MIN_SKELETON_MS;
-        const started = performance.now();
-
-        const reveal = () => {
-            const wait = Math.max(0, minMs - (performance.now() - started));
-            window.setTimeout(callback, wait);
-        };
-
-        if (document.readyState === 'interactive' || document.readyState === 'complete') {
-            reveal();
-        } else {
-            document.addEventListener('DOMContentLoaded', reveal, { once: true });
-        }
-    }
-
-    function initDashSkeleton() {
-        const root = document.getElementById('account-dash-root');
-        if (!root || !root.classList.contains('demo-account-dash--loading')) {
-            hidePageSpinner();
-            return;
-        }
-
-        if (navType() !== 'navigate') {
-            revealDash(root);
-            return;
-        }
-
-        scheduleSkeletonReveal(() => revealDash(root));
     }
 
     function setButtonLoading(button, loading) {
@@ -146,25 +101,6 @@
                 console.info('[YG account login] allowing native POST', { action });
                 // Do not disable the submit button — that can cancel the native
                 // POST in some browsers (same pattern as checkout).
-            });
-        });
-    }
-
-    function bindNavLoading() {
-        const dash = document.getElementById('account-dash-root');
-        const main = document.getElementById('account-dashboard-main');
-        if (!dash || !main) {
-            return;
-        }
-
-        document.querySelectorAll('.demo-account-nav__item[href], .demo-account-nav__actions a[href]').forEach((link) => {
-            link.addEventListener('click', () => {
-                if (link.getAttribute('href') === window.location.pathname) {
-                    return;
-                }
-
-                dash.classList.add('demo-account-dash--nav-loading');
-                main.setAttribute('aria-busy', 'true');
             });
         });
     }
@@ -279,11 +215,9 @@
     }
 
     function boot() {
-        initDashSkeleton();
         hidePageSpinner();
         bindAsyncButtons();
         bindFormLoading();
-        bindNavLoading();
         bindAccountNavDrawer();
         bindInvoiceAddressToggle();
         bindPostcodeLookups();

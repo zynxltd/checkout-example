@@ -125,7 +125,7 @@
                     <input type="password" name="existing_password" autocomplete="current-password">
                 </label>
                 <div class="demo-account-edit-form__forgot-cell">
-                    <a href="#" class="demo-account-edit-form__forgot">Forgot Password</a>
+                    <a href="{{ route('demo.account.forgotten-password') }}" class="demo-account-edit-form__forgot">Forgot Password</a>
                 </div>
             </div>
             <div class="demo-account-edit-form__grid demo-account-edit-form__grid--2">
