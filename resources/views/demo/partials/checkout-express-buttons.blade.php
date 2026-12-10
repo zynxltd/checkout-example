@@ -4,18 +4,19 @@
 <div class="co-express__buttons">
     <button
         type="button"
-        class="co-express-btn co-express-btn--paypal"
+        class="co-express-btn co-express-btn--paypal co-express-btn--live"
         data-express="paypal"
-        aria-label="PayPal"
-        style="--co-express-bg: url('{{ $expressPay('paypal-mark.svg') }}')"
-    ></button>
-    <button
-        type="button"
-        class="co-express-btn co-express-btn--amazon"
-        data-express="amazon"
-        aria-label="Amazon Pay"
-        style="--co-express-bg: url('{{ $expressPay('amazon-pay-mark.svg') }}')"
-    ></button>
+        aria-label="PayPal Checkout"
+    >@include('demo.partials.express-paypal-live')</button>
+    <div class="co-express-amz">
+        <button
+            type="button"
+            class="co-express-btn co-express-btn--amazon co-express-btn--live"
+            data-express="amazon"
+            aria-label="Pay with Amazon - Use your Amazon account"
+        >@include('demo.partials.express-amazon-pay-live')</button>
+        <span class="co-express-amz__tagline">@include('demo.partials.express-amazon-pay-microtext')</span>
+    </div>
     @if(($cart['show_apple_pay'] ?? true))
     <button
         type="button"

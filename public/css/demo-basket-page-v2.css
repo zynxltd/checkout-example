@@ -1191,3 +1191,10 @@ body.demo-basket-page--v2 .checkoutButton {
         min-height: 54px !important;
     }
 }
+
+/* Room for the Amazon Pay "Use your Amazon account" text when Apple Pay wraps below */
+@media (max-width: 900px) {
+    body.demo-basket-page--v2 .payment-grid {
+        row-gap: 26px !important;
+    }
+}

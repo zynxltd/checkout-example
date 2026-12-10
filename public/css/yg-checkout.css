@@ -2915,3 +2915,31 @@ body.co-club-modal-open {
         font-size: 18px;
     }
 }
+
+
+/* —— Official payment button styling (PayPal + Amazon Pay guidelines, Dec 2026) —— */
+.co-express-amz {
+    position: relative;
+    min-width: 0;
+}
+.co-express-amz .co-express-btn--amazon {
+    width: 100%;
+}
+.co-express-amz__tagline {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    font-size: 11px;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #555;
+    text-align: center;
+    white-space: nowrap;
+    pointer-events: none;
+}
+.co-express__buttons {
+    padding-bottom: 18px;
+    row-gap: 26px;
+}

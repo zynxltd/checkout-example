@@ -1,0 +1,117 @@
+/* Express payment buttons — mirror the live yougarden.com basket buttons
+   (vieword.csp, right column under "Continue to secure checkout").
+   PayPal: SDK v5 gold "checkout" label. Amazon Pay: checkout.js gold button + microtext.
+   Artwork is loaded from PayPal's / Amazon's CDNs, unaltered. */
+
+/* Shared: faces that hold live artwork instead of a CSS background image */
+body.demo-basket-page .ce-express-face--live,
+.co-express-btn--live {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    background-image: none !important;
+    line-height: normal;
+    overflow: hidden;
+}
+.co-express-btn--live::after {
+    content: none !important;
+    display: none !important;
+}
+.co-express-btn--live {
+    height: 48px;
+}
+
+/* —— PayPal (SDK gold, label: checkout) —— */
+body.demo-basket-page .ce-express-slot--paypal .ce-express-face,
+.co-express-btn--paypal.co-express-btn--live,
+.co-express--row .co-express-btn--paypal.co-express-btn--live {
+    background: #ffc439 !important;
+    border-radius: 4px !important;
+}
+body.demo-basket-page .ce-express-slot--paypal .ce-express-face:hover,
+.co-express-btn--paypal.co-express-btn--live:hover {
+    filter: brightness(0.95);
+}
+.yg-ppbtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 100%;
+    pointer-events: none;
+    user-select: none;
+}
+.yg-ppbtn__logo {
+    display: block;
+    height: 48%;
+    max-height: 26px;
+    width: auto;
+}
+.yg-ppbtn__text {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1;
+    color: #2c2e2f;
+    letter-spacing: 0.1px;
+    white-space: nowrap;
+    transform: translateY(1px);
+}
+
+/* —— Amazon Pay (checkout.js gold "view1") —— */
+body.demo-basket-page .ce-express-slot--amazon .ce-express-face,
+.co-express-btn--amazon.co-express-btn--live,
+.co-express--row .co-express-btn--amazon.co-express-btn--live {
+    background: linear-gradient(to bottom, #f7dfa5, #f0c14b) !important;
+    border: 1px solid !important;
+    border-color: #a88734 #9c7e31 #846a29 !important;
+    border-radius: 3px !important;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) inset;
+    box-sizing: border-box;
+}
+body.demo-basket-page .ce-express-slot--amazon .ce-express-face:hover,
+.co-express-btn--amazon.co-express-btn--live:hover {
+    background: linear-gradient(to bottom, #f5d78e, #eeb933) !important;
+    opacity: 1;
+}
+.yg-apay {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    user-select: none;
+}
+.yg-apay__logo {
+    display: block;
+    height: 46%;
+    max-height: 22px;
+    width: auto;
+    max-width: 60%;
+    object-fit: contain;
+}
+.yg-apay__chevrons {
+    position: absolute;
+    right: 6%;
+    top: 50%;
+    height: 34%;
+    max-height: 16px;
+    width: auto;
+    transform: translateY(-50%);
+}
+
+/* Microtext under the Amazon button */
+body.demo-basket-page .ce-express-tagline,
+.co-express-amz__tagline {
+    display: flex;
+    justify-content: center;
+    font-size: 0;
+    line-height: 0;
+}
+.yg-apay-microtext {
+    display: block;
+    height: 12px;
+    width: auto;
+    max-width: 100%;
+}

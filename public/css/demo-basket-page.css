@@ -1633,3 +1633,33 @@ body.demo-basket-page .checkoutButton {
         background: transparent !important;
     }
 }
+
+
+/* —— Official payment button styling (PayPal + Amazon Pay guidelines, Dec 2026) ——
+   PayPal: official blue button (#60CDFF) with the unaltered black wordmark (SDK default label).
+   Amazon Pay: unaltered logo on gold, with the required "Use your Amazon account" text below. */
+body.demo-basket-page .ce-express-slot--amazon {
+    overflow: visible;
+}
+body.demo-basket-page .ce-express-tagline {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    font-size: 11px;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #555;
+    text-align: center;
+    white-space: nowrap;
+    pointer-events: none;
+}
+body.demo-basket-page .payment-grid-wrap {
+    padding-bottom: 18px;
+}
+@media (max-width: 900px) {
+    body.demo-basket-page .payment-grid {
+        row-gap: 26px;
+    }
+}

@@ -74,22 +74,23 @@
                         <div class="ce-express-slot ce-express-slot--paypal">
                             <a
                                 href="{{ $checkoutUrl }}"
-                                class="co-express-btn co-express-btn--paypal ce-express-face"
-                                aria-label="Buy with PayPal"
-                                style="--co-express-bg: url('{{ asset('images/payments/express/paypal-button.svg') }}')"
+                                class="co-express-btn co-express-btn--paypal ce-express-face ce-express-face--live"
+                                aria-label="PayPal Checkout"
                             >
-                                <span class="ce-express-label">Buy with PayPal</span>
+                                @include('demo.partials.express-paypal-live')
+                                <span class="ce-express-label">PayPal Checkout</span>
                             </a>
                         </div>
                         <div class="ce-express-slot ce-express-slot--amazon">
                             <a
                                 href="{{ $checkoutUrl }}"
-                                class="co-express-btn co-express-btn--amazon ce-express-face"
-                                aria-label="Amazon Pay"
-                                style="--co-express-bg: url('{{ asset('images/payments/express/amazon-pay-button.svg') }}')"
+                                class="co-express-btn co-express-btn--amazon ce-express-face ce-express-face--live"
+                                aria-label="Pay with Amazon - Use your Amazon account"
                             >
-                                <span class="ce-express-label">amazon pay</span>
+                                @include('demo.partials.express-amazon-pay-live')
+                                <span class="ce-express-label">Pay with Amazon</span>
                             </a>
+                            <span class="ce-express-tagline">@include('demo.partials.express-amazon-pay-microtext')</span>
                         </div>
                         <div class="ce-express-slot ce-express-slot--apple">
                             <a
@@ -408,6 +409,7 @@
 @push('head')
 <link rel="stylesheet" href="{{ asset('css/demo-site-footer.css') }}?v={{ \App\Support\AssetVersion::of('css/demo-site-footer.css') }}">
 <link rel="stylesheet" href="{{ asset('css/demo-basket-page.css') }}?v={{ \App\Support\AssetVersion::of('css/demo-basket-page.css') }}">
+<link rel="stylesheet" href="{{ asset('css/yg-express-live.css') }}?v={{ \App\Support\AssetVersion::of('css/yg-express-live.css') }}">
 @if($basketVisual === '2')
 <link rel="stylesheet" href="{{ asset('css/demo-basket-page-v2.css') }}?v={{ \App\Support\AssetVersion::of('css/demo-basket-page-v2.css') }}">
 @endif

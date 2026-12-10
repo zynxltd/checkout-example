@@ -10,6 +10,7 @@ data-co-line-count="{{ count($cart['items']) }}"
 
 @push('head')
     <link rel="stylesheet" href="{{ asset('css/yg-checkout.css') }}?v={{ \App\Support\AssetVersion::of('css/yg-checkout.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/yg-express-live.css') }}?v={{ \App\Support\AssetVersion::of('css/yg-express-live.css') }}">
     <link rel="stylesheet" href="{{ asset('css/yg-cart-drawer.css') }}?v={{ \App\Support\AssetVersion::of('css/yg-cart-drawer.css') }}">
     <style>
         .co--loading .co-content{visibility:hidden}
