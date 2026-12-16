@@ -23,19 +23,14 @@ data-co-line-count="{{ count($cart['items']) }}"
     $v40 = !empty($cart['feedback_v40']);
     $hasVoucher = !empty($cart['voucher_code']);
     $hasOffer = !empty($cart['offer_code']);
-    $taxEstimate = round(max(0, $cart['subtotal'] * 0.2 / 1.2), 2);
+    $taxEstimate = round(max(0, $cart['total'] * 0.2 / 1.2), 2);
     $clubActive = ($cart['club_member'] || $cart['club_in_cart']);
     $clubSavingsAmount = ($cart['club_member_savings'] ?? 0) > 0
         ? $cart['club_member_savings']
         : ($clubActive ? ($cart['your_savings'] ?? 0) : 0);
     $showClubSavings = $clubActive && $clubSavingsAmount > 0;
     $showJoinClub = ! $cart['club_member'] && ! $cart['club_in_cart'] && ($cart['club_savings'] ?? 0) > 0;
-    $totalSavings = round(
-        (float) ($cart['offer_discount'] ?? 0)
-        + (float) ($cart['voucher_discount'] ?? 0)
-        + ($clubActive ? (float) ($cart['club_member_savings'] ?? 0) : (float) ($cart['savings_from_was'] ?? 0)),
-        2
-    );
+    $totalSavings = (float) ($cart['total_savings'] ?? 0);
     $payImg = fn (string $file) => asset('images/payments/' . $file);
     $ygPay = fn (string $file) => asset('images/payments/footer/' . $file);
     $checkoutAccount = $checkout_account ?? null;
@@ -195,8 +190,8 @@ data-co-line-count="{{ count($cart['items']) }}"
                             <label class="co-check co-check--marketing">
                                 <input type="checkbox" name="marketing" value="1">
                                 <span class="co-check--marketing__copy">
-                                    We would like to tell you about our exclusive offers and new products via email, post and SMS.
-                                    To opt out and see further details, <a href="#" data-prototype-link>click here</a>.
+                                    Yes, I&rsquo;d like to hear about exclusive offers and new products by email, post and SMS.
+                                    You can opt out at any time. <a href="#" data-prototype-link>Find out more</a>.
                                 </span>
                             </label>
                         </div>
@@ -270,8 +265,8 @@ data-co-line-count="{{ count($cart['items']) }}"
                                 <input type="tel" name="billing_phone" id="co-billing-phone" class="co-field__input" autocomplete="billing tel" value="{{ old('billing_phone', $checkoutBilling['phone'] ?? '') }}">
                             </label>
                             <label class="co-field">
-                                <span class="co-field__label">Date of birth</span>
-                                <input type="date" name="billing_dob" id="co-billing-dob" class="co-field__input" autocomplete="bday" required value="{{ old('billing_dob', $checkoutBilling['date_of_birth'] ?? '') }}">
+                                <span class="co-field__label">Date of birth <span class="co-field__optional">(optional)</span></span>
+                                <input type="date" name="billing_dob" id="co-billing-dob" class="co-field__input" autocomplete="bday" value="{{ old('billing_dob', $checkoutBilling['date_of_birth'] ?? '') }}">
                             </label>
                         </div>
                         <p class="co-field__help co-billing-dob-note">Let us know your date of birth, and we may just send you a Birthday surprise.</p>
@@ -566,7 +561,10 @@ data-co-line-count="{{ count($cart['items']) }}"
                 aria-controls="co-summary-panel"
             >
                 <span class="co-summary__toggle-left">
-                    <span class="co-summary__toggle-label">Order summary</span>
+                    <span class="co-summary__toggle-label">
+                        Order summary
+                        <span class="co-summary__toggle-hint">{{ $hasOffer && $hasVoucher ? 'Offer and voucher applied' : 'Add offer or voucher code' }}</span>
+                    </span>
                     <svg class="co-summary__chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
                         <path d="M2 4.5 6 8l4-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>

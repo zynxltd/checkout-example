@@ -792,6 +792,8 @@
                 : 'Please enter your postcode and find your address.';
             need(billingPostcode, false, msg);
         }
+        const billingTitle = document.getElementById('co-billing-title');
+        need(billingTitle, !!billingTitle?.value, 'Please select a title.');
         ['first-name', 'last-name', 'city'].forEach((key) => {
             const el = document.getElementById(`co-billing-${key}`);
             need(el, (el?.value || '').trim().length > 0, 'This field is required.');
@@ -799,6 +801,8 @@
 
         // Alternative delivery address
         if (document.getElementById('co-delivery-same-as-billing')?.value === '0') {
+            const deliveryTitle = document.getElementById('co-delivery-title');
+            need(deliveryTitle, !!deliveryTitle?.value, 'Please select a title.');
             ['postcode', 'first-name', 'last-name', 'address1', 'city'].forEach((key) => {
                 const el = document.getElementById(`co-delivery-${key}`);
                 need(el, (el?.value || '').trim().length > 0, 'This field is required.');

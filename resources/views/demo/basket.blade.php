@@ -108,10 +108,9 @@
                     </div>
                 </div>
 
-                <div class="basketReload mobile-hide">
-                    Your shopping basket contains items from a previous visit to the site.<br>
-                    Please check your order carefully before proceeding to checkout.
-                </div>
+                @if(!empty($cart['show_welcome_back']))
+                @include('demo.partials.welcome-back', ['class' => 'yg-welcome-back--page'])
+                @endif
 
                 <table class="mainTable">
                     <thead>
@@ -293,6 +292,18 @@
                             <div class="head">Items Subtotal:</div>
                             <div class="total">£{{ number_format($subtotal, 2) }}</div>
                         </div>
+                        @if(($cart['offer_discount'] ?? 0) > 0)
+                            <div class="subTotalsRow">
+                                <div class="head">Offer Discount:</div>
+                                <div class="total">−£{{ number_format($cart['offer_discount'], 2) }}</div>
+                            </div>
+                        @endif
+                        @if(($cart['voucher_discount'] ?? 0) > 0)
+                            <div class="subTotalsRow">
+                                <div class="head">Voucher Discount:</div>
+                                <div class="total">−£{{ number_format($cart['voucher_discount'], 2) }}</div>
+                            </div>
+                        @endif
                         <div class="subTotalsRow">
                             <div class="head">Delivery Cost:</div>
                             <div class="total">£{{ number_format($delivery, 2) }}</div>

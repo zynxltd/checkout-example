@@ -1537,7 +1537,7 @@ body.co-club-modal-open {
         gap: 16px;
         width: 100%;
         margin: 0;
-        padding: 18px 20px;
+        padding: 12px 20px;
         border: none;
         border-bottom: 1px solid #e8e8e8;
         background: #f5f5f5;
@@ -1558,6 +1558,23 @@ body.co-club-modal-open {
 
     .co-summary__toggle-label {
         font-weight: 600;
+        text-align: left;
+        line-height: 1.25;
+    }
+
+    /* Says where codes go before shoppers reach the express buttons */
+    .co-summary__toggle-hint {
+        display: block;
+        margin-top: 3px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #264f1c;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+    }
+
+    .co-summary.is-expanded .co-summary__toggle-hint {
+        display: none;
     }
 
     .co-summary__chevron {

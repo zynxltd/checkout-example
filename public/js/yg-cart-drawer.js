@@ -146,7 +146,7 @@
 
         isReturningNoteDismissed() {
             try {
-                return window.localStorage.getItem(this.returningNoteStorageKey) === '1';
+                return window.sessionStorage.getItem(this.returningNoteStorageKey) === '1';
             } catch (e) {
                 return false;
             }
@@ -155,32 +155,33 @@
         setReturningNoteDismissed(dismissed) {
             try {
                 if (dismissed) {
-                    window.localStorage.setItem(this.returningNoteStorageKey, '1');
+                    window.sessionStorage.setItem(this.returningNoteStorageKey, '1');
                 } else {
-                    window.localStorage.removeItem(this.returningNoteStorageKey);
+                    window.sessionStorage.removeItem(this.returningNoteStorageKey);
                 }
             } catch (e) {
                 // ignore
             }
         },
 
-        applyReturningNoteState(root = document) {
-            const note = root.querySelector('.yg-drawer__returning-note');
-            if (!note) {
-                return;
-            }
+        removeReturningNotes() {
+            document.querySelectorAll('[data-returning-note]').forEach((note) => note.remove());
+        },
 
-            if (!this.isReturnVisit() || this.isReturningNoteDismissed()) {
-                note.remove();
+        applyReturningNoteState() {
+            // Prototype: shown on every visit so it can be reviewed. A live build would also check isReturnVisit().
+            if (this.isReturningNoteDismissed()) {
+                this.removeReturningNotes();
             }
         },
 
-        bindReturningNoteDismiss(root) {
-            root.querySelectorAll('[data-dismiss-returning-note]').forEach((btn) => {
-                btn.addEventListener('click', () => {
+        bindReturningNoteDismiss() {
+            // Document-wide: the basket page shows the note outside the drawer.
+            document.querySelectorAll('[data-dismiss-returning-note]').forEach((btn) => {
+                btn.onclick = () => {
                     this.setReturningNoteDismissed(true);
-                    btn.closest('.yg-drawer__returning-note')?.remove();
-                });
+                    this.removeReturningNotes();
+                };
             });
         },
 
@@ -1084,8 +1085,8 @@
             }
 
             this.applyRecoHiddenState();
-            this.applyReturningNoteState(root);
-            this.bindReturningNoteDismiss(root);
+            this.applyReturningNoteState();
+            this.bindReturningNoteDismiss();
             this.bindSubtotalBreakdown(root);
 
             // [data-drawer-close] is handled once by the delegated listener in bindGlobal().

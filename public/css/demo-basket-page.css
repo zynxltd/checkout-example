@@ -129,10 +129,6 @@ body.demo-basket-page .viewordRightWrapper {
     box-sizing: border-box;
 }
 
-body.demo-basket-page .basketReload {
-    display: none !important;
-}
-
 body.demo-basket-page .buttonsWrapper {
     float: left;
     width: 100%;
@@ -905,7 +901,6 @@ body.demo-basket-page .viewordClear {
         box-sizing: border-box;
     }
     body.demo-basket-page .buttonsWrapper.top.left { display: block; }
-    body.demo-basket-page .basketReload.mobile-hide { display: none; }
     body.demo-basket-page .buttonPromoWrapper .continueButton.basket { display: none; }
     body.demo-basket-page #ygspf-root { padding-top: 8px; }
 }

@@ -95,7 +95,7 @@ class CartController extends Controller
 
         if ($type !== 'offer') {
             return response()->json([
-                'error' => 'Gift vouchers can only be applied at checkout — use the "Gift card or voucher" field.',
+                'error' => 'This is a voucher code. Enter it in the voucher box on the basket page or at checkout.',
             ], 422);
         }
 
@@ -107,7 +107,7 @@ class CartController extends Controller
 
         if (DemoCart::isVoucherOnlyCode($code)) {
             return response()->json([
-                'error' => 'Gift vouchers are applied at checkout — use the "Gift card or voucher" field.',
+                'error' => 'This is a voucher code. Enter it in the voucher box on the basket page or at checkout.',
             ], 422);
         }
 
@@ -292,7 +292,7 @@ class CartController extends Controller
         $map = [
             'delivery_bar' => 'demo_free_delivery_bar',
             'upsells' => 'demo_show_upsells',
-            'welcome_back' => 'demo_show_welcome_back',
+            'welcome_back' => 'demo_show_welcome_back_v2',
             'wide_drawer' => 'demo_wide_drawer',
             'apple_pay' => 'demo_show_apple_pay',
             'clearpay' => 'demo_show_clearpay',

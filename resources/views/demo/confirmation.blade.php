@@ -215,22 +215,29 @@
                     <dt>Subtotal</dt>
                     <dd>£{{ number_format($order['subtotal'], 2) }}</dd>
                 </div>
-                @if($order['your_savings'] > 0)
-                <div class="co-summary__row co-summary__row--save">
-                    <dt>Savings</dt>
-                    <dd>−£{{ number_format($order['your_savings'], 2) }}</dd>
+                @if(($order['offer_discount'] ?? 0) > 0)
+                <div class="co-summary__row co-summary__row--promo">
+                    <dt>Offer discount</dt>
+                    <dd>−£{{ number_format($order['offer_discount'], 2) }}</dd>
                 </div>
                 @endif
-                @if($order['code_discount'] > 0)
+                @if(($order['voucher_discount'] ?? 0) > 0)
                 <div class="co-summary__row co-summary__row--promo">
-                    <dt>Discounts</dt>
-                    <dd>−£{{ number_format($order['code_discount'], 2) }}</dd>
+                    <dt>Voucher discount</dt>
+                    <dd>−£{{ number_format($order['voucher_discount'], 2) }}</dd>
                 </div>
                 @endif
                 <div class="co-summary__row">
                     <dt>Delivery</dt>
                     <dd>£{{ number_format($order['delivery'], 2) }}</dd>
                 </div>
+                @php $orderSavings = (float) $order['your_savings'] + (float) $order['code_discount']; @endphp
+                @if($orderSavings > 0)
+                <div class="co-summary__row co-summary__row--save co-summary__row--save-total">
+                    <dt>Total savings</dt>
+                    <dd>£{{ number_format($orderSavings, 2) }}</dd>
+                </div>
+                @endif
                 <div class="co-summary__row co-summary__row--total">
                     <dt>Total</dt>
                     <dd>

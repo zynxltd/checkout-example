@@ -1755,7 +1755,6 @@ class DemoCart
             'demo_drawer_enabled' => true,
             'demo_free_delivery_bar' => false,
             'demo_show_upsells' => false,
-            'demo_show_welcome_back' => false,
             'demo_wide_drawer' => false,
             'demo_show_apple_pay' => true,
             'demo_show_clearpay' => false,
@@ -1789,10 +1788,6 @@ class DemoCart
 
         if (! session()->has('demo_show_upsells')) {
             session(['demo_show_upsells' => false]);
-        }
-
-        if (! session()->has('demo_show_welcome_back')) {
-            session(['demo_show_welcome_back' => false]);
         }
 
         if (! session()->has('demo_basket_club_desk')) {
@@ -2230,7 +2225,8 @@ class DemoCart
         // Basket drawer total should exclude delivery (delivery is chosen/confirmed at checkout)
         $basketTotal = round(max(0, $subtotal - $offerDiscount), 2);
         $total = round(max(0, $subtotal + $delivery - $offerDiscount - $voucherDiscount), 2);
-        $yourSavings = round($savingsFromWas + ($clubActive ? $clubMemberSavings : 0), 2);
+        // Club pricing is already in the line prices, so "was" minus subtotal includes the Club saving.
+        $yourSavings = $savingsFromWas;
 
         $giftMax = self::GIFT_PROGRESS_MAX;
         $giftMilestone = self::GIFT_PROGRESS_MILESTONE;
@@ -2272,7 +2268,7 @@ class DemoCart
             'gift_milestone_reached' => $subtotal >= $giftMilestone,
             'show_free_delivery_bar' => (bool) session('demo_free_delivery_bar', false),
             'show_upsells' => (bool) session('demo_show_upsells', false),
-            'show_welcome_back' => (bool) session('demo_show_welcome_back', false),
+            'show_welcome_back' => (bool) session('demo_show_welcome_back_v2', true),
             'wide_drawer' => (bool) session('demo_wide_drawer', false),
             'drawer_width' => self::drawerWidth(),
             'reco_variant' => self::recoVariant(),
@@ -2340,7 +2336,7 @@ class DemoCart
         };
 
         $codeDiscount = (float) ($cart['offer_discount'] ?? 0) + (float) ($cart['voucher_discount'] ?? 0);
-        $taxEstimate = round(max(0, $cart['subtotal'] * 0.2 / 1.2), 2);
+        $taxEstimate = round(max(0, $cart['total'] * 0.2 / 1.2), 2);
 
         $order = [
             'number' => 'YG'.random_int(100000, 999999),

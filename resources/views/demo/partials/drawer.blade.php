@@ -102,24 +102,7 @@
 
             <div class="yg-drawer__body">
                 @if($showWelcomeBack && !$isEmpty)
-                <div class="yg-drawer__returning-note" role="status" aria-live="polite">
-                    <span class="yg-drawer__returning-note-icon" aria-hidden="true">
-                        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5"/>
-                            <path d="M10 6v4.5l2.5 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </span>
-                    <p class="yg-drawer__returning-note-text">
-                        <strong>Welcome back.</strong>
-                        These items were saved in your basket from a previous visit.
-                    </p>
-                    <button
-                        type="button"
-                        class="yg-drawer__returning-note-dismiss"
-                        data-dismiss-returning-note
-                        aria-label="Dismiss welcome message"
-                    >@include('demo.partials.icon', ['name' => 'close', 'width' => 14, 'height' => 14])</button>
-                </div>
+                @include('demo.partials.welcome-back')
                 @endif
 
                 @if($cart['show_free_delivery_bar'])
