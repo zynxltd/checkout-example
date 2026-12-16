@@ -164,6 +164,17 @@
             }
         },
 
+        /* The drawer has no voucher box, so point voucher holders to the one on the basket page. */
+        showOfferNotRecognised(el) {
+            const link = document.createElement('a');
+            link.className = 'yg-codes__voucher-link';
+            link.href = `${window.YG_DEMO_ROUTES?.basket || '/basket'}#voucherWrapper`;
+            link.textContent = 'Add it on the basket page';
+
+            el.replaceChildren('Offer code not recognised. Got a voucher? ', link);
+            el.hidden = false;
+        },
+
         removeReturningNotes() {
             document.querySelectorAll('[data-returning-note]').forEach((note) => note.remove());
         },
@@ -1308,7 +1319,9 @@
                         });
                         const data = await res.json().catch(() => ({}));
                         if (!res.ok) {
-                            if (err) {
+                            if (err && data.offer_not_recognised) {
+                                this.showOfferNotRecognised(err);
+                            } else if (err) {
                                 err.textContent = data.error || 'Could not apply code.';
                                 err.hidden = false;
                             }

@@ -2255,6 +2255,18 @@ body.yg-drawer-open {
     display: none !important;
 }
 
+.yg-codes__error {
+    font-family: var(--yg-body);
+    line-height: 1.35;
+}
+
+.yg-codes__voucher-link {
+    color: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
 /* Totals */
 .yg-totals {
     padding: 6px 0 10px;

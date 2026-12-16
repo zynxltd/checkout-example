@@ -95,7 +95,7 @@ class CartController extends Controller
 
         if ($type !== 'offer') {
             return response()->json([
-                'error' => 'This is a voucher code. Enter it in the voucher box on the basket page or at checkout.',
+                'error' => 'Please use the voucher box for voucher codes.',
             ], 422);
         }
 
@@ -105,15 +105,11 @@ class CartController extends Controller
             ], 422);
         }
 
-        if (DemoCart::isVoucherOnlyCode($code)) {
-            return response()->json([
-                'error' => 'This is a voucher code. Enter it in the voucher box on the basket page or at checkout.',
-            ], 422);
-        }
-
         if (! DemoCart::isValidOfferCode($code)) {
             return response()->json([
-                'error' => 'This offer code isn\'t valid. Try TEST or EM0000 in this demo.',
+                // One check only (is it a valid offer code?), so the wording covers vouchers too.
+                'error' => 'Offer code not recognised. If it\'s a voucher, use the voucher box below.',
+                'offer_not_recognised' => true,
             ], 422);
         }
 
