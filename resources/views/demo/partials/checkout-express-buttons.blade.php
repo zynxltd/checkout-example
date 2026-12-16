@@ -1,6 +1,9 @@
 @php
     $expressPay = fn (string $file) => asset('images/payments/express/' . $file);
 @endphp
+@if($cart['show_google_pay'] ?? false)
+@include('demo.partials.express-device')
+@endif
 <div class="co-express__buttons">
     <button
         type="button"
@@ -29,5 +32,13 @@
             @include('demo.partials.apple-pay-button-svg')
         </span>
     </button>
+    @endif
+    @if($cart['show_google_pay'] ?? false)
+    <button
+        type="button"
+        class="co-express-btn co-express-btn--apple co-express-btn--apple-svg yg-gpay"
+        data-express="gpay"
+        aria-label="Google Pay"
+    >@include('demo.partials.express-google-pay-live')</button>
     @endif
 </div>

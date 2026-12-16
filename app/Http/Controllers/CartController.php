@@ -291,6 +291,7 @@ class CartController extends Controller
             'welcome_back' => 'demo_show_welcome_back_v2',
             'wide_drawer' => 'demo_wide_drawer',
             'apple_pay' => 'demo_show_apple_pay',
+            'google_pay' => 'demo_show_google_pay',
             'clearpay' => 'demo_show_clearpay',
             'klarna' => 'demo_show_klarna',
             'breakdown' => 'demo_show_breakdown',

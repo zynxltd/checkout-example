@@ -2273,6 +2273,7 @@ class DemoCart
             'drawer_width' => self::drawerWidth(),
             'reco_variant' => self::recoVariant(),
             'show_apple_pay' => (bool) session('demo_show_apple_pay', true),
+            'show_google_pay' => (bool) session('demo_show_google_pay', false),
             'show_clearpay' => (bool) session('demo_show_clearpay', false),
             'show_klarna' => (bool) session('demo_show_klarna', false),
             'show_breakdown' => (bool) session('demo_show_breakdown', true),

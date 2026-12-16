@@ -115,3 +115,22 @@ body.demo-basket-page .ce-express-tagline,
     width: auto;
     max-width: 100%;
 }
+
+/* —— Google Pay (plain black button, official logo) ——
+   Off by default (prototype tools). When on, it takes Apple Pay's place on non-Apple devices
+   (html.use-gpay, set in partials/express-device). */
+body.demo-basket-page .ce-express-face.yg-gpay {
+    background: #000 !important;
+}
+.yg-gpay__logo {
+    display: block;
+    height: 22px;
+    width: auto;
+    pointer-events: none;
+}
+html:not(.use-gpay) .co-express__buttons > .yg-gpay,
+html:not(.use-gpay) body.demo-basket-page .ce-express-slot--google,
+html.use-gpay .co-express__buttons > .co-express-btn--apple:not(.yg-gpay),
+html.use-gpay body.demo-basket-page .ce-express-slot--apple:not(.ce-express-slot--google) {
+    display: none !important;
+}

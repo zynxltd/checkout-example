@@ -69,6 +69,9 @@
     @else
         <div class="viewordLeftWrapper">
             <div id="section2Wrapper">
+                @if($cart['show_google_pay'] ?? false)
+                @include('demo.partials.express-device')
+                @endif
                 <div class="payment-grid-wrap payment-grid-wrap--row" aria-label="Express checkout">
                     <div class="payment-grid payment-grid--row">
                         <div class="ce-express-slot ce-express-slot--paypal">
@@ -105,6 +108,15 @@
                                 <span class="ce-express-label">Pay with Apple Pay</span>
                             </a>
                         </div>
+                        @if($cart['show_google_pay'] ?? false)
+                        <div class="ce-express-slot ce-express-slot--apple ce-express-slot--google">
+                            <a
+                                href="{{ $checkoutUrl }}"
+                                class="co-express-btn ce-express-face ce-express-face--live yg-gpay"
+                                aria-label="Google Pay"
+                            >@include('demo.partials.express-google-pay-live')</a>
+                        </div>
+                        @endif
                     </div>
                 </div>
 

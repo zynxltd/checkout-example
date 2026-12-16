@@ -284,7 +284,7 @@
                     });
                     const data = await res.json().catch(() => ({}));
                     const onCheckout = document.body.classList.contains('demo-checkout-page');
-                    const checkoutReloadOptions = new Set(['apple_pay', 'clearpay', 'klarna']);
+                    const checkoutReloadOptions = new Set(['apple_pay', 'google_pay', 'clearpay', 'klarna']);
                     const needsReload = data.reload
                         || (onCheckout && checkoutReloadOptions.has(e.target.dataset.option));
                     if (needsReload) {
