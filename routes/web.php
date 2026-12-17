@@ -16,7 +16,12 @@ Route::post('/login', [PreviewLoginController::class, 'login'])->name('demo.logi
 Route::post('/logout', [PreviewLoginController::class, 'logout'])->name('demo.logout');
 
 Route::middleware(['demo.preview', 'demo.drawer-variant'])->group(function () {
-    Route::get('/', [DemoController::class, 'homeArgos'])->name('demo.home');
+    // Shopify-style home page, phone to desktop
+    Route::get('/', [DemoController::class, 'homeShopify'])->name('demo.home');
+    // Previous home page (phone and desktop), kept for comparison
+    Route::get('/home-old', [DemoController::class, 'homeArgos'])->name('demo.home.old');
+    Route::get('/home-mobile-old', fn () => redirect()->route('demo.home.old'))->name('demo.home.mobile-old');
+    Route::get('/home-shopify', fn () => redirect()->route('demo.home'))->name('demo.home.shopify');
     Route::get('/home-new', [HomeController::class, 'show'])->name('demo.home.new');
     Route::get('/home-classic', fn () => redirect()->route('demo.home'))->name('demo.home.classic');
     Route::get('/home-argos-preview', fn () => redirect()->route('demo.home'))->name('demo.home-argos');

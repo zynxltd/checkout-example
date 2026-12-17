@@ -192,7 +192,7 @@
             @else
                 <div class="ce-yg-club-promo ce-yg-club-promo--v3" data-ce-yg-club-promo="v3">
                     <div class="ce-yg-club-promo__banner">
-                        <img class="ce-yg-club-promo__logo" src="{{ $assetBase }}/assets/yg-club-logo-v3.png" alt="YouGarden Discount Club" width="120" height="90">
+                        <img class="ce-yg-club-promo__logo" src="{{ $assetBase }}/assets/yg-club-logo-stack.png" alt="YouGarden Discount Club" width="120" height="90">
                         <div class="ce-yg-club-promo__copy">
                             <p class="ce-yg-club-promo__title">Join the YouGarden Club &amp; <span class="ce-yg-club-promo__save">Save {{ $saving }}</span> on this order</p>
                             <p class="ce-yg-club-promo__benefits">
@@ -251,7 +251,7 @@
             @else
                 <div class="clubSavingWrapper ce-yg-club-side--v3" data-ce-yg-club-side="1">
                     <a class="ce-yg-club-side__link" href="{{ route('demo.club') }}" aria-label="Save more with the YouGarden Discount Club">
-                        <img class="ce-yg-club-side__logo" src="{{ $assetBase }}/assets/yg-club-logo-v3-side.png" alt="" width="160" height="44">
+                        <img class="ce-yg-club-side__logo" src="{{ $assetBase }}/assets/yg-club-logo-pill.png" alt="" width="160" height="44">
                     </a>
                 </div>
             @endif

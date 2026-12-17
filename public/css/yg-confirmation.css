@@ -810,3 +810,9 @@
     border-color: var(--co-forest);
     box-shadow: 0 0 0 1px var(--co-forest);
 }
+
+/* Club member saving, kept apart from Total savings as on the live basket */
+.cr-summary__club dd {
+    color: #812881;
+    font-weight: 700;
+}

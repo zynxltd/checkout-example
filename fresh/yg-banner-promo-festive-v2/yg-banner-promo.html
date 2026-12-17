@@ -1,0 +1,1022 @@
+{# YouGarden December Christmas Shop banner — FESTIVE V2 (mockup).
+   Magenta bokeh, photographic side décor, script headline + pill CTA; date window Europe/London. #}
+
+{% set weekendStartYear = fields.weekendStartYear|default(2026) %}
+{% set weekendStartMonth = fields.weekendStartMonth|default(12) %}
+{% set weekendStartDay = fields.weekendStartDay|default(1) %}
+{% set weekendEndDay = fields.weekendEndDay|default(24) %}
+{% set weekendExtendedDay = fields.weekendExtendedDay|default(weekendEndDay) %}
+{% set fridayEnabled = fields.fridayEnabled|default(false) %}
+{% set fridayStartDay = fields.fridayStartDay|default(1) %}
+
+{% set promoStartDate = fields.promoStartDate|default('') %}
+{% set promoEndDate = fields.promoEndDate|default('') %}
+{% set extendedDayEnabled = fields.extendedDayEnabled|default(false) %}
+
+{% set headlineItalicsOn = fields.headline.italics == true or fields.headline.italics == 'true' or fields.headline.italics == 1 or fields.headline.italics == '1' %}
+
+{% set defaultLeftDecor = 'https://xyz.test/banners/yg-banner-promo-festive-v2/assets/decor-left.png' %}
+{% set defaultRightDecor = 'https://xyz.test/banners/yg-banner-promo-festive-v2/assets/decor-right.png' %}
+{% set leftDecorUrl = fields.leftDecorUrl|default(defaultLeftDecor) %}
+{% set rightDecorUrl = fields.rightDecorUrl|default(defaultRightDecor) %}
+{% set prefixText = fields.headline.prefixText|default('Bring ') %}
+{% set scriptText = fields.headline.scriptText|default('Christmas magic') %}
+{% set suffixText = fields.headline.suffixText|default(' to your home and garden') %}
+
+{% if fields.autoFillWidth %}
+	{% set width = "100%" %}
+{% elif fields.width == 0 %}
+	{% set width = "auto" %}
+{% else %}
+	{% set width = fields.width + "px" %}
+{% endif %}
+
+{% set countdownYear = fields.countdownYear|default(2024) %}
+{% set countdownMonth = fields.countdownMonth|default(12) %}
+{% set countdownDay = fields.countdownDay|default(21) %}
+{% set countdownHour = fields.countdownHour|default(23) %}
+{% set countdownMinute = fields.countdownMinute|default(59) %}
+{% set countdownSecond = fields.countdownSecond|default(59) %}
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap">
+
+<div
+	class="imagecontainer {{safeid}}__critical-messaging {{safeid}}__weekend-banner-wrap"
+	data-image-index="0"
+	data-safeid="{{ safeid }}"
+	data-promo-start="{{ promoStartDate|e }}"
+	data-promo-end="{{ promoEndDate|e }}"
+	data-extended-enabled="{{ 'true' if extendedDayEnabled else 'false' }}"
+	data-message-before-promo="{{ fields.messageBeforePromo|default('')|e }}"
+	data-suffix-day-before-end="{{ fields.suffixDayBeforeEnd|default('')|e }}"
+	data-suffix-final-day="{{ fields.suffixFinalDay|default('')|e }}"
+	data-suffix-extended-day="{{ fields.suffixExtendedDay|default('')|e }}"
+	data-legacy-message-before="{{ fields.messageBeforeWeekend|default('')|e }}"
+	data-friday-enabled="{{ 'true' if fridayEnabled else 'false' }}"
+	data-friday-start-day="{{ fridayStartDay }}"
+>
+
+	{% set shopHref = mergeField(fields.redirectsEnable.smartBlockHref, {})|set_ga_tracking(
+		utm_campaign=mergeField(fields.redirectsEnable.utmCampaign, {}),
+		utm_medium=mergeField(fields.redirectsEnable.utmMedium, {}),
+		utm_source=mergeField(fields.redirectsEnable.utmSource, {})) %}
+	{% set shopCtaLabel = fields.redirectsEnable.ctaLabel|default('Visit our Christmas Shop') %}
+	{% set ctaColor = fields.redirectsEnable.ctaColor|default('#ffffff') %}
+
+	<div class="{{safeid}}__container">
+
+		<div class="{{safeid}}__bokeh" aria-hidden="true"></div>
+
+		<div class="{{safeid}}__snowflakes" aria-hidden="true">
+			<div class="{{safeid}}__snowflake"><div class="{{safeid}}__snowflake-inner"></div></div>
+			<div class="{{safeid}}__snowflake"><div class="{{safeid}}__snowflake-inner"></div></div>
+			<div class="{{safeid}}__snowflake"><div class="{{safeid}}__snowflake-inner"></div></div>
+			<div class="{{safeid}}__snowflake"><div class="{{safeid}}__snowflake-inner"></div></div>
+			<div class="{{safeid}}__snowflake"><div class="{{safeid}}__snowflake-inner"></div></div>
+			<div class="{{safeid}}__snowflake"><div class="{{safeid}}__snowflake-inner"></div></div>
+			<div class="{{safeid}}__snowflake"><div class="{{safeid}}__snowflake-inner"></div></div>
+			<div class="{{safeid}}__snowflake"><div class="{{safeid}}__snowflake-inner"></div></div>
+			<div class="{{safeid}}__snowflake"><div class="{{safeid}}__snowflake-inner"></div></div>
+			<div class="{{safeid}}__snowflake"><div class="{{safeid}}__snowflake-inner"></div></div>
+			<div class="{{safeid}}__snowflake"><div class="{{safeid}}__snowflake-inner"></div></div>
+			<div class="{{safeid}}__snowflake"><div class="{{safeid}}__snowflake-inner"></div></div>
+		</div>
+
+		<img class="{{safeid}}__decor {{safeid}}__decor--left" src="{{ leftDecorUrl }}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+		<img class="{{safeid}}__decor {{safeid}}__decor--right" src="{{ rightDecorUrl }}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+
+		{% if fields.headlineContainer.active|default(true) %}
+		<div class="{{safeid}}__headline">
+
+			{% if fields.headline.active|default(true) %}
+			<div class="{{safeid}}__content-row">
+				<p class="{{safeid}}__headline-text">
+					<span class="{{safeid}}__headline-msg">
+						<span class="{{safeid}}__headline-prefix">{{ prefixText }}</span>
+						<svg class="{{safeid}}__sparkle" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="#FFD54F" d="M12 2l2.2 5.4 5.8.5-4.4 3.7 1.4 5.6L12 14.8 6.9 17.2l1.4-5.6L4 7.9l5.8-.5L12 2z"/></svg>
+						<span class="{{safeid}}__headline-script">{{ scriptText }}</span>
+						<span class="{{safeid}}__headline-suffix">{{ suffixText }}</span>
+						<span class="{{safeid}}__weekend-ends"></span>
+					</span>
+				</p>
+				<span class="{{safeid}}__divider" aria-hidden="true"></span>
+				{% if fields.redirectsEnable.active|default(true) %}
+				<a class="{{safeid}}__shop-cta" href="{{ shopHref }}" target="_self">
+					<svg class="{{safeid}}__cta-tree" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2L7 9h3l-3 4h3l-3.5 5H17.5L14 13h3l-3-4h3L12 2zm-1 17h2v3h-2v-3z"/></svg>
+					<span class="{{safeid}}__cta-label">{{ shopCtaLabel }}</span>
+					<svg class="{{safeid}}__cta-chevron" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.3 6.3 7.9 7.7l4.2 4.2-4.2 4.2 1.4 1.4 5.6-5.6-5.6-5.6z"/></svg>
+				</a>
+				{% endif %}
+			</div>
+			{% endif %}
+
+		</div>
+		{% endif %}
+
+		{% if fields.messageContainer.active %}
+		<div class="{{safeid}}__message">
+			{% if fields.message.active %}
+			<p class="{{safeid}}__countdown-text">{{ mergeField(fields.message.text) }}</p>
+			{% endif %}
+		</div>
+		{% endif %}
+
+	</div>
+
+</div>
+
+<style>
+	.{{safeid}}__critical-messaging * {
+		box-sizing: border-box;
+		text-decoration: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.{{safeid}}__critical-messaging,
+	.{{safeid}}__weekend-banner-wrap,
+	.{{safeid}}__container,
+	.{{safeid}}__headline,
+	.{{safeid}}__headline p,
+	.{{safeid}}__headline-msg,
+	.{{safeid}}__headline-prefix,
+	.{{safeid}}__headline-suffix,
+	.{{safeid}}__weekend-ends,
+	.{{safeid}}__shop-cta {
+		font-style: normal !important;
+	}
+
+	.{{safeid}}__critical-messaging,
+	.{{safeid}}__weekend-banner-wrap {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+		max-width: 100%;
+		overflow-x: hidden;
+		box-sizing: border-box;
+	}
+
+	.{{safeid}}__container {
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: {{ width }};
+		max-width: 100%;
+		min-width: 0;
+		min-height: 68px;
+		overflow: hidden;
+		isolation: isolate;
+		background-color: {{ fields.backgroundColor|default("#e3185d") }};
+		color: #fff;
+		padding: {{ fields.padding.size|default(0) }}{{ fields.padding.unit|default("px") }};
+		border-radius: 0;
+		box-shadow: none;
+		{% if fields.border %}
+			border: {{ fields.borderWidth }}px {{ fields.borderStyle }} {{ fields.borderColor }};
+		{% endif %}
+	}
+
+	.{{safeid}}__bokeh {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		pointer-events: none;
+		background-image:
+			radial-gradient(circle at 12% 35%, rgba(255, 213, 79, 0.42) 0%, transparent 28%),
+			radial-gradient(circle at 88% 62%, rgba(255, 224, 130, 0.36) 0%, transparent 26%),
+			radial-gradient(circle at 42% 18%, rgba(255, 245, 157, 0.22) 0%, transparent 22%),
+			radial-gradient(circle at 68% 85%, rgba(255, 193, 7, 0.28) 0%, transparent 24%),
+			radial-gradient(circle at 25% 78%, rgba(255, 255, 255, 0.12) 0%, transparent 18%),
+			radial-gradient(circle at 55% 50%, rgba(227, 24, 93, 0.15) 0%, transparent 40%);
+	}
+
+	.{{safeid}}__snowflakes {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		z-index: 1;
+		overflow: hidden;
+	}
+
+	.{{safeid}}__snowflake {
+		position: absolute;
+		top: -20px;
+		left: 0;
+		width: 14px;
+		height: 14px;
+		z-index: 1;
+		opacity: 0.55;
+		--shake-x: 6px;
+		-webkit-user-select: none;
+		user-select: none;
+		pointer-events: none;
+		animation-name: {{safeid}}-snowflakes-shake;
+		animation-duration: 3.2s;
+		animation-timing-function: ease-in-out;
+		animation-iteration-count: infinite;
+		animation-play-state: running;
+	}
+
+	.{{safeid}}__snowflake-inner {
+		display: block;
+		width: 14px;
+		height: 14px;
+		line-height: 0;
+		animation-duration: 4.8s;
+		animation-name: {{safeid}}-snowflakes-fall-settle;
+		animation-timing-function: linear;
+		animation-iteration-count: infinite;
+		animation-play-state: running;
+	}
+
+	.{{safeid}}__snowflake-inner svg {
+		display: block;
+		width: 14px;
+		height: 14px;
+	}
+
+	@keyframes {{safeid}}-snowflakes-fall-settle {
+		0% { transform: translateY(0); opacity: 0; }
+		8% { opacity: 1; }
+		55% { transform: translateY(52px); opacity: 1; }
+		68% { transform: translateY(54px); opacity: 1; }
+		85% { transform: translateY(68px); opacity: 0.35; }
+		100% { transform: translateY(78px); opacity: 0; }
+	}
+
+	@keyframes {{safeid}}-snowflakes-shake {
+		0%, 100% { transform: translateX(0); }
+		50% { transform: translateX(var(--shake-x, 6px)); }
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.{{safeid}}__snowflake,
+		.{{safeid}}__snowflake-inner {
+			animation: none;
+		}
+		.{{safeid}}__snowflake {
+			top: auto;
+			bottom: 2px;
+			opacity: 0.5;
+		}
+	}
+
+	.{{safeid}}__decor {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		height: 100%;
+		width: 150px;
+		max-width: 18vw;
+		object-fit: cover;
+		pointer-events: none;
+		z-index: 2;
+	}
+
+	.{{safeid}}__decor--left {
+		left: 0;
+		object-position: left center;
+	}
+
+	.{{safeid}}__decor--right {
+		right: 0;
+		object-position: right center;
+	}
+
+	.{{safeid}}__headline,
+	.{{safeid}}__message {
+		position: relative;
+		z-index: 10;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		overflow: visible;
+		width: 100%;
+	}
+
+	.{{safeid}}__headline {
+		flex: 0 1 {{ fields.headlineContainer.width|default(100) }}%;
+		background-color: {{ fields.headlineContainer.backgroundColor|default("#00000000") }};
+		margin-right: {{ fields.headlineContainer.margin.size|default(0) }}{{ fields.headlineContainer.margin.unit|default("px") }};
+		border-radius: 0;
+		padding: {{ fields.headlineContainer.padding.size|default(10) }}{{ fields.headlineContainer.padding.unit|default("px") }} 150px;
+		{% if fields.headlineContainer.border %}
+			border: {{ fields.headlineContainer.borderWidth }}px {{ fields.headlineContainer.borderColor }} {{ fields.headlineContainer.borderStyle }};
+		{% endif %}
+	}
+
+	.{{safeid}}__content-row {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex-wrap: nowrap;
+		gap: 0;
+		max-width: 100%;
+		margin: 0 auto;
+	}
+
+	.{{safeid}}__headline-text {
+		display: inline-flex;
+		align-items: center;
+		flex: 0 1 auto;
+		min-width: 0;
+		text-align: {{ fields.headline.alignment|default("center") }};
+		font-size: {{ fields.headline.fontSize.size|default(16) }}{{ fields.headline.fontSize.unit|default("px") }};
+		color: {{ fields.headline.color|default("#ffffff") }} !important;
+		font-family: {{ fields.headline.font|default("Verdana, Arial, sans-serif") }};
+		font-weight: {{ 'bold' if fields.headline.bold|default(true) else 'normal' }};
+		font-style: {{ 'italic' if headlineItalicsOn else 'normal' }} !important;
+		letter-spacing: 0.02em;
+		white-space: nowrap;
+		{% if fields.headline.underline %}
+			text-decoration: underline;
+		{% endif %}
+	}
+
+	.{{safeid}}__headline-msg {
+		display: inline-flex;
+		align-items: center;
+		flex-wrap: nowrap;
+		gap: 0.15em;
+		color: {{ fields.headline.color|default("#ffffff") }} !important;
+		font-size: inherit;
+		font-weight: inherit;
+		letter-spacing: inherit;
+	}
+
+	.{{safeid}}__headline-prefix,
+	.{{safeid}}__headline-suffix {
+		color: {{ fields.headline.color|default("#ffffff") }} !important;
+		font-style: {{ 'italic' if headlineItalicsOn else 'normal' }} !important;
+	}
+
+	.{{safeid}}__sparkle {
+		display: inline-block;
+		flex-shrink: 0;
+		margin: 0 0.12em 0 0.05em;
+		vertical-align: middle;
+		filter: drop-shadow(0 0 6px rgba(255, 213, 79, 0.85));
+	}
+
+	.{{safeid}}__headline-script {
+		position: relative;
+		display: inline-block;
+		font-family: 'Great Vibes', cursive !important;
+		font-size: 1.75em;
+		line-height: 1;
+		font-weight: 400 !important;
+		font-style: normal !important;
+		color: #FFD54F !important;
+		text-shadow:
+			0 0 14px rgba(255, 213, 79, 0.75),
+			0 1px 2px rgba(0, 0, 0, 0.25);
+		padding: 0 0.12em 0.15em;
+		vertical-align: -0.05em;
+	}
+
+	.{{safeid}}__headline-script::after {
+		content: '';
+		position: absolute;
+		left: 8%;
+		right: 8%;
+		bottom: 0;
+		height: 5px;
+		border-bottom: 2px solid rgba(255, 213, 79, 0.9);
+		border-radius: 0 0 50% 50% / 0 0 100% 100%;
+		box-shadow: 0 2px 10px rgba(255, 213, 79, 0.45);
+		pointer-events: none;
+	}
+
+	.{{safeid}}__divider {
+		display: inline-block;
+		flex-shrink: 0;
+		width: 1px;
+		height: 30px;
+		margin: 0 1rem;
+		background: rgba(255, 255, 255, 0.9);
+	}
+
+	.{{safeid}}__critical-messaging a,
+	.{{safeid}}__shop-cta,
+	.{{safeid}}__shop-cta:link,
+	.{{safeid}}__shop-cta:visited,
+	.{{safeid}}__shop-cta:hover,
+	.{{safeid}}__shop-cta:focus,
+	.{{safeid}}__shop-cta:active {
+		color: {{ ctaColor }} !important;
+		text-decoration: none !important;
+		border-bottom: 0 !important;
+		background-image: none !important;
+	}
+
+	.{{safeid}}__shop-cta {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		gap: 0.4em;
+		margin: 0;
+		padding: 0.4em 1.05em;
+		font-size: {{ fields.headline.fontSize.size|default(14) }}{{ fields.headline.fontSize.unit|default("px") }};
+		font-weight: 700;
+		font-style: normal !important;
+		letter-spacing: 0.03em;
+		text-transform: none;
+		text-decoration: none !important;
+		white-space: nowrap;
+		cursor: pointer;
+		border: 1.5px solid #FFD54F;
+		border-radius: 999px;
+		background: rgba(0, 0, 0, 0.08) !important;
+		box-shadow:
+			0 0 12px rgba(255, 213, 79, 0.25),
+			inset 0 1px 0 rgba(255, 255, 255, 0.12);
+		transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+	}
+
+	.{{safeid}}__shop-cta:hover,
+	.{{safeid}}__shop-cta:focus {
+		color: #ffffff !important;
+		border-color: #FFE082;
+		background: rgba(255, 213, 79, 0.22) !important;
+		box-shadow:
+			0 0 18px rgba(255, 213, 79, 0.45),
+			inset 0 1px 0 rgba(255, 255, 255, 0.2);
+		outline: none;
+	}
+
+	.{{safeid}}__cta-tree,
+	.{{safeid}}__cta-chevron {
+		flex-shrink: 0;
+		opacity: 0.95;
+	}
+
+	.{{safeid}}__weekend-ends:empty {
+		display: none;
+	}
+
+	.{{safeid}}__weekend-ends:not(:empty) {
+		display: inline;
+		margin-left: 0.2em;
+		color: {{ fields.headline.color|default("#ffffff") }} !important;
+	}
+
+	.{{safeid}}__message {
+		flex: 1 1;
+		background-color: {{ fields.messageContainer.backgroundColor|default("#000000") }};
+		border-radius: {{ fields.messageContainer.borderRadius|default("0px") }};
+		padding: {{ fields.messageContainer.padding.size|default(0) }}{{ fields.messageContainer.padding.unit|default("px") }};
+		{% if fields.messageContainer.border %}
+			border: {{ fields.messageContainer.borderWidth }}px {{ fields.messageContainer.borderColor }} {{ fields.messageContainer.borderStyle }};
+		{% endif %}
+	}
+
+	.{{safeid}}__message p {
+		font-size: {{ fields.message.fontSize.size|default(14) }}{{ fields.message.fontSize.unit|default("px") }};
+		color: {{ fields.message.color|default("#ffffff") }};
+		font-family: {{ fields.message.font|default("Verdana") }};
+		font-weight: {{ 'bold' if fields.message.bold else 'normal' }};
+		text-align: {{ fields.message.alignment|default("center") }};
+		width: 100%;
+	}
+
+	.{{safeid}}__countdown-text {
+		white-space: nowrap;
+	}
+
+	.{{safeid}}__weekend-banner-wrap[data-weekend-hidden="true"] {
+		display: none !important;
+	}
+
+	@media (max-width: 767px) {
+		.{{safeid}}__critical-messaging,
+		.{{safeid}}__container {
+			width: 100% !important;
+			max-width: 100% !important;
+			min-width: 0 !important;
+			min-height: 64px;
+		}
+
+		.{{safeid}}__decor {
+			max-width: 72px;
+			opacity: 0.85;
+		}
+
+		.{{safeid}}__decor--left {
+			left: -8px;
+		}
+
+		.{{safeid}}__decor--right {
+			display: none;
+		}
+
+		.{{safeid}}__headline {
+			padding-left: 48px;
+			padding-right: 8px;
+		}
+
+		.{{safeid}}__content-row {
+			display: flex;
+			align-items: center;
+			width: 100%;
+			justify-content: flex-start;
+			overflow: hidden;
+		}
+
+		.{{safeid}}__divider {
+			display: none;
+		}
+
+		.{{safeid}}__headline-text {
+			font-size: {{ fields.headline.mobileFontSize.size|default(14) }}{{ fields.headline.mobileFontSize.unit|default("px") }};
+			flex: 1 1 auto;
+			min-width: 0;
+			overflow: hidden;
+		}
+
+		.{{safeid}}__headline-script {
+			font-size: 1.55em;
+		}
+
+		.{{safeid}}__shop-cta {
+			flex-shrink: 0;
+			font-size: 12px;
+			padding: 0.35em 0.75em;
+			margin-left: 0.35rem;
+		}
+
+		.{{safeid}}__cta-label {
+			max-width: 7.5em;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+
+		.{{safeid}}__headline-text.{{safeid}}__headline-marquee-track {
+			display: inline-flex !important;
+			align-items: center;
+			width: max-content !important;
+			min-width: 0;
+			max-width: none !important;
+			white-space: nowrap !important;
+			color: {{ fields.headline.color|default("#ffffff") }} !important;
+			will-change: transform;
+			backface-visibility: hidden;
+			-webkit-font-smoothing: antialiased;
+		}
+
+		.{{safeid}}__headline-segment {
+			display: inline-flex;
+			align-items: center;
+			flex: 0 0 auto;
+			white-space: nowrap;
+			padding-right: 0;
+			color: inherit;
+			font-style: inherit;
+		}
+
+		.{{safeid}}__headline-segment::after {
+			content: '\00a0\00a0\00a0\00a0\00a0\00a0';
+			display: inline-block;
+		}
+	}
+
+	@media (max-width: 480px) {
+		.{{safeid}}__decor {
+			display: none;
+		}
+
+		.{{safeid}}__headline {
+			padding-left: 8px;
+		}
+	}
+</style>
+
+<script>
+(function() {
+	'use strict';
+	var wrap = document.querySelector('.{{safeid}}__weekend-banner-wrap');
+	if (!wrap) return;
+
+	var snowLayer = wrap.querySelector('.{{safeid}}__snowflakes');
+	if (snowLayer) {
+		var flakes = snowLayer.querySelectorAll('.{{safeid}}__snowflake');
+		var flakeSvg = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="#fff" d="M11.25 2h1.5v3.1l1.55-1.55 1.06 1.06L12.75 6.22V9.1l2.55-1.47 1.9-3.3 1.35.78-1.55 2.68 2.68-1.55.78 1.35-3.3 1.9L14.9 11.25H17.8l2.61-2.61 1.06 1.06L19.9 12.75h3.1v1.5h-3.1l1.55 1.55-1.06 1.06-2.61-2.61h-2.88l1.47 2.55 3.3 1.9-.78 1.35-2.68-1.55 1.55 2.68-1.35.78-1.9-3.3-2.55-1.47v2.88l2.61 2.61-1.06 1.06L12.75 19.9v3.1h-1.5v-3.1l-1.55 1.55-1.06-1.06 2.61-2.61v-2.88l-2.55 1.47-1.9 3.3-1.35-.78 1.55-2.68-2.68 1.55-.78-1.35 3.3-1.9 1.47-2.55H6.22L3.61 17.8l-1.06-1.06L4.1 14.25H1v-1.5h3.1L2.55 11.2l1.06-1.06 2.61 2.61h2.88L7.63 9.2 4.33 7.3l.78-1.35 2.68 1.55L6.24 4.82l1.35-.78 1.9 3.3L12 9.36V6.22L9.39 3.61l1.06-1.06L11.25 4.1V2z"/></svg>';
+		var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+		function rand(min, max) {
+			return min + Math.random() * (max - min);
+		}
+
+		var isDesktop = !(window.matchMedia && window.matchMedia('(max-width: 767px)').matches);
+
+		function pickSideLeft() {
+			return isDesktop ? rand(1.5, 32) : rand(2, 12);
+		}
+
+		function pickSideRight() {
+			return isDesktop ? rand(68, 98.5) : rand(88, 99);
+		}
+
+		for (var fi = 0; fi < flakes.length; fi++) {
+			var flake = flakes[fi];
+			var inner = flake.querySelector('.{{safeid}}__snowflake-inner');
+			var useLeft = fi < Math.ceil(flakes.length / 2);
+			if (Math.random() > 0.55) {
+				useLeft = !useLeft;
+			}
+
+			var left = useLeft ? pickSideLeft() : pickSideRight();
+			if (isDesktop && Math.random() > 0.65) {
+				left = useLeft ? rand(22, 38) : rand(62, 78);
+			}
+			var top = rand(-28, -12);
+			var shake = (Math.random() > 0.5 ? 1 : -1) * rand(3, 14);
+			var shakeDur = rand(2.4, 4.8);
+			var fallDur = rand(3.8, 6.2);
+			var fallDelay = rand(0, 3.2);
+			var shakeDelay = rand(0, 2.2);
+			var flakeOpacity = isDesktop ? rand(0.4, 0.7) : rand(0.5, 0.65);
+
+			flake.style.left = left.toFixed(2) + '%';
+			flake.style.top = top.toFixed(1) + 'px';
+			flake.style.opacity = flakeOpacity.toFixed(2);
+			flake.style.setProperty('--shake-x', shake.toFixed(1) + 'px');
+			flake.style.animationDuration = shakeDur.toFixed(2) + 's';
+			flake.style.animationDelay = shakeDelay.toFixed(2) + 's';
+
+			if (inner) {
+				inner.innerHTML = flakeSvg;
+				if (!reduced) {
+					inner.style.animationDuration = fallDur.toFixed(2) + 's';
+					inner.style.animationDelay = fallDelay.toFixed(2) + 's';
+				}
+			}
+		}
+	}
+
+	var TZ = 'Europe/London';
+
+	function getDateKeyInTz(date, timeZone) {
+		try {
+			return new Intl.DateTimeFormat('en-CA', {
+				timeZone: timeZone,
+				year: 'numeric',
+				month: '2-digit',
+				day: '2-digit'
+			}).format(date);
+		} catch (e) {
+			var y = date.getFullYear();
+			var m = String(date.getMonth() + 1).padStart(2, '0');
+			var d = String(date.getDate()).padStart(2, '0');
+			return y + '-' + m + '-' + d;
+		}
+	}
+
+	function parseIsoDateKey(isoKey) {
+		if (!isoKey || typeof isoKey !== 'string') return null;
+		var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoKey.trim());
+		if (!m) return null;
+		var y = parseInt(m[1], 10);
+		var mo = parseInt(m[2], 10);
+		var d = parseInt(m[3], 10);
+		if (!y || mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+		return new Date(Date.UTC(y, mo - 1, d, 0, 0, 0));
+	}
+
+	function addDaysUtcDate(utcDate, days) {
+		return new Date(utcDate.getTime() + days * 86400000);
+	}
+
+	function utcDateToIsoKey(utcDate) {
+		var y = utcDate.getUTCFullYear();
+		var m = String(utcDate.getUTCMonth() + 1).padStart(2, '0');
+		var d = String(utcDate.getUTCDate()).padStart(2, '0');
+		return y + '-' + m + '-' + d;
+	}
+
+	var startKey = (wrap.getAttribute('data-promo-start') || '').trim();
+	var endKey = (wrap.getAttribute('data-promo-end') || '').trim();
+
+	var startUtc = parseIsoDateKey(startKey);
+	var endUtc = parseIsoDateKey(endKey);
+
+	var legacyPromoYear = {{ weekendStartYear }};
+	var legacyPromoMonthIndex = {{ weekendStartMonth }} - 1;
+	var legacyWeekendEndDayField = {{ weekendEndDay }};
+	var legacyWeekendExtendedDayField = {{ weekendExtendedDay }};
+	var legacyLastPromoDayNum = Math.max(legacyWeekendEndDayField, legacyWeekendExtendedDayField);
+	var legacyWeekendStart = new Date(legacyPromoYear, legacyPromoMonthIndex, {{ weekendStartDay }}, 0, 0, 0);
+	var legacyWeekendEnd = new Date(legacyPromoYear, legacyPromoMonthIndex, legacyLastPromoDayNum, 23, 59, 59);
+
+	if (!startUtc || !endUtc) {
+		startKey = getDateKeyInTz(legacyWeekendStart, TZ);
+		endKey = getDateKeyInTz(legacyWeekendEnd, TZ);
+		startUtc = parseIsoDateKey(startKey);
+		endUtc = parseIsoDateKey(endKey);
+	}
+
+	var extendedEnabled = (wrap.getAttribute('data-extended-enabled') || '').toLowerCase() === 'true';
+	var endPlusOneKey = utcDateToIsoKey(addDaysUtcDate(endUtc, 1));
+	var dayBeforeEndKey = utcDateToIsoKey(addDaysUtcDate(endUtc, -1));
+	var dayBeforeStartKey = utcDateToIsoKey(addDaysUtcDate(startUtc, -1));
+	var visibleEndKey = extendedEnabled ? endPlusOneKey : endKey;
+
+	function getParam(name) {
+		var m = new RegExp('[?&]' + name + '=([^&]*)').exec(window.location.search);
+		return m ? decodeURIComponent(m[1]).toLowerCase() : '';
+	}
+
+	function getWeekendOverride() {
+		var standard =
+			getParam('banner_preview') ||
+			getParam('yg_weekend') ||
+			getParam('weekend_preview') ||
+			getParam('yg_promo') ||
+			getParam('promo_preview');
+		if (standard) return standard;
+
+		var href = (window.location.href || '').toLowerCase();
+		var fallback = /(?:banner_preview|yg_(?:weekend|promo))(?:=|_|-)(mon|tue|tuesday|wed|wednesday|thu|thursday|fri|friday|sat|saturday|sun|sunday|start|daybefore|final|extended|before|after)\b/.exec(href);
+		return fallback ? fallback[1] : '';
+	}
+
+	var override = getWeekendOverride();
+	var now = new Date();
+
+	function weekdayIndexFromOverride(value) {
+		switch (value) {
+			case 'sun': case 'sunday': return 0;
+			case 'mon': case 'monday': return 1;
+			case 'tue': case 'tuesday': return 2;
+			case 'wed': case 'wednesday': return 3;
+			case 'thu': case 'thursday': return 4;
+			case 'fri': case 'friday': return 5;
+			case 'sat': case 'saturday': return 6;
+			default: return null;
+		}
+	}
+
+	function utcDateForKey(isoKey) {
+		var d = parseIsoDateKey(isoKey);
+		return d || startUtc;
+	}
+
+	function nowFromKey(isoKey) {
+		var d = utcDateForKey(isoKey);
+		return new Date(d.getTime() + 12 * 60 * 60 * 1000);
+	}
+
+	if (override === 'after') {
+		now = nowFromKey(utcDateToIsoKey(addDaysUtcDate(utcDateForKey(visibleEndKey), 1)));
+	} else if (override === 'before') {
+		now = nowFromKey(dayBeforeStartKey);
+	} else if (override === 'start') {
+		now = nowFromKey(startKey);
+	} else if (override === 'daybefore') {
+		now = nowFromKey(dayBeforeEndKey);
+	} else if (override === 'final') {
+		now = nowFromKey(endKey);
+	} else if (override === 'extended') {
+		now = nowFromKey(endPlusOneKey);
+	} else {
+		var wIdx = weekdayIndexFromOverride(override);
+		if (wIdx !== null) {
+			var scan = new Date(startUtc.getTime());
+			var scanEnd = utcDateForKey(visibleEndKey);
+			var chosen = null;
+			for (var i = 0; i < 16; i++) {
+				if (scan.getTime() > scanEnd.getTime()) break;
+				var local = new Date(scan.getTime() + 12 * 60 * 60 * 1000);
+				if (local.getUTCDay() === wIdx) {
+					chosen = new Date(scan.getTime());
+					break;
+				}
+				scan = addDaysUtcDate(scan, 1);
+			}
+			if (chosen) {
+				now = new Date(chosen.getTime() + 12 * 60 * 60 * 1000);
+			}
+		}
+	}
+
+	var headlineEl = wrap.querySelector('.{{safeid}}__headline-text');
+	var endsEl = wrap.querySelector('.{{safeid}}__weekend-ends');
+
+	var msgBeforePromo = wrap.getAttribute('data-message-before-promo') || '';
+	var suffixDayBeforeEnd = wrap.getAttribute('data-suffix-day-before-end') || '';
+	var suffixFinalDay = wrap.getAttribute('data-suffix-final-day') || '';
+	var suffixExtendedDay = wrap.getAttribute('data-suffix-extended-day') || suffixFinalDay || '';
+
+	var nowKey = getDateKeyInTz(now, TZ);
+
+	function isKeyBetweenInclusive(key, startInclusive, endInclusive) {
+		return key >= startInclusive && key <= endInclusive;
+	}
+
+	var shouldShow =
+		isKeyBetweenInclusive(nowKey, startKey, visibleEndKey) ||
+		(!!msgBeforePromo && nowKey === dayBeforeStartKey);
+
+	if (!shouldShow) {
+		wrap.setAttribute('data-weekend-hidden', 'true');
+		return;
+	}
+
+	function normalizeSuffix(s) {
+		return (s || '').replace(/^\s+|\s+$/g, '');
+	}
+
+	if (endsEl) {
+		if (nowKey === dayBeforeEndKey) {
+			endsEl.textContent = normalizeSuffix(suffixDayBeforeEnd);
+		} else if (nowKey === endKey) {
+			endsEl.textContent = normalizeSuffix(suffixFinalDay);
+		} else if (extendedEnabled && nowKey === endPlusOneKey) {
+			endsEl.textContent = normalizeSuffix(suffixExtendedDay);
+		} else {
+			endsEl.textContent = '';
+		}
+	}
+
+	var mqMobile = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+	var marqueeRafId = null;
+
+	function stopMarquee() {
+		if (marqueeRafId !== null) {
+			window.cancelAnimationFrame(marqueeRafId);
+			marqueeRafId = null;
+		}
+	}
+
+	function teardownMobileMarquee() {
+		if (!headlineEl) return;
+		stopMarquee();
+		if (headlineEl.hasAttribute('data-marquee-base-html')) {
+			headlineEl.innerHTML = headlineEl.getAttribute('data-marquee-base-html');
+			headlineEl.removeAttribute('data-marquee-base-html');
+		}
+		headlineEl.classList.remove('{{safeid}}__headline-marquee-track');
+		headlineEl.style.transform = '';
+		headlineEl.removeAttribute('data-marquee-ready');
+	}
+
+	function setupMobileMarquee() {
+		if (!headlineEl || !mqMobile || !mqMobile.matches) return;
+		if (headlineEl.getAttribute('data-marquee-ready') === 'true') return;
+
+		headlineEl.setAttribute('data-marquee-base-html', headlineEl.innerHTML);
+		var firstSegment = document.createElement('span');
+		firstSegment.className = '{{safeid}}__headline-segment';
+
+		while (headlineEl.firstChild) {
+			firstSegment.appendChild(headlineEl.firstChild);
+		}
+
+		var secondSegment = firstSegment.cloneNode(true);
+		secondSegment.setAttribute('aria-hidden', 'true');
+		headlineEl.appendChild(firstSegment);
+		headlineEl.appendChild(secondSegment);
+		headlineEl.classList.add('{{safeid}}__headline-marquee-track');
+
+		var posX = 0;
+		var lastTs = 0;
+		var speedPxPerSecond = 48;
+		var segmentWidth = 0;
+
+		function measureSegmentWidth() {
+			segmentWidth = Math.ceil(firstSegment.getBoundingClientRect().width);
+			return segmentWidth > 0;
+		}
+
+		measureSegmentWidth();
+
+		function tick(ts) {
+			if (!mqMobile.matches || headlineEl.getAttribute('data-marquee-ready') !== 'true') {
+				return;
+			}
+			if (!segmentWidth && !measureSegmentWidth()) {
+				marqueeRafId = window.requestAnimationFrame(tick);
+				return;
+			}
+			if (!lastTs) lastTs = ts;
+			var dt = (ts - lastTs) / 1000;
+			lastTs = ts;
+
+			posX -= speedPxPerSecond * dt;
+			if (posX <= -segmentWidth) {
+				posX += segmentWidth;
+			}
+			headlineEl.style.transform = 'translate3d(' + posX + 'px,0,0)';
+			marqueeRafId = window.requestAnimationFrame(tick);
+		}
+
+		headlineEl.setAttribute('data-marquee-ready', 'true');
+		marqueeRafId = window.requestAnimationFrame(tick);
+
+		window.requestAnimationFrame(function() {
+			measureSegmentWidth();
+		});
+		if (document.fonts && document.fonts.ready) {
+			document.fonts.ready.then(function() {
+				measureSegmentWidth();
+			}).catch(function() {});
+		}
+	}
+
+	function applyResponsiveState() {
+		if (!mqMobile || !headlineEl) return;
+		if (mqMobile.matches) {
+			setupMobileMarquee();
+		} else {
+			teardownMobileMarquee();
+		}
+	}
+
+	applyResponsiveState();
+	if (mqMobile) {
+		if (typeof mqMobile.addEventListener === 'function') {
+			mqMobile.addEventListener('change', applyResponsiveState);
+		} else if (typeof mqMobile.addListener === 'function') {
+			mqMobile.addListener(applyResponsiveState);
+		}
+	}
+	window.addEventListener('resize', applyResponsiveState);
+})();
+</script>
+
+<script>
+(function() {
+	'use strict';
+
+	var countdownConfig = {
+		year: {{ countdownYear }},
+		month: {{ countdownMonth }},
+		day: {{ countdownDay }},
+		hour: {{ countdownHour }},
+		minute: {{ countdownMinute }},
+		second: {{ countdownSecond }}
+	};
+
+	var countdownElement = document.querySelector('.{{safeid}}__countdown-text');
+
+	if (!countdownElement) {
+		return;
+	}
+
+	var deadline = new Date(
+		countdownConfig.year,
+		countdownConfig.month - 1,
+		countdownConfig.day,
+		countdownConfig.hour,
+		countdownConfig.minute,
+		countdownConfig.second
+	);
+
+	function updateCountdown() {
+		var now = new Date();
+		var timeRemaining = deadline - now;
+
+		if (timeRemaining <= 0) {
+			countdownElement.textContent = '';
+			countdownElement.style.display = 'none';
+			return;
+		}
+
+		var days = Math.floor(timeRemaining / (1000 * 60 * 60 * 24));
+		var hours = Math.floor((timeRemaining % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+		var minutes = Math.floor((timeRemaining % (1000 * 60 * 60)) / (1000 * 60));
+		var seconds = Math.floor((timeRemaining % (1000 * 60)) / 1000);
+
+		var parts = [];
+		if (days > 0) parts.push(days + ' day' + (days !== 1 ? 's' : ''));
+		if (hours > 0) parts.push(hours + ' hour' + (hours !== 1 ? 's' : ''));
+		if (minutes > 0 && days === 0) parts.push(minutes + ' minute' + (minutes !== 1 ? 's' : ''));
+		var countdownMessage = '';
+		if (parts.length > 0) {
+			if (parts.length === 1) {
+				countdownMessage = 'Order By ' + parts[0] + ' For Christmas Delivery';
+			} else if (parts.length === 2) {
+				countdownMessage = 'Order By ' + parts[0] + ' and ' + parts[1] + ' For Christmas Delivery';
+			} else {
+				var lastPart = parts.pop();
+				countdownMessage = 'Order By ' + parts.join(', ') + ', and ' + lastPart + ' For Christmas Delivery';
+			}
+		} else {
+			countdownMessage = 'Order By ' + minutes + ' minute' + (minutes !== 1 ? 's' : '') +
+				' and ' + seconds + ' second' + (seconds !== 1 ? 's' : '') + ' For Christmas Delivery';
+		}
+
+		countdownElement.textContent = countdownMessage;
+	}
+
+	var countdownInterval = setInterval(function() {
+		updateCountdown();
+		var now = new Date();
+		if (deadline - now <= 0) {
+			clearInterval(countdownInterval);
+		}
+	}, 1000);
+})();
+</script>

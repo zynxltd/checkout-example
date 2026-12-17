@@ -188,15 +188,24 @@
                                 @endphp
                                 <div class="yg-item__price">
                                     <span class="yg-item__now">£{{ number_format($lineNow, 2) }}</span>
-                                    @if($isClubPriced)
-                                    <span class="yg-item__club-price">Club price</span>
-                                    @endif
+                                    @if($lineWas > $lineNow)
                                     <span class="yg-item__was-line">was <span class="yg-item__was">£{{ number_format($lineWas, 2) }}</span></span>
-                                    @php $lineSaving = (float) ($item['line_saving'] ?? 0); @endphp
+                                    @endif
+                                    @php
+                                        // Like the live basket: "Saving" is the normal discount, "Club Saving" is the member extra on top.
+                                        $lineClubSaving = $isClubPriced ? (float) $item['club_saving'] : 0.0;
+                                        $lineSaving = round((float) ($item['line_saving'] ?? 0) - $lineClubSaving, 2);
+                                    @endphp
                                     @if($lineSaving > 0)
                                     <span class="yg-item__saving">
                                         <span class="yg-item__saving-label">Saving</span>
                                         <span class="yg-item__saving-amount">£{{ number_format($lineSaving, 2) }}</span>
+                                    </span>
+                                    @endif
+                                    @if($lineClubSaving > 0)
+                                    <span class="yg-item__saving yg-item__saving--club">
+                                        <span class="yg-item__saving-label">Club Saving</span>
+                                        <span class="yg-item__saving-amount">£{{ number_format($lineClubSaving, 2) }}</span>
                                     </span>
                                     @endif
                                 </div>

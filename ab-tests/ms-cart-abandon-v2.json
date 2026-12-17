@@ -1,0 +1,1274 @@
+{
+	"name": "MS Cart Abandon v2",
+	"slug": "t0a8gpb",
+	"html": "",
+	"active": true,
+	"content_tag": "",
+	"content_type": "trigger",
+	"dt": "",
+	"template_style": "",
+	"version": 1,
+	"meta_data": {
+		"thumbnailURL": "",
+		"hoverText": "",
+		"sortOrder": -1,
+		"blockedPlatforms": [],
+		"defaultSocialProofOptions": false,
+		"defaultReviewOptions": false,
+		"supportsReviews": false,
+		"supportsSocialProof": false,
+		"sections": [
+			{
+				"id": "redirects",
+				"name": "Links",
+				"fields": [
+					{
+						"id": "productHref",
+						"name": "Product url",
+						"description": "Image and product name open this product URL.",
+						"inline": true,
+						"type": "url",
+						"first": true,
+						"default": "{{ product.u }}",
+						"value": "",
+						"sortOrder": 1,
+						"mergeJinja": true,
+						"jinjaMergeFields": [
+							"product"
+						]
+					},
+					{
+						"id": "callToActionHref",
+						"name": "Call to action button url",
+						"description": "The Complete your order button rebuilds the basket from this URL.",
+						"inline": true,
+						"type": "url",
+						"first": true,
+						"default": "{{ cart.u }}",
+						"value": "",
+						"sortOrder": 2,
+						"mergeJinja": true,
+						"jinjaMergeFields": [
+							"cart"
+						]
+					}
+				],
+				"sortOrder": 0
+			},
+			{
+				"id": "ovb3p8u",
+				"name": "Core Settings",
+				"fields": [
+					{
+						"id": "width",
+						"name": "Width",
+						"description": "Set the maximum width of the template",
+						"inline": true,
+						"type": "numeric",
+						"first": true,
+						"default": 660,
+						"value": "",
+						"sortOrder": 1,
+						"mergeJinja": false,
+						"jinjaMergeFields": [],
+						"allowNegative": false
+					},
+					{
+						"id": "backgroundColor",
+						"name": "Panel background",
+						"description": "Colour of the panel behind the cards. Use #ffffff for no panel.",
+						"inline": true,
+						"type": "color",
+						"first": false,
+						"default": "#faf6f0",
+						"value": "",
+						"sortOrder": 2,
+						"meta": {
+							"tabTitles": {
+								"foreground": "",
+								"background": ""
+							},
+							"transparencyEnabled": [
+								false
+							]
+						}
+					},
+					{
+						"id": "cardBackground",
+						"name": "Card background",
+						"description": "Background of each basket item card",
+						"inline": true,
+						"type": "color",
+						"first": false,
+						"default": "#ffffff",
+						"value": "",
+						"sortOrder": 3,
+						"meta": {
+							"tabTitles": {
+								"foreground": "",
+								"background": ""
+							},
+							"transparencyEnabled": [
+								false
+							]
+						}
+					},
+					{
+						"id": "maximumProducts",
+						"name": "Maximum products",
+						"description": "Set the maximum number of products",
+						"inline": true,
+						"type": "numeric",
+						"first": false,
+						"default": 10,
+						"value": "",
+						"sortOrder": 4,
+						"mergeJinja": false,
+						"jinjaMergeFields": [],
+						"allowNegative": false
+					},
+					{
+						"id": "productSortField",
+						"name": "Product sort field",
+						"description": "Field to sort products by",
+						"inline": true,
+						"type": "text",
+						"first": false,
+						"default": "n",
+						"value": "",
+						"sortOrder": 5,
+						"mergeJinja": false,
+						"jinjaMergeFields": []
+					},
+					{
+						"id": "reverseSortDirection",
+						"name": "Reverse sort direction",
+						"description": "Set the sort direction to reverse",
+						"inline": true,
+						"type": "boolean",
+						"first": false,
+						"default": false,
+						"value": "",
+						"sortOrder": 6
+					},
+					{
+						"id": "allowOutOfStockProducts",
+						"name": "Allow out of stock products",
+						"description": "Allow products which are out of stock to display in SmartBlocks. You must be importing stock data to use this feature.",
+						"inline": true,
+						"type": "boolean",
+						"first": false,
+						"default": false,
+						"value": "",
+						"sortOrder": 7
+					}
+				],
+				"sortOrder": 1
+			},
+			{
+				"id": "9lci7rr",
+				"name": "Card Border",
+				"fields": [
+					{
+						"id": "border",
+						"name": "Card border",
+						"description": "Thin border around each basket item card",
+						"inline": true,
+						"type": "custom",
+						"first": true,
+						"default": true,
+						"value": "",
+						"sortOrder": 0,
+						"active": true,
+						"displayActive": true,
+						"subFields": [
+							{
+								"id": "color",
+								"name": "Color",
+								"description": "Card border colour",
+								"inline": true,
+								"type": "color",
+								"first": false,
+								"default": "#ece4d6",
+								"value": "",
+								"sortOrder": 0,
+								"meta": {
+									"tabTitles": {
+										"foreground": "",
+										"background": ""
+									},
+									"transparencyEnabled": [
+										false
+									]
+								}
+							}
+						]
+					}
+				],
+				"sortOrder": 2
+			},
+			{
+				"id": "g9wyp7r",
+				"name": "Headline (optional)",
+				"fields": [
+					{
+						"id": "headline",
+						"name": "Headline",
+						"description": "OFF by default. Put H1 + intro in Dotdigital EasyEditor. Enable here only if you skip DD titles.",
+						"inline": true,
+						"type": "custom",
+						"first": true,
+						"default": false,
+						"value": "",
+						"sortOrder": 1,
+						"active": false,
+						"displayActive": true,
+						"subFields": [
+							{
+								"id": "text",
+								"name": "Headline text",
+								"description": "Only used if Headline is enabled (prefer Dotdigital H1 instead)",
+								"inline": true,
+								"type": "text",
+								"first": true,
+								"default": "Your basket is waiting",
+								"value": "",
+								"sortOrder": 1,
+								"mergeJinja": true,
+								"jinjaMergeFields": []
+							},
+							{
+								"id": "font",
+								"name": "Font",
+								"description": "Set the font style of the Headline.",
+								"inline": true,
+								"type": "font",
+								"first": false,
+								"default": "Arial",
+								"value": "",
+								"sortOrder": 2
+							},
+							{
+								"id": "size",
+								"name": "Font size",
+								"description": "Set the font size for the Headline",
+								"inline": true,
+								"type": "font_size",
+								"first": false,
+								"default": {
+									"unit": "px",
+									"size": 22
+								},
+								"value": "",
+								"sortOrder": 3
+							},
+							{
+								"id": "alignment",
+								"name": "Alignment",
+								"description": "Set the position of the Headline",
+								"inline": true,
+								"type": "select",
+								"first": true,
+								"default": "left",
+								"value": "",
+								"sortOrder": 4,
+								"options": [
+									[
+										"left",
+										"Left"
+									],
+									[
+										"center",
+										"Center"
+									],
+									[
+										"right",
+										"Right"
+									]
+								]
+							},
+							{
+								"id": "color",
+								"name": "Color",
+								"description": "Set the text color for the Headline",
+								"inline": true,
+								"type": "color",
+								"first": false,
+								"default": "#1f1f1f",
+								"value": "",
+								"sortOrder": 5,
+								"meta": {
+									"tabTitles": {
+										"foreground": "",
+										"background": ""
+									},
+									"transparencyEnabled": [
+										false
+									]
+								}
+							},
+							{
+								"id": "bold",
+								"name": "Bold",
+								"description": "Bold the Headline text",
+								"inline": true,
+								"type": "bold",
+								"first": false,
+								"default": true,
+								"value": "",
+								"sortOrder": 6
+							},
+							{
+								"id": "italics",
+								"name": "Italics",
+								"description": "Italicize the Headline text",
+								"inline": true,
+								"type": "italics",
+								"first": false,
+								"default": false,
+								"value": "",
+								"sortOrder": 7
+							}
+						],
+						"mergeJinja": false,
+						"jinjaMergeFields": []
+					}
+				],
+				"sortOrder": 3
+			},
+			{
+				"id": "jecsvfr",
+				"name": "Products",
+				"fields": [
+					{
+						"id": "productImage",
+						"name": "Product Image",
+						"description": "Enable / disable the Product Image",
+						"inline": true,
+						"type": "custom",
+						"first": true,
+						"default": true,
+						"value": "",
+						"sortOrder": 1,
+						"active": true,
+						"displayActive": true,
+						"subFields": [
+							{
+								"id": "altText",
+								"name": "Alt text",
+								"description": "Set the text for the product image alt text",
+								"inline": true,
+								"type": "text",
+								"first": true,
+								"default": "{{ product.n }}",
+								"value": "",
+								"sortOrder": 1,
+								"mergeJinja": true,
+								"jinjaMergeFields": [
+									"product"
+								]
+							},
+							{
+								"id": "width",
+								"name": "Image width",
+								"description": "Product photo width on desktop, in pixels.",
+								"inline": true,
+								"type": "numeric",
+								"first": false,
+								"default": 120,
+								"value": "",
+								"sortOrder": 2,
+								"mergeJinja": false,
+								"jinjaMergeFields": [],
+								"allowNegative": false
+							},
+							{
+								"id": "mobileWidth",
+								"name": "Mobile image width",
+								"description": "Product photo width on screens 600px and under, in pixels.",
+								"inline": true,
+								"type": "numeric",
+								"first": false,
+								"default": 88,
+								"value": "",
+								"sortOrder": 3,
+								"mergeJinja": false,
+								"jinjaMergeFields": [],
+								"allowNegative": false
+							}
+						],
+						"mergeJinja": false,
+						"jinjaMergeFields": []
+					},
+					{
+						"id": "productName",
+						"name": "Product name",
+						"description": "Enable / disable the Product Name",
+						"inline": true,
+						"type": "custom",
+						"first": true,
+						"default": true,
+						"value": "",
+						"sortOrder": 2,
+						"active": true,
+						"displayActive": true,
+						"subFields": [
+							{
+								"id": "font",
+								"name": "Font",
+								"description": "Set the font style of the Product Name.",
+								"inline": true,
+								"type": "font",
+								"first": false,
+								"default": "Arial",
+								"value": "",
+								"sortOrder": 1
+							},
+							{
+								"id": "size",
+								"name": "Font size",
+								"description": "Product name size on desktop.",
+								"inline": true,
+								"type": "font_size",
+								"first": false,
+								"default": {
+									"unit": "px",
+									"size": 16
+								},
+								"value": "",
+								"sortOrder": 2
+							},
+							{
+								"id": "mobileSize",
+								"name": "Mobile font size",
+								"description": "Product name size on screens 600px and under.",
+								"inline": true,
+								"type": "font_size",
+								"first": false,
+								"default": {
+									"unit": "px",
+									"size": 14
+								},
+								"value": "",
+								"sortOrder": 3
+							},
+							{
+								"id": "alignment",
+								"name": "Alignment",
+								"description": "Set the position of the Product Name",
+								"inline": true,
+								"type": "select",
+								"first": true,
+								"default": "left",
+								"value": "",
+								"sortOrder": 4,
+								"options": [
+									[
+										"left",
+										"Left"
+									],
+									[
+										"center",
+										"Center"
+									],
+									[
+										"right",
+										"Right"
+									]
+								]
+							},
+							{
+								"id": "color",
+								"name": "Color",
+								"description": "Set the text color for the Product Name",
+								"inline": true,
+								"type": "color",
+								"first": false,
+								"default": "#1f1f1f",
+								"value": "",
+								"sortOrder": 5,
+								"meta": {
+									"tabTitles": {
+										"foreground": "",
+										"background": ""
+									},
+									"transparencyEnabled": [
+										false
+									]
+								}
+							},
+							{
+								"id": "bold",
+								"name": "Bold",
+								"description": "Bold the Product Name",
+								"inline": true,
+								"type": "bold",
+								"first": false,
+								"default": true,
+								"value": "",
+								"sortOrder": 6
+							},
+							{
+								"id": "italics",
+								"name": "Italics",
+								"description": "Italicize the Product Name",
+								"inline": true,
+								"type": "italics",
+								"first": false,
+								"default": false,
+								"value": "",
+								"sortOrder": 7
+							}
+						],
+						"mergeJinja": false,
+						"jinjaMergeFields": []
+					},
+					{
+						"id": "prices",
+						"name": "Prices",
+						"description": "Price, with was price and Save tag on offers, and quantity.",
+						"inline": true,
+						"type": "custom",
+						"first": true,
+						"default": true,
+						"value": "",
+						"sortOrder": 3,
+						"active": true,
+						"displayActive": true,
+						"subFields": [
+							{
+								"id": "alignment",
+								"name": "Price Alignment",
+								"description": "Set position for Price and Was Price",
+								"inline": true,
+								"type": "select",
+								"first": false,
+								"default": "left",
+								"value": "",
+								"sortOrder": 1,
+								"options": [
+									[
+										"left",
+										"Left"
+									],
+									[
+										"center",
+										"Center"
+									],
+									[
+										"right",
+										"Right"
+									]
+								]
+							},
+							{
+								"id": "font",
+								"name": "Price font",
+								"description": "Set font style for Price.",
+								"inline": true,
+								"type": "font",
+								"first": false,
+								"default": "Arial",
+								"value": "",
+								"sortOrder": 2
+							},
+							{
+								"id": "size",
+								"name": "Price font size",
+								"description": "Price size on desktop.",
+								"inline": true,
+								"type": "font_size",
+								"first": false,
+								"default": {
+									"unit": "px",
+									"size": 18
+								},
+								"value": "",
+								"sortOrder": 3
+							},
+							{
+								"id": "mobileSize",
+								"name": "Mobile price font size",
+								"description": "Price size on screens 600px and under.",
+								"inline": true,
+								"type": "font_size",
+								"first": false,
+								"default": {
+									"unit": "px",
+									"size": 16
+								},
+								"value": "",
+								"sortOrder": 4
+							},
+							{
+								"id": "color",
+								"name": "Price color",
+								"description": "Full-price items (not on sale).",
+								"inline": true,
+								"type": "color",
+								"first": false,
+								"default": "#1f1f1f",
+								"value": "",
+								"sortOrder": 5,
+								"meta": {
+									"tabTitles": {
+										"foreground": "",
+										"background": ""
+									},
+									"transparencyEnabled": [
+										false
+									]
+								}
+							},
+							{
+								"id": "saleColor",
+								"name": "Sale price color",
+								"description": "Price colour for items on offer.",
+								"inline": true,
+								"type": "color",
+								"first": false,
+								"default": "#1f1f1f",
+								"value": "",
+								"sortOrder": 6,
+								"meta": {
+									"tabTitles": {
+										"foreground": "",
+										"background": ""
+									},
+									"transparencyEnabled": [
+										false
+									]
+								}
+							},
+							{
+								"id": "bold",
+								"name": "Price bold",
+								"description": "Bold the Price",
+								"inline": true,
+								"type": "bold",
+								"first": false,
+								"default": true,
+								"value": "",
+								"sortOrder": 7
+							},
+							{
+								"id": "italics",
+								"name": "Price italics",
+								"description": "Italicize the Price",
+								"inline": true,
+								"type": "italics",
+								"first": false,
+								"default": false,
+								"value": "",
+								"sortOrder": 8
+							},
+							{
+								"id": "wasPrice",
+								"name": "Was Price",
+								"description": "Enable / disable the Item Was Price",
+								"inline": true,
+								"type": "boolean",
+								"first": true,
+								"default": true,
+								"value": "",
+								"sortOrder": 9,
+								"mergeJinja": false,
+								"jinjaMergeFields": []
+							},
+							{
+								"id": "wasPriceFont",
+								"name": "Was Price font",
+								"description": "Set font style for Was Price.",
+								"inline": true,
+								"type": "font",
+								"first": false,
+								"default": "Arial",
+								"value": "",
+								"sortOrder": 10
+							},
+							{
+								"id": "wasPriceSize",
+								"name": "Was Price font size",
+								"description": "Was price size on desktop.",
+								"inline": true,
+								"type": "font_size",
+								"first": false,
+								"default": {
+									"unit": "px",
+									"size": 13
+								},
+								"value": "",
+								"sortOrder": 11
+							},
+							{
+								"id": "wasPriceMobileSize",
+								"name": "Was price mobile font size",
+								"description": "Was price size on screens 600px and under.",
+								"inline": true,
+								"type": "font_size",
+								"first": false,
+								"default": {
+									"unit": "px",
+									"size": 12
+								},
+								"value": "",
+								"sortOrder": 12
+							},
+							{
+								"id": "wasPriceColor",
+								"name": "Was Price color",
+								"description": "Set the text color for Was Price",
+								"inline": true,
+								"type": "color",
+								"first": false,
+								"default": "#767676",
+								"value": "",
+								"sortOrder": 13,
+								"meta": {
+									"tabTitles": {
+										"foreground": "",
+										"background": ""
+									},
+									"transparencyEnabled": [
+										false
+									]
+								}
+							},
+							{
+								"id": "wasPriceBold",
+								"name": "Was Price bold",
+								"description": "Bold the Was Price",
+								"inline": true,
+								"type": "bold",
+								"first": false,
+								"default": false,
+								"value": "",
+								"sortOrder": 14
+							},
+							{
+								"id": "wasPriceItalics",
+								"name": "Was Price italics",
+								"description": "Italicize the Was Price",
+								"inline": true,
+								"type": "italics",
+								"first": false,
+								"default": false,
+								"value": "",
+								"sortOrder": 15
+							},
+							{
+								"id": "saveBadge",
+								"name": "Save tag",
+								"description": "Show a \"Save £X\" tag next to the was price on offers",
+								"inline": true,
+								"type": "boolean",
+								"first": true,
+								"default": true,
+								"value": "",
+								"sortOrder": 16,
+								"mergeJinja": false,
+								"jinjaMergeFields": []
+							},
+							{
+								"id": "saveBadgeColor",
+								"name": "Save tag colour",
+								"description": "Background of the Save tag",
+								"inline": true,
+								"type": "color",
+								"first": false,
+								"default": "#e3185d",
+								"value": "",
+								"sortOrder": 17,
+								"meta": {
+									"tabTitles": {
+										"foreground": "",
+										"background": ""
+									},
+									"transparencyEnabled": [
+										false
+									]
+								}
+							},
+							{
+								"id": "quantity",
+								"name": "Quantity",
+								"description": "Show a small \"Qty 2\" tag under the product name",
+								"inline": true,
+								"type": "boolean",
+								"first": true,
+								"default": true,
+								"value": "",
+								"sortOrder": 18,
+								"mergeJinja": false,
+								"jinjaMergeFields": []
+							},
+							{
+								"id": "quantityFont",
+								"name": "Quantity font",
+								"description": "Set the font style of the Quantity.",
+								"inline": true,
+								"type": "font",
+								"first": false,
+								"default": "Arial",
+								"value": "",
+								"sortOrder": 19
+							},
+							{
+								"id": "quantitySize",
+								"name": "Quantity font size",
+								"description": "Quantity size on desktop.",
+								"inline": true,
+								"type": "font_size",
+								"first": false,
+								"default": {
+									"unit": "px",
+									"size": 11
+								},
+								"value": "",
+								"sortOrder": 20
+							},
+							{
+								"id": "quantityMobileSize",
+								"name": "Quantity mobile font size",
+								"description": "Quantity size on screens 600px and under.",
+								"inline": true,
+								"type": "font_size",
+								"first": false,
+								"default": {
+									"unit": "px",
+									"size": 10
+								},
+								"value": "",
+								"sortOrder": 21
+							},
+							{
+								"id": "quantityColor",
+								"name": "Quantity color",
+								"description": "Set the text color for the Quantity",
+								"inline": true,
+								"type": "color",
+								"first": false,
+								"default": "#5b5b5b",
+								"value": "",
+								"sortOrder": 22,
+								"meta": {
+									"tabTitles": {
+										"foreground": "",
+										"background": ""
+									},
+									"transparencyEnabled": [
+										false
+									]
+								}
+							},
+							{
+								"id": "quantityBold",
+								"name": "Quantity bold",
+								"description": "Bold the Quantity",
+								"inline": true,
+								"type": "bold",
+								"first": false,
+								"default": true,
+								"value": "",
+								"sortOrder": 23
+							},
+							{
+								"id": "quantityItalics",
+								"name": "Quantity italics",
+								"description": "Italicize the Quantity",
+								"inline": true,
+								"type": "italics",
+								"first": false,
+								"default": false,
+								"value": "",
+								"sortOrder": 24
+							}
+						],
+						"mergeJinja": false,
+						"jinjaMergeFields": []
+					}
+				],
+				"sortOrder": 4
+			},
+			{
+				"id": "f0tc0ml",
+				"name": "Total",
+				"fields": [
+					{
+						"id": "total",
+						"name": "Total",
+						"description": "Enable/ disable the Total",
+						"inline": true,
+						"type": "custom",
+						"first": true,
+						"default": true,
+						"value": "",
+						"sortOrder": 1,
+						"active": true,
+						"displayActive": true,
+						"subFields": [
+							{
+								"id": "text",
+								"name": "Text",
+								"description": "Set the text for the Total",
+								"inline": true,
+								"type": "text",
+								"first": true,
+								"default": "Basket total",
+								"value": "",
+								"sortOrder": 1,
+								"mergeJinja": false,
+								"jinjaMergeFields": []
+							},
+							{
+								"id": "font",
+								"name": "Font",
+								"description": "Set the font style of the Total.",
+								"inline": true,
+								"type": "font",
+								"first": false,
+								"default": "Arial",
+								"value": "",
+								"sortOrder": 2
+							},
+							{
+								"id": "size",
+								"name": "Font size",
+								"description": "Set the font size for the Total",
+								"inline": true,
+								"type": "font_size",
+								"first": false,
+								"default": {
+									"unit": "px",
+									"size": 22
+								},
+								"value": "",
+								"sortOrder": 3
+							},
+							{
+								"id": "color",
+								"name": "Color",
+								"description": "Set the text color for the Total",
+								"inline": true,
+								"type": "color",
+								"first": false,
+								"default": "#1f1f1f",
+								"value": "",
+								"sortOrder": 5,
+								"meta": {
+									"tabTitles": {
+										"foreground": "",
+										"background": ""
+									},
+									"transparencyEnabled": [
+										false
+									]
+								}
+							},
+							{
+								"id": "bold",
+								"name": "Bold",
+								"description": "Bold the Total",
+								"inline": true,
+								"type": "bold",
+								"first": false,
+								"default": true,
+								"value": "",
+								"sortOrder": 6
+							},
+							{
+								"id": "italics",
+								"name": "Italics",
+								"description": "Italicize the Total",
+								"inline": true,
+								"type": "italics",
+								"first": false,
+								"default": false,
+								"value": "",
+								"sortOrder": 7
+							}
+						],
+						"mergeJinja": false,
+						"jinjaMergeFields": []
+					}
+				],
+				"sortOrder": 5
+			},
+			{
+				"id": "1vyn6e0",
+				"name": "Call To Action Button",
+				"fields": [
+					{
+						"id": "callToAction",
+						"name": "Call To Action",
+						"description": "One button under the basket total. Opens the rebuilt basket.",
+						"inline": true,
+						"type": "custom",
+						"first": true,
+						"default": true,
+						"value": "",
+						"sortOrder": 1,
+						"active": true,
+						"displayActive": true,
+						"subFields": [
+							{
+								"id": "text",
+								"name": "Text",
+								"description": "Button label. A trailing \" >\" becomes a › arrow.",
+								"inline": true,
+								"type": "text",
+								"first": true,
+								"default": "Complete your order >",
+								"value": "",
+								"sortOrder": 1,
+								"mergeJinja": false,
+								"jinjaMergeFields": []
+							},
+							{
+								"id": "font",
+								"name": "Font",
+								"description": "Set the font style of the Call to Action Button.",
+								"inline": true,
+								"type": "font",
+								"first": false,
+								"default": "Arial",
+								"value": "",
+								"sortOrder": 2
+							},
+							{
+								"id": "size",
+								"name": "Font size",
+								"description": "Button text size on desktop.",
+								"inline": true,
+								"type": "font_size",
+								"first": false,
+								"default": {
+									"unit": "px",
+									"size": 16
+								},
+								"value": "",
+								"sortOrder": 3
+							},
+							{
+								"id": "mobileSize",
+								"name": "Mobile font size",
+								"description": "Button text size on screens 600px and under.",
+								"inline": true,
+								"type": "font_size",
+								"first": false,
+								"default": {
+									"unit": "px",
+									"size": 15
+								},
+								"value": "",
+								"sortOrder": 4
+							},
+							{
+								"id": "bold",
+								"name": "Bold",
+								"description": "Bold the Call to Action Button text",
+								"inline": true,
+								"type": "bold",
+								"first": false,
+								"default": true,
+								"value": "",
+								"sortOrder": 5
+							},
+							{
+								"id": "italics",
+								"name": "Italics",
+								"description": "Italicize the Call to Action Button text",
+								"inline": true,
+								"type": "italics",
+								"first": false,
+								"default": false,
+								"value": "",
+								"sortOrder": 6
+							},
+							{
+								"id": "borderRadius",
+								"name": "Corner style",
+								"description": "Set the corner style of the Call to Action Button",
+								"inline": true,
+								"type": "select",
+								"first": false,
+								"default": "8px",
+								"value": "",
+								"sortOrder": 7,
+								"options": [
+									[
+										"8px",
+										"Rounded"
+									],
+									[
+										"999px",
+										"Pill"
+									],
+									[
+										"0px",
+										"Square"
+									]
+								]
+							},
+							{
+								"id": "colors",
+								"name": "Colors",
+								"description": "Set the text and background color for the Call to Action Button",
+								"inline": true,
+								"type": "multiple_color",
+								"first": false,
+								"default": {
+									"foreground": "#ffffff",
+									"background": "#df6912"
+								},
+								"value": "",
+								"sortOrder": 8,
+								"meta": {
+									"tabTitles": {
+										"foreground": "Text",
+										"background": "Background"
+									},
+									"transparencyEnabled": [
+										false,
+										false
+									]
+								}
+							},
+							{
+								"id": "border",
+								"name": "Border",
+								"description": "Optional border around the button",
+								"inline": true,
+								"type": "boolean",
+								"first": true,
+								"default": false,
+								"value": "",
+								"sortOrder": 9,
+								"mergeJinja": false,
+								"jinjaMergeFields": []
+							},
+							{
+								"id": "borderWeight",
+								"name": "Border weight",
+								"description": "Optional CTA border weight",
+								"inline": true,
+								"type": "numeric",
+								"first": true,
+								"default": 2,
+								"value": "",
+								"sortOrder": 10
+							},
+							{
+								"id": "borderStyle",
+								"name": "Border style",
+								"description": "Set the border style of the Call to Action Button",
+								"inline": true,
+								"type": "select",
+								"first": true,
+								"default": "solid",
+								"value": "",
+								"sortOrder": 11,
+								"options": [
+									[
+										"solid",
+										"Solid"
+									],
+									[
+										"dashed",
+										"Dashed"
+									],
+									[
+										"dotted",
+										"Dotted"
+									]
+								]
+							},
+							{
+								"id": "borderColor",
+								"name": "Border color",
+								"description": "Set the border color of the Call to Action Button",
+								"inline": true,
+								"type": "color",
+								"first": true,
+								"default": "#b85309",
+								"value": "",
+								"sortOrder": 12,
+								"meta": {
+									"tabTitles": {
+										"foreground": "",
+										"background": ""
+									},
+									"transparencyEnabled": [
+										true
+									]
+								}
+							},
+							{
+								"id": "alignment",
+								"name": "Alignment",
+								"description": "Set the alignment of the Call to Action Button",
+								"inline": true,
+								"type": "select",
+								"first": true,
+								"default": "center",
+								"value": "",
+								"sortOrder": 13,
+								"options": [
+									[
+										"left",
+										"Left"
+									],
+									[
+										"center",
+										"Center"
+									],
+									[
+										"right",
+										"Right"
+									]
+								]
+							},
+							{
+								"id": "width",
+								"name": "Width",
+								"description": "Maximum button width in px (the button fills the row on phones).",
+								"inline": true,
+								"type": "numeric",
+								"first": true,
+								"default": 320,
+								"value": "",
+								"sortOrder": 14,
+								"mergeJinja": false,
+								"jinjaMergeFields": [],
+								"allowNegative": false
+							},
+							{
+								"id": "height",
+								"name": "Height",
+								"description": "Button height in Outlook (desktop app) only.",
+								"inline": true,
+								"type": "numeric",
+								"first": true,
+								"default": 50,
+								"value": "",
+								"sortOrder": 15,
+								"mergeJinja": false,
+								"jinjaMergeFields": [],
+								"allowNegative": false
+							}
+						],
+						"mergeJinja": false,
+						"jinjaMergeFields": []
+					}
+				],
+				"sortOrder": 6
+			}
+		]
+	},
+	"template_type": "",
+	"is_template": true,
+	"merges": "",
+	"merge_params_meta": {},
+	"previewValues": "",
+	"trackingParameters": []
+}

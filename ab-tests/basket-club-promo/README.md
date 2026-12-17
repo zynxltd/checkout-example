@@ -4,15 +4,19 @@ CE CSS/JS for Discount Club on `vieword.csp`.
 
 **URL:** `https://www.yougarden.com/csp/yougdn/web/vieword.csp`
 
-## Logo map (matches designs)
+## Asset naming
 
-| Asset | Looks like | Used in |
+| File | Looks like | Used for |
 |---|---|---|
-| **Icon** (`yg-club-logo-icon*.png`) | Circular purple **C** + leaf | **V1** banner + sidebar · **V2** banner |
-| **Primary** (`yg-club-logo-primary*`) | Stacked **YOUGARDEN DISCOUNT CLUB** badge + 2 leaves | **V3** banner + sidebar · **V2** sidebar (with Save MORE!) |
-| **Secondary** (`yg-club-logo-secondary*`) | Horizontal capsule wordmark | In `assets/` if needed later |
+| `yg-club-logo-c.png` | Circular purple **C** + leaf | V4 / V5 mark |
+| `yg-club-logo-stack.png` | Stacked **YOUGARDEN DISCOUNT CLUB** badge | V3 banner |
+| `yg-club-logo-pill.png` | Horizontal pill wordmark | Sidebar + mobile badge |
+| `yg-club-icon-plant.png` | Plant icon | Benefit row |
+| `yg-club-icon-vouchers.png` | Voucher icon | Benefit row |
+| `yg-club-icon-van.png` | Van icon | Benefit row |
+| `yg-blooming-fast-logo.png` | Blooming Fast mark | SPF strip |
 
-Logos are **embedded as data-URIs** inside each `vN.js` (no hosting needed for CE).
+S3 upload zip: `basket-club-promo-s3-assets.zip` (those 7 files). Set each variant’s `BASE` to the CDN folder that contains `assets/`.
 
 ## Variants
 
@@ -20,14 +24,16 @@ Logos are **embedded as data-URIs** inside each `vN.js` (no hosting needed for C
 |---|---|---|
 | **V1** | `v1.js` + `v1.css` | Icon · benefit icons · radios · More Info · sidebar “Join to Save an Extra £X” |
 | **V2** | `v2.js` + `v2.css` | Icon · dual ATC pills · More Info Here · sidebar primary + **Save MORE!** |
-| **V3** | `v3.js` + `v3.css` | Primary badge · option cards · Add to Basket / More Info · sidebar primary + **SAVE MORE!** |
+| **V3** | `v3.js` + `v3.css` | Stack logo · option cards · Add to Basket / More Info · sidebar pill + **SAVE MORE!** |
+| **V4** | `v4.js` + `v4.css` | C logo (inlined) · two-panel / mobile pill |
+| **V5** | `v5.js` + `v5.css` | C logo · benefits · radios · sidebar pill |
 
 ## Live hooks
 
 - Mount after `.buttonPromoWrapper`
 - Saving from `.clubSaving`
-- ATC: `doAjaxBag` → `ST0007014` (auto) / `ST0003182` (one-off)
+- ATC: `doAjaxBag` → `ST007814` (auto) / `ST003182` (one-off)
 
 ## CE setup
 
-Paste matching CSS + JS into one variation. Do not combine V1/V2/V3 on the same visitor.
+Paste matching CSS + JS into one variation. Do not combine variants on the same visitor.

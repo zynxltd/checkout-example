@@ -264,7 +264,7 @@
                     return;
                 }
 
-                const atb = e.target.closest('#demo-add-to-basket');
+                const atb = e.target.closest('#demo-add-to-basket, [data-add-to-basket]');
                 if (atb) {
                     e.preventDefault();
                     this.handleAddToBasket(atb);
@@ -832,6 +832,9 @@
             if (count == null) {
                 return;
             }
+
+            /* Lets page sections (e.g. the Club offer on the mobile home page) follow the basket */
+            document.dispatchEvent(new CustomEvent('yg:cart-updated', { detail: cart }));
 
             document.querySelectorAll('#header-cart-count, #topbar-cart-count, .js-header-cart-count').forEach((el) => {
                 el.textContent = count;

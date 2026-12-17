@@ -16,10 +16,10 @@
 
   var ATTR = "data-ygbc5";
   var BASE = "https://yg-cart-drawer-demo.test/ce/basket-club";
-  var LOGO_C = BASE + "/assets/yg-club-c-logo.png";
-  var LOGO_SIDE = BASE + "/assets/yg-club-logo-v3-side.png";
-  var LOGO_BADGE_M = BASE + "/assets/yg-club-badge-mobile.png";
-  var LOGO_BF = BASE + "/assets/yg-blooming-fast-logo-72.png";
+  var LOGO_C = BASE + "/assets/yg-club-logo-c.png";
+  var LOGO_SIDE = BASE + "/assets/yg-club-logo-pill.png";
+  var LOGO_BADGE_M = BASE + "/assets/yg-club-logo-pill.png";
+  var LOGO_BF = BASE + "/assets/yg-blooming-fast-logo.png";
   var ICO_PLANT = BASE + "/assets/yg-club-icon-plant.png";
   var ICO_VOUCHER = BASE + "/assets/yg-club-icon-vouchers.png";
   var ICO_VAN = BASE + "/assets/yg-club-icon-van.png";

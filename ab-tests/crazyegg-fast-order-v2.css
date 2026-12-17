@@ -1,0 +1,541 @@
+/**
+ * Crazy Egg — Fast Order v2
+ * Pair with: crazyegg-fast-order-v2.js
+ * URL: https://www.yougarden.com/fast-order.htm
+ */
+
+html[data-ce-fast-order-v2="1"] {
+  --ce-fo-green: #17662d;
+  --ce-fo-green-btn: #58b636;
+  --ce-fo-purple: #7b277b;
+  --ce-fo-pink: #ed1165;
+  --ce-fo-gold: #f2c64d;
+  --ce-fo-border: #d8d8d8;
+  --ce-fo-muted: #6a6a6a;
+}
+
+html[data-ce-fast-order-v2="1"] .ce-fo-layout,
+html[data-ce-fast-order-v2="1"] .ce-fo-layout * {
+  box-sizing: border-box;
+}
+
+/* —— Two-column: form left, club right —— */
+html[data-ce-fast-order-v2="1"] .ce-fo-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  align-items: start;
+  gap: 28px;
+  width: 100%;
+  max-width: 1100px;
+  margin: 18px 0 0;
+  clear: both;
+}
+
+html[data-ce-fast-order-v2="1"] .centralWrapper.text > h1.cs {
+  text-align: left !important;
+  margin-bottom: 10px !important;
+}
+
+html[data-ce-fast-order-v2="1"] .centralWrapper.text > p {
+  max-width: 720px;
+  text-align: left !important;
+}
+
+html[data-ce-fast-order-v2="1"] .foWrapper {
+  float: none !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html[data-ce-fast-order-v2="1"] #fastOrderForm,
+html[data-ce-fast-order-v2="1"] #fastOrderForm .foBlock {
+  float: none !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+
+/* —— Rows —— */
+html[data-ce-fast-order-v2="1"] #fastOrderForm .foRow {
+  display: grid !important;
+  grid-template-columns: minmax(170px, 1fr) minmax(118px, 0.5fr) minmax(240px, 1.4fr);
+  align-items: center;
+  gap: 12px;
+  float: none !important;
+  width: 100% !important;
+  min-height: 72px;
+  margin: 0 0 10px !important;
+  padding: 10px 12px !important;
+  border: 1px solid var(--ce-fo-border) !important;
+  border-radius: 6px;
+  background: #fff !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+html[data-ce-fast-order-v2="1"] #fastOrderForm .foRow > .col1,
+html[data-ce-fast-order-v2="1"] #fastOrderForm .foRow > .col2,
+html[data-ce-fast-order-v2="1"] #fastOrderForm .foRow > .col3 {
+  float: none !important;
+  width: auto !important;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html[data-ce-fast-order-v2="1"] #fastOrderForm .foRow > .col1 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+html[data-ce-fast-order-v2="1"] #fastOrderForm .foRow .col1 input.input {
+  flex: 1 1 auto;
+  width: 1px !important;
+  min-width: 0;
+  height: 42px;
+  margin: 0 !important;
+  padding: 0 12px !important;
+  border: 1px solid #b9b9b9 !important;
+  border-radius: 4px;
+  background: #fff !important;
+  color: #333 !important;
+  font-size: 14px !important;
+  box-shadow: none !important;
+}
+
+html[data-ce-fast-order-v2="1"] #fastOrderForm .foRow .col1 input.input::placeholder {
+  color: #9a9a9a;
+}
+
+html[data-ce-fast-order-v2="1"] #fastOrderForm .foRow .loadButton {
+  flex: 0 0 64px;
+  width: 64px !important;
+  height: 42px;
+  margin: 0 !important;
+  padding: 0 8px !important;
+  border: 0 !important;
+  border-radius: 4px;
+  background: var(--ce-fo-green) !important;
+  color: #fff !important;
+  font-size: 13px !important;
+  font-weight: 700;
+  text-transform: capitalize;
+  cursor: pointer;
+}
+
+html[data-ce-fast-order-v2="1"] #fastOrderForm .qtyWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  float: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+
+html[data-ce-fast-order-v2="1"] #fastOrderForm .qtyWrapper .qtyMinus,
+html[data-ce-fast-order-v2="1"] #fastOrderForm .qtyWrapper .qtyPlus {
+  flex: 0 0 34px;
+  width: 34px !important;
+  height: 36px !important;
+  margin: 0 !important;
+}
+
+html[data-ce-fast-order-v2="1"] #fastOrderForm .qtyBox {
+  flex: 0 0 42px;
+  width: 42px !important;
+  margin: 0 !important;
+}
+
+html[data-ce-fast-order-v2="1"] #fastOrderForm .qtyBox input.updateQty-input {
+  width: 42px !important;
+  height: 36px;
+  margin: 0 !important;
+  border: 1px solid #d6d6d6 !important;
+  border-radius: 4px;
+  background: #fff !important;
+  text-align: center;
+  font-size: 14px !important;
+}
+
+/* —— Product cell (image + name + price) —— */
+html[data-ce-fast-order-v2="1"] #fastOrderForm .foRow > .col3 {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  padding-right: 22px !important;
+}
+
+html[data-ce-fast-order-v2="1"] #fastOrderForm .foDescWrapper {
+  display: grid !important;
+  grid-template-columns: 68px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  float: none !important;
+  width: 100% !important;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html[data-ce-fast-order-v2="1"] .ce-fo-product-image {
+  display: block;
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  width: 68px !important;
+  height: 68px !important;
+  margin: 0 !important;
+  border: 1px solid #e6e6e6 !important;
+  border-radius: 5px;
+  background: #fff;
+  object-fit: contain;
+}
+
+html[data-ce-fast-order-v2="1"] #fastOrderForm .foDesc {
+  grid-column: 2;
+  grid-row: 1;
+  float: none !important;
+  width: auto !important;
+  min-width: 0;
+  margin: 0 !important;
+  color: #53633f !important;
+  font-size: 13px !important;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+html[data-ce-fast-order-v2="1"] #fastOrderForm .foPrice {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  float: none !important;
+  width: auto !important;
+  margin: 0 !important;
+  color: var(--ce-fo-pink) !important;
+  font-size: 16px !important;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+html[data-ce-fast-order-v2="1"] .ce-fo-price {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  text-align: right;
+  line-height: 1.2;
+}
+
+html[data-ce-fast-order-v2="1"] .ce-fo-price__now {
+  color: var(--ce-fo-pink);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+html[data-ce-fast-order-v2="1"] .ce-fo-price__was {
+  color: var(--ce-fo-muted);
+  font-size: 12px;
+  text-decoration: line-through;
+}
+
+html[data-ce-fast-order-v2="1"] .ce-fo-price__save {
+  color: var(--ce-fo-pink);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+html[data-ce-fast-order-v2="1"] #fastOrderForm .foBin {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  float: none !important;
+  width: 18px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html[data-ce-fast-order-v2="1"] #fastOrderForm .foBin img {
+  display: block;
+  width: 18px !important;
+  height: auto !important;
+}
+
+/* —— Footer actions —— */
+html[data-ce-fast-order-v2="1"] #fastOrderForm #foBlock1 > a {
+  display: inline-block;
+  margin: 4px 0 0 !important;
+  padding: 9px 16px !important;
+  border-radius: 4px;
+  background: #efefef !important;
+  color: #333 !important;
+  font-size: 13px !important;
+  font-weight: 700;
+  text-decoration: none !important;
+}
+
+html[data-ce-fast-order-v2="1"] #fastOrderForm input.submit {
+  display: block;
+  float: none !important;
+  width: 220px !important;
+  height: 46px;
+  margin: 14px 0 0 auto !important;
+  padding: 0 16px !important;
+  border: 0 !important;
+  border-radius: 5px;
+  background: var(--ce-fo-gold) !important;
+  color: #241e0d !important;
+  font-size: 15px !important;
+  font-weight: 700;
+  text-transform: none;
+  cursor: pointer;
+}
+
+/* —— Club promo (right rail) —— */
+html[data-ce-fast-order-v2="1"] .ce-fo-right {
+  float: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html[data-ce-fast-order-v2="1"] .ce-fo-club {
+  position: sticky;
+  top: 16px;
+  width: 100%;
+  margin: 0;
+  padding: 16px 14px 14px;
+  border-radius: 10px;
+  background: var(--ce-fo-purple);
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  box-shadow: 0 3px 12px rgba(41, 20, 42, 0.16);
+}
+
+html[data-ce-fast-order-v2="1"] .ce-fo-club__top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 78px;
+}
+
+html[data-ce-fast-order-v2="1"] .ce-fo-club__logo {
+  flex: 0 0 78px;
+  width: 78px !important;
+  height: 66px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  object-fit: contain;
+  background: transparent !important;
+}
+
+html[data-ce-fast-order-v2="1"] .ce-fo-club__lead {
+  margin: 0 !important;
+  flex: 1 1 auto;
+  color: #fff !important;
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-size: 17px !important;
+  line-height: 1.15 !important;
+  text-align: center;
+}
+
+html[data-ce-fast-order-v2="1"] .ce-fo-club__lead strong {
+  font-size: 22px;
+}
+
+html[data-ce-fast-order-v2="1"] .ce-fo-club__plans {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 0;
+}
+
+html[data-ce-fast-order-v2="1"] .ce-fo-club__plan {
+  position: relative;
+  display: flex;
+  min-height: 78px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 10px 6px;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ce-fo-purple);
+  text-align: center;
+  cursor: pointer;
+}
+
+html[data-ce-fast-order-v2="1"] .ce-fo-club__plan.is-selected {
+  border-color: var(--ce-fo-green-btn);
+  box-shadow: 0 0 0 1px var(--ce-fo-green-btn);
+}
+
+html[data-ce-fast-order-v2="1"] .ce-fo-club__plan input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+html[data-ce-fast-order-v2="1"] .ce-fo-club__plan-title {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+html[data-ce-fast-order-v2="1"] .ce-fo-club__plan-price {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+html[data-ce-fast-order-v2="1"] .ce-fo-club__plan-price span {
+  display: block;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+html[data-ce-fast-order-v2="1"] .ce-fo-club__plan-was {
+  font-size: 11px;
+  line-height: 1.2;
+  color: #7a5a7a;
+  text-decoration: line-through;
+}
+
+html[data-ce-fast-order-v2="1"] .ce-fo-club__plan:last-child .ce-fo-club__plan-was {
+  text-decoration: none;
+}
+
+html[data-ce-fast-order-v2="1"] .ce-fo-club__actions {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 8px;
+  margin: 12px 0 0;
+}
+
+html[data-ce-fast-order-v2="1"] .ce-fo-club__more {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 5px;
+  color: #fff !important;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none !important;
+}
+
+html[data-ce-fast-order-v2="1"] .ce-fo-club__atc {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--ce-fo-green-btn);
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+html[data-ce-fast-order-v2="1"] .ce-fo-club__benefits {
+  margin: 12px 0 0 !important;
+  padding: 10px 0 0 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff !important;
+  font-size: 11px !important;
+  line-height: 1.4 !important;
+  text-align: center;
+}
+
+html[data-ce-fast-order-v2="1"] .ce-fo-club__benefits span {
+  opacity: 0.7;
+  padding: 0 4px;
+}
+
+/* —— Tablet / mobile: club under form —— */
+@media (max-width: 1099px) {
+  html[data-ce-fast-order-v2="1"] .ce-fo-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  html[data-ce-fast-order-v2="1"] .ce-fo-club {
+    position: static;
+    max-width: 520px;
+    justify-self: center;
+  }
+
+  html[data-ce-fast-order-v2="1"] .ce-fo-right {
+    justify-self: center;
+    width: 100%;
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 640px) {
+  html[data-ce-fast-order-v2="1"] #fastOrderForm .foRow {
+    grid-template-columns: minmax(0, 1fr) 124px;
+    grid-template-areas:
+      "code quantity"
+      "product product";
+    gap: 8px 10px;
+    padding: 9px !important;
+  }
+
+  html[data-ce-fast-order-v2="1"] #fastOrderForm .foRow > .col1 {
+    grid-area: code;
+  }
+
+  html[data-ce-fast-order-v2="1"] #fastOrderForm .foRow > .col2 {
+    grid-area: quantity;
+  }
+
+  html[data-ce-fast-order-v2="1"] #fastOrderForm .foRow > .col3 {
+    grid-area: product;
+    min-height: 58px;
+  }
+
+  html[data-ce-fast-order-v2="1"] #fastOrderForm .foDescWrapper {
+    grid-template-columns: 56px minmax(0, 1fr) auto;
+    gap: 7px;
+  }
+
+  html[data-ce-fast-order-v2="1"] .ce-fo-product-image {
+    width: 56px !important;
+    height: 56px !important;
+  }
+
+  html[data-ce-fast-order-v2="1"] #fastOrderForm .foDesc {
+    font-size: 12px !important;
+  }
+
+  html[data-ce-fast-order-v2="1"] #fastOrderForm .foPrice,
+  html[data-ce-fast-order-v2="1"] .ce-fo-price__now {
+    font-size: 14px !important;
+  }
+
+  html[data-ce-fast-order-v2="1"] #fastOrderForm input.submit {
+    width: 100% !important;
+  }
+
+  html[data-ce-fast-order-v2="1"] .ce-fo-club__actions {
+    grid-template-columns: 1fr 1fr;
+  }
+}

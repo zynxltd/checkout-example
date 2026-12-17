@@ -85,7 +85,7 @@
     <div id="ygbc3-root" data-layout="desk" data-basket-club-promo data-ce-yg-club-promo="v3">
         <div id="ygbc3-top">
             <span id="ygbc3-logo-wrap">
-                <img id="ygbc3-logo" src="{{ $assetBase }}/assets/yg-club-logo-v3.png" alt="YouGarden Discount Club" width="160" height="119">
+                <img id="ygbc3-logo" src="{{ $assetBase }}/assets/yg-club-logo-stack.png" alt="YouGarden Discount Club" width="160" height="119">
             </span>
             <div id="ygbc3-banner">
                 <div id="ygbc3-copy">

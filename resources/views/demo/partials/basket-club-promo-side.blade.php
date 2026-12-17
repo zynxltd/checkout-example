@@ -22,7 +22,7 @@
 @else
     <div class="clubSavingWrapper" id="ygbc3-side" data-ygbc3-side="5" data-ce-yg-club-side="1">
         <a id="ygbc3-side-link" href="{{ $clubUrl }}" aria-label="Save more with the YouGarden Discount Club">
-            <img id="ygbc3-side-logo" src="{{ $assetBase }}/assets/yg-club-logo-v3-side.png" alt="" width="160" height="44">
+            <img id="ygbc3-side-logo" src="{{ $assetBase }}/assets/yg-club-logo-pill.png" alt="" width="160" height="44">
             <span id="ygbc3-side-save">Save MORE!</span>
         </a>
     </div>

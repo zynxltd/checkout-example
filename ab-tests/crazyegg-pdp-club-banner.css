@@ -1,0 +1,311 @@
+/* =========================================================================
+   Crazy Egg — PDP Club popup (variant)
+   Banner gets a clear information-link cue (not a product add-to-basket CTA).
+   Restyles #club-popup in Club purple: badge header · tick list · price panel.
+   Pair with: crazyegg-pdp-club-banner.js
+   ========================================================================= */
+
+html.ce-ygc {
+  --ce-ygc-purple: #812881;
+  --ce-ygc-purple-dark: #6a1f6a;
+  --ce-ygc-rose: #e3185d;
+  --ce-ygc-rose-dark: #c41450;
+  --ce-ygc-forest: #264f1c;
+  --ce-ygc-moss: #e5efd0;
+  --ce-ygc-pebble: #483f3a;
+  --ce-ygc-muted: #7a726c;
+  --ce-ygc-heading: "gelica", Georgia, "Times New Roman", serif;
+  --ce-ygc-body: "proxima-nova", "Proxima Nova", Arial, Helvetica, sans-serif;
+}
+
+/* ---- Interactive Club price banner ---------------------------------- */
+
+html.ce-ygc .club-price-wrapper.ce-ygc-banner {
+  box-sizing: border-box !important;
+  min-height: 58px !important;
+  height: auto !important;
+  padding: 8px 198px 8px 12px !important;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 12px !important;
+  background: var(--ce-ygc-purple) !important;
+  box-shadow: 0 5px 14px rgba(67, 25, 67, 0.2);
+  cursor: pointer !important;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+html.ce-ygc .club-price-wrapper.ce-ygc-banner:hover {
+  box-shadow: 0 8px 20px rgba(67, 25, 67, 0.28);
+  transform: translateY(-1px);
+}
+
+html.ce-ygc .club-price-wrapper.ce-ygc-banner:focus-visible {
+  outline: 3px solid var(--ce-ygc-rose) !important;
+  outline-offset: 3px;
+}
+
+html.ce-ygc .club-price-wrapper.ce-ygc-banner .club-price {
+  box-sizing: border-box;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #fff !important;
+  font-family: var(--ce-ygc-body) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  text-align: left !important;
+}
+
+html.ce-ygc .club-price-wrapper.ce-ygc-banner .club-price::after {
+  display: block;
+  margin-top: 3px;
+  color: #fff;
+  content: "See how to get this price \2192";
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+html.ce-ygc .club-price-wrapper.ce-ygc-banner > img {
+  top: 50% !important;
+  right: 0 !important;
+  width: 184px !important;
+  height: auto !important;
+  transform: translateY(-50%);
+}
+
+@media (max-width: 600px) {
+  html.ce-ygc .club-price-wrapper.ce-ygc-banner {
+    min-height: 54px !important;
+    padding: 7px 146px 7px 10px !important;
+    border-radius: 10px !important;
+  }
+
+  html.ce-ygc .club-price-wrapper.ce-ygc-banner .club-price {
+    font-size: 12px !important;
+  }
+
+  html.ce-ygc .club-price-wrapper.ce-ygc-banner .club-price::after {
+    font-size: 10px;
+  }
+
+  html.ce-ygc .club-price-wrapper.ce-ygc-banner > img {
+    width: 138px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.ce-ygc .club-price-wrapper.ce-ygc-banner {
+    transition: none;
+  }
+}
+
+/* ---- Popup ----------------------------------------------------------- */
+
+html.ce-ygc #fullScreen {
+  background: rgba(20, 30, 16, 0.55) !important;
+  opacity: 1 !important;
+}
+
+html.ce-ygc #club-popup.ce-ygc-pop {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+html.ce-ygc #club-popup.ce-ygc-pop .inner {
+  position: relative !important;
+  width: calc(100% - 32px) !important;
+  max-width: 440px !important;
+  margin: 6vh auto 24px !important;
+  padding: 0 !important;
+  box-sizing: border-box;
+  border: 0 !important;
+  border-radius: 16px !important;
+  overflow: hidden;
+  background: #fff !important;
+  box-shadow: 0 30px 60px -20px rgba(29, 20, 29, 0.55);
+  font-family: var(--ce-ygc-body);
+}
+
+html.ce-ygc #club-popup.ce-ygc-pop .block,
+html.ce-ygc #club-popup.ce-ygc-pop .text-wrapper {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+  width: auto !important;
+}
+
+html.ce-ygc #club-popup.ce-ygc-pop .ce-ygc-pop__head {
+  display: flex;
+  justify-content: center;
+  padding: 22px 16px 14px;
+  background: var(--ce-ygc-purple);
+}
+
+html.ce-ygc #club-popup.ce-ygc-pop .ce-ygc-pop__head img {
+  display: block;
+  width: 120px;
+  height: auto;
+  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);
+}
+
+html.ce-ygc #club-popup.ce-ygc-pop .text-wrapper {
+  padding: 20px 24px 24px !important;
+  text-align: left !important;
+}
+
+/* live CSS floats the headings — unfloat so the list starts below them */
+html.ce-ygc #club-popup.ce-ygc-pop h2,
+html.ce-ygc #club-popup.ce-ygc-pop h3,
+html.ce-ygc #club-popup.ce-ygc-pop .ce-ygc-pop__list,
+html.ce-ygc #club-popup.ce-ygc-pop .price,
+html.ce-ygc #club-popup.ce-ygc-pop .buy {
+  float: none !important;
+  clear: both !important;
+  width: auto;
+}
+
+html.ce-ygc #club-popup.ce-ygc-pop h2 {
+  margin: 0 0 4px !important;
+  font-family: var(--ce-ygc-heading) !important;
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  color: var(--ce-ygc-purple) !important;
+  text-align: left !important;
+}
+
+html.ce-ygc #club-popup.ce-ygc-pop h3 {
+  margin: 0 0 16px !important;
+  font-family: var(--ce-ygc-body) !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  color: var(--ce-ygc-pebble) !important;
+  text-align: left !important;
+}
+
+html.ce-ygc #club-popup.ce-ygc-pop .ce-ygc-pop__list {
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+
+html.ce-ygc #club-popup.ce-ygc-pop .ce-ygc-pop__list .text {
+  position: relative;
+  margin: 0 !important;
+  padding: 0 0 0 28px !important;
+  font-size: 15px !important;
+  line-height: 1.45 !important;
+  color: var(--ce-ygc-pebble) !important;
+  text-align: left !important;
+}
+
+html.ce-ygc #club-popup.ce-ygc-pop .ce-ygc-pop__list .text + .text {
+  margin-top: 9px !important;
+}
+
+html.ce-ygc #club-popup.ce-ygc-pop .ce-ygc-pop__list .text::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--ce-ygc-purple) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2 7 10.6l4.6-5' fill='none' stroke='%23ffffff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 15px no-repeat;
+}
+
+html.ce-ygc #club-popup.ce-ygc-pop .ce-ygc-pop__list .text span {
+  color: var(--ce-ygc-purple) !important;
+  font-weight: 700 !important;
+}
+
+/* price block: Was £20 · Now just £10 · per year */
+html.ce-ygc #club-popup.ce-ygc-pop .price {
+  margin: 0 0 16px !important;
+  padding: 16px !important;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--ce-ygc-purple) 0%, var(--ce-ygc-purple-dark) 100%);
+  font-family: var(--ce-ygc-heading) !important;
+  font-size: 28px !important;
+  font-weight: 700 !important;
+  line-height: 1.15 !important;
+  color: #fff !important;
+  text-align: center !important;
+}
+
+html.ce-ygc #club-popup.ce-ygc-pop .price .was {
+  font-family: var(--ce-ygc-body) !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+html.ce-ygc #club-popup.ce-ygc-pop .price .was:first-child {
+  text-decoration: line-through;
+}
+
+html.ce-ygc #club-popup.ce-ygc-pop .buy {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 100% !important;
+  height: 50px;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box;
+  border-radius: 999px !important;
+  background: var(--ce-ygc-purple) !important;
+  color: #fff !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+html.ce-ygc #club-popup.ce-ygc-pop .buy:hover {
+  background: var(--ce-ygc-purple-dark) !important;
+}
+
+html.ce-ygc #club-popup.ce-ygc-pop .buy:focus-visible,
+html.ce-ygc #club-popup.ce-ygc-pop .close:focus-visible {
+  outline: 2px solid var(--ce-ygc-purple);
+  outline-offset: 3px;
+}
+
+html.ce-ygc #club-popup.ce-ygc-pop .close {
+  position: absolute !important;
+  top: 12px !important;
+  right: 12px !important;
+  z-index: 2;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 34px !important;
+  height: 34px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: #fff !important;
+  color: var(--ce-ygc-purple) !important;
+  font-size: 22px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 480px) {
+  html.ce-ygc #club-popup.ce-ygc-pop .inner { margin-top: 4vh !important; }
+  html.ce-ygc #club-popup.ce-ygc-pop .text-wrapper { padding: 18px 18px 20px !important; }
+  html.ce-ygc #club-popup.ce-ygc-pop h2 { font-size: 21px !important; }
+}

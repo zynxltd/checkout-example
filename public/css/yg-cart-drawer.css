@@ -1292,12 +1292,6 @@ body.yg-drawer-open {
     box-sizing: border-box;
 }
 
-.yg-welcome-back__icon {
-    flex: 0 0 auto;
-    display: block;
-    color: var(--yg-forest);
-}
-
 .yg-welcome-back__text {
     display: flex;
     align-items: baseline;
@@ -1360,11 +1354,6 @@ body.yg-drawer-open {
         padding: 0 36px 0 10px;
     }
 
-    .yg-welcome-back__icon {
-        width: 16px;
-        height: 16px;
-    }
-
     .yg-welcome-back__text {
         gap: 5px;
         font-size: 13px;
@@ -1376,6 +1365,22 @@ body.yg-drawer-open {
 
     .yg-welcome-back__close {
         width: 36px;
+    }
+}
+
+/* In the drawer: X sits centred under the main close X (18px header padding + half of its 32px button = 34px) */
+.yg-drawer .yg-welcome-back {
+    padding: 0 56px;
+}
+
+.yg-drawer .yg-welcome-back__close {
+    right: 12px;
+    width: 44px;
+}
+
+@media (max-width: 370px) {
+    .yg-drawer .yg-welcome-back {
+        padding-left: 10px;
     }
 }
 
@@ -4312,14 +4317,6 @@ body.is-basket-updating [data-basket-remove] {
     color: var(--yg-theme-body-text, var(--yg-text));
 }
 
-#yg-cart-drawer .yg-item__club-price {
-    margin-top: 0;
-    font-size: 12px;
-    font-weight: 700;
-    line-height: 1.25;
-    color: var(--yg-club-purple);
-}
-
 #yg-cart-drawer .yg-item__was-line {
     display: none;
 }
@@ -4341,6 +4338,46 @@ body.is-basket-updating [data-basket-remove] {
 
 #yg-cart-drawer .yg-item__saving-amount {
     font-variant-numeric: tabular-nums;
+}
+
+/* Member saving, shown under the normal saving as on the live basket */
+#yg-cart-drawer .yg-item__saving--club .yg-item__saving-label,
+#yg-cart-drawer .yg-item__saving--club .yg-item__saving-amount {
+    color: var(--yg-club-purple);
+}
+
+@media (max-width: 480px) {
+    /* Label over amount, as on the live basket, so product names keep their room */
+    #yg-cart-drawer .yg-item__saving--club {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 0;
+    }
+
+    #yg-cart-drawer .yg-item__saving--club .yg-item__saving-label,
+    #yg-cart-drawer .yg-item__saving--club .yg-item__saving-amount {
+        font-size: 13px;
+        line-height: 1.2;
+    }
+}
+
+/* Smallest phones: price and savings drop below the quantity instead of running off the card */
+@media (max-width: 363px) {
+    #yg-cart-drawer .yg-item__foot {
+        flex-wrap: wrap;
+    }
+
+    #yg-cart-drawer .yg-item__price {
+        width: 100%;
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    #yg-cart-drawer .yg-item__saving--club {
+        flex-direction: row;
+        align-items: baseline;
+        gap: 0.3em;
+    }
 }
 
 @container yg-items (min-width: 340px) {

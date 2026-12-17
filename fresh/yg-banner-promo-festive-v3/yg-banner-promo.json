@@ -1,0 +1,490 @@
+{
+	"name": "YG - Promo Banner - December Festive V3",
+	"slug": "ygxmasfest3",
+	"html": "",
+	"active": true,
+	"content_tag": null,
+	"content_type": "banner",
+	"dt": "",
+	"template_style": "ygxmasfest3",
+	"version": 1,
+	"meta_data": {
+		"thumbnailURL": "",
+		"hoverText": "December Festive V3 \u2014 asset-based Christmas magic headline, 44px strip, whole-banner link, snow.",
+		"sortOrder": -1,
+		"blockedPlatforms": [],
+		"defaultSocialProofOptions": false,
+		"defaultReviewOptions": false,
+		"supportsReviews": false,
+		"supportsSocialProof": false,
+		"sections": [
+			{
+				"id": "redirects",
+				"name": "Links",
+				"fields": [
+					{
+						"id": "redirectsEnable",
+						"name": "Links",
+						"description": "Enable / Disable links \u2014 banner should link to the Christmas Shop",
+						"inline": true,
+						"type": "custom",
+						"first": true,
+						"default": true,
+						"value": "",
+						"sortOrder": 1,
+						"active": true,
+						"displayActive": true,
+						"subFields": [
+							{
+								"inline": true,
+								"first": true,
+								"value": "",
+								"sortOrder": 0,
+								"id": "smartBlockHref",
+								"name": "SmartBlock Hyperlink URL",
+								"description": "Redirect to this URL when somebody clicks the banner",
+								"type": "url",
+								"default": "https://www.yougarden.com/outdoor-living/gifts/christmas",
+								"mergeJinja": true,
+								"jinjaMergeFields": []
+							},
+							{
+								"inline": true,
+								"first": true,
+								"value": "",
+								"sortOrder": 2,
+								"id": "utmCampaign",
+								"name": "UTM Campaign",
+								"description": "The name of the Google Analytics campaign",
+								"type": "text",
+								"default": "yg-christmas-shop-banner-2026",
+								"mergeJinja": true,
+								"jinjaMergeFields": []
+							},
+							{
+								"inline": true,
+								"first": false,
+								"value": "",
+								"sortOrder": 3,
+								"id": "utmSource",
+								"name": "UTM Source",
+								"description": "The name of the Google Analytics referrer source",
+								"type": "text",
+								"default": "fresh",
+								"mergeJinja": true,
+								"jinjaMergeFields": []
+							},
+							{
+								"inline": true,
+								"first": false,
+								"value": "",
+								"sortOrder": 4,
+								"id": "utmMedium",
+								"name": "UTM Medium",
+								"description": "The name of the Google Analytics medium",
+								"type": "text",
+								"default": "banner",
+								"mergeJinja": true,
+								"jinjaMergeFields": []
+							},
+							{
+								"inline": true,
+								"first": true,
+								"value": "",
+								"sortOrder": 5,
+								"id": "ctaLabel",
+								"name": "Shop CTA Label",
+								"description": "Label shown in the gold pill CTA",
+								"type": "text",
+								"default": "Visit our Christmas Shop",
+								"mergeJinja": true,
+								"jinjaMergeFields": []
+							}
+						]
+					}
+				],
+				"sortOrder": 0
+			},
+			{
+				"id": "core",
+				"name": "Core Settings",
+				"fields": [
+					{
+						"inline": true,
+						"first": true,
+						"value": "",
+						"sortOrder": 0,
+						"id": "width",
+						"name": "Width (px)",
+						"description": "Set fixed width of the SmartBlock",
+						"type": "numeric",
+						"default": 0
+					},
+					{
+						"inline": true,
+						"first": false,
+						"value": "",
+						"sortOrder": 1,
+						"id": "autoFillWidth",
+						"name": "Auto Fill Width",
+						"description": "Whether to fill the containing element",
+						"type": "boolean",
+						"default": true
+					},
+					{
+						"inline": true,
+						"first": false,
+						"value": "",
+						"sortOrder": 2,
+						"id": "padding",
+						"name": "Padding",
+						"description": "Adjust the padding around the SmartBlock",
+						"type": "padding",
+						"default": {
+							"size": 0,
+							"unit": "px"
+						}
+					},
+					{
+						"inline": true,
+						"first": false,
+						"value": "",
+						"sortOrder": 3,
+						"id": "backgroundColor",
+						"name": "Background Color",
+						"description": "Set the Background color of the SmartBlock",
+						"type": "color",
+						"default": "#e90053",
+						"meta": {
+							"tabTitles": {
+								"foreground": "",
+								"background": ""
+							},
+							"transparencyEnabled": [
+								true
+							]
+						}
+					},
+					{
+						"inline": true,
+						"first": false,
+						"value": "",
+						"sortOrder": 4,
+						"id": "borderRadius",
+						"name": "Corner Style",
+						"description": "Adjust the Corner Style of the SmartBlock",
+						"type": "select",
+						"default": "0px",
+						"options": [
+							[
+								"0px",
+								"Square"
+							],
+							[
+								"8px",
+								"Rounded"
+							]
+						]
+					},
+					{
+						"inline": true,
+						"first": true,
+						"value": "",
+						"sortOrder": 6.5,
+						"id": "leftDecorUrl",
+						"name": "Left gift image",
+						"description": "Upload gift-left.png for the left edge decoration",
+						"type": "image_url",
+						"default": ""
+					},
+					{
+						"inline": true,
+						"first": true,
+						"value": "",
+						"sortOrder": 6.6,
+						"id": "rightDecorUrl",
+						"name": "Right foliage image",
+						"description": "Upload foliage-right.png for the right edge decoration",
+						"type": "image_url",
+						"default": ""
+					},
+					{
+						"inline": true,
+						"first": true,
+						"value": "",
+						"sortOrder": 6.7,
+						"id": "christmasMagicUrl",
+						"name": "Gold script image",
+						"description": "Upload christmas-magic.png (Christmas magic script)",
+						"type": "image_url",
+						"default": ""
+					},
+					{
+						"inline": true,
+						"first": true,
+						"value": "",
+						"sortOrder": 6.8,
+						"id": "goldSparkleUrl",
+						"name": "Gold sparkle",
+						"description": "Upload gold-sparkle.png beside the headline",
+						"type": "image_url",
+						"default": ""
+					},
+					{
+						"inline": true,
+						"first": true,
+						"value": "",
+						"sortOrder": 6.9,
+						"id": "snowflakeLargeUrl",
+						"name": "Large snowflake",
+						"description": "Upload snowflake-large.png beside the divider",
+						"type": "image_url",
+						"default": ""
+					},
+					{
+						"inline": true,
+						"first": true,
+						"value": "",
+						"sortOrder": 7,
+						"id": "christmasTreeUrl",
+						"name": "Christmas tree",
+						"description": "Upload christmas-tree.png for the CTA pill",
+						"type": "image_url",
+						"default": ""
+					},
+					{
+						"inline": true,
+						"first": true,
+						"value": "",
+						"sortOrder": 7.5,
+						"id": "border",
+						"name": "Border",
+						"description": "Enable / Disable the outer Border of the SmartBlock",
+						"type": "boolean",
+						"default": false
+					},
+					{
+						"inline": true,
+						"first": false,
+						"value": "",
+						"sortOrder": 8,
+						"id": "borderColor",
+						"name": "Border Color",
+						"description": "Set the Border color",
+						"type": "color",
+						"default": "#000000",
+						"meta": {
+							"tabTitles": {
+								"foreground": "",
+								"background": ""
+							},
+							"transparencyEnabled": [
+								true
+							]
+						}
+					},
+					{
+						"inline": true,
+						"first": false,
+						"value": "",
+						"sortOrder": 9,
+						"id": "borderWidth",
+						"name": "Border Weight",
+						"description": "Set the Border Width in pixels",
+						"type": "numeric",
+						"default": 1
+					},
+					{
+						"inline": true,
+						"first": false,
+						"value": "",
+						"sortOrder": 10,
+						"id": "borderStyle",
+						"name": "Border Style",
+						"description": "Set the Border style",
+						"type": "select",
+						"default": "solid",
+						"options": [
+							[
+								"solid",
+								"Solid"
+							],
+							[
+								"dotted",
+								"Dotted"
+							],
+							[
+								"dashed",
+								"Dashed"
+							]
+						]
+					}
+				],
+				"sortOrder": 1
+			},
+			{
+				"id": "weekendPromo",
+				"name": "Promo Scheduling + Messaging",
+				"fields": [
+					{
+						"inline": true,
+						"first": true,
+						"value": "",
+						"sortOrder": 1,
+						"id": "promoStartDate",
+						"name": "Start Date",
+						"description": "First date the banner should show. Format: YYYY-MM-DD (e.g. 2026-12-01).",
+						"type": "text",
+						"default": "2026-12-01",
+						"mergeJinja": true,
+						"jinjaMergeFields": []
+					},
+					{
+						"inline": true,
+						"first": true,
+						"value": "",
+						"sortOrder": 2,
+						"id": "promoEndDate",
+						"name": "End Date",
+						"description": "Last date the banner should show (inclusive). Format: YYYY-MM-DD (e.g. 2026-12-24).",
+						"type": "text",
+						"default": "2026-12-24",
+						"mergeJinja": true,
+						"jinjaMergeFields": []
+					},
+					{
+						"inline": true,
+						"first": true,
+						"value": "",
+						"sortOrder": 3,
+						"id": "extendedDayEnabled",
+						"name": "Enable Extended Day",
+						"description": "If enabled, the banner will also show for one extra day after the End Date.",
+						"type": "boolean",
+						"default": false
+					},
+					{
+						"inline": true,
+						"first": true,
+						"value": "",
+						"sortOrder": 4,
+						"id": "suffixDayBeforeEnd",
+						"name": "Suffix (Day Before End)",
+						"description": "Optional suffix appended on the day before the End Date.",
+						"type": "text",
+						"default": "",
+						"mergeJinja": true,
+						"jinjaMergeFields": []
+					},
+					{
+						"inline": true,
+						"first": true,
+						"value": "",
+						"sortOrder": 5,
+						"id": "suffixFinalDay",
+						"name": "Suffix (Final Day / End Date)",
+						"description": "Optional suffix appended on the End Date.",
+						"type": "text",
+						"default": "",
+						"mergeJinja": true,
+						"jinjaMergeFields": []
+					},
+					{
+						"inline": true,
+						"first": true,
+						"value": "",
+						"sortOrder": 6,
+						"id": "suffixExtendedDay",
+						"name": "Suffix (Extended Day)",
+						"description": "Optional suffix on the Extended Day.",
+						"type": "text",
+						"default": "",
+						"mergeJinja": true,
+						"jinjaMergeFields": []
+					},
+					{
+						"inline": true,
+						"first": true,
+						"value": "",
+						"sortOrder": 7,
+						"id": "messageBeforePromo",
+						"name": "Message (Day Before Start - Optional)",
+						"description": "Optional: show banner only on the day before Start Date when this is set (leave blank to stay hidden).",
+						"type": "text",
+						"default": "",
+						"mergeJinja": true,
+						"jinjaMergeFields": []
+					}
+				],
+				"sortOrder": 2
+			},
+			{
+				"id": "headlineSection",
+				"name": "Headline",
+				"fields": [
+					{
+						"id": "headline",
+						"name": "Headline",
+						"description": "Copy around the Christmas magic script image",
+						"inline": true,
+						"type": "custom",
+						"first": true,
+						"default": true,
+						"value": "",
+						"sortOrder": 1,
+						"active": true,
+						"displayActive": true,
+						"subFields": [
+							{
+								"inline": true,
+								"first": true,
+								"value": "",
+								"sortOrder": 1,
+								"id": "prefixText",
+								"name": "Headline Prefix",
+								"description": "Plain white text before the script image (e.g. Bring)",
+								"type": "text",
+								"default": "Bring",
+								"mergeJinja": true,
+								"jinjaMergeFields": []
+							},
+							{
+								"inline": true,
+								"first": true,
+								"value": "",
+								"sortOrder": 2,
+								"id": "magicAlt",
+								"name": "Script image alt",
+								"description": "Alt text for the Christmas magic image",
+								"type": "text",
+								"default": "Christmas magic",
+								"mergeJinja": true,
+								"jinjaMergeFields": []
+							},
+							{
+								"inline": true,
+								"first": true,
+								"value": "",
+								"sortOrder": 3,
+								"id": "suffixText",
+								"name": "Headline Suffix",
+								"description": "Plain white text after the script image",
+								"type": "text",
+								"default": "to your home and garden",
+								"mergeJinja": true,
+								"jinjaMergeFields": []
+							}
+						]
+					}
+				],
+				"sortOrder": 3
+			}
+		]
+	},
+	"template_type": "",
+	"is_template": true,
+	"merges": "",
+	"merge_params_meta": {},
+	"previewValues": "",
+	"trackingParameters": []
+}

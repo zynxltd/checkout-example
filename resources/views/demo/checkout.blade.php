@@ -25,9 +25,7 @@ data-co-line-count="{{ count($cart['items']) }}"
     $hasOffer = !empty($cart['offer_code']);
     $taxEstimate = round(max(0, $cart['total'] * 0.2 / 1.2), 2);
     $clubActive = ($cart['club_member'] || $cart['club_in_cart']);
-    $clubSavingsAmount = ($cart['club_member_savings'] ?? 0) > 0
-        ? $cart['club_member_savings']
-        : ($clubActive ? ($cart['your_savings'] ?? 0) : 0);
+    $clubSavingsAmount = (float) ($cart['club_member_savings'] ?? 0);
     $showClubSavings = $clubActive && $clubSavingsAmount > 0;
     $showJoinClub = ! $cart['club_member'] && ! $cart['club_in_cart'] && ($cart['club_savings'] ?? 0) > 0;
     $totalSavings = (float) ($cart['total_savings'] ?? 0);
@@ -185,16 +183,6 @@ data-co-line-count="{{ count($cart['items']) }}"
                             <input type="checkbox" name="marketing" value="1">
                             <span>I&rsquo;d like to receive email updates with exclusive offers, new launches and sale early access.</span>
                         </label>
-                        @else
-                        <div class="co-marketing-optin" id="co-marketing-optins" @if($checkoutAccount) hidden @endif>
-                            <label class="co-check co-check--marketing">
-                                <input type="checkbox" name="marketing" value="1">
-                                <span class="co-check--marketing__copy">
-                                    Yes, I&rsquo;d like to hear about exclusive offers and new products by email, post and SMS.
-                                    You can opt out at any time. <a href="#" data-prototype-link>Find out more</a>.
-                                </span>
-                            </label>
-                        </div>
                         @endunless
                     </div>
                 </section>
@@ -525,6 +513,10 @@ data-co-line-count="{{ count($cart['items']) }}"
                         @endif
                     </div>
                 </section>
+
+                @if($v40)
+                @include('demo.partials.checkout-marketing-opt-out')
+                @endif
 
                 <button type="submit" class="co-pay-now" id="co-pay-now">
                     <svg class="co-pay-now__lock" aria-hidden="true" viewBox="0 0 448 512" width="13" height="15"><path fill="currentColor" d="M400 224h-24v-72C376 68.2 307.8 0 224 0S72 68.2 72 152v72H48c-26.5 0-48 21.5-48 48v192c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V272c0-26.5-21.5-48-48-48zm-104 0H152v-72c0-39.7 32.3-72 72-72s72 32.3 72 72v72z"/></svg>

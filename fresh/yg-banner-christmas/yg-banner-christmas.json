@@ -1,0 +1,1097 @@
+{
+	"name": "YG - Banner Christmas Shop",
+	"slug": "ygxmas26",
+	"html": "",
+	"active": true,
+	"content_tag": null,
+	"content_type": "banner",
+	"dt": "",
+	"template_style": "bi92p5k",
+	"version": 1,
+	"meta_data": {
+		"thumbnailURL": "",
+		"hoverText": "Christmas Shop sitewide banner with snowflakes. Links to the Christmas category. No promo code.",
+		"sortOrder": -1,
+		"blockedPlatforms": [],
+		"defaultSocialProofOptions": false,
+		"defaultReviewOptions": false,
+		"supportsReviews": false,
+		"supportsSocialProof": false,
+		"sections": [
+			{
+				"id": "redirects",
+				"name": "Links",
+				"fields": [
+					{
+						"id": "redirectsEnable",
+						"name": "Links",
+						"description": "Enable / Disable links — banner should link to the Christmas Shop category",
+						"inline": true,
+						"type": "custom",
+						"first": true,
+						"default": true,
+						"value": "",
+						"sortOrder": 1,
+						"active": true,
+						"displayActive": true,
+						"subFields": [
+							{
+								"id": "smartBlockHref",
+								"name": "SmartBlock Hyperlink URL",
+								"description": "Redirect to this URL when somebody clicks on the SmartBlock",
+								"inline": true,
+								"type": "url",
+								"first": true,
+								"default": "https://www.yougarden.com/outdoor-living/gifts/christmas",
+								"value": "",
+								"sortOrder": 0,
+								"mergeJinja": true,
+								"jinjaMergeFields": []
+							},
+							{
+								"id": "utmCampaign",
+								"name": "UTM Campaign",
+								"description": "The name of the Google Analytics campaign",
+								"inline": true,
+								"type": "text",
+								"first": true,
+								"default": "yg-christmas-shop-banner-2026",
+								"value": "",
+								"sortOrder": 2,
+								"mergeJinja": true,
+								"jinjaMergeFields": []
+							},
+							{
+								"id": "utmSource",
+								"name": "UTM Source",
+								"description": "The name of the Google Analytics referrer source",
+								"inline": true,
+								"type": "text",
+								"first": false,
+								"default": "fresh",
+								"value": "",
+								"sortOrder": 3,
+								"mergeJinja": true,
+								"jinjaMergeFields": []
+							},
+							{
+								"id": "utmMedium",
+								"name": "UTM Medium",
+								"description": "The name of the Google Analytics medium",
+								"inline": true,
+								"type": "text",
+								"first": false,
+								"default": "banner",
+								"value": "",
+								"sortOrder": 4,
+								"mergeJinja": true,
+								"jinjaMergeFields": []
+							}
+						]
+					}
+				],
+				"sortOrder": 0
+			},
+			{
+				"id": "4p45c2d",
+				"name": "Core Settings",
+				"fields": [
+					{
+						"id": "width",
+						"name": "Width (px)",
+						"description": "Set fixed width of the SmartBlock",
+						"inline": true,
+						"type": "numeric",
+						"first": true,
+						"default": 0,
+						"value": "",
+						"sortOrder": 0
+					},
+					{
+						"id": "autoFillWidth",
+						"name": "Auto Fill Width",
+						"description": "Whether to fill the containing element",
+						"inline": true,
+						"type": "boolean",
+						"first": false,
+						"default": true,
+						"value": "",
+						"sortOrder": 1
+					},
+					{
+						"id": "padding",
+						"name": "Padding",
+						"description": "Adjust the padding around the SmartBlock",
+						"inline": true,
+						"type": "padding",
+						"first": false,
+						"default": {
+							"size": 0,
+							"unit": "px"
+						},
+						"value": "",
+						"sortOrder": 2
+					},
+					{
+						"id": "backgroundColor",
+						"name": "Background Color",
+						"description": "Primary background colour (gradient start)",
+						"inline": true,
+						"type": "color",
+						"first": false,
+						"default": "#1e4d2b",
+						"value": "",
+						"sortOrder": 3,
+						"meta": {
+							"tabTitles": {
+								"foreground": "",
+								"background": ""
+							},
+							"transparencyEnabled": [
+								true
+							]
+						}
+					},
+					{
+						"id": "backgroundColorSecondary",
+						"name": "Background Color (Mid)",
+						"description": "Middle stop for the festive gradient",
+						"inline": true,
+						"type": "color",
+						"first": false,
+						"default": "#0f2e1a",
+						"value": "",
+						"sortOrder": 3.5,
+						"meta": {
+							"tabTitles": {
+								"foreground": "",
+								"background": ""
+							},
+							"transparencyEnabled": [
+								true
+							]
+						}
+					},
+					{
+						"id": "backgroundColorAccent",
+						"name": "Background Color (Accent)",
+						"description": "End stop for the festive gradient (deep red-green)",
+						"inline": true,
+						"type": "color",
+						"first": false,
+						"default": "#3a1a1a",
+						"value": "",
+						"sortOrder": 3.6,
+						"meta": {
+							"tabTitles": {
+								"foreground": "",
+								"background": ""
+							},
+							"transparencyEnabled": [
+								true
+							]
+						}
+					},
+					{
+						"id": "borderRadius",
+						"name": "Corner Style",
+						"description": "Adjust the Corner Style of the SmartBlock",
+						"inline": true,
+						"type": "select",
+						"first": false,
+						"default": "0px",
+						"value": "",
+						"sortOrder": 4,
+						"options": [
+							[
+								"0px",
+								"Square"
+							],
+							[
+								"8px",
+								"Rounded"
+							]
+						]
+					},
+					{
+						"id": "backgroundImage",
+						"name": "Background Image",
+						"description": "Enable / Disable the Background Image",
+						"inline": true,
+						"type": "boolean",
+						"first": true,
+						"default": false,
+						"value": "",
+						"sortOrder": 5
+					},
+					{
+						"id": "backgroundUrl",
+						"name": "Background URL",
+						"description": "Show this image as the background of the SmartBlock",
+						"inline": true,
+						"type": "image_url",
+						"first": false,
+						"default": "",
+						"value": "",
+						"sortOrder": 6
+					},
+					{
+						"id": "border",
+						"name": "Border",
+						"description": "Enable / Disable the outer Border of the SmartBlock",
+						"inline": true,
+						"type": "boolean",
+						"first": true,
+						"default": false,
+						"value": "",
+						"sortOrder": 7
+					},
+					{
+						"id": "borderColor",
+						"name": "Border Color",
+						"description": "Set the Border color",
+						"inline": true,
+						"type": "color",
+						"first": false,
+						"default": "#000000",
+						"value": "",
+						"sortOrder": 8,
+						"meta": {
+							"tabTitles": {
+								"foreground": "",
+								"background": ""
+							},
+							"transparencyEnabled": [
+								true
+							]
+						}
+					},
+					{
+						"id": "borderWidth",
+						"name": "Border Weight",
+						"description": "Set the Border Width in pixels",
+						"inline": true,
+						"type": "numeric",
+						"first": false,
+						"default": 1,
+						"value": "",
+						"sortOrder": 9
+					},
+					{
+						"id": "borderStyle",
+						"name": "Border Style",
+						"description": "Set the Border style",
+						"inline": true,
+						"type": "select",
+						"first": false,
+						"default": "solid",
+						"value": "",
+						"sortOrder": 10,
+						"options": [
+							[
+								"solid",
+								"Solid"
+							],
+							[
+								"dotted",
+								"Dotted"
+							],
+							[
+								"dashed",
+								"Dashed"
+							]
+						]
+					},
+					{
+						"id": "snowflakesEnabled",
+						"name": "Snowflakes",
+						"description": "Falling snowflakes inside the banner",
+						"inline": true,
+						"type": "boolean",
+						"first": true,
+						"default": true,
+						"value": "",
+						"sortOrder": 11
+					}
+				],
+				"sortOrder": 1
+			},
+			{
+				"id": "weekendPromo",
+				"name": "Promo Scheduling + Messaging",
+				"fields": [
+					{
+						"id": "promoStartDate",
+						"name": "Start Date",
+						"description": "First date the banner should show (after Black Friday). Format: YYYY-MM-DD.",
+						"inline": true,
+						"type": "text",
+						"first": true,
+						"default": "2026-12-01",
+						"value": "",
+						"sortOrder": 1,
+						"mergeJinja": true,
+						"jinjaMergeFields": []
+					},
+					{
+						"id": "promoEndDate",
+						"name": "End Date",
+						"description": "Last date the banner should show (inclusive). Format: YYYY-MM-DD.",
+						"inline": true,
+						"type": "text",
+						"first": true,
+						"default": "2026-12-24",
+						"value": "",
+						"sortOrder": 2,
+						"mergeJinja": true,
+						"jinjaMergeFields": []
+					},
+					{
+						"id": "extendedDayEnabled",
+						"name": "Enable Extended Day",
+						"description": "If enabled, the banner will also show for one extra day after the End Date.",
+						"inline": true,
+						"type": "boolean",
+						"first": true,
+						"default": false,
+						"value": "",
+						"sortOrder": 3
+					},
+					{
+						"id": "messageStart",
+						"name": "Message (Start Date)",
+						"description": "Message shown on the Start Date. CTA text is appended after this.",
+						"inline": true,
+						"type": "text",
+						"first": true,
+						"default": "Bring Christmas magic to your home and garden. ",
+						"value": "",
+						"sortOrder": 4,
+						"mergeJinja": true,
+						"jinjaMergeFields": []
+					},
+					{
+						"id": "messageDuring",
+						"name": "Message (During - Default)",
+						"description": "Message shown between Start and End (unless overridden). CTA text is appended after this.",
+						"inline": true,
+						"type": "text",
+						"first": true,
+						"default": "Bring Christmas magic to your home and garden. ",
+						"value": "",
+						"sortOrder": 5,
+						"mergeJinja": true,
+						"jinjaMergeFields": []
+					},
+					{
+						"id": "messageDayBeforeEnd",
+						"name": "Message (Day Before End)",
+						"description": "Message shown on the day before the End Date. CTA text is appended after this.",
+						"inline": true,
+						"type": "text",
+						"first": true,
+						"default": "Bring Christmas magic to your home and garden. ",
+						"value": "",
+						"sortOrder": 6,
+						"mergeJinja": true,
+						"jinjaMergeFields": []
+					},
+					{
+						"id": "suffixDayBeforeEnd",
+						"name": "Suffix (Day Before End)",
+						"description": "Optional suffix after the CTA (e.g. blank for Christmas Shop).",
+						"inline": true,
+						"type": "text",
+						"first": true,
+						"default": "",
+						"value": "",
+						"sortOrder": 6.5,
+						"mergeJinja": true,
+						"jinjaMergeFields": []
+					},
+					{
+						"id": "messageFinalDay",
+						"name": "Message (Final Day / End Date)",
+						"description": "Message shown on the End Date. CTA text is appended after this.",
+						"inline": true,
+						"type": "text",
+						"first": true,
+						"default": "Last chance for Christmas delivery — ",
+						"value": "",
+						"sortOrder": 7,
+						"mergeJinja": true,
+						"jinjaMergeFields": []
+					},
+					{
+						"id": "suffixFinalDay",
+						"name": "Suffix (Final Day / End Date)",
+						"description": "Optional suffix appended on the End Date.",
+						"inline": true,
+						"type": "text",
+						"first": true,
+						"default": "",
+						"value": "",
+						"sortOrder": 7.5,
+						"mergeJinja": true,
+						"jinjaMergeFields": []
+					},
+					{
+						"id": "messageExtendedDay",
+						"name": "Message (Extended Day)",
+						"description": "Message shown on the Extended Day (only when Enable Extended Day is on).",
+						"inline": true,
+						"type": "text",
+						"first": true,
+						"default": "Bring Christmas magic to your home and garden. ",
+						"value": "",
+						"sortOrder": 8,
+						"mergeJinja": true,
+						"jinjaMergeFields": []
+					},
+					{
+						"id": "suffixExtendedDay",
+						"name": "Suffix (Extended Day)",
+						"description": "Optional suffix on the Extended Day.",
+						"inline": true,
+						"type": "text",
+						"first": true,
+						"default": "",
+						"value": "",
+						"sortOrder": 8.5,
+						"mergeJinja": true,
+						"jinjaMergeFields": []
+					},
+					{
+						"id": "messageBeforePromo",
+						"name": "Message (Day Before Start - Optional)",
+						"description": "Optional message shown ONLY on the day before the Start Date. Leave blank to keep the banner hidden before Start Date.",
+						"inline": true,
+						"type": "text",
+						"first": true,
+						"default": "",
+						"value": "",
+						"sortOrder": 9,
+						"mergeJinja": true,
+						"jinjaMergeFields": []
+					}
+				],
+				"sortOrder": 2
+			},
+			{
+				"id": "rjf2sfq",
+				"name": "Headline",
+				"fields": [
+					{
+						"id": "headlineContainer",
+						"name": "Headline Container",
+						"description": "Enable / Disable the Headline Container",
+						"inline": true,
+						"type": "custom",
+						"first": true,
+						"default": true,
+						"value": "",
+						"sortOrder": 1,
+						"active": true,
+						"displayActive": true,
+						"subFields": [
+							{
+								"id": "width",
+								"name": "Width (%)",
+								"description": "Set the width of the headline container as percentage of the entire SmartBlock.",
+								"inline": true,
+								"type": "numeric",
+								"first": true,
+								"default": 100,
+								"value": "",
+								"sortOrder": 1
+							},
+							{
+								"id": "margin",
+								"name": "Right Margin",
+								"description": "Set the margin of the headline container",
+								"inline": true,
+								"type": "font_size",
+								"first": true,
+								"default": {
+									"size": 0,
+									"unit": "px"
+								},
+								"value": "",
+								"sortOrder": 2
+							},
+							{
+								"id": "padding",
+								"name": "Padding",
+								"description": "Adjust the padding of the headline container",
+								"inline": true,
+								"type": "padding",
+								"first": true,
+								"default": {
+									"unit": "px",
+									"size": 10
+								},
+								"value": "",
+								"sortOrder": 3
+							},
+							{
+								"id": "borderRadius",
+								"name": "Corner Style",
+								"description": "Adjust the corner style of the headline container",
+								"inline": true,
+								"type": "select",
+								"first": true,
+								"default": "0px",
+								"value": "",
+								"sortOrder": 4,
+								"options": [
+									[
+										"8px",
+										"Rounded"
+									],
+									[
+										"0px",
+										"Square"
+									]
+								]
+							},
+							{
+								"id": "backgroundColor",
+								"name": "Background Color",
+								"description": "Set the background color of the headline container",
+								"inline": true,
+								"type": "color",
+								"first": true,
+								"default": "transparent",
+								"value": "",
+								"sortOrder": 5,
+								"meta": {
+									"tabTitles": {
+										"foreground": "",
+										"background": ""
+									},
+									"transparencyEnabled": [
+										true
+									]
+								}
+							},
+							{
+								"id": "border",
+								"name": "Border",
+								"description": "Enable / Disable the Headline Border",
+								"inline": true,
+								"type": "boolean",
+								"first": true,
+								"default": false,
+								"value": "",
+								"sortOrder": 6
+							},
+							{
+								"id": "borderColor",
+								"name": "Border Color",
+								"description": "Set the Border color",
+								"inline": true,
+								"type": "color",
+								"first": true,
+								"default": "#000000",
+								"value": "",
+								"sortOrder": 7,
+								"meta": {
+									"tabTitles": {
+										"foreground": "",
+										"background": ""
+									},
+									"transparencyEnabled": [
+										true
+									]
+								}
+							},
+							{
+								"id": "borderWidth",
+								"name": "Border Width (px)",
+								"description": "Set the Border Width",
+								"inline": true,
+								"type": "numeric",
+								"first": true,
+								"default": 2,
+								"value": "",
+								"sortOrder": 8
+							},
+							{
+								"id": "borderStyle",
+								"name": "Border Style",
+								"description": "Adjust the Border style",
+								"inline": true,
+								"type": "select",
+								"first": true,
+								"default": "solid",
+								"value": "",
+								"sortOrder": 9,
+								"options": [
+									[
+										"solid",
+										"Solid"
+									],
+									[
+										"dotted",
+										"Dotted"
+									],
+									[
+										"dashed",
+										"Dashed"
+									]
+								]
+							}
+						]
+					},
+					{
+						"id": "headline",
+						"name": "Headline",
+						"description": "Enable / Disable the Headline",
+						"inline": true,
+						"type": "custom",
+						"first": true,
+						"default": true,
+						"value": "",
+						"sortOrder": 2,
+						"active": true,
+						"displayActive": true,
+						"subFields": [
+							{
+								"id": "ctaText",
+								"name": "CTA Text",
+								"description": "Highlighted link text appended after the message (e.g. Visit our Christmas Shop)",
+								"inline": true,
+								"type": "text",
+								"first": true,
+								"default": "Visit our Christmas Shop",
+								"value": "",
+								"sortOrder": 1,
+								"mergeJinja": true,
+								"jinjaMergeFields": []
+							},
+							{
+								"id": "font",
+								"name": "Font",
+								"description": "Adjust the font style of the Headline",
+								"inline": true,
+								"type": "font",
+								"first": true,
+								"default": "Verdana",
+								"value": "",
+								"sortOrder": 2
+							},
+							{
+								"id": "fontSize",
+								"name": "Font Size",
+								"description": "Adjust the font size for the Headline",
+								"inline": true,
+								"type": "font_size",
+								"first": true,
+								"default": {
+									"unit": "px",
+									"size": 16
+								},
+								"value": "",
+								"sortOrder": 3
+							},
+							{
+								"id": "mobileFontSize",
+								"name": "Mobile Font Size",
+								"description": "Adjust the headline font size for mobile (max-width 767px).",
+								"inline": true,
+								"type": "font_size",
+								"first": true,
+								"default": {
+									"unit": "px",
+									"size": 15
+								},
+								"value": "",
+								"sortOrder": 4
+							},
+							{
+								"id": "color",
+								"name": "Font Color",
+								"description": "Set the text color for the Headline",
+								"inline": true,
+								"type": "color",
+								"first": true,
+								"default": "#efefef",
+								"value": "",
+								"sortOrder": 5,
+								"meta": {
+									"tabTitles": {
+										"foreground": "",
+										"background": ""
+									},
+									"transparencyEnabled": [
+										true
+									]
+								}
+							},
+							{
+								"id": "ctaColor",
+								"name": "CTA Font Color",
+								"description": "Font color for the highlighted CTA text",
+								"inline": true,
+								"type": "color",
+								"first": true,
+								"default": "#FFD54F",
+								"value": "",
+								"sortOrder": 6,
+								"meta": {
+									"tabTitles": {
+										"foreground": "",
+										"background": ""
+									},
+									"transparencyEnabled": [
+										true
+									]
+								}
+							},
+							{
+								"id": "bold",
+								"name": "Bold",
+								"description": "Bold the Headline text",
+								"inline": true,
+								"type": "bold",
+								"first": true,
+								"default": true,
+								"value": "",
+								"sortOrder": 7
+							},
+							{
+								"id": "italics",
+								"name": "Italics",
+								"description": "Italicize the Headline text",
+								"inline": true,
+								"type": "italics",
+								"first": true,
+								"default": false,
+								"value": "",
+								"sortOrder": 8
+							},
+							{
+								"id": "underline",
+								"name": "Underline",
+								"description": "Underline the Headline text",
+								"inline": true,
+								"type": "boolean",
+								"first": true,
+								"default": false,
+								"value": "",
+								"sortOrder": 9
+							},
+							{
+								"id": "alignment",
+								"name": "Alignment",
+								"description": "Set the position of the Headline",
+								"inline": true,
+								"type": "select",
+								"first": true,
+								"default": "center",
+								"value": "",
+								"sortOrder": 10,
+								"options": [
+									[
+										"left",
+										"Left"
+									],
+									[
+										"center",
+										"Center"
+									],
+									[
+										"right",
+										"Right"
+									]
+								]
+							}
+						]
+					}
+				],
+				"sortOrder": 3
+			},
+			{
+				"id": "sp8xe48",
+				"name": "Message",
+				"fields": [
+					{
+						"id": "messageContainer",
+						"name": "Message Container",
+						"description": "Enable / Disable the Message Container (usually off for this banner)",
+						"inline": true,
+						"type": "custom",
+						"first": true,
+						"default": false,
+						"value": "",
+						"sortOrder": 1,
+						"active": false,
+						"displayActive": true,
+						"subFields": [
+							{
+								"id": "padding",
+								"name": "Padding",
+								"description": "Adjust the padding around the message container",
+								"inline": true,
+								"type": "padding",
+								"first": true,
+								"default": {
+									"unit": "px",
+									"size": 14
+								},
+								"value": "",
+								"sortOrder": 1
+							},
+							{
+								"id": "borderRadius",
+								"name": "Corner Style",
+								"description": "Adjust the corner style of the message container",
+								"inline": true,
+								"type": "select",
+								"first": true,
+								"default": "8px",
+								"value": "",
+								"sortOrder": 2,
+								"options": [
+									[
+										"8px",
+										"Rounded"
+									],
+									[
+										"0px",
+										"Square"
+									]
+								]
+							},
+							{
+								"id": "backgroundColor",
+								"name": "Background Color",
+								"description": "Set the background color of the message container",
+								"inline": true,
+								"type": "color",
+								"first": true,
+								"default": "#000000",
+								"value": "",
+								"sortOrder": 3,
+								"meta": {
+									"tabTitles": {
+										"foreground": "",
+										"background": ""
+									},
+									"transparencyEnabled": [
+										true
+									]
+								}
+							},
+							{
+								"id": "border",
+								"name": "Border",
+								"description": "Enable / Disable the Message Border",
+								"inline": true,
+								"type": "boolean",
+								"first": true,
+								"default": false,
+								"value": "",
+								"sortOrder": 4
+							},
+							{
+								"id": "borderColor",
+								"name": "Border Color",
+								"description": "Set the Border color",
+								"inline": true,
+								"type": "color",
+								"first": true,
+								"default": "#ffffff",
+								"value": "",
+								"sortOrder": 5,
+								"meta": {
+									"tabTitles": {
+										"foreground": "",
+										"background": ""
+									},
+									"transparencyEnabled": [
+										true
+									]
+								}
+							},
+							{
+								"id": "borderWidth",
+								"name": "Border Width (px)",
+								"description": "Adjust the Border Width",
+								"inline": true,
+								"type": "numeric",
+								"first": true,
+								"default": 2,
+								"value": "",
+								"sortOrder": 6
+							},
+							{
+								"id": "borderStyle",
+								"name": "Border Style",
+								"description": "Adjust the Border style",
+								"inline": true,
+								"type": "select",
+								"first": true,
+								"default": "solid",
+								"value": "",
+								"sortOrder": 7,
+								"options": [
+									[
+										"solid",
+										"Solid"
+									],
+									[
+										"dotted",
+										"Dotted"
+									],
+									[
+										"dashed",
+										"Dashed"
+									]
+								]
+							}
+						]
+					},
+					{
+						"id": "message",
+						"name": "Message",
+						"description": "Enable / Disable Message",
+						"inline": true,
+						"type": "custom",
+						"first": true,
+						"default": false,
+						"value": "",
+						"sortOrder": 2,
+						"active": false,
+						"displayActive": true,
+						"subFields": [
+							{
+								"id": "text",
+								"name": "Text",
+								"description": "Show this text in the message container of the SmartBlock",
+								"inline": true,
+								"type": "text",
+								"first": true,
+								"default": "",
+								"value": "",
+								"sortOrder": 1,
+								"mergeJinja": true,
+								"jinjaMergeFields": []
+							},
+							{
+								"id": "font",
+								"name": "Font",
+								"description": "Adjust the font style of the message",
+								"inline": true,
+								"type": "font",
+								"first": true,
+								"default": "Verdana",
+								"value": "",
+								"sortOrder": 2
+							},
+							{
+								"id": "fontSize",
+								"name": "Font Size",
+								"description": "Adjust the font size of the message",
+								"inline": true,
+								"type": "font_size",
+								"first": true,
+								"default": {
+									"unit": "px",
+									"size": 16
+								},
+								"value": "",
+								"sortOrder": 3
+							},
+							{
+								"id": "color",
+								"name": "Font Color",
+								"description": "Set the text color for the message",
+								"inline": true,
+								"type": "color",
+								"first": true,
+								"default": "#ffffff",
+								"value": "",
+								"sortOrder": 4,
+								"meta": {
+									"tabTitles": {
+										"foreground": "",
+										"background": ""
+									},
+									"transparencyEnabled": [
+										true
+									]
+								}
+							},
+							{
+								"id": "bold",
+								"name": "Bold",
+								"description": "Bold the message text",
+								"inline": true,
+								"type": "bold",
+								"first": true,
+								"default": false,
+								"value": "",
+								"sortOrder": 5
+							},
+							{
+								"id": "italics",
+								"name": "Italics",
+								"description": "Italicize the message text",
+								"inline": true,
+								"type": "italics",
+								"first": true,
+								"default": false,
+								"value": "",
+								"sortOrder": 6
+							},
+							{
+								"id": "underline",
+								"name": "Underline",
+								"description": "Underline the message text",
+								"inline": true,
+								"type": "boolean",
+								"first": true,
+								"default": false,
+								"value": "",
+								"sortOrder": 7
+							},
+							{
+								"id": "alignment",
+								"name": "Alignment",
+								"description": "Set the text position of the message",
+								"inline": true,
+								"type": "select",
+								"first": true,
+								"default": "center",
+								"value": "",
+								"sortOrder": 8,
+								"options": [
+									[
+										"left",
+										"Left"
+									],
+									[
+										"center",
+										"Center"
+									],
+									[
+										"right",
+										"Right"
+									]
+								]
+							}
+						]
+					}
+				],
+				"sortOrder": 4
+			}
+		]
+	},
+	"template_type": "",
+	"is_template": true,
+	"merges": "",
+	"merge_params_meta": {},
+	"previewValues": "",
+	"trackingParameters": []
+}

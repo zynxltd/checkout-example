@@ -238,6 +238,12 @@
                     <dd>£{{ number_format($orderSavings, 2) }}</dd>
                 </div>
                 @endif
+                @if(($order['club_member_savings'] ?? 0) > 0)
+                <div class="co-summary__row cr-summary__club">
+                    <dt>Club saving</dt>
+                    <dd>£{{ number_format($order['club_member_savings'], 2) }}</dd>
+                </div>
+                @endif
                 <div class="co-summary__row co-summary__row--total">
                     <dt>Total</dt>
                     <dd>

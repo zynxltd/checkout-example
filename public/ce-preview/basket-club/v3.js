@@ -16,8 +16,8 @@
   var ATTR = "data-ygbc3";
   var LAYOUT = "data-ygbc3-layout";
   var BASE = "https://yg-cart-drawer-demo.test/ce/basket-club";
-  var LOGO = BASE + "/assets/yg-club-logo-v3.png";
-  var LOGO_SIDE = BASE + "/assets/yg-club-logo-v3-side.png";
+  var LOGO = BASE + "/assets/yg-club-logo-stack.png";
+  var LOGO_SIDE = BASE + "/assets/yg-club-logo-pill.png";
   var INFO_URL = "/item-p-820001/yg-discount-club-1-year-membership";
   var ST_AUTO = "ST007814";
   var ST_ONE = "ST003182";

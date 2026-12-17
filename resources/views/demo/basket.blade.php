@@ -139,7 +139,9 @@
                                 $productUrl = $item['url'] ?? route('demo.pdp');
                                 $unit = (float) ($item['unit_price'] ?? $item['price'] ?? 0);
                                 $was = (float) ($item['was_price'] ?? 0);
-                                $lineSaving = (float) ($item['line_saving'] ?? 0);
+                                // Like the live basket: normal discount and Club saving are shown apart
+                                $lineClubSaving = empty($item['is_club']) ? (float) ($item['club_saving'] ?? 0) : 0.0;
+                                $lineSaving = round((float) ($item['line_saving'] ?? 0) - $lineClubSaving, 2);
                                 $lineTotal = (float) ($item['line_total'] ?? ($unit * (int) $item['qty']));
                                 $qty = (int) $item['qty'];
                                 $sku = $item['sku'];
@@ -177,6 +179,9 @@
                                     @if($lineSaving > 0)
                                         {{-- Sits under the unit price, so show the per-item saving (was: whole-line saving) --}}
                                         <div class="saving">Saving: £{{ number_format($qty > 0 ? $lineSaving / $qty : $lineSaving, 2) }}@if($qty > 1) each @endif</div>
+                                    @endif
+                                    @if($lineClubSaving > 0)
+                                        <div class="saving saving--club">Club Saving: £{{ number_format($qty > 0 ? $lineClubSaving / $qty : $lineClubSaving, 2) }}@if($qty > 1) each @endif</div>
                                     @endif
                                 </td>
                                 <td>
@@ -340,6 +345,11 @@
                             <div class="clubSavingHeader">Join Our Club Today And Save:</div>
                             <div class="clubSaving">{{ $clubSavingLabel }}</div>
                         </a>
+                    </div>
+                @elseif(($cart['club_member_savings'] ?? 0) > 0)
+                    <div class="clubSavingWrapper" role="status">
+                        <div class="clubSavingHeader">Your Club Member Saving Is:</div>
+                        <div class="clubSaving">£{{ number_format($cart['club_member_savings'], 2) }}</div>
                     </div>
                 @endif
 

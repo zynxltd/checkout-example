@@ -113,6 +113,10 @@
         });
     });
 
+    // Links can open the page on one type, e.g. /new?type=bulbs (unknown types show everything)
+    var type = new URLSearchParams(window.location.search).get('type');
+    if (filters.some(function (btn) { return btn.getAttribute('data-cl-filter') === type; })) state.filter = type;
+
     apply();
 
     /* Read more */

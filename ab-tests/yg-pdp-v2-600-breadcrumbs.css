@@ -1,0 +1,797 @@
+/* ==========================================================================
+   YouGarden PDP v2 + 600×600 main image + BREADCRUMBS – CrazyEgg A/B variant (CSS)
+   Same as yg-pdp-v2-600.css plus the BREADCRUMBS block at the end of this file.
+   Written against the live PDP markup (.product-top-wrapper > .centralWrapper,
+   .images-wrapper, .product-right-wrapper, .buy-wrapper …).
+   Everything is scoped to body.yg-v2, which the JS adds once the core elements
+   exist. If the JS fails, visitors simply get the control page.
+   ========================================================================== */
+
+body.yg-v2 {
+  --yg-ink: #1f2a1a;
+  --yg-green-d: #2f5a24;   /* brand deep green (nav) */
+  --yg-leaf: #4a7d1b;      /* CTA / focus – matches site button */
+  --yg-leaf-d: #3b6516;
+  --yg-lime: #f1f7e4;      /* soft tint */
+  --yg-line: #d9e5c3;
+  --yg-pink: #d6285a;      /* sale */
+  --yg-muted: #51604a;
+  --yg-sans: "Figtree", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --yg-top: 24px;          /* set by JS: just below the pinned site header */
+
+  /* the site sets overflow:hidden on <body>, which silently disables position:sticky */
+  overflow-x: clip !important;
+  overflow-y: visible !important;
+}
+
+/* ==========================================================================
+   DESKTOP LAYOUT  (gallery left, buy box right)
+   ========================================================================== */
+@media (min-width: 901px) {
+  body.yg-v2 .product-top-wrapper > .centralWrapper {
+    display: grid !important;
+    /* gallery column = 92px thumbs + 12px gutter + 12px gap + 600px main image = 716px (shrinks only
+       when the buy box would drop under 320px); buy box takes the rest */
+    grid-template-columns: minmax(0, 716px) minmax(320px, 1fr);
+    column-gap: clamp(32px, 4vw, 64px);
+    align-items: start;
+    width: auto !important;
+    max-width: 1440px;
+    height: auto !important;
+    margin: 0 auto !important;
+    padding: 24px 20px 48px !important;
+    box-sizing: border-box;
+  }
+  body.yg-v2 .centralWrapper > .product-right-wrapper {
+    float: none !important;
+    width: auto !important;
+    height: auto !important;
+    min-width: 0;
+    margin: 0 !important;
+  }
+
+  /* --- gallery: thumbnails LEFT (vertical strip), main image RIGHT, sticky --- */
+  body.yg-v2 .centralWrapper > .images-wrapper {
+    float: none !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    position: sticky;
+    top: var(--yg-top);
+    align-self: start;
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);   /* 92px thumbnails + 12px scrollbar gutter */
+    column-gap: 12px;
+    align-items: start;
+  }
+  body.yg-v2 .images-wrapper > .main-image-wrapper {
+    grid-column: 2; grid-row: 1;
+    float: none !important;
+    background: transparent !important;   /* site sets #eee here – it showed in the rounded corners */
+    width: 100% !important;
+    max-width: 600px !important;         /* main image: 600 × 600 (square) */
+    height: auto !important;
+    min-width: 0;
+    margin: 0 !important;
+  }
+  body.yg-v2 .images-wrapper > .opt-image-wrapper {
+    grid-column: 1; grid-row: 1;
+    float: none !important;
+    /* 12px gutter on the right so the scrollbar never sits over the thumbnails */
+    box-sizing: border-box !important;
+    width: 104px !important;
+    padding: 0 12px 0 0 !important;
+    scrollbar-gutter: stable;
+    height: auto !important;
+    margin: 0 !important;
+    max-height: var(--yg-main-h, 560px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    /* scrollbar hidden until the strip is hovered/focused (Windows Edge/Chrome otherwise show it all the
+       time). The gutter stays reserved, so nothing shifts when it appears. */
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+  }
+  body.yg-v2 .images-wrapper > .opt-image-wrapper:hover,
+  body.yg-v2 .images-wrapper > .opt-image-wrapper:focus-within {
+    scrollbar-color: rgba(47, 90, 36, .38) transparent;
+  }
+  /* Safari / older Chromium */
+  body.yg-v2 .images-wrapper > .opt-image-wrapper::-webkit-scrollbar { width: 6px; }
+  body.yg-v2 .images-wrapper > .opt-image-wrapper::-webkit-scrollbar-track { background: transparent; }
+  body.yg-v2 .images-wrapper > .opt-image-wrapper::-webkit-scrollbar-thumb { background: transparent; border-radius: 6px; }
+  body.yg-v2 .images-wrapper > .opt-image-wrapper:hover::-webkit-scrollbar-thumb { background: rgba(47, 90, 36, .38); }
+  body.yg-v2 .images-wrapper > .video-button {
+    grid-column: 2; grid-row: 2;
+    justify-self: center;
+    float: none !important;
+    margin: 16px 0 0 !important;
+  }
+
+  /* slick thumbnail carousel -> plain vertical list */
+  body.yg-v2 #opt-image-carousel { width: 100% !important; height: auto !important; }
+  body.yg-v2 #opt-image-carousel .slick-list { width: 100% !important; height: auto !important; overflow: visible !important; }
+  body.yg-v2 #opt-image-carousel .slick-track {
+    display: flex !important; flex-direction: column !important; gap: 8px;
+    width: 100% !important; height: auto !important;
+    transform: none !important; left: 0 !important;
+  }
+  body.yg-v2 #opt-image-carousel .slick-slide {
+    width: 100% !important; height: auto !important; float: none !important; margin: 0 !important;
+  }
+  body.yg-v2 #opt-image-carousel .slick-cloned,
+  body.yg-v2 #opt-image-carousel .slick-arrow,
+  body.yg-v2 #opt-image-carousel .slick-dots { display: none !important; }
+  body.yg-v2 #opt-image-carousel .slick-slide { position: relative; }
+  /* slick's clearfix ::before/::after become empty flex items in the column above, and the 8px gap after
+     ::before pushed the first thumbnail 8px below the main image – remove them so the tops line up */
+  body.yg-v2 #opt-image-carousel .slick-track::before,
+  body.yg-v2 #opt-image-carousel .slick-track::after { content: none !important; display: none !important; }
+  /* main image dots: redundant on desktop (thumbnail strip + arrows show position) – hidden.
+     Kept on mobile, where swiping is the main way through the images. */
+  body.yg-v2 #main-image-carousel .slick-dots { display: none !important; }
+  /* every thumbnail – including the 16:9 video one – is the same square */
+  body.yg-v2 #opt-image-carousel img {
+    display: block; width: 100% !important; height: auto !important;
+    aspect-ratio: 1 / 1 !important; object-fit: cover !important;
+    border-radius: 10px; cursor: pointer;
+  }
+  /* rounded main image: clip at the carousel AND the list so nothing behind shows in the corners */
+  body.yg-v2 #main-image-carousel,
+  body.yg-v2 #main-image-carousel .slick-list { border-radius: 18px; overflow: hidden !important; }
+  body.yg-v2 #main-image-carousel .slick-slide { background: transparent !important; }
+}
+
+/* ==========================================================================
+   BUY BOX  (all widths) – dropdown ALWAYS on its own row above qty + button.
+   The site builds this with floats, which is why the select box jumped when
+   the selected-price block appeared. Flex + explicit order fixes that.
+   ========================================================================== */
+body.yg-v2 .product-right-wrapper {
+  font-family: var(--yg-sans);
+  color: var(--yg-ink);
+}
+body.yg-v2 .product-heading-wrapper h1 {
+  font: 700 clamp(26px, 2.6vw, 36px)/1.15 var(--yg-sans) !important;
+  letter-spacing: -0.01em;
+  color: var(--yg-green-d) !important;
+  text-transform: none !important;
+  margin: 0 0 10px !important;
+}
+body.yg-v2 .product-heading-wrapper .sub-head {
+  font: 400 16px/1.5 var(--yg-sans) !important;
+  color: #3f4d38 !important;
+  max-width: 52ch;
+}
+
+body.yg-v2 .buy-wrapper {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 12px;
+  float: none !important;
+  width: 100% !important;
+  height: auto !important;
+  margin: 16px 0 0 !important;
+}
+
+/* 1 · dropdown */
+body.yg-v2 #style-options {
+  order: 1; flex: 0 0 100%;
+  position: relative;
+  float: none !important;
+  width: 100% !important; height: auto !important;
+  margin: 0 !important;
+}
+body.yg-v2 #style-options-head {
+  float: none !important;
+  width: 100% !important; height: auto !important;
+  box-sizing: border-box;
+  margin: 0 !important;
+  padding: 18px 46px 18px 16px !important;
+  background: #fff;
+  border: 1.5px solid var(--yg-line) !important;
+  border-radius: 12px !important;
+  font: 600 16px/1.3 var(--yg-sans) !important;
+  color: var(--yg-green-d) !important;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+body.yg-v2 #style-options-head:hover { border-color: var(--yg-leaf) !important; }
+body.yg-v2 #style-options-drop-box {
+  top: 100% !important; left: 0 !important; right: 0 !important;
+  margin-top: 6px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 14px 30px -12px rgba(31, 42, 26, 0.35);
+  box-sizing: border-box; padding: 8px !important;
+}
+/* each option row: fits inside the box (site rows are content-box + borders = wider than the box,
+   which clipped their right edge) and has fully rounded corners */
+body.yg-v2 #style-options-drop-box .option-row {
+  box-sizing: border-box !important; width: 100% !important;
+  margin: 0 0 6px !important; border-radius: 10px;
+}
+body.yg-v2 #style-options-drop-box .option-row:last-child { margin-bottom: 0 !important; }
+
+/* 2 · selected option price, 3 · club price (shown by the site after selection) */
+body.yg-v2 #selected-item-price-wrapper,
+body.yg-v2 #club-price-wrapper {
+  order: 2; flex: 0 0 100%;
+  float: none !important;
+  width: 100% !important;
+  box-sizing: border-box;
+  margin: 0 !important;
+}
+body.yg-v2 #club-price-wrapper { order: 3; }
+/* "From Just £9.99" (and the selected-option price) always on one line: the site gives the price a
+   half-width floated column, which the wider page font overflows */
+body.yg-v2 #main-from-price .left { float: none !important; width: 100% !important; }
+body.yg-v2 #main-from-price .price { float: none !important; width: auto !important; white-space: nowrap; }
+
+/* club bar: identical to the live site (the site's own geometry and badge position are left alone).
+   Only the text size is pinned, so the wider page typography can't wrap it or thicken the bar. */
+body.yg-v2 #club-price-wrapper {
+  box-sizing: content-box; flex: 0 0 auto; width: 98% !important; margin: 4px 0 16px !important;
+}
+/* flow-root keeps the bar containing its floated text (only once the site shows it) */
+body.yg-v2 #club-price-wrapper.active { display: flow-root !important; }
+body.yg-v2 #club-price-wrapper .club-price,
+body.yg-v2 #club-price-wrapper .club-price span {
+  font-size: 16px !important; line-height: 16px !important; white-space: nowrap;
+}
+
+/* club bar in the narrower buy column (below 1300px): same look as 1300px+ (text left, big badge at the
+   right edge overlapping the bar top/bottom like the live site). Text and badge both scale with the
+   column width so the badge stays as large as possible without ever covering the price text. */
+@media (max-width: 1299px) {
+  body.yg-v2 #club-price-wrapper {
+    width: 100% !important; container-type: inline-size; position: relative;
+    padding: clamp(10px, 3.5%, 15px) 0 !important;   /* bar height scales with the column; the badge fills it */
+  }
+  body.yg-v2 #club-price-wrapper .club-price,
+  body.yg-v2 #club-price-wrapper .club-price span { font-size: clamp(11px, 3.2cqw, 16px) !important; }
+  /* badge slightly overhangs the bar (top, bottom and right), like the live site, so its rounded corners
+     fully cover the bar's own purple corners and no purple shows around it */
+  body.yg-v2 #club-price-wrapper img {
+    position: absolute !important; top: -4px !important; bottom: -4px !important; right: -4px !important; left: auto !important;
+    transform: none !important; margin: 0 !important;
+    height: calc(100% + 8px) !important; width: auto !important; max-width: none !important;
+  }
+}
+
+/* 900-1200px: the buy column is narrow, so the badge is a touch smaller, sits a few px up / further right,
+   and the price text is a touch smaller – the badge never reaches the price */
+@media (min-width: 900px) and (max-width: 1200px) {
+  body.yg-v2 #club-price-wrapper .club-price,
+  body.yg-v2 #club-price-wrapper .club-price span { font-size: clamp(10px, 2.9cqw, 16px) !important; }
+  body.yg-v2 #club-price-wrapper img {
+    top: -7px !important; bottom: auto !important; right: -14px !important;
+    height: calc(100% + 9px) !important;
+  }
+}
+/* 1201-1299px: same upward nudge */
+@media (min-width: 1201px) and (max-width: 1299px) {
+  body.yg-v2 #club-price-wrapper img {
+    top: -8px !important; bottom: auto !important; height: calc(100% + 10px) !important;
+  }
+}
+
+/* 4 · qty (single pill border, nothing else) */
+body.yg-v2 .qtyBlock {
+  order: 4; flex: 0 0 148px;
+  float: none !important;
+  width: 148px !important; height: 56px !important;
+  margin: 0 !important; padding: 0 !important;
+  border: 0 !important; background: none !important;
+}
+body.yg-v2 .qtyWrapper {
+  display: flex !important; align-items: center;
+  float: none !important;
+  width: 100% !important; height: 56px !important;
+  box-sizing: border-box;
+  margin: 0 !important; padding: 0 !important;
+  background: #fff !important;
+  border: 1.5px solid var(--yg-line) !important;
+  border-radius: 999px !important;
+  overflow: hidden;
+}
+body.yg-v2 .qtyMinus,
+body.yg-v2 .qtyPlus {
+  display: flex !important; align-items: center; justify-content: center;
+  float: none !important;
+  flex: 0 0 44px; width: 44px !important; height: 100% !important;
+  margin: 0 !important; padding: 0 !important;
+  border: 0 !important; background: none !important;
+  font: 500 22px/1 var(--yg-sans) !important;
+  color: var(--yg-green-d) !important;
+  cursor: pointer; user-select: none;
+}
+body.yg-v2 .qtyMinus:hover,
+body.yg-v2 .qtyPlus:hover { background: var(--yg-lime) !important; }
+body.yg-v2 .qtyBox {
+  float: none !important;
+  flex: 1 1 auto; width: auto !important; height: 100% !important; min-width: 0;
+  margin: 0 !important; padding: 0 !important;
+  border: 0 !important; background: none !important;
+}
+body.yg-v2 .qtyBox input {
+  position: static !important; top: auto !important; left: auto !important;
+  box-sizing: border-box !important;
+  display: block;
+  width: 100% !important; height: 100% !important;
+  margin: 0 !important; padding: 0 !important;
+  border: 0 !important; background: transparent !important; box-shadow: none !important;
+  text-align: center;
+  font: 600 17px/1 var(--yg-sans) !important;
+  color: var(--yg-ink) !important;
+}
+
+/* 5 · add to basket (multi-option: inside #buy-button-wrapper; single-option: direct child) */
+body.yg-v2 #buy-button-wrapper {
+  order: 5; flex: 1 1 0; min-width: 0;
+  float: none !important;
+  width: auto !important; height: auto !important;
+  margin: 0 !important;
+}
+body.yg-v2 .buy-wrapper .buy-button {
+  display: flex !important; align-items: center; justify-content: center;
+  float: none !important;
+  width: 100% !important; height: 56px !important;
+  box-sizing: border-box;
+  margin: 0 !important; padding: 0 24px !important;
+  background: var(--yg-leaf) !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  font: 700 17px/1 var(--yg-sans) !important;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 10px 22px -10px rgba(74, 125, 27, 0.7);
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+body.yg-v2 .buy-wrapper > .buy-button {
+  order: 5; flex: 1 1 0; min-width: 0;
+  width: auto !important;
+}
+body.yg-v2 .buy-wrapper .buy-button:hover { background: var(--yg-leaf-d) !important; transform: translateY(-1px); }
+body.yg-v2 .buy-wrapper .buy-button:active { transform: translateY(0); }
+body.yg-v2 .buy-wrapper .buy-button:focus-visible,
+body.yg-v2 .yg-sec-h:focus-visible,
+body.yg-v2 .yg-st-btn:focus-visible { outline: 3px solid var(--yg-leaf); outline-offset: 3px; }
+
+/* ---------- section headings (the site's own toggles, restyled only) ---------- */
+body.yg-v2 .yg-sec-h,
+body.yg-v2 .icons-heading {
+  font: 700 18px/1.3 var(--yg-sans) !important;
+  color: var(--yg-green-d) !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+/* ==========================================================================
+   MOBILE
+   ========================================================================== */
+@media (max-width: 480px) {
+  body.yg-v2 #buy-button-wrapper,
+  body.yg-v2 .buy-wrapper > .buy-button { flex: 1 1 100%; }
+}
+
+body.yg-v2 .yg-sticky { display: none; }
+
+@media (max-width: 900px) {
+  body.yg-v2 .yg-sticky {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 9999;
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: #fff;
+    border-top: 1px solid var(--yg-line);
+    box-shadow: 0 -8px 24px -12px rgba(31, 42, 26, 0.25);
+    transform: translateY(110%);
+    transition: transform 0.25s ease;
+    font-family: var(--yg-sans);
+  }
+  body.yg-v2 .yg-sticky.yg-show { transform: translateY(0); }
+  body.yg-v2 .yg-st-info { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; }
+  body.yg-v2 .yg-st-name { font: 600 14px/1.25 var(--yg-sans); color: var(--yg-green-d); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  body.yg-v2 .yg-st-price { font: 700 16px/1.3 var(--yg-sans); color: var(--yg-ink); }
+  body.yg-v2 .yg-st-btn {
+    flex: none; min-height: 48px; padding: 0 22px;
+    border: 0; border-radius: 999px;
+    background: var(--yg-leaf); color: #fff;
+    font: 700 16px/1 var(--yg-sans); cursor: pointer;
+  }
+  body.yg-v2.yg-sticky-on { padding-bottom: 76px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.yg-v2 * { transition: none !important; }
+}
+
+/* Fresh Relevance "Popular choices picked just for you" block – hidden (all widths) */
+.tmspslot[data-slid*="customers-also-viewed"],
+.tmspslot[data-slid*="also-viewed"],
+[class*="pdp_customers_also_viewed"],
+[class*="customers_also_viewed"],
+[class*="customers-also-viewed"],
+.yg-hide-popular {
+  display: none !important; height: 0 !important; max-height: 0 !important;
+  margin: 0 !important; padding: 0 !important; border: 0 !important; overflow: hidden !important;
+}
+
+/* ==========================================================================
+   KEY FEATURES ICONS – tidy at every width (the site halves each icon inside
+   its slide, so captions wrap and the arrows sit on top of the first/last icon
+   in a narrow buy column). 600px and wider only; the JS sets how many icons show.
+   ========================================================================== */
+@media (min-width: 600px) {
+  body.yg-v2 .product-right-wrapper .icons-wrapper {
+    display: block !important; float: none !important; clear: both !important;
+    box-sizing: border-box !important;
+    width: 100% !important; max-width: none !important; height: auto !important;
+    margin: 16px 0 20px !important; padding: 0 7% !important;
+    text-align: left !important; overflow: visible !important;
+    background: linear-gradient(#fff 50%, #ccea81 50%) !important;
+  }
+  body.yg-v2 .product-right-wrapper .icons-wrapper::after { content: ""; display: table; clear: both; }
+  body.yg-v2 .product-right-wrapper .icons-wrapper .icon {
+    float: none !important; width: 100% !important; margin: 0 auto !important; text-align: center !important;
+  }
+  body.yg-v2 .product-right-wrapper .icons-wrapper .icon img {
+    display: block !important; width: 100% !important; max-width: 80px !important; height: auto !important;
+    margin: 0 auto 6px !important;
+  }
+  body.yg-v2 .product-right-wrapper .icons-wrapper .icon .icon-desc {
+    width: 100% !important; height: auto !important; min-height: 36px;
+    text-align: center !important;
+    font-size: 13px !important; line-height: 18px !important; font-weight: 600 !important;
+    color: #254f1c !important;
+  }
+  body.yg-v2 .product-right-wrapper #product-features-carousel {
+    float: none !important; display: block !important; position: relative !important;
+    width: 100% !important; max-width: 100% !important; height: auto !important; overflow: visible !important;
+  }
+  body.yg-v2 .product-right-wrapper .product-features-carousel .slick-list { overflow: hidden !important; height: auto !important; }
+  body.yg-v2 .product-right-wrapper .product-features-carousel .slick-track { height: auto !important; }
+  body.yg-v2 .product-right-wrapper .product-features-carousel .slick-slide {
+    height: auto !important; padding: 0 6px !important; box-sizing: border-box !important;
+  }
+  body.yg-v2 .product-right-wrapper .product-features-carousel .previous-button,
+  body.yg-v2 .product-right-wrapper .product-features-carousel .next-button {
+    position: absolute !important; top: 32% !important;
+    box-sizing: content-box !important;
+    width: 18px !important; height: 18px !important; padding: 10px !important; margin: 0 !important;
+    font-size: 18px !important; border: 1px solid #bbb !important; border-radius: 20px !important;
+    background: rgba(255, 255, 255, .7) !important;
+    display: block !important; z-index: 8 !important; transform: none !important;
+  }
+  body.yg-v2 .product-right-wrapper .product-features-carousel .previous-button { left: -6.8% !important; right: auto !important; }
+  body.yg-v2 .product-right-wrapper .product-features-carousel .next-button { left: auto !important; right: -7% !important; }
+}
+
+/* ==========================================================================
+   WATCH VIDEOS BUTTON (all widths) – pill with a play badge, same language as
+   the buy box (Figtree, deep green, leaf accent)
+   ========================================================================== */
+body.yg-v2 .video-button {
+  display: inline-flex !important; align-items: center; gap: 10px;
+  width: auto !important; height: auto !important; box-sizing: border-box;
+  padding: 8px 22px 8px 8px !important;
+  background: #fff !important;
+  border: 1.5px solid var(--yg-green-d) !important;
+  border-radius: 999px !important;
+  color: var(--yg-green-d) !important;
+  font: 700 14px/1 var(--yg-sans) !important;
+  letter-spacing: .06em;
+  text-align: left;
+  cursor: pointer; user-select: none;
+  box-shadow: 0 8px 18px -12px rgba(31, 42, 26, .55);
+  transition: background-color .15s ease, border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+body.yg-v2 .video-button::before {
+  content: ""; flex: none;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--yg-leaf) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3.5 2v8l6.5-4z' fill='%23fff'/%3E%3C/svg%3E") 55% 50% / 13px no-repeat;
+  transition: transform .15s ease, background-color .15s ease;
+}
+body.yg-v2 .video-button:hover {
+  background: var(--yg-lime) !important;
+  border-color: var(--yg-leaf) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 22px -12px rgba(74, 125, 27, .6);
+}
+body.yg-v2 .video-button:hover::before { background-color: var(--yg-leaf-d); transform: scale(1.06); }
+body.yg-v2 .video-button:active { transform: translateY(0); }
+body.yg-v2 .video-button:focus-visible { outline: 3px solid var(--yg-leaf); outline-offset: 3px; }
+
+/* ==========================================================================
+   SIZE GUIDE – trigger link + modal (restyle only: same pop-up, same images,
+   same content). The site toggles the modal with inline display:block, so the
+   grid is applied only while it is open.
+   5 cards on desktop, 3 on tablets, 2 on small tablets/phones, 1 on very small phones.
+   ========================================================================== */
+
+/* --- trigger: soft lime pill with the tape icon --- */
+body.yg-v2 #size-guide.view-size-guide {
+  display: inline-flex !important; align-items: center; gap: 8px;
+  float: none !important; width: auto !important; height: auto !important;
+  box-sizing: border-box;
+  margin: 2px 0 10px !important; padding: 7px 14px 7px 10px !important;
+  background: var(--yg-lime);
+  border: 1px solid var(--yg-line);
+  border-radius: 999px;
+  font: 700 13px/1 var(--yg-sans) !important;
+  letter-spacing: .06em;
+  color: var(--yg-green-d) !important;
+  cursor: pointer; user-select: none;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+body.yg-v2 #size-guide.view-size-guide > span {
+  display: inline-flex !important; align-items: center; justify-content: center;
+  float: none !important; width: auto !important; height: auto !important; margin: 0 !important; padding: 0 !important;
+}
+body.yg-v2 #size-guide.view-size-guide svg { width: 18px !important; height: 18px !important; color: var(--yg-leaf); }
+body.yg-v2 #size-guide.view-size-guide svg path { fill: currentColor; }
+body.yg-v2 #size-guide.view-size-guide:hover { background: #e7f1d3; border-color: var(--yg-leaf); }
+body.yg-v2 #size-guide.view-size-guide:focus-visible { outline: 3px solid var(--yg-leaf); outline-offset: 3px; }
+
+/* --- modal shell --- */
+body.yg-v2 .size-guide-wrapper {
+  top: 50%; left: 50%; margin: 0 !important;
+  transform: translate(-50%, -50%);
+  width: min(1040px, calc(100vw - 48px)); max-height: calc(100vh - 48px); overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: var(--yg-line, #d9e5c3) transparent;
+  height: auto !important; box-sizing: border-box; border: 0 !important;
+  padding: 0 36px 36px;                      /* top padding lives in the sticky heading */
+  background: #fff; border-radius: 20px;
+  box-shadow: 0 24px 70px rgba(20, 40, 15, .38);
+  font-family: var(--yg-sans, "Figtree", system-ui, sans-serif);
+}
+body.yg-v2 .size-guide-wrapper[style*="block"] {
+  display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px;
+  animation: yg-sg-in .3s cubic-bezier(.2, .8, .2, 1);
+}
+/* movement only – the site's own jQuery fadeIn(300) handles opacity. Animating opacity here as well
+   made the modal flash (the CSS animation ended first and handed back to the half-done jQuery fade). */
+@keyframes yg-sg-in {
+  from { transform: translate(-50%, -48%) scale(.985); }
+  to   { transform: translate(-50%, -50%) scale(1); }
+}
+
+/* backdrop: the site fades in its own #fullScreen (black, 40%) with the modal – tint it brand green
+   rather than stacking a second dim layer */
+body.yg-v2 #fullScreen { background: #142010 !important; }
+
+/* heading stays visible while the cards scroll (phones / short screens) */
+body.yg-v2 .size-guide-wrapper .heading {
+  grid-column: 1 / -1; grid-row: 1;
+  position: sticky; top: 0; z-index: 2;
+  float: none; width: auto;
+  margin: 0 -36px 0 !important; padding: 30px 88px 16px 36px !important;
+  background: rgba(255, 255, 255, .96);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  border-bottom: 1px solid #eef3e4;
+  font: 700 28px/1.15 var(--yg-sans, "Figtree", system-ui, sans-serif) !important;
+  letter-spacing: -.01em; color: var(--yg-green-d, #2f5a24) !important; text-transform: none !important;
+}
+body.yg-v2 .size-guide-wrapper .heading::after {
+  content: ""; display: block; width: 48px; height: 4px; margin-top: 10px; border-radius: 4px;
+  background: var(--yg-pink, #d6285a);
+}
+
+/* close: round lime button with a proper × (the site's text "X" is hidden), sticks with the heading */
+body.yg-v2 .size-guide-wrapper .close {
+  grid-column: -2 / -1; grid-row: 1; justify-self: end; align-self: start;
+  position: sticky !important; top: 24px; right: auto !important; left: auto !important; z-index: 3;
+  margin: 24px -14px 0 0;
+  width: 40px; height: 40px; padding: 0; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0 !important; line-height: 0; color: var(--yg-green-d, #2f5a24);
+  background: var(--yg-lime, #f1f7e4); border-radius: 50%; cursor: pointer;
+  transition: background .2s, color .2s, transform .2s;
+}
+body.yg-v2 .size-guide-wrapper .close::before { content: "\00d7"; font: 400 28px/1 var(--yg-sans, system-ui, sans-serif); margin-top: -2px; }
+body.yg-v2 .size-guide-wrapper .close:hover { background: var(--yg-green-d, #2f5a24); color: #fff; transform: rotate(90deg); }
+
+/* --- cards --- */
+body.yg-v2 .size-guide-wrapper .block {
+  float: none; width: auto; margin: 0; min-width: 0;
+  display: flex; flex-direction: column; box-sizing: border-box;
+  background: #fff; border: 1px solid var(--yg-line, #d9e5c3); border-radius: 16px; overflow: hidden;
+  transition: box-shadow .2s, transform .2s, border-color .2s;
+}
+
+body.yg-v2 .size-guide-wrapper .block:hover {
+  transform: translateY(-3px); border-color: var(--yg-leaf, #4a7d1b); box-shadow: 0 14px 30px -10px rgba(47, 90, 36, .28);
+}
+body.yg-v2 .size-guide-wrapper .block .head {
+  display: flex; align-items: center; justify-content: center; width: auto; height: 52px; padding: 0 12px;
+  box-sizing: border-box; font: 700 16px/1.2 var(--yg-sans, system-ui, sans-serif) !important;
+  letter-spacing: .01em; text-align: center; color: #fff;
+  background: linear-gradient(135deg, var(--yg-green-d, #2f5a24), var(--yg-leaf, #4a7d1b));
+}
+/* last card ("Garden Ready") gets the pink accent */
+body.yg-v2 .size-guide-wrapper .block:last-child .head { background: linear-gradient(135deg, #b81f4b, var(--yg-pink, #d6285a)); }
+body.yg-v2 .size-guide-wrapper .block img {
+  display: block; width: 100% !important; height: auto !important;
+  aspect-ratio: 1 / 1; object-fit: cover; background: var(--yg-lime, #f1f7e4);
+}
+/* spec rows: small label above the value, hairline between rows – easy to compare across cards */
+body.yg-v2 .size-guide-wrapper .block p {
+  display: block; box-sizing: border-box; width: auto !important; float: none !important;
+  margin: 0; padding: 10px 16px;
+  border-top: 1px solid #eef3e4;
+  font: 600 14px/1.35 var(--yg-sans, system-ui, sans-serif); color: var(--yg-ink, #1f2a1a); text-align: left;
+  overflow-wrap: anywhere;
+}
+body.yg-v2 .size-guide-wrapper .block img + p { border-top: 0; padding-top: 14px; }
+body.yg-v2 .size-guide-wrapper .block p:last-child { padding-bottom: 14px; }
+body.yg-v2 .size-guide-wrapper .block p br { display: none; }
+body.yg-v2 .size-guide-wrapper .block p strong {
+  display: block; margin: 0 0 2px; text-align: left;
+  font-size: 11px; line-height: 14px; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--yg-muted, #51604a);
+}
+
+/* --- enhancements: size scale, tighter images --- */
+
+/* "Smaller → Bigger" scale under the heading (row 2, full width). The cards run smallest → largest. */
+body.yg-v2 .size-guide-wrapper[style*="block"]::before,
+body.yg-v2 .size-guide-wrapper[style*="block"]::after {
+  grid-row: 2; align-self: center;
+  font: 700 11px/1 var(--yg-sans, system-ui, sans-serif);
+  letter-spacing: .1em; text-transform: uppercase; color: var(--yg-muted, #51604a);
+}
+body.yg-v2 .size-guide-wrapper[style*="block"]::before {
+  content: "Smaller";
+  grid-column: 1 / -1;
+  display: block; padding: 2px 0;
+  /* growing line from lime to leaf, between the two labels, with an arrow head at the end */
+  background:
+    linear-gradient(90deg, #cfe3a8, var(--yg-leaf, #4a7d1b)) no-repeat 78px 50% / calc(100% - 160px) 3px,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1 1l6 4-6 4z' fill='%234a7d1b'/%3E%3C/svg%3E") no-repeat calc(100% - 72px) 50% / 10px 10px;
+}
+body.yg-v2 .size-guide-wrapper[style*="block"]::after {
+  content: "Bigger";
+  grid-column: -2 / -1; justify-self: end;
+  color: var(--yg-green-d, #2f5a24);
+}
+
+/* image: less dead space above/below the plant (the photos have their own white background) */
+body.yg-v2 .size-guide-wrapper .block img {
+  aspect-ratio: 5 / 4 !important; object-fit: contain !important;
+  box-sizing: border-box; padding: 10px 10px 0;
+  background: #fff !important;
+  transition: transform .25s ease;
+}
+body.yg-v2 .size-guide-wrapper .block:hover img { transform: scale(1.04); }
+
+/* spec rows: value a touch stronger */
+body.yg-v2 .size-guide-wrapper .block p { padding: 9px 16px; font-weight: 700; font-size: 15px; }
+/* last card value colour picks up the pink accent on hover, like its header */
+body.yg-v2 .size-guide-wrapper .block:last-child:hover { border-color: var(--yg-pink, #d6285a); box-shadow: 0 14px 30px -10px rgba(214, 40, 90, .25); }
+
+/* sizing per width – the site's own <=800px modal rules (full-height, scroll box) are overridden here */
+@media (max-width: 1000px) {
+  body.yg-v2 .size-guide-wrapper[style*="block"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  body.yg-v2 .size-guide-wrapper {
+    width: calc(100vw - 24px) !important; max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px);
+    padding: 0 14px 18px !important; border-radius: 16px;
+  }
+  body.yg-v2 .size-guide-wrapper[style*="block"] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  body.yg-v2 .size-guide-wrapper .heading {
+    margin: 0 -14px 0 !important; padding: 20px 64px 12px 16px !important; font-size: 22px !important;
+  }
+  body.yg-v2 .size-guide-wrapper .heading::after { margin-top: 8px; height: 3px; }
+  body.yg-v2 .size-guide-wrapper .close { top: 14px; margin: 14px -4px 0 0; width: 36px; height: 36px; }
+  body.yg-v2 .size-guide-wrapper .block { border-radius: 14px; }
+  body.yg-v2 .size-guide-wrapper .block .head { height: 44px; font-size: 14px !important; }
+  body.yg-v2 .size-guide-wrapper .block p { padding: 8px 10px; font-size: 13px; }
+  body.yg-v2 .size-guide-wrapper .block img + p { padding-top: 10px; }
+  body.yg-v2 .size-guide-wrapper .block p:last-child { padding-bottom: 10px; }
+  body.yg-v2 .size-guide-wrapper .block p strong { font-size: 10px; }
+  body.yg-v2 .size-guide-wrapper .block p { font-size: 14px; }
+  body.yg-v2 .size-guide-wrapper .block img { padding: 8px 8px 0; }
+  body.yg-v2 .size-guide-wrapper[style*="block"]::before { background-position: 66px 50%, calc(100% - 60px) 50%; background-size: calc(100% - 136px) 3px, 9px 9px; }
+  /* lone 5th card is centred on its own row */
+  body.yg-v2 .size-guide-wrapper .block:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc(50% - 5px); justify-self: center; }
+}
+@media (max-width: 380px) {
+  body.yg-v2 .size-guide-wrapper[style*="block"] { grid-template-columns: 1fr; }
+  body.yg-v2 .size-guide-wrapper .block:last-child:nth-child(odd) { width: auto; }
+  body.yg-v2 .size-guide-wrapper .block img { max-height: 220px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.yg-v2 .size-guide-wrapper[style*="block"] { animation: none; }
+}
+
+
+/* ==========================================================================
+   BREADCRUMBS – restyle of the site's own trail (same links, same schema markup)
+   Live markup: .breadcrumb-wrapper > .centralWrapper > #breadCrumbWrapper.breadcrumbs >
+   div > a.breadcrumbs__item__link > .bcText   (last: span.breadcrumbs__item__active > .bcText > strong)
+   The site draws the "|" separators as a right border on each link – replaced with chevrons.
+   ========================================================================== */
+body.yg-v2 .breadcrumb-wrapper { background: #fff !important; border: 0 !important; }
+body.yg-v2 .breadcrumb-wrapper > .centralWrapper {
+  float: none !important; width: auto !important; height: auto !important;
+  max-width: 1440px; margin: 0 auto !important;
+  padding: 18px 20px 0 !important;            /* same left edge as the gallery / product grid */
+  box-sizing: border-box;
+}
+body.yg-v2 #breadCrumbWrapper {
+  display: flex !important; flex-wrap: wrap; align-items: center; row-gap: 6px;
+  float: none !important; width: auto !important; height: auto !important;
+  margin: 0 !important; padding: 0 !important;
+  font: 500 14px/1.3 var(--yg-sans) !important;
+  color: var(--yg-muted);
+}
+body.yg-v2 #breadCrumbWrapper > div {
+  display: inline-flex !important; align-items: center; min-width: 0;
+  float: none !important; margin: 0 !important; padding: 0 !important;
+}
+/* chevron separator */
+body.yg-v2 #breadCrumbWrapper > div + div::before {
+  content: ""; flex: none;
+  width: 6px; height: 6px; margin: 0 12px 0 9px;
+  border: solid var(--yg-muted); border-width: 0 1.6px 1.6px 0;
+  transform: rotate(-45deg); opacity: .5;
+}
+body.yg-v2 #breadCrumbWrapper .breadcrumbs__item__link {
+  display: inline-flex !important; align-items: center;
+  border: 0 !important; margin: 0 !important; padding: 4px 0 !important;
+  color: var(--yg-green-d) !important; text-decoration: none !important;
+  font: inherit !important;
+}
+body.yg-v2 #breadCrumbWrapper .breadcrumbs__item__link .bcText {
+  display: inline; font: inherit !important; color: inherit !important;
+  text-decoration: underline; text-decoration-color: transparent;
+  text-underline-offset: 3px; text-decoration-thickness: 1.5px;
+  transition: text-decoration-color .15s ease;
+}
+body.yg-v2 #breadCrumbWrapper .breadcrumbs__item__link:hover .bcText { text-decoration-color: currentColor; }
+body.yg-v2 #breadCrumbWrapper .breadcrumbs__item__link:focus-visible { outline: 3px solid var(--yg-leaf); outline-offset: 3px; border-radius: 6px; }
+
+/* home: icon in a soft lime circle */
+body.yg-v2 #breadCrumbWrapper > div:first-child .breadcrumbs__item__link {
+  justify-content: center; width: 32px; height: 32px; padding: 0 !important;
+  border-radius: 50%; background: var(--yg-lime);
+  transition: background-color .15s ease;
+}
+body.yg-v2 #breadCrumbWrapper > div:first-child .breadcrumbs__item__link:hover { background: #e3efcc; }
+body.yg-v2 #breadCrumbWrapper > div:first-child .bcText { display: inline-flex; line-height: 0; }
+body.yg-v2 #breadCrumbWrapper > div:first-child svg { width: 15px !important; height: 15px !important; color: var(--yg-green-d); }
+
+/* current page: soft pill, truncated if long */
+body.yg-v2 #breadCrumbWrapper .breadcrumbs__item__active {
+  display: inline-block; max-width: 42ch;
+  padding: 5px 12px !important; margin: 0 !important;
+  background: #f5f7f0; border: 1px solid var(--yg-line); border-radius: 999px;
+  color: var(--yg-ink) !important;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+body.yg-v2 #breadCrumbWrapper .breadcrumbs__item__active .bcText,
+body.yg-v2 #breadCrumbWrapper .breadcrumbs__item__active strong { font: 600 13px/1.3 var(--yg-sans) !important; color: inherit !important; }
+
+/* sit a little closer to the product */
+@media (min-width: 901px) {
+  body.yg-v2 .product-top-wrapper > .centralWrapper { padding-top: 16px !important; }
+}
+
+/* phones: one "‹ Parent category" back link instead of the full trail */
+@media (max-width: 600px) {
+  body.yg-v2 .breadcrumb-wrapper > .centralWrapper { padding: 12px 16px 4px !important; }
+  body.yg-v2 #breadCrumbWrapper > div { display: none !important; }
+  body.yg-v2 #breadCrumbWrapper > div:nth-last-of-type(2) { display: inline-flex !important; }
+  body.yg-v2 #breadCrumbWrapper > div:nth-last-of-type(2)::before {
+    margin: 0 8px 0 4px; transform: rotate(135deg); opacity: .8; border-color: var(--yg-green-d);
+  }
+  body.yg-v2 #breadCrumbWrapper > div:nth-last-of-type(2) .breadcrumbs__item__link { font-weight: 600 !important; }
+  /* if the parent is Home itself, keep the circle but no chevron */
+  body.yg-v2 #breadCrumbWrapper > div:first-child:nth-last-of-type(2)::before { content: none; }
+}

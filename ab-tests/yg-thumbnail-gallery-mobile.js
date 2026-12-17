@@ -4,6 +4,8 @@
  * Pair with: yg-thumbnail-gallery-mobile.css
  *
  * VER 5 — thumb tap closes Vimeo overlay (closeVideo) then changes slide.
+ * GA4 IDs: experiment `yg_pdp_thumbs_mobile` · variant `thumbs_under_main_image`
+ * Exposure: dataLayer `ce_ab_exposure` (once when rail builds on mobile).
  * Diagnostic: first thumb tap → dataLayer `pdp_gallery_engage` (GTM → GA4).
  *
  * Example: https://www.yougarden.com/item-s-pa221/dwarf-daffodil-tete-a-tete
@@ -12,6 +14,8 @@
   'use strict';
 
   var VER = '5';
+  var EXPERIMENT_ID = 'yg_pdp_thumbs_mobile';
+  var VARIANT_ID = 'thumbs_under_main_image';
   var RAIL_ID = 'ce-yg-thumbs';
   var STYLE_ID = 'ce-yg-thumbs-css';
   var ON = 'ce-yg-thumbs-on';
@@ -19,7 +23,24 @@
   var MQ = '(max-width: 599px)';
   var bound = false;
   var galleryEngageSent = false;
+  var exposureSent = false;
   var delegated = false;
+
+  function trackExposureOnce() {
+    if (exposureSent) return;
+    exposureSent = true;
+    try {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'ce_ab_exposure',
+        ce_experiment_id: EXPERIMENT_ID,
+        ce_variant_id: VARIANT_ID,
+        page_path: location.pathname
+      });
+    } catch (e) {
+      /* ignore */
+    }
+  }
 
   function trackGalleryEngageOnce(index) {
     if (galleryEngageSent) return;
@@ -30,6 +51,8 @@
         event: 'pdp_gallery_engage',
         gallery_action: 'thumb_tap',
         gallery_index: index,
+        ce_experiment_id: EXPERIMENT_ID,
+        ce_variant_id: VARIANT_ID,
         page_path: location.pathname
       });
     } catch (e) {
@@ -359,6 +382,7 @@
     if (ok) {
       bindCarousel();
       enableSwipe();
+      trackExposureOnce();
     }
     return ok;
   }

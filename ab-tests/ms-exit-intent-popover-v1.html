@@ -1,0 +1,411 @@
+{#
+   YouGarden Mail Shop – Exit Intent Popover with Product Carousel (v1, MS black/orange)
+   Drop-in for plantsmailshop.yougarden.com. Same fields / $TB / ouibounce / Swiper as YG v3.15.
+   Brand: charcoal/black (#1f1f1f) + Mail Shop orange (#df6912), cream tint (#f4eee4).
+   Paste into FR: Exit Intent Pop Up layout HTML.
+#}
+
+{% if meta.preview == "true" %}
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<script src="https://im.dycdn.net/npm/swiper@11/swiper-bundle.min.js"></script>
+{% endif %}
+
+{% set wrapperClass = safeid + '__popover-wrapper' %}
+{% set hiddenClass = safeid + '__hidden' %}
+{% set closeButtonClass = safeid + '__button-close' %}
+
+{% macro socialProof(product) %}
+{% if fields.socialProofMessaging.active %}
+	{% set proof = product.social_proof %}
+	{% if proof.purchased and fields.purchasedData.active and proof.purchased >= fields.purchasedData.minimumPurchased %}
+		<div class="{{ safeid }}__proof">{% if fields.purchasedData.displayNumber %}{{ proof.purchased }} {% endif %}{{ fields.purchasedData.text }}</div>
+	{% elif proof.carted and fields.cartedData.active and proof.carted >= fields.cartedData.minimumCarted %}
+		<div class="{{ safeid }}__proof">{% if fields.cartedData.displayNumber %}{{ proof.carted }} {% endif %}{{ fields.cartedData.text }}</div>
+	{% elif proof.browsed and fields.browsedData.active and proof.browsed >= fields.browsedData.minimumBrowsed %}
+		<div class="{{ safeid }}__proof">{% if fields.browsedData.displayNumber %}{{ proof.browsed }} {% endif %}{{ fields.browsedData.text }}</div>
+	{% elif fields.fallbackData.active %}
+		<div class="{{ safeid }}__proof">{{ fields.fallbackData.text }}</div>
+	{% endif %}
+{% endif %}
+{% endmacro %}
+
+<div id="{{ safeid }}__overlay" class="{{ safeid }} {{ safeid }}__overlay {{ safeid }}__animated" role="dialog" aria-modal="true" aria-labelledby="{{ safeid }}__title">
+	<div class="{{ safeid }}__popover-wrapper">
+		<div class="{{ safeid }}__popover-content fr-popover-modal-dialog">
+			<button type="button" class="{{ safeid }}__button-close" aria-label="Close">
+				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+			</button>
+			{% if fields.headerContainer.active %}
+				<div class="{{ safeid }}__popover-header">
+					{% if fields.headline.active %}
+						<h2 id="{{ safeid }}__title" class="{{ safeid }}__headline">{{ mergeField( fields.headline.text) }}</h2>
+					{% endif %}
+					{% if fields.message.active %}
+						<p class="{{ safeid }}__message">{{ fields.message.text }}</p>
+					{% endif %}
+				</div>
+			{% endif %}
+			<div class="{{ safeid }}__carousel">
+				<button type="button" class="{{ safeid }}__nav {{ safeid }}__nav--prev" aria-label="Previous products">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+				</button>
+				<div class="{{ safeid }}__swiper swiper">
+					<div class="swiper-wrapper">
+						{% for product in products %}
+							{% set productUrl = mergeField( fields.redirectURL, { product: product })|set_ga_tracking(
+								utm_campaign=mergeField( fields.utmCampaign, {}),
+								utm_medium=mergeField( fields.utmMedium, {}),
+								utm_source=mergeField( fields.utmSource, {})) %}
+							<div class="swiper-slide">
+								<a class="{{ safeid }}__card" href="{{ productUrl }}">
+									{% if fields.image.active %}
+										<div class="{{ safeid }}__product-image">
+											<img src="{{ product.img }}" loading="lazy" alt="{{ product.n }}">
+										</div>
+									{% endif %}
+									<div class="{{ safeid }}__product-body">
+										{% if fields.name.active %}
+											<div class="{{ safeid }}__product-name">{{ (product.n or "")|truncate( fields.name.maxChars) }}</div>
+										{% endif %}
+										{{ socialProof(product) }}
+										<div class="{{ safeid }}__product-footer">
+											{% if fields.price.active %}
+												<div class="{{ safeid }}__product-price">
+													<span class="{{ safeid }}__from">Just</span>
+													<strong>{{ product.uv|format_currency(product.curr,2) }}</strong>
+													{% if fields.price.suffix %}<span class="{{ safeid }}__suffix">{{ fields.price.suffix }}</span>{% endif %}
+												</div>
+											{% endif %}
+											<span class="{{ safeid }}__shop">View details</span>
+										</div>
+									</div>
+								</a>
+							</div>
+						{% endfor %}
+					</div>
+				</div>
+				<button type="button" class="{{ safeid }}__nav {{ safeid }}__nav--next" aria-label="Next products">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+				</button>
+			</div>
+			{% if fields.cta.active %}
+				<div class="{{ safeid }}__header-cta-button">
+					<a href="{{ mergeField( fields.buttonHref, {})|set_ga_tracking(
+						utm_campaign=mergeField( fields.utmCampaign, {}),
+						utm_medium=mergeField( fields.utmMedium, {}),
+						utm_source=mergeField( fields.utmSource, {})) }}">{{ fields.cta.text }}</a>
+				</div>
+			{% endif %}
+		</div>
+	</div>
+</div>
+
+<link rel="stylesheet" href="https://im.dycdn.net/npm/swiper@11/swiper-bundle.min.css">
+<style type="text/css">
+	.{{ safeid }} {
+		--ms-orange: #df6912;
+		--ms-orange-dark: #c45a0e;
+		--ms-ink: #1f1f1f;
+		--ms-muted: #767676;
+		--ms-tint: #f4eee4;
+		--ms-line: #ece4d6;
+		--ms-cream: #faf6f0;
+	}
+	.{{ safeid }}__overlay,
+	.{{ safeid }}__overlay * { box-sizing: border-box; white-space: normal !important; }
+	.{{ safeid }}__shop { white-space: nowrap !important; }
+	.{{ safeid }}__headline,
+	.{{ safeid }}__message,
+	.{{ safeid }}__product-name {
+		white-space: normal !important;
+		overflow-wrap: break-word;
+		max-width: 100%;
+	}
+	.{{ safeid }}__overlay {
+		{% if meta.preview != 'true' %}display: none;{% endif %}
+		position: fixed; inset: 0; overflow: auto; z-index: 10000;
+		background: rgba(20, 16, 12, .58);
+		-webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+		font-family: Arial, Helvetica, sans-serif; color: var(--ms-ink);
+	}
+	.{{ wrapperClass }} {
+		display: flex; min-height: 100%; padding: 24px 16px;
+		justify-content: center; align-items: center;
+	}
+	.{{ safeid }}__popover-content {
+		position: relative; width: 100%; max-width: min({{ fields.width }}px, 540px);
+		margin: auto; max-height: calc(100vh - 32px); overflow-y: auto;
+		padding: 22px 20px 20px; background: #fff; border-radius: 16px;
+		box-shadow: 0 24px 60px rgba(0, 0, 0, .28); overflow-x: hidden;
+		{% if fields.border %}border: {{ fields.borderWeight }}px {{ fields.borderStyle }} {{ fields.borderColor }};{% endif %}
+	}
+	.{{ closeButtonClass }} {
+		position: absolute; top: 14px; right: 14px; z-index: 3;
+		width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%;
+		background: #fff; color: var(--ms-ink); box-shadow: 0 1px 4px rgba(0,0,0,.14);
+		display: flex; align-items: center; justify-content: center; cursor: pointer;
+		transition: background-color .15s ease, transform .15s ease;
+	}
+	.{{ closeButtonClass }} svg { width: 18px; height: 18px; pointer-events: none; }
+	.{{ closeButtonClass }}:hover { background: var(--ms-tint); transform: rotate(90deg); }
+	.{{ closeButtonClass }}:focus,
+	.{{ closeButtonClass }}:focus-visible { outline: none !important; box-shadow: 0 1px 4px rgba(0,0,0,.14) !important; }
+	.{{ safeid }}__popover-header {
+		display: flex; flex-direction: column; align-items: center; text-align: center;
+		gap: 6px; padding: 4px 40px 0;
+	}
+	.{{ safeid }}__headline {
+		margin: 0; color: var(--ms-ink);
+		font: 700 clamp(19px, 1rem + .8vw, 23px)/1.2 Arial, Helvetica, sans-serif;
+	}
+	.{{ safeid }}__message {
+		margin: 0; max-width: 440px; color: var(--ms-muted);
+		font: 400 14px/1.45 Arial, Helvetica, sans-serif;
+	}
+	.{{ safeid }}__carousel { position: relative; margin: 16px -12px 0; padding: 0 42px; }
+	.{{ safeid }}__swiper { width: 100%; padding: 2px; overflow: hidden; }
+	.{{ safeid }} .swiper-wrapper { align-items: stretch; }
+	.{{ safeid }} .swiper-slide { height: auto; display: flex; }
+	.{{ safeid }}__nav {
+		position: absolute; top: 50%; z-index: 2; width: 32px; height: 32px; margin-top: -16px;
+		padding: 0; border: 1px solid var(--ms-line); border-radius: 50%;
+		background: #fff; color: var(--ms-ink); box-shadow: 0 2px 8px rgba(0,0,0,.14);
+		display: flex; align-items: center; justify-content: center; cursor: pointer;
+	}
+	.{{ safeid }}__nav svg { width: 16px; height: 16px; }
+	.{{ safeid }}__nav:hover { background: var(--ms-tint); color: var(--ms-orange); }
+	.{{ safeid }}__nav:focus, .{{ safeid }}__nav:focus-visible { outline: none !important; }
+	.{{ safeid }}__nav--prev { left: 0; }
+	.{{ safeid }}__nav--next { right: 0; }
+	.{{ safeid }}__nav.swiper-button-disabled { opacity: .35; cursor: default; }
+	.{{ safeid }}__nav.swiper-button-lock { display: none; }
+	.{{ safeid }}__card {
+		display: flex; flex-direction: column; width: 100%; padding: 0;
+		background: #fff; border: 1px solid var(--ms-line); border-radius: 10px;
+		overflow: hidden; color: inherit; text-decoration: none;
+	}
+	.{{ safeid }}__card:focus-visible { outline: 2px solid var(--ms-orange); outline-offset: 2px; }
+	.{{ safeid }}__product-image {
+		position: relative; aspect-ratio: 1 / 1; background: var(--ms-cream); overflow: hidden;
+	}
+	.{{ safeid }}__product-image img {
+		display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease;
+	}
+	.{{ safeid }}__card:hover .{{ safeid }}__product-image img { transform: scale(1.04); }
+	.{{ safeid }}__product-body { display: flex; flex-direction: column; flex: 1; text-align: center; }
+	.{{ safeid }}__product-name {
+		display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+		min-height: calc(2 * 1.4em + 10px); padding: 10px 8px 0; color: var(--ms-ink);
+		font: 700 13px/1.4 Arial, Helvetica, sans-serif;
+	}
+	.{{ safeid }}__card:hover .{{ safeid }}__product-name { text-decoration: underline; text-underline-offset: 3px; }
+	.{{ safeid }}__proof { display: none; }
+	.{{ safeid }}__product-footer { display: flex; flex-direction: column; margin-top: auto; }
+	.{{ safeid }}__product-price {
+		display: flex; align-items: baseline; justify-content: center; gap: 5px;
+		padding: 10px 8px 12px; font: 700 15px/1 Arial, Helvetica, sans-serif;
+	}
+	.{{ safeid }}__from { color: var(--ms-ink); font: inherit; }
+	.{{ safeid }}__product-price strong { color: var(--ms-orange); font: inherit; }
+	.{{ safeid }}__suffix { color: var(--ms-muted); font: 400 11px/1.2 Arial, Helvetica, sans-serif; }
+	.{{ safeid }}__shop {
+		display: flex; align-items: center; justify-content: center; width: 100%;
+		padding: 11px 8px; background: var(--ms-orange); color: #fff;
+		font: 700 12.5px/1 Arial, Helvetica, sans-serif; text-transform: uppercase;
+		letter-spacing: .03em; transition: background-color .15s ease;
+	}
+	.{{ safeid }}__card:hover .{{ safeid }}__shop { background: var(--ms-orange-dark); }
+	.{{ safeid }}__header-cta-button { margin-top: 16px; text-align: center; }
+	.{{ safeid }}__header-cta-button a {
+		display: inline-flex; align-items: center; justify-content: center; min-width: 190px;
+		padding: 12px 24px; border-radius: 8px; background: var(--ms-orange); color: #fff;
+		font: 700 14px/1 Arial, Helvetica, sans-serif; text-decoration: none;
+		transition: background-color .15s ease, transform .15s ease;
+	}
+	.{{ safeid }}__header-cta-button a:hover { background: var(--ms-orange-dark); transform: translateY(-1px); }
+	.{{ safeid }}__header-cta-button a:focus-visible { outline: 2px solid var(--ms-orange); outline-offset: 3px; }
+	@media (max-width: 599px) {
+		.{{ wrapperClass }} { align-items: flex-end; padding: 0; }
+		.{{ safeid }}__popover-content {
+			max-width: none; margin: auto 0 0; max-height: 92vh;
+			padding: 26px 16px calc(20px + env(safe-area-inset-bottom));
+			border-radius: 16px 16px 0 0;
+		}
+		.{{ safeid }}__popover-content::after {
+			content: ""; position: absolute; top: 8px; left: 50%; width: 40px; height: 4px;
+			margin-left: -20px; border-radius: 4px; background: #d9cfc0;
+		}
+		.{{ closeButtonClass }} { top: 12px; right: 12px; width: 34px; height: 34px; }
+		.{{ safeid }}__popover-header { padding: 6px 28px 0; }
+		.{{ safeid }}__headline { font-size: 19px; }
+		.{{ safeid }}__message { font-size: 13px; }
+		.{{ safeid }}__carousel { margin: 16px -10px 0; padding: 0 32px; }
+		.{{ safeid }}__nav { width: 28px; height: 28px; margin-top: -14px; }
+		.{{ safeid }}__header-cta-button a { width: 100%; }
+	}
+	.{{ hiddenClass }} { display: none !important; }
+	.{{ safeid }}__animated { animation-duration: .35s; animation-fill-mode: both; }
+	.{{ safeid }}__animate--fadeIn { animation-name: {{ safeid }}_fadeIn; }
+	.{{ safeid }}__animate--fadeOut { animation-name: {{ safeid }}_fadeOut; }
+	.{{ safeid }}__animate--fadeIn .{{ safeid }}__popover-content { animation: {{ safeid }}_rise .4s cubic-bezier(.2, .8, .2, 1) both; }
+	@keyframes {{ safeid }}_fadeIn { from { opacity: 0; } to { opacity: 1; } }
+	@keyframes {{ safeid }}_fadeOut { from { opacity: 1; } to { opacity: 0; } }
+	@keyframes {{ safeid }}_rise { from { opacity: 0; transform: translateY(24px) scale(.98); } to { opacity: 1; transform: none; } }
+	@media print, (prefers-reduced-motion: reduce) {
+		.{{ safeid }}__animated,
+		.{{ safeid }}__animated * { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+	}
+</style>
+
+<script type="text/javascript">
+(function() {
+	var root = document.getElementById('{{ safeid }}__overlay');
+	if (!root) return;
+	var ctaButton = root.querySelector('.{{ safeid }}__header-cta-button > a');
+	var fired = false, modalClosed = false, popup, swiperInstance = null, prevOverflow = '';
+	if (ctaButton) ctaButton.addEventListener('click', actionButtonClicked);
+	root.addEventListener('click', modalClick);
+	document.addEventListener('keyup', modalKeyup);
+	function actionButtonClicked(e) {
+		e.preventDefault();
+		dismissModal();
+		if (typeof $TB == 'object') $TB.popoverEvent('{{ uniqueid }}', 19);
+	}
+	function modalClick(e) {
+		var t = e.target;
+		if ((t.closest && t.closest('.{{ closeButtonClass }}')) || t.classList.contains('{{ wrapperClass }}') || t === root) {
+			e.preventDefault();
+			dismissModal();
+		}
+	}
+	function modalKeyup(e) {
+		if ((e.key === 'Escape' || e.keyCode === 27) && fired) dismissModal();
+	}
+	function lockScroll(on) {
+		var html = document.documentElement;
+		if (on) { prevOverflow = html.style.overflow; html.style.overflow = 'hidden'; }
+		else { html.style.overflow = prevOverflow; }
+	}
+	function closeModal() {
+		modalClosed = true; fired = false;
+		root.classList.add('{{ safeid }}__animate--fadeOut');
+		function hidePopover(e) {
+			if (e && e.target !== root) return;
+			root.classList.add('{{ hiddenClass }}');
+			root.classList.remove('{{ safeid }}__animate--fadeOut');
+			root.removeEventListener('animationend', hidePopover);
+			lockScroll(false);
+		}
+		root.addEventListener('animationend', hidePopover);
+	}
+	function dismissModal() {
+		if (!modalClosed) {
+			closeModal();
+			try { $TB.popoverDismissed('{{ slotid }}'); } catch (e) {}
+		}
+	}
+	function firePopover() { if (!fired && popup) popup.fire(); }
+	function popoverTimeout() {
+		if ({{ fields.showOnLoad }}) {
+			firePopover();
+		} else if ({{ fields.popupFixedDelay }} && {{ fields.popupFixedDelay }} > 0) {
+			window.setTimeout(function () {
+				if (document.cookie.replace(/(?:(?:^|.*;\s*){{ fields.cookieName }}\s*\=\s*([^;]*).*$)|^.*$/, "$1") !== "true") {
+					firePopover();
+				}
+			}, {{ ( fields.popupFixedDelay * 1000) }});
+		}
+	}
+	var swiperOptions = {
+		speed: 350,
+		slidesPerView: Math.min({{ fields.columns }}, 2),
+		spaceBetween: 4,
+		watchOverflow: true,
+		autoplay: {{ fields.autoplay }},
+		loop: {{ fields.loop }},
+		grabCursor: true,
+		breakpoints: {
+			{% if fields.breakpoint1.active %}
+			{{ fields.breakpoint1.minWidth }}: { slidesPerView: Math.min({{ fields.breakpoint1.columnCount }}, 2), spaceBetween: 6 },
+			{% endif %}
+			{% if fields.breakpoint2.active %}
+			{{ fields.breakpoint2.minWidth }}: { slidesPerView: Math.min({{ fields.breakpoint2.columnCount }}, 2), spaceBetween: 8 },
+			{% endif %}
+		},
+		breakpointsBase: 'window',
+		navigation: {
+			nextEl: root.querySelector('.{{ safeid }}__nav--next'),
+			prevEl: root.querySelector('.{{ safeid }}__nav--prev')
+		},
+		a11y: { enabled: true }
+	};
+	function initSwiper(SwiperLib) {
+		if (swiperInstance) { swiperInstance.update(); return; }
+		var S = SwiperLib || window.Swiper;
+		if (!S) return;
+		swiperInstance = new S(root.querySelector('.{{ safeid }}__swiper'), swiperOptions);
+	}
+	function ouibounceCallback() {
+		try {
+			if (typeof require == 'function') {
+				require(['swiper'], function (Swiper) { initSwiper(Swiper); });
+			} else if (window.Swiper) {
+				initSwiper(window.Swiper);
+			} else if (typeof $TB !== 'undefined' && typeof $TB.getScript == 'function') {
+				$TB.getScript('https://im.dycdn.net/npm/swiper@11/swiper-bundle.min.js', function () { initSwiper(window.Swiper); });
+			}
+		} catch (e) {}
+		if (!fired) {
+			fired = true; modalClosed = false;
+			try {
+				$TB.popoverShown('{{ slotid }}');
+				root.classList.remove('{{ hiddenClass }}');
+				root.classList.add('{{ safeid }}__animate--fadeIn');
+				lockScroll(true);
+				root.addEventListener('animationend', function done(e) {
+					if (e.target !== root) return;
+					root.classList.remove('{{ safeid }}__animate--fadeIn');
+					root.removeEventListener('animationend', done);
+				});
+			} catch (e) {}
+		}
+	}
+	if (typeof require == 'function') {
+		var paths = {
+			'ouibounce': 'https://im.dycdn.net/ajax/libs/ouibounce/0.0.12/ouibounce.min',
+			'swiper': 'https://im.dycdn.net/npm/swiper@11/swiper-bundle.min'
+		};
+		if (require.defined('swiper')) delete paths.swiper;
+		require.config({ paths: paths });
+	}
+	var ouibounceOptions = {
+		cookieExpire: {{ fields.daysBetweenPopups }},
+		cookieName: '{{ fields.cookieName }}',
+		callback: ouibounceCallback,
+		sitewide: true,
+		aggressive: {{ fields.showOnLoad }},
+		timer: {% if fields.popupMinimumDelay %}{{ ( fields.popupMinimumDelay * 1000) }}{% else %}1000{% endif %},
+		{% if fields.showOnExitIntent %}
+		delay: {% if fields.delayBeforeExitIntent %}{{ fields.delayBeforeExitIntent }}{% else %}250{% endif %}
+		{% else %}
+		delay: 3600000
+		{% endif %}
+	};
+	try {
+		if (typeof require == 'function') {
+			require(['ouibounce'], function (ouibounce) {
+				popup = ouibounce(root, ouibounceOptions);
+				popoverTimeout();
+			});
+		} else if (typeof $TB !== 'undefined' && typeof $TB.getScript == 'function') {
+			$TB.getScript('https://im.dycdn.net/ajax/libs/ouibounce/0.0.12/ouibounce.min.js', function () {
+				popup = ouibounce(root, ouibounceOptions);
+				popoverTimeout();
+			});
+		}
+	} catch (e) {}
+	{% if meta.preview == "true" %}
+		if (window.Swiper) initSwiper(window.Swiper);
+	{% endif %}
+})();
+</script>

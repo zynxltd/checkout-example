@@ -1989,24 +1989,57 @@ body.co-club-modal-open {
     border: none;
 }
 
-.co-marketing-optin {
-    margin-top: 12px;
-}
-
-.co-check--marketing {
-    align-items: flex-start;
-}
-
-.co-check--marketing__copy {
+/* Marketing opt-out above Pay now (same wording as the live checkout) */
+.co-optout {
+    margin: 0 0 20px;
     font-size: 13px;
     line-height: 1.5;
-    color: #7a726c;
+    color: #483f3a;
 }
 
-.co-check--marketing__copy a {
+.co-optout p {
+    margin: 0;
+}
+
+.co-optout__toggle {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.co-optout__panel {
+    margin-top: 12px;
+    padding: 16px;
+    border: 1px solid #d9d9d9;
+    background: #f1f1f1;
+}
+
+.co-optout__panel .co-optout__lead {
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.co-optout .co-check {
+    margin: 10px 0 0;
+    font-size: 13px;
+}
+
+.co-optout .co-optout__partners {
+    margin-top: 22px;
+}
+
+.co-optout .co-optout__privacy {
+    margin-top: 14px;
+}
+
+.co-optout__privacy a {
     color: #264f1c;
     text-decoration: underline;
-    text-underline-offset: 2px;
 }
 
 .co-optins__legend {

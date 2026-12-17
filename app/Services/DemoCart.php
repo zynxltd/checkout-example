@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Support\DemoDrawerVariant;
+use App\Support\HomeMobileShop;
 use App\Support\HomeV2;
 
 class DemoCart
@@ -1622,6 +1623,26 @@ class DemoCart
                 'club_price' => 33.98,
                 'club_saving_per_unit' => 6.00,
             ],
+            'PA350' => [
+                'sku' => 'PA350',
+                'name' => "Lilac 'Palibin' Standard",
+                'variant' => '1 x standard tree',
+                'image' => 'https://s3.amazonaws.com/YouGarden/Web/500x500/510317.jpg',
+                'price' => 24.99,
+                'was_price' => null,
+                'club_price' => 21.24,
+                'club_saving_per_unit' => 3.75,
+            ],
+            '510759' => [
+                'sku' => '510759',
+                'name' => "Nandina 'Obsessed' - Sacred Bamboo",
+                'variant' => '1 x plant',
+                'image' => 'https://s3.amazonaws.com/YouGarden/Web/500x500/510759.jpg',
+                'price' => 14.99,
+                'was_price' => null,
+                'club_price' => 12.74,
+                'club_saving_per_unit' => 2.25,
+            ],
             '560606' => [
                 'sku' => '560606',
                 'name' => "Canna 'Tropicanna'",
@@ -1680,7 +1701,7 @@ class DemoCart
                 'was_price' => self::CLUB_WAS_PRICE,
                 'is_club' => true,
             ],
-        ] + self::listingCatalogueEntries() + TvLiveShow::catalogueEntries() + HomeV2::catalogueEntries();
+        ] + self::listingCatalogueEntries() + TvLiveShow::catalogueEntries() + HomeV2::catalogueEntries() + HomeMobileShop::catalogueEntries();
     }
 
     public static function hasClubInCart(): bool
@@ -2170,10 +2191,9 @@ class DemoCart
             }
             $unitPrice = self::unitPriceForCart($product, $clubActive);
             $line = round($unitPrice * $row['qty'], 2);
-            $wasUnit = (float) ($product['was_price'] ?? 0);
-            if ($wasUnit <= $unitPrice) {
-                $wasUnit = round($unitPrice * 1.5, 2);
-            }
+            // Only a real "was" price counts as a saving. Without one, compare with the normal price,
+            // so the difference is just the Club saving (or nothing).
+            $wasUnit = max((float) ($product['was_price'] ?? 0), (float) $product['price'], $unitPrice);
             $lineWas = $wasUnit * $row['qty'];
             $lineSaving = max(0, round($lineWas - $line, 2));
             $lineClubSaving = 0.0;
@@ -2225,8 +2245,9 @@ class DemoCart
         // Basket drawer total should exclude delivery (delivery is chosen/confirmed at checkout)
         $basketTotal = round(max(0, $subtotal - $offerDiscount), 2);
         $total = round(max(0, $subtotal + $delivery - $offerDiscount - $voucherDiscount), 2);
-        // Club pricing is already in the line prices, so "was" minus subtotal includes the Club saving.
-        $yourSavings = $savingsFromWas;
+        // "Was" minus subtotal includes the Club saving (it's in the line prices). Like the live basket,
+        // keep the two apart: Total Saving excludes the Club saving, which every page shows on its own.
+        $yourSavings = max(0, round($savingsFromWas - $clubMemberSavings, 2));
 
         $giftMax = self::GIFT_PROGRESS_MAX;
         $giftMilestone = self::GIFT_PROGRESS_MILESTONE;
@@ -2365,6 +2386,7 @@ class DemoCart
             'item_count' => $cart['item_count'],
             'subtotal' => $cart['subtotal'],
             'your_savings' => $cart['your_savings'],
+            'club_member_savings' => $cart['club_member_savings'],
             'offer_code' => $cart['offer_code'],
             'offer_discount' => $cart['offer_discount'],
             'voucher_code' => $cart['voucher_code'],

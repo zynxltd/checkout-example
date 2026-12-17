@@ -152,6 +152,7 @@
   border: 2px solid #fff;
 }
 .yh__badge.is-empty { display: none; }
+.yh__badge--mobile { display: none; }
 
 /* ---------- mini basket (demo partial) – same card as the Crazy Egg variant ----------
    Open/close is handled by yg-cart-drawer.js (hover, when Prototype tools → mini basket is on). */
@@ -712,6 +713,22 @@ html.yh-menu-open .yh-backdrop { opacity: 1; visibility: visible; transition-del
 /* Mobile: no category pill row under the search (Christmas / Sale / New / categories) */
 @media (max-width: 1000px) {
   .yh__chips { display: none !important; }
+
+  /* basket count on the wheelbarrow */
+  .yh .yh__util--basket .yh__ico--basket { position: relative; overflow: visible; }
+  .yh .yh__basket .yh__badge--mobile:not([hidden]) { display: block; top: -8px; right: -6px; }
+
+  /* search: plain green icon, no filled circle */
+  .yh .yh__search .demo-header__search-btn,
+  .yh .yh__search .demo-header__search-btn:hover {
+    width: 44px;
+    height: 44px;
+    right: 2px;
+    background: none;
+    box-shadow: none;
+    color: var(--yh-green);
+  }
+  .yh .yh__search .demo-header__search-btn .yh__ico { width: 21px; height: 21px; }
 }
 
 /* =====================================================================================
@@ -780,4 +797,32 @@ html.yh-menu-open .yh-backdrop { opacity: 1; visibility: visible; transition-del
   .yh__util--club .yh__ico { width: 34px; height: 34px; padding: 7px; }
   .yh .yh__basket .yh__util--basket .yh__ico--basket { width: 44px !important; height: 37px !important; }
   .yh .yh__basket .yh__util--basket .yh__ico--basket img { width: 44px; }
+}
+
+/* Search: plain green icon, no round green button */
+.yh .yh__search .demo-header__search-btn,
+.yh .yh__search .demo-header__search-btn:hover,
+.yh .yh__search .demo-header__search-btn:focus { background: none; box-shadow: none; color: var(--yh-green); }
+@media (min-width: 1001px) {
+  .yh .yh__search .demo-header__search-btn .yh__ico { width: 24px; height: 24px; }
+}
+
+/* Nav bar styled like yougarden.com (17/12/2026): square full-height blocks, uppercase, no gaps or arrows */
+@media (min-width: 1001px) {
+  .yh { --yh-new: #812881; --yh-xmas: #a90b02; }
+  .yh__list, .yh.is-stuck .yh__list { gap: 0; }
+  .yh .yh__list .yh__item .yh__top,
+  .yh.is-stuck .yh__list .yh__item .yh__top,
+  .yh.is-stuck .yh__list .yh__item.has-panel.is-open .yh__top {
+    height: 48px; margin: 0; padding: 0 17px; border-radius: 0;
+    font: 600 14px/1 Arial, Helvetica, sans-serif; letter-spacing: normal; text-transform: uppercase; white-space: nowrap;
+  }
+  .yh.is-stuck .yh__list .yh__item .yh__top,
+  .yh.is-stuck .yh__list .yh__item.has-panel.is-open .yh__top { height: 64px; padding: 0 10px; font-size: 13px; }
+  .yh__list .yh__caret { display: none; }
+}
+@media (min-width: 1001px) and (max-width: 1240px) {
+  .yh .yh__list .yh__item .yh__top { padding: 0 11px; font-size: 13px; }
+  .yh.is-stuck .yh__list .yh__item .yh__top,
+  .yh.is-stuck .yh__list .yh__item.has-panel.is-open .yh__top { padding: 0 6px; font-size: 11.5px; }
 }

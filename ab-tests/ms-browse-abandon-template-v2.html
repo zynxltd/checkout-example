@@ -1,0 +1,251 @@
+{# YouGarden Mail Shop — Browse Abandon v2 (Fresh Relevance Trigger SmartBlock) #}
+{# Layout: 2-up product cards. A lone last product (1 product, or the 3rd of 3) becomes a wide #}
+{# "featured" card: image left, details right. #}
+{# Cards: white, rounded, soft border, sitting on a warm cream panel. Names are clamped to two #}
+{# lines and price rows share one height per row, so the orange buttons always line up. #}
+{# Sale items show the struck-through was price and a pink "Save £X" tag. #}
+{# Paste into FR: Trigger SmartBlocks → HTML. Headline OFF by default — the H1 lives in Dotdigital. #}
+
+{% set ms_orange = '#df6912' %}
+{% set ms_ink = '#1f1f1f' %}
+{% set ms_muted = '#767676' %}
+{% set ms_white = '#ffffff' %}
+{% set font_fallback = 'Arial, Helvetica, sans-serif' %}
+{% set currency = cart.curr if cart and cart.curr else 'GBP' %}
+
+{% set email_width = (fields.width or 660)|int %}
+{% set cols = 2 %}
+{% set panel_bg = fields.backgroundColor or '#faf6f0' %}
+{% set card_bg = fields.cardBackground or ms_white %}
+{% if fields.border.active %}
+{% set card_border = '1px solid ' + (fields.border.color or '#ece4d6') %}
+{% else %}
+{% set card_border = '0' %}
+{% endif %}
+{% set sale_color = fields.prices.saveBadgeColor or '#e3185d' %}
+
+{# widths: panel padding 8 + column padding 6 + card border 1 + card padding 10 #}
+{% set grid_card = ((email_width - 16) / 2 - 12)|int %}
+{% set grid_img = grid_card - 22 %}
+{% set feature_card = email_width - 16 - 12 %}
+{% set feature_img = (feature_card * 0.44)|int - 14 %}
+{% set feature_copy = feature_card - (feature_card * 0.44)|int - 36 %}
+
+{% set name_px = fields.productName.size.size|default(20)|int %}
+{% set name_grid_px = fields.productName.gridSize.size|default(15)|int %}
+{% set name_mobile_px = fields.productName.mobileSize.size|default(14)|int %}
+{% set name_slot = (name_grid_px * 1.3 * 2)|int + 2 %}
+{% set name_mobile_slot = (name_mobile_px * 1.3 * 2)|int + 2 %}
+
+{% set price_px = fields.prices.size.size|default(18)|int %}
+{% set feature_price_px = fields.prices.featureSize.size|default(26)|int %}
+{% set feature_price_mobile_px = fields.prices.featureMobileSize.size|default(20)|int %}
+{% set was_px = fields.prices.wasPriceSize.size|default(12)|int %}
+{% set was_row = was_px + 10 %}
+
+{% set cta_px = fields.callToAction.size.size|default(15)|int %}
+{% set cta_mobile_px = fields.callToAction.mobileSize.size|default(13)|int %}
+{% set cta_pad_y = fields.callToAction.paddingVertical|default(12)|int %}
+{% set cta_pad_x = fields.callToAction.paddingHorizontal|default(10)|int %}
+{% set cta_mobile_pad_y = fields.callToAction.mobilePaddingVertical|default(11)|int %}
+{% set cta_mobile_pad_x = fields.callToAction.mobilePaddingHorizontal|default(6)|int %}
+{% set cta_bg = fields.callToAction.colors.background if fields.callToAction.colors.background else ms_orange %}
+{% set cta_fg = fields.callToAction.colors.foreground if fields.callToAction.colors.foreground else ms_white %}
+{% set cta_radius = fields.callToAction.borderRadius if fields.callToAction.borderRadius else '8px' %}
+{% set cta_border = fields.callToAction.border %}
+{% set cta_border_w = (fields.callToAction.borderWeight|default(0))|int %}
+{% set cta_border_color = fields.callToAction.borderColor if fields.callToAction.borderColor else ms_ink %}
+{% set cta_border_style = fields.callToAction.borderStyle if fields.callToAction.borderStyle else 'solid' %}
+{% set cta_label = fields.callToAction.text|replace(' >', '&nbsp;&rsaquo;') %}
+{% set cta_h = (fields.callToAction.height|default(44))|int %}
+{% set cta_arc = 50 if cta_radius == '999px' else (18 if cta_radius == '8px' else 0) %}
+{% set cta_font = fields.callToAction.font or 'Arial' %}
+
+{% if products %}
+<style type="text/css">
+	.ms-ba-outer { width:100% !important; max-width:{{ email_width }}px !important; }
+	.ms-ba-col { width:50% !important; max-width:50% !important; }
+	.ms-ba-col.ms-ba-col--feature { width:100% !important; max-width:100% !important; }
+	.ms-ba-photo { display:block !important; width:100% !important; max-width:100% !important; height:auto !important; }
+	.ms-ba-name { height:{{ name_slot }}px !important; max-height:{{ name_slot }}px !important; overflow:hidden !important; }
+	.ms-ba-name a { font-size:{{ name_grid_px }}px !important; }
+	.ms-ba-name.ms-ba-name--open { height:auto !important; max-height:none !important; overflow:visible !important; }
+	.ms-ba-name.ms-ba-name--open a { font-size:{{ name_px }}px !important; }
+	.ms-ba-cta { display:block !important; width:100% !important; box-sizing:border-box !important; }
+	@media only screen and (max-width: 600px) {
+		.ms-ba-panel { padding:4px 2px !important; }
+		.ms-ba-col { padding:4px !important; }
+		.ms-ba-copy { padding:10px 8px 12px 8px !important; }
+		.ms-ba-photo-cell { padding:8px 8px 0 8px !important; }
+		.ms-ba-name { height:{{ name_mobile_slot }}px !important; max-height:{{ name_mobile_slot }}px !important; }
+		.ms-ba-name a, .ms-ba-name.ms-ba-name--open a { font-size:{{ name_mobile_px }}px !important; }
+		.ms-ba-name.ms-ba-name--open, .ms-ba-name.ms-ba-name--open a { font-size:{{ name_mobile_px + 2 }}px !important; }
+		.ms-ba-amount--feature { font-size:{{ feature_price_mobile_px }}px !important; line-height:{{ feature_price_mobile_px + 4 }}px !important; height:{{ feature_price_mobile_px + 4 }}px !important; }
+		.ms-ba-fimg { padding:10px 0 10px 10px !important; }
+		.ms-ba-fcopy { padding:10px 10px 10px 12px !important; }
+		.ms-ba-badge { font-size:10px !important; padding:2px 5px !important; }
+		.ms-ba-cta { font-size:{{ cta_mobile_px }}px !important; padding:{{ cta_mobile_pad_y }}px {{ cta_mobile_pad_x }}px !important; }
+	}
+</style>
+
+<table class="ms-ba-outer {{ safeid }}" cellpadding="0" cellspacing="0" border="0" width="100%" align="center" role="presentation" style="border-collapse:collapse; mso-table-lspace:0; mso-table-rspace:0; width:100%; max-width:{{ email_width }}px;">
+	<tr>
+		<td class="ms-ba-panel" align="center" bgcolor="{{ panel_bg }}" style="padding:8px; background-color:{{ panel_bg }}; border-radius:16px;">
+
+			{% if fields.headline.active %}
+			<table cellpadding="0" cellspacing="0" border="0" width="100%" role="presentation">
+				<tr>
+					<td align="{{ fields.headline.alignment }}" style="padding:10px 8px 6px 8px; font-family:{{ fields.headline.font }}, {{ font_fallback }}; font-size:{{ fields.headline.size.size }}{{ fields.headline.size.unit }}; line-height:1.25; color:{{ fields.headline.color or ms_ink }}; font-weight:{{ '700' if fields.headline.bold else '400' }}; font-style:{{ 'italic' if fields.headline.italics else 'normal' }};">
+						{{ mergeField(fields.headline.text) }}
+					</td>
+				</tr>
+			</table>
+			{% endif %}
+
+			{% for row in products|batch(cols) %}
+			{% set row_sale_flags = [] %}
+			{% for product in row %}
+			{% if fields.prices.active and fields.prices.wasPrice and product.ruv and (product.ruv > product.uv) %}
+			{% set _ = row_sale_flags.push(1) %}
+			{% endif %}
+			{% endfor %}
+			{% set row_has_sale = row_sale_flags|length > 0 %}
+			{% set feature = row|length < cols %}
+			<table class="ms-ba-row" cellpadding="0" cellspacing="0" border="0" width="100%" role="presentation" style="border-collapse:collapse; width:100%; table-layout:fixed;">
+				<tr>
+				{% for product in row %}
+				{% set on_sale = fields.prices.active and fields.prices.wasPrice and product.ruv and (product.ruv > product.uv) %}
+				{% set product_url = mergeField(fields.productHref, { product: product })|urlWithTrackingParams %}
+				{% set img_alt = mergeField(fields.productImage.altText, { product: product }) if fields.productImage.altText else product.n %}
+				{% if on_sale %}
+				{% set save_amt = product.ruv - product.uv %}
+				{% set save_txt = save_amt|format_currency(currency, 0) if (save_amt * 100)|round % 100 == 0 else save_amt|format_currency(currency, 2) %}
+				{% endif %}
+
+				{% if feature %}
+				{# ---------- featured card: image left, details right ---------- #}
+					<td class="ms-ba-col ms-ba-col--feature" width="100%" valign="top" style="width:100%; padding:6px; vertical-align:top;">
+						<table cellpadding="0" cellspacing="0" border="0" width="100%" role="presentation" style="border-collapse:separate; border-spacing:0; width:100%; background-color:{{ card_bg }}; border:{{ card_border }}; border-radius:14px; box-shadow:0 2px 10px rgba(80,50,10,0.06);">
+							<tr>
+								{% if fields.productImage.active %}
+								<td class="ms-ba-fimg" width="44%" valign="middle" style="width:44%; padding:12px 0 12px 12px; vertical-align:middle; font-size:0; line-height:0;">
+									<a href="{{ product_url }}" target="_blank" title="{{ product.n }}" style="display:block; text-decoration:none; font-size:0; line-height:0;">
+										<img class="ms-ba-photo" src="{{ product.img }}" alt="{{ img_alt }}" width="{{ feature_img }}" border="0" style="display:block; width:100%; max-width:100%; height:auto; border:0; border-radius:10px;">
+									</a>
+								</td>
+								{% endif %}
+								<td class="ms-ba-fcopy ms-ba-copy" valign="middle" style="padding:16px 18px 16px 20px; vertical-align:middle; text-align:left; font-family:{{ font_fallback }};">
+									{% if fields.productName.active %}
+									<div class="ms-ba-name ms-ba-name--open" style="font-family:{{ fields.productName.font }}, {{ font_fallback }}; font-size:{{ name_px }}px; line-height:1.3; color:{{ fields.productName.color or ms_ink }}; font-weight:{{ '700' if fields.productName.bold else '400' }}; font-style:{{ 'italic' if fields.productName.italics else 'normal' }};">
+										<a href="{{ product_url }}" target="_blank" style="color:{{ fields.productName.color or ms_ink }}; text-decoration:none; font-size:{{ name_px }}px; line-height:1.3;">{{ product.n }}</a>
+									</div>
+									{% endif %}
+
+									{% if fields.prices.active %}
+									<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="margin-top:10px;">
+										{% if on_sale %}
+										<tr>
+											<td style="padding:0 0 2px 0; font-family:{{ fields.prices.wasPriceFont }}, {{ font_fallback }}; font-size:{{ was_px + 1 }}px; line-height:{{ was_row }}px; color:{{ fields.prices.wasPriceColor or ms_muted }}; font-weight:{{ '700' if fields.prices.wasPriceBold else '400' }}; font-style:{{ 'italic' if fields.prices.wasPriceItalics else 'normal' }};">
+												<span style="text-decoration:line-through;">{{ product.ruv|format_currency(currency, 2) }}</span>{% if fields.prices.saveBadge %}&nbsp;&nbsp;<span class="ms-ba-badge" style="display:inline-block; padding:2px 7px; border-radius:4px; background-color:{{ sale_color }}; color:#ffffff; font-family:{{ font_fallback }}; font-size:11px; line-height:14px; font-weight:700; font-style:normal; letter-spacing:0.3px; text-transform:uppercase; vertical-align:1px;">Save {{ save_txt }}</span>{% endif %}
+											</td>
+										</tr>
+										{% endif %}
+										<tr>
+											<td class="ms-ba-amount--feature" style="height:{{ feature_price_px + 4 }}px; font-family:{{ fields.prices.font }}, {{ font_fallback }}; font-size:{{ feature_price_px }}px; line-height:{{ feature_price_px + 4 }}px; color:{{ sale_color if (on_sale and fields.prices.saleColor) else (fields.prices.color or ms_ink) }}; font-weight:{{ '700' if fields.prices.bold else '400' }}; font-style:{{ 'italic' if fields.prices.italics else 'normal' }};">
+												{{ product.uv|format_currency(currency, 2) }}
+											</td>
+										</tr>
+									</table>
+									{% endif %}
+
+									{% if fields.callToAction.active %}
+									<table cellpadding="0" cellspacing="0" border="0" width="100%" role="presentation" style="margin-top:14px;">
+										<tr>
+											<td align="left">
+												<!--[if mso]>
+												<v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="{{ product_url }}" target="_blank" style="height:{{ cta_h }}px;v-text-anchor:middle;width:{{ feature_copy if feature_copy < 280 else 280 }}px;" arcsize="{{ cta_arc }}%"{% if cta_border %} stroked="t" strokecolor="{{ cta_border_color }}" strokeweight="{{ cta_border_w }}px"{% else %} stroked="f"{% endif %} fillcolor="{{ cta_bg }}">
+												<w:anchorlock/>
+												<center style="color:{{ cta_fg }}; font-family:{{ cta_font }}, {{ font_fallback }}; font-size:{{ cta_px }}px; font-weight:bold;">{{ cta_label }}</center>
+												</v:roundrect>
+												<![endif]-->
+												<!--[if !mso]><!-->
+												<a class="ms-ba-cta" href="{{ product_url }}" target="_blank" style="display:block; width:100%; max-width:280px; box-sizing:border-box; background-color:{{ cta_bg }}; border-radius:{{ cta_radius }}; {% if cta_border %}border:{{ cta_border_w }}px {{ cta_border_style }} {{ cta_border_color }};{% else %}border:0;{% endif %} color:{{ cta_fg }}; font-family:{{ cta_font }}, {{ font_fallback }}; font-size:{{ cta_px }}px; font-weight:{{ '700' if fields.callToAction.bold else '400' }}; font-style:{{ 'italic' if fields.callToAction.italics else 'normal' }}; line-height:1.2; padding:{{ cta_pad_y }}px {{ cta_pad_x }}px; text-align:center; text-decoration:none; white-space:nowrap; -webkit-text-size-adjust:none; mso-hide:all;">{{ cta_label }}</a>
+												<!--<![endif]-->
+											</td>
+										</tr>
+									</table>
+									{% endif %}
+								</td>
+							</tr>
+						</table>
+					</td>
+
+				{% else %}
+				{# ---------- 2-up card ---------- #}
+					<td class="ms-ba-col" width="50%" valign="top" style="width:50%; max-width:50%; padding:6px; vertical-align:top;">
+						<table cellpadding="0" cellspacing="0" border="0" width="100%" role="presentation" style="border-collapse:separate; border-spacing:0; width:100%; background-color:{{ card_bg }}; border:{{ card_border }}; border-radius:14px; box-shadow:0 2px 10px rgba(80,50,10,0.06);">
+							{% if fields.productImage.active %}
+							<tr>
+								<td class="ms-ba-photo-cell" style="padding:10px 10px 0 10px; font-size:0; line-height:0;">
+									<a href="{{ product_url }}" target="_blank" title="{{ product.n }}" style="display:block; text-decoration:none; font-size:0; line-height:0;">
+										<img class="ms-ba-photo" src="{{ product.img }}" alt="{{ img_alt }}" width="{{ grid_img }}" border="0" style="display:block; width:100%; max-width:100%; height:auto; border:0; border-radius:10px;">
+									</a>
+								</td>
+							</tr>
+							{% endif %}
+							<tr>
+								<td class="ms-ba-copy" align="{{ fields.productName.alignment or 'center' }}" style="padding:12px 12px 14px 12px; font-family:{{ font_fallback }};">
+									{% if fields.productName.active %}
+									<div class="ms-ba-name" style="height:{{ name_slot }}px; max-height:{{ name_slot }}px; overflow:hidden; text-align:{{ fields.productName.alignment or 'center' }}; font-family:{{ fields.productName.font }}, {{ font_fallback }}; font-size:{{ name_grid_px }}px; line-height:1.3; color:{{ fields.productName.color or ms_ink }}; font-weight:{{ '700' if fields.productName.bold else '400' }}; font-style:{{ 'italic' if fields.productName.italics else 'normal' }};">
+										<a href="{{ product_url }}" target="_blank" title="{{ product.n }}" style="color:{{ fields.productName.color or ms_ink }}; text-decoration:none; font-size:{{ name_grid_px }}px; line-height:1.3;">{{ product.n }}</a>
+									</div>
+									{% endif %}
+
+									{% if fields.prices.active %}
+									<table cellpadding="0" cellspacing="0" border="0" width="100%" role="presentation" style="margin-top:8px;">
+										{% if row_has_sale %}
+										<tr>
+											<td align="{{ fields.prices.alignment or 'center' }}" height="{{ was_row }}" style="height:{{ was_row }}px; font-family:{{ fields.prices.wasPriceFont }}, {{ font_fallback }}; font-size:{{ was_px }}px; line-height:{{ was_row }}px; white-space:nowrap; color:{{ fields.prices.wasPriceColor or ms_muted }}; font-weight:{{ '700' if fields.prices.wasPriceBold else '400' }}; font-style:{{ 'italic' if fields.prices.wasPriceItalics else 'normal' }};">
+												{% if on_sale %}<span style="text-decoration:line-through;">{{ product.ruv|format_currency(currency, 2) }}</span>{% if fields.prices.saveBadge %}&nbsp;<span class="ms-ba-badge" style="display:inline-block; padding:2px 6px; border-radius:4px; background-color:{{ sale_color }}; color:#ffffff; font-family:{{ font_fallback }}; font-size:10px; line-height:13px; font-weight:700; font-style:normal; letter-spacing:0.3px; text-transform:uppercase; vertical-align:1px;">Save {{ save_txt }}</span>{% endif %}{% else %}&nbsp;{% endif %}
+											</td>
+										</tr>
+										{% endif %}
+										<tr>
+											<td align="{{ fields.prices.alignment or 'center' }}" height="{{ price_px + 6 }}" style="height:{{ price_px + 6 }}px; font-family:{{ fields.prices.font }}, {{ font_fallback }}; font-size:{{ price_px }}px; line-height:{{ price_px + 6 }}px; color:{{ sale_color if (on_sale and fields.prices.saleColor) else (fields.prices.color or ms_ink) }}; font-weight:{{ '700' if fields.prices.bold else '400' }}; font-style:{{ 'italic' if fields.prices.italics else 'normal' }};">
+												{{ product.uv|format_currency(currency, 2) }}
+											</td>
+										</tr>
+									</table>
+									{% endif %}
+
+									{% if fields.callToAction.active %}
+									<table cellpadding="0" cellspacing="0" border="0" width="100%" role="presentation" style="margin-top:12px;">
+										<tr>
+											<td align="center">
+												<!--[if mso]>
+												<v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="{{ product_url }}" target="_blank" style="height:{{ cta_h }}px;v-text-anchor:middle;width:{{ grid_img }}px;" arcsize="{{ cta_arc }}%"{% if cta_border %} stroked="t" strokecolor="{{ cta_border_color }}" strokeweight="{{ cta_border_w }}px"{% else %} stroked="f"{% endif %} fillcolor="{{ cta_bg }}">
+												<w:anchorlock/>
+												<center style="color:{{ cta_fg }}; font-family:{{ cta_font }}, {{ font_fallback }}; font-size:{{ cta_px }}px; font-weight:bold;">{{ cta_label }}</center>
+												</v:roundrect>
+												<![endif]-->
+												<!--[if !mso]><!-->
+												<a class="ms-ba-cta" href="{{ product_url }}" target="_blank" style="display:block; width:100%; box-sizing:border-box; background-color:{{ cta_bg }}; border-radius:{{ cta_radius }}; {% if cta_border %}border:{{ cta_border_w }}px {{ cta_border_style }} {{ cta_border_color }};{% else %}border:0;{% endif %} color:{{ cta_fg }}; font-family:{{ cta_font }}, {{ font_fallback }}; font-size:{{ cta_px }}px; font-weight:{{ '700' if fields.callToAction.bold else '400' }}; font-style:{{ 'italic' if fields.callToAction.italics else 'normal' }}; line-height:1.2; padding:{{ cta_pad_y }}px {{ cta_pad_x }}px; text-align:center; text-decoration:none; white-space:nowrap; overflow:hidden; -webkit-text-size-adjust:none; mso-hide:all;">{{ cta_label }}</a>
+												<!--<![endif]-->
+											</td>
+										</tr>
+									</table>
+									{% endif %}
+								</td>
+							</tr>
+						</table>
+					</td>
+				{% endif %}
+				{% endfor %}
+				</tr>
+			</table>
+			{% endfor %}
+
+		</td>
+	</tr>
+</table>
+{% endif %}

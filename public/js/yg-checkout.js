@@ -86,6 +86,31 @@
         });
     }
 
+    function bindOptOut() {
+        const toggle = document.getElementById('co-optout-toggle');
+        const panel = document.getElementById('co-optout-panel');
+        if (!toggle || !panel) {
+            return;
+        }
+        toggle.addEventListener('click', () => {
+            panel.hidden = !panel.hidden;
+            toggle.setAttribute('aria-expanded', String(!panel.hidden));
+        });
+    }
+
+    // Signed-in customers manage permissions in their account, so they see the account note instead of the tick boxes.
+    function showAccountOptOut() {
+        const guest = document.querySelector('[data-optout-guest]');
+        const account = document.querySelector('[data-optout-account]');
+        if (guest && account) {
+            guest.querySelectorAll('input').forEach((input) => {
+                input.checked = false;
+            });
+            guest.hidden = true;
+            account.hidden = false;
+        }
+    }
+
     function applyLoggedInCheckoutAccount() {
         const account = window.__YG_CHECKOUT_ACCOUNT;
         if (!account?.loggedIn) {
@@ -94,7 +119,6 @@
 
         const toggle = document.getElementById('co-login-toggle');
         const signedIn = document.getElementById('co-signed-in');
-        const marketingOptins = document.getElementById('co-marketing-optins');
 
         if (toggle) {
             toggle.hidden = true;
@@ -103,9 +127,7 @@
             signedIn.textContent = account.signedInLabel || `Signed in as ${account.email}`;
             signedIn.hidden = false;
         }
-        if (marketingOptins) {
-            marketingOptins.hidden = true;
-        }
+        showAccountOptOut();
     }
 
     function bindLogin() {
@@ -156,10 +178,7 @@
                 signedIn.textContent = `Signed in as ${email}`;
                 signedIn.hidden = false;
             }
-            const marketingOptins = document.getElementById('co-marketing-optins');
-            if (marketingOptins) {
-                marketingOptins.hidden = true;
-            }
+            showAccountOptOut();
             if (guestPassword) {
                 guestPassword.value = '';
             }
@@ -1088,6 +1107,7 @@
         syncExpressButtons();
         bindMobileOrderSummary();
         bindPrototypeLinks();
+        bindOptOut();
         bindLogin();
         applyLoggedInCheckoutAccount();
         bindCreateAccount();

@@ -1,0 +1,627 @@
+{# YouGarden December Christmas Shop banner — FESTIVE V3 (ChatGPT layout).
+   Asset-based headline, 44px strip, whole-banner link; Europe/London date window. #}
+
+{% set promoStartDate = fields.promoStartDate|default('') %}
+{% set promoEndDate = fields.promoEndDate|default('') %}
+{% set extendedDayEnabled = fields.extendedDayEnabled|default(false) %}
+
+{% set assetBase = 'https://xyz.test/banners/yg-banner-promo-festive-v3/assets' %}
+{% set defaultLeftDecor = assetBase ~ '/gift-left.png' %}
+{% set defaultRightDecor = assetBase ~ '/foliage-right.png' %}
+{% set defaultChristmasMagic = assetBase ~ '/christmas-magic.png' %}
+{% set defaultGoldSparkle = assetBase ~ '/gold-sparkle.png' %}
+{% set defaultSnowflakeLarge = assetBase ~ '/snowflake-large.png' %}
+{% set defaultChristmasTree = assetBase ~ '/christmas-tree.png' %}
+{% set defaultSnowflakeSmall = assetBase ~ '/snowflake-small.png' %}
+
+{% set leftDecorUrl = fields.leftDecorUrl|default(defaultLeftDecor) %}
+{% set rightDecorUrl = fields.rightDecorUrl|default(defaultRightDecor) %}
+{% set christmasMagicUrl = fields.christmasMagicUrl|default(defaultChristmasMagic) %}
+{% set goldSparkleUrl = fields.goldSparkleUrl|default(defaultGoldSparkle) %}
+{% set snowflakeLargeUrl = fields.snowflakeLargeUrl|default(defaultSnowflakeLarge) %}
+{% set christmasTreeUrl = fields.christmasTreeUrl|default(defaultChristmasTree) %}
+{% set snowflakeSmallUrl = defaultSnowflakeSmall %}
+
+{% set prefixText = fields.headline.prefixText|default('Bring') %}
+{% set suffixText = fields.headline.suffixText|default('to your home and garden') %}
+{% set magicAlt = fields.headline.magicAlt|default('Christmas magic') %}
+
+{% if fields.autoFillWidth %}
+	{% set width = "100%" %}
+{% elif fields.width == 0 %}
+	{% set width = "auto" %}
+{% else %}
+	{% set width = fields.width + "px" %}
+{% endif %}
+
+{% set shopHref = mergeField(fields.redirectsEnable.smartBlockHref, {})|set_ga_tracking(
+	utm_campaign=mergeField(fields.redirectsEnable.utmCampaign, {}),
+	utm_medium=mergeField(fields.redirectsEnable.utmMedium, {}),
+	utm_source=mergeField(fields.redirectsEnable.utmSource, {})) %}
+{% set shopCtaLabel = fields.redirectsEnable.ctaLabel|default('Visit our Christmas Shop') %}
+{% set redirectsOn = fields.redirectsEnable.active|default(true) %}
+{% set bgColor = fields.backgroundColor|default('#e90053') %}
+
+<div
+	class="imagecontainer {{safeid}}__critical-messaging {{safeid}}__weekend-banner-wrap"
+	data-image-index="0"
+	data-safeid="{{ safeid }}"
+	data-promo-start="{{ promoStartDate|e }}"
+	data-promo-end="{{ promoEndDate|e }}"
+	data-extended-enabled="{{ 'true' if extendedDayEnabled else 'false' }}"
+	data-message-before-promo="{{ fields.messageBeforePromo|default('')|e }}"
+	data-suffix-day-before-end="{{ fields.suffixDayBeforeEnd|default('')|e }}"
+	data-suffix-final-day="{{ fields.suffixFinalDay|default('')|e }}"
+	data-suffix-extended-day="{{ fields.suffixExtendedDay|default('')|e }}"
+	data-snow-small="{{ snowflakeSmallUrl|e }}"
+>
+
+	{% if redirectsOn %}
+	<a class="{{safeid}}__christmas-banner" href="{{ shopHref }}" target="_self" rel="noopener">
+	{% else %}
+	<div class="{{safeid}}__christmas-banner">
+	{% endif %}
+
+		<img class="{{safeid}}__christmas-banner-decor {{safeid}}__christmas-banner-decor--left" src="{{ leftDecorUrl }}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+		<img class="{{safeid}}__christmas-banner-decor {{safeid}}__christmas-banner-decor--right" src="{{ rightDecorUrl }}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+
+		<div class="{{safeid}}__christmas-banner-snow" aria-hidden="true">
+			<div class="{{safeid}}__snowflake"><div class="{{safeid}}__snowflake-inner"></div></div>
+			<div class="{{safeid}}__snowflake"><div class="{{safeid}}__snowflake-inner"></div></div>
+			<div class="{{safeid}}__snowflake"><div class="{{safeid}}__snowflake-inner"></div></div>
+			<div class="{{safeid}}__snowflake"><div class="{{safeid}}__snowflake-inner"></div></div>
+			<div class="{{safeid}}__snowflake"><div class="{{safeid}}__snowflake-inner"></div></div>
+			<div class="{{safeid}}__snowflake"><div class="{{safeid}}__snowflake-inner"></div></div>
+			<div class="{{safeid}}__snowflake"><div class="{{safeid}}__snowflake-inner"></div></div>
+			<div class="{{safeid}}__snowflake"><div class="{{safeid}}__snowflake-inner"></div></div>
+			<div class="{{safeid}}__snowflake"><div class="{{safeid}}__snowflake-inner"></div></div>
+			<div class="{{safeid}}__snowflake"><div class="{{safeid}}__snowflake-inner"></div></div>
+		</div>
+
+		<div class="{{safeid}}__christmas-banner-inner">
+			<img class="{{safeid}}__christmas-banner-sparkle" src="{{ goldSparkleUrl }}" alt="" aria-hidden="true" width="20" height="20" loading="lazy" decoding="async">
+
+			<p class="{{safeid}}__christmas-banner-message">
+				<span class="{{safeid}}__christmas-banner-prefix">{{ prefixText }}</span>
+				<img class="{{safeid}}__christmas-banner-magic" src="{{ christmasMagicUrl }}" alt="{{ magicAlt|e }}" width="200" height="67" loading="lazy" decoding="async">
+				<span class="{{safeid}}__christmas-banner-suffix">{{ suffixText }}<span class="{{safeid}}__weekend-ends"></span></span>
+			</p>
+
+			<span class="{{safeid}}__christmas-banner-divider" aria-hidden="true"></span>
+
+			<img class="{{safeid}}__christmas-banner-flake-icon" src="{{ snowflakeLargeUrl }}" alt="" aria-hidden="true" width="24" height="22" loading="lazy" decoding="async">
+
+			<span class="{{safeid}}__christmas-banner-cta">
+				<img class="{{safeid}}__christmas-banner-cta-tree" src="{{ christmasTreeUrl }}" alt="" aria-hidden="true" width="14" height="15" loading="lazy" decoding="async">
+				<span class="{{safeid}}__christmas-banner-cta-label">{{ shopCtaLabel }}</span>
+				<svg class="{{safeid}}__christmas-banner-cta-chevron" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.3 6.3 7.9 7.7l4.2 4.2-4.2 4.2 1.4 1.4 5.6-5.6-5.6-5.6z"/></svg>
+			</span>
+		</div>
+
+	{% if redirectsOn %}
+	</a>
+	{% else %}
+	</div>
+	{% endif %}
+
+</div>
+
+<style>
+	.{{safeid}}__critical-messaging * {
+		box-sizing: border-box;
+		margin: 0;
+		padding: 0;
+	}
+
+	.{{safeid}}__critical-messaging,
+	.{{safeid}}__weekend-banner-wrap,
+	.{{safeid}}__christmas-banner,
+	.{{safeid}}__christmas-banner-message,
+	.{{safeid}}__christmas-banner-prefix,
+	.{{safeid}}__christmas-banner-suffix,
+	.{{safeid}}__christmas-banner-cta,
+	.{{safeid}}__christmas-banner-cta-label,
+	.{{safeid}}__weekend-ends {
+		font-style: normal !important;
+	}
+
+	.{{safeid}}__critical-messaging,
+	.{{safeid}}__weekend-banner-wrap {
+		display: flex;
+		align-items: stretch;
+		justify-content: center;
+		width: 100%;
+		max-width: 100%;
+		overflow: hidden;
+		box-sizing: border-box;
+	}
+
+	.{{safeid}}__christmas-banner {
+		--xmas-pink: #e90053;
+		--xmas-dark-pink: #c90045;
+		--xmas-gold: #ffdc87;
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: {{ width }};
+		max-width: 100%;
+		min-width: 0;
+		min-height: 44px;
+		height: 44px;
+		overflow: hidden;
+		isolation: isolate;
+		background-color: {{ bgColor }};
+		color: #ffffff;
+		text-decoration: none !important;
+		border-radius: {{ fields.borderRadius|default('0px') }};
+		padding: {{ fields.padding.size|default(0) }}{{ fields.padding.unit|default('px') }};
+		{% if fields.border %}
+		border: {{ fields.borderWidth|default(1) }}px {{ fields.borderStyle|default('solid') }} {{ fields.borderColor|default('#000000') }};
+		{% endif %}
+	}
+
+	.{{safeid}}__christmas-banner,
+	.{{safeid}}__christmas-banner:link,
+	.{{safeid}}__christmas-banner:visited,
+	.{{safeid}}__christmas-banner:hover,
+	.{{safeid}}__christmas-banner:focus,
+	.{{safeid}}__christmas-banner:active {
+		color: #ffffff !important;
+		text-decoration: none !important;
+	}
+
+	.{{safeid}}__christmas-banner-decor {
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+		height: 100%;
+		width: auto;
+		max-width: 22%;
+		min-width: 72px;
+		object-fit: cover;
+		pointer-events: none;
+		z-index: 2;
+	}
+
+	.{{safeid}}__christmas-banner-decor--left {
+		left: 0;
+		object-position: left center;
+	}
+
+	.{{safeid}}__christmas-banner-decor--right {
+		right: 0;
+		object-position: right center;
+	}
+
+	.{{safeid}}__christmas-banner-snow {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		z-index: 1;
+		overflow: hidden;
+	}
+
+	.{{safeid}}__snowflake {
+		position: absolute;
+		top: -14px;
+		left: 0;
+		width: 12px;
+		height: 12px;
+		opacity: 0.55;
+		--shake-x: 5px;
+		pointer-events: none;
+		user-select: none;
+		animation-name: {{safeid}}-snowflakes-shake;
+		animation-duration: 3.2s;
+		animation-timing-function: ease-in-out;
+		animation-iteration-count: infinite;
+	}
+
+	.{{safeid}}__snowflake-inner {
+		display: block;
+		width: 12px;
+		height: 12px;
+		line-height: 0;
+		animation-duration: 4.8s;
+		animation-name: {{safeid}}-snowflakes-fall-settle;
+		animation-timing-function: linear;
+		animation-iteration-count: infinite;
+	}
+
+	.{{safeid}}__snowflake-inner img,
+	.{{safeid}}__snowflake-inner svg {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
+	@keyframes {{safeid}}-snowflakes-fall-settle {
+		0% { transform: translateY(0); opacity: 0; }
+		8% { opacity: 1; }
+		55% { transform: translateY(44px); opacity: 1; }
+		68% { transform: translateY(46px); opacity: 1; }
+		85% { transform: translateY(54px); opacity: 0.35; }
+		100% { transform: translateY(60px); opacity: 0; }
+	}
+
+	@keyframes {{safeid}}-snowflakes-shake {
+		0%, 100% { transform: translateX(0); }
+		50% { transform: translateX(var(--shake-x, 5px)); }
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.{{safeid}}__snowflake,
+		.{{safeid}}__snowflake-inner {
+			animation: none;
+		}
+		.{{safeid}}__snowflake {
+			top: auto;
+			bottom: 2px;
+			opacity: 0.45;
+		}
+	}
+
+	.{{safeid}}__christmas-banner-inner {
+		position: relative;
+		z-index: 5;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex-wrap: nowrap;
+		gap: 0.55rem;
+		max-width: calc(100% - 160px);
+		min-width: 0;
+		padding: 0 0.35rem;
+	}
+
+	.{{safeid}}__christmas-banner-sparkle {
+		flex-shrink: 0;
+		width: 18px;
+		height: auto;
+		object-fit: contain;
+		filter: drop-shadow(0 0 6px rgba(255, 220, 135, 0.75));
+	}
+
+	.{{safeid}}__christmas-banner-message {
+		display: inline-flex;
+		align-items: center;
+		flex-wrap: nowrap;
+		gap: 0.35rem;
+		min-width: 0;
+		margin: 0;
+		font-family: Verdana, Arial, sans-serif;
+		font-size: 13px;
+		font-weight: 700;
+		line-height: 1.15;
+		color: #ffffff !important;
+		white-space: nowrap;
+	}
+
+	.{{safeid}}__christmas-banner-prefix,
+	.{{safeid}}__christmas-banner-suffix {
+		color: #ffffff !important;
+		font-weight: 700;
+	}
+
+	.{{safeid}}__christmas-banner-magic {
+		display: block;
+		flex-shrink: 0;
+		height: 22px;
+		width: auto;
+		max-width: min(168px, 36vw);
+		object-fit: contain;
+		object-position: center;
+	}
+
+	.{{safeid}}__christmas-banner-divider {
+		flex-shrink: 0;
+		display: inline-block;
+		width: 1px;
+		height: 22px;
+		background: rgba(255, 255, 255, 0.9);
+	}
+
+	.{{safeid}}__christmas-banner-flake-icon {
+		flex-shrink: 0;
+		width: 20px;
+		height: auto;
+		object-fit: contain;
+		opacity: 0.95;
+	}
+
+	.{{safeid}}__christmas-banner-cta {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		gap: 0.35em;
+		padding: 0.28em 0.85em;
+		font-family: Verdana, Arial, sans-serif;
+		font-size: 12px;
+		font-weight: 700;
+		line-height: 1.2;
+		color: #ffffff !important;
+		white-space: nowrap;
+		border: 1.5px solid var(--xmas-gold);
+		border-radius: 999px;
+		background: var(--xmas-dark-pink);
+		box-shadow:
+			0 0 10px rgba(255, 220, 135, 0.22),
+			inset 0 1px 0 rgba(255, 255, 255, 0.12);
+	}
+
+	.{{safeid}}__christmas-banner:hover .{{safeid}}__christmas-banner-cta,
+	.{{safeid}}__christmas-banner:focus .{{safeid}}__christmas-banner-cta {
+		background: #d4004a;
+		border-color: #ffe9a8;
+	}
+
+	.{{safeid}}__christmas-banner-cta-tree {
+		flex-shrink: 0;
+		width: 14px;
+		height: auto;
+		object-fit: contain;
+	}
+
+	.{{safeid}}__christmas-banner-cta-chevron {
+		flex-shrink: 0;
+		opacity: 0.95;
+	}
+
+	.{{safeid}}__weekend-ends:empty {
+		display: none;
+	}
+
+	.{{safeid}}__weekend-ends:not(:empty)::before {
+		content: '\00a0';
+	}
+
+	.{{safeid}}__weekend-banner-wrap[data-weekend-hidden="true"] {
+		display: none !important;
+	}
+
+	@media (max-width: 767px) {
+		.{{safeid}}__christmas-banner {
+			height: auto;
+			min-height: 44px;
+			padding-top: 6px;
+			padding-bottom: 6px;
+		}
+
+		.{{safeid}}__christmas-banner-decor {
+			max-width: 64px;
+			min-width: 48px;
+			opacity: 0.9;
+		}
+
+		.{{safeid}}__christmas-banner-decor--right {
+			display: none;
+		}
+
+		.{{safeid}}__christmas-banner-inner {
+			flex-wrap: wrap;
+			justify-content: center;
+			row-gap: 0.35rem;
+			max-width: calc(100% - 88px);
+			padding: 0 0.25rem;
+		}
+
+		.{{safeid}}__christmas-banner-message {
+			font-size: 12px;
+			flex: 1 1 100%;
+			justify-content: center;
+		}
+
+		.{{safeid}}__christmas-banner-magic {
+			height: 18px;
+			max-width: 140px;
+		}
+
+		.{{safeid}}__christmas-banner-divider,
+		.{{safeid}}__christmas-banner-flake-icon {
+			display: none;
+		}
+
+		.{{safeid}}__christmas-banner-cta {
+			font-size: 11px;
+			padding: 0.25em 0.7em;
+		}
+
+		.{{safeid}}__christmas-banner-cta-label {
+			max-width: 11rem;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+	}
+
+	@media (max-width: 480px) {
+		.{{safeid}}__christmas-banner-decor {
+			display: none;
+		}
+
+		.{{safeid}}__christmas-banner-inner {
+			max-width: 100%;
+		}
+	}
+</style>
+
+<script>
+(function() {
+	'use strict';
+	var wrap = document.querySelector('.{{safeid}}__weekend-banner-wrap');
+	if (!wrap) return;
+
+	var snowSmallSrc = wrap.getAttribute('data-snow-small') || '';
+	var snowLayer = wrap.querySelector('.{{safeid}}__christmas-banner-snow');
+	if (snowLayer) {
+		var flakes = snowLayer.querySelectorAll('.{{safeid}}__snowflake');
+		var flakeSvg = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#ffffff" d="M12 2l1.2 2.9 3.1.3-2.4 2 0.8 3L12 10.2 9.3 11.2l0.8-3-2.4-2 3.1-.3L12 2zm0 18.5l1.2-2.9 3.1-.3-2.4-2 0.8-3L12 14.2l-2.7 1 0.8 3-2.4 2 3.1.3L12 20.5zM4.2 7.4l2.6 1.5 2.6-.3-.9 2.5 2.2 1.8-2.9.2-.6 2.8-1.6-2.4-2.8-.1 2-2.1-.3-2.9zm15.6 0l-.3 2.9 2 2.1-2.8.1-1.6 2.4-.6-2.8-2.9-.2 2.2-1.8-.9-2.5 2.6.3 2.6-1.5z"/></svg>';
+		var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+		function rand(min, max) {
+			return min + Math.random() * (max - min);
+		}
+
+		function pickSideLeft() {
+			return rand(2, 18);
+		}
+
+		function pickSideRight() {
+			return rand(82, 98);
+		}
+
+		for (var fi = 0; fi < flakes.length; fi++) {
+			var flake = flakes[fi];
+			var inner = flake.querySelector('.{{safeid}}__snowflake-inner');
+			var useLeft = fi < Math.ceil(flakes.length / 2);
+			if (Math.random() > 0.55) {
+				useLeft = !useLeft;
+			}
+
+			var left = useLeft ? pickSideLeft() : pickSideRight();
+			var top = rand(-22, -8);
+			var shake = (Math.random() > 0.5 ? 1 : -1) * rand(2, 10);
+			var shakeDur = rand(2.4, 4.8);
+			var fallDur = rand(3.6, 5.8);
+			var fallDelay = rand(0, 3.2);
+			var shakeDelay = rand(0, 2.2);
+			var flakeOpacity = rand(0.35, 0.65);
+
+			flake.style.left = left.toFixed(2) + '%';
+			flake.style.top = top.toFixed(1) + 'px';
+			flake.style.opacity = flakeOpacity.toFixed(2);
+			flake.style.setProperty('--shake-x', shake.toFixed(1) + 'px');
+			flake.style.animationDuration = shakeDur.toFixed(2) + 's';
+			flake.style.animationDelay = shakeDelay.toFixed(2) + 's';
+
+			if (inner) {
+				if (snowSmallSrc) {
+					inner.innerHTML = '<img src="' + snowSmallSrc + '" alt="" width="12" height="12" aria-hidden="true">';
+				} else {
+					inner.innerHTML = flakeSvg;
+				}
+				if (!reduced) {
+					inner.style.animationDuration = fallDur.toFixed(2) + 's';
+					inner.style.animationDelay = fallDelay.toFixed(2) + 's';
+				}
+			}
+		}
+	}
+
+	var TZ = 'Europe/London';
+
+	function getDateKeyInTz(date, timeZone) {
+		try {
+			return new Intl.DateTimeFormat('en-CA', {
+				timeZone: timeZone,
+				year: 'numeric',
+				month: '2-digit',
+				day: '2-digit'
+			}).format(date);
+		} catch (e) {
+			var y = date.getFullYear();
+			var m = String(date.getMonth() + 1).padStart(2, '0');
+			var d = String(date.getDate()).padStart(2, '0');
+			return y + '-' + m + '-' + d;
+		}
+	}
+
+	function parseIsoDateKey(isoKey) {
+		if (!isoKey || typeof isoKey !== 'string') return null;
+		var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoKey.trim());
+		if (!m) return null;
+		var y = parseInt(m[1], 10);
+		var mo = parseInt(m[2], 10);
+		var d = parseInt(m[3], 10);
+		if (!y || mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+		return new Date(Date.UTC(y, mo - 1, d, 0, 0, 0));
+	}
+
+	function addDaysUtcDate(utcDate, days) {
+		return new Date(utcDate.getTime() + days * 86400000);
+	}
+
+	function utcDateToIsoKey(utcDate) {
+		var y = utcDate.getUTCFullYear();
+		var m = String(utcDate.getUTCMonth() + 1).padStart(2, '0');
+		var d = String(utcDate.getUTCDate()).padStart(2, '0');
+		return y + '-' + m + '-' + d;
+	}
+
+	var startKey = (wrap.getAttribute('data-promo-start') || '').trim();
+	var endKey = (wrap.getAttribute('data-promo-end') || '').trim();
+	var startUtc = parseIsoDateKey(startKey);
+	var endUtc = parseIsoDateKey(endKey);
+
+	if (!startUtc || !endUtc) {
+		return;
+	}
+
+	var extendedEnabled = (wrap.getAttribute('data-extended-enabled') || '').toLowerCase() === 'true';
+	var endPlusOneKey = utcDateToIsoKey(addDaysUtcDate(endUtc, 1));
+	var dayBeforeEndKey = utcDateToIsoKey(addDaysUtcDate(endUtc, -1));
+	var dayBeforeStartKey = utcDateToIsoKey(addDaysUtcDate(startUtc, -1));
+	var visibleEndKey = extendedEnabled ? endPlusOneKey : endKey;
+
+	function getParam(name) {
+		var rex = new RegExp('[?&]' + name + '=([^&]*)');
+		var m = rex.exec(window.location.search);
+		return m ? decodeURIComponent(m[1]).toLowerCase() : '';
+	}
+
+	var override = getParam('banner_preview') || getParam('yg_promo') || getParam('promo_preview') || '';
+	var now = new Date();
+
+	function nowFromKey(isoKey) {
+		var d = parseIsoDateKey(isoKey);
+		return d ? new Date(d.getTime() + 12 * 60 * 60 * 1000) : new Date();
+	}
+
+	if (override === 'before') {
+		now = nowFromKey(dayBeforeStartKey);
+	} else if (override === 'start') {
+		now = nowFromKey(startKey);
+	} else if (override === 'daybefore') {
+		now = nowFromKey(dayBeforeEndKey);
+	} else if (override === 'final') {
+		now = nowFromKey(endKey);
+	} else if (override === 'extended') {
+		now = nowFromKey(endPlusOneKey);
+	} else if (override === 'after') {
+		now = nowFromKey(utcDateToIsoKey(addDaysUtcDate(parseIsoDateKey(visibleEndKey), 1)));
+	}
+
+	var endsEl = wrap.querySelector('.{{safeid}}__weekend-ends');
+	var msgBeforePromo = wrap.getAttribute('data-message-before-promo') || '';
+	var suffixDayBeforeEnd = wrap.getAttribute('data-suffix-day-before-end') || '';
+	var suffixFinalDay = wrap.getAttribute('data-suffix-final-day') || '';
+	var suffixExtendedDay = wrap.getAttribute('data-suffix-extended-day') || suffixFinalDay || '';
+
+	var nowKey = getDateKeyInTz(now, TZ);
+	var shouldShow =
+		(nowKey >= startKey && nowKey <= visibleEndKey) ||
+		(!!msgBeforePromo && nowKey === dayBeforeStartKey);
+
+	if (!shouldShow) {
+		wrap.setAttribute('data-weekend-hidden', 'true');
+		return;
+	}
+
+	function normalizeSuffix(s) {
+		return (s || '').replace(/^\s+|\s+$/g, '');
+	}
+
+	if (endsEl) {
+		if (nowKey === dayBeforeEndKey) {
+			endsEl.textContent = normalizeSuffix(suffixDayBeforeEnd);
+		} else if (nowKey === endKey) {
+			endsEl.textContent = normalizeSuffix(suffixFinalDay);
+		} else if (extendedEnabled && nowKey === endPlusOneKey) {
+			endsEl.textContent = normalizeSuffix(suffixExtendedDay);
+		} else {
+			endsEl.textContent = '';
+		}
+	}
+})();
+</script>

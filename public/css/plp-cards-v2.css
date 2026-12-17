@@ -1,0 +1,8 @@
+.rating, 
+.feefo-product-stars-widget {
+    display: none !important;
+}
+#catRight .mainButtonGreen.moreInfo {
+    display: none !important;
+}
+

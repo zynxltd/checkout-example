@@ -22,7 +22,9 @@
         <div class="yg-totals__row yg-totals__row--promo"><span>Voucher discount</span><span>−£{{ number_format($cart['voucher_discount'], 2) }}</span></div>
         @endif
         <div class="yg-totals__row"><span>Delivery</span><span>£{{ number_format($cart['delivery'], 2) }}</span></div>
+        @if(($cart['total_savings'] ?? $cart['your_savings'] ?? 0) > 0)
         <div class="yg-totals__row yg-totals__row--save"><span>Total Saving</span><span>£{{ number_format($cart['total_savings'] ?? $cart['your_savings'] ?? 0, 2) }}</span></div>
+        @endif
         {{-- Shown when open (summary is hidden); clicking collapses via the real <summary> --}}
         <button type="button" class="yg-totals__row yg-subtotal-breakdown__order" data-breakdown-collapse>
             <span class="yg-subtotal-breakdown__label">

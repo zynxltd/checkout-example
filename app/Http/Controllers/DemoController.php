@@ -52,6 +52,12 @@ class DemoController extends Controller
         ];
     }
 
+    /** Default home page: Shopify-style layout, phone to desktop. The previous one is homeArgos (/home-old). */
+    public function homeShopify(): View
+    {
+        return $this->homeArgos()->with(\App\Support\HomeMobileShop::viewData());
+    }
+
     public function homeArgos(): View
     {
         DemoCart::seed();
@@ -153,6 +159,12 @@ class DemoController extends Controller
                 [
                     'image' => 'images/home-preview/live/hero-2.jpg',
                     'alt' => 'Orange and Lemon Collection',
+                    // Mobile (700px and under): yougarden.com's own 800x600 mobile banner, as on the live homepage
+                    'mobile' => [
+                        'image' => 'images/home-preview/live/mobile/hero-bulb-clearance.jpg',
+                        'alt' => 'Bulb clearance: up to 80% off. Shop now',
+                        'url' => 'https://www.yougarden.com/bulb-clearance',
+                    ],
                     'url' => 'https://www.yougarden.com/item-p-300326/citrus-orange-and-lemon-tree-collection-with-feed',
                     'cta_theme' => 'forest',
                     'ctas' => [
@@ -165,6 +177,11 @@ class DemoController extends Controller
                 [
                     'image' => 'images/home-preview/live/hero-3.jpg',
                     'alt' => "Wallflower 'Sugar Rush' Mix",
+                    'mobile' => [
+                        'image' => 'images/home-preview/live/mobile/hero-holly-trees.jpg',
+                        'alt' => 'Pair of standard holly trees with planters: save £45. Shop now',
+                        'url' => 'https://www.yougarden.com/item-p-511603/standard-holly-trees-with-premium-pinecone-planters',
+                    ],
                     'url' => 'https://www.yougarden.com/item-s-pa372/wallflower-sugar-rush-mix?Option=PA372',
                     'cta_theme' => 'stone',
                     'ctas' => [
@@ -286,12 +303,38 @@ class DemoController extends Controller
                     'image' => 'images/home-preview/cats/gifts.jpg',
                 ],
             ],
+            // Mobile homepage only (Dec 2026 heatmap changes)
+            // Mobile only. Top four = most-visited categories straight from the home page on phones (GA4, 19 Nov - 16 Dec 2026)
+            'mobile_cats' => [
+                ['label' => 'Roses', 'url' => 'https://www.yougarden.com/garden-plants/roses', 'image' => 'images/home-preview/live/80-1.jpg'],
+                ['label' => 'Fruit Trees', 'url' => 'https://www.yougarden.com/grow-your-own-fruit-and-veg/fruit-trees', 'image' => 'images/home-preview/cats/plum-trees.jpg'],
+                ['label' => 'Perennials', 'url' => 'https://www.yougarden.com/garden-plants/perennial-plants-and-flowers', 'image' => 'images/home-preview/live/79-3.jpg'],
+                ['label' => 'Christmas', 'url' => 'https://www.yougarden.com/outdoor-living/gifts/christmas', 'image' => 'images/home-v2/christmas-tree.webp'],
+            ],
+            'mobile_more_cats' => [
+                ['label' => 'Garden Bulbs', 'url' => 'https://www.yougarden.com/garden-plants/garden-bulbs', 'image' => 'images/home-preview/cats/bulbs.jpg'],
+                ['label' => 'Pots & Planters', 'url' => 'https://www.yougarden.com/outdoor-living/pots-and-planters', 'image' => 'images/home-preview/live/80-4.jpg'],
+                ['label' => 'Garden Shrubs', 'url' => 'https://www.yougarden.com/trees-and-shrubs/garden-shrubs', 'image' => 'images/home-preview/cats/shrubs.jpg'],
+                ['label' => 'Fruit & Veg', 'url' => 'https://www.yougarden.com/grow-your-own-fruit-and-veg', 'image' => 'images/home-preview/cats/fruit-veg.jpg'],
+                ['label' => 'Houseplants', 'url' => 'https://www.yougarden.com/houseplants', 'image' => 'images/home-preview/cats/houseplants.jpg'],
+                ['label' => 'Acers', 'url' => 'https://www.yougarden.com/trees-and-shrubs/garden-trees/japanese-acer-trees', 'image' => 'images/home-preview/cats/acers.jpg'],
+            ],
+            // Christmas delivery bar (mobile), same deadline as the live site; hides itself once the deadline passes
+            'show_xmas_bar' => now('Europe/London')->lessThan('2026-12-21 00:00:00'),
+            'price_links' => [
+                // Photos are real sale items in each band: Coronilla £9.99, Magnolia 'Susan' £19.99
+                ['label' => 'Under £10', 'url' => route('demo.sale', ['max' => 10]), 'image' => 'images/home-preview/sale/coronilla-citrina.jpg'],
+                ['label' => 'Under £20', 'url' => route('demo.sale', ['max' => 20]), 'image' => 'images/home-preview/sale/magnolia-susan.jpg'],
+            ],
             'customer_favourites' => [
                 'headline' => 'Customer favourites',
                 'headline_url' => 'https://www.yougarden.com/garden-plants/popular-garden-plants',
+                // 'sku' + 'photo' = shown on mobile, with the real product photo and a working Add to basket
                 'products' => [
                     [
                         'name' => "Pair of Italian Cypress Trees",
+                        'sku' => '510471',
+                        'photo' => 'https://s3.amazonaws.com/YouGarden/Web/500x500/510471.jpg',
                         'url' => 'https://www.yougarden.com/item-p-510471/pair-of-italian-cypress-trees',
                         'image' => 'images/home-preview/cats/mediterranean.jpg',
                         'price' => '£39.98',
@@ -299,6 +342,8 @@ class DemoController extends Controller
                     ],
                     [
                         'name' => "Canna 'Tropicanna'",
+                        'sku' => '560606',
+                        'photo' => 'https://s3.amazonaws.com/YouGarden/Web/500x500/560606.jpg',
                         'url' => 'https://www.yougarden.com/item-p-560606/canna-tropicanna',
                         'image' => 'images/home-preview/live/79-1.jpg',
                         'price' => '£7.99',
@@ -306,6 +351,8 @@ class DemoController extends Controller
                     ],
                     [
                         'name' => "Lilac 'Palibin' Standard",
+                        'sku' => 'PA350',
+                        'photo' => 'https://s3.amazonaws.com/YouGarden/Web/500x500/510317.jpg',
                         'url' => 'https://www.yougarden.com/item-p-510317/lilac-palibin-standard',
                         'image' => 'images/home-preview/live/80-1.jpg',
                         'price' => '£24.99',
@@ -313,6 +360,8 @@ class DemoController extends Controller
                     ],
                     [
                         'name' => "Japanese Acer 'Taylor'",
+                        'sku' => '510524',
+                        'photo' => 'https://s3.amazonaws.com/YouGarden/Web/500x500/510524.jpg',
                         'url' => 'https://www.yougarden.com/item-p-510524/japanese-acer-taylor',
                         'image' => 'images/home-preview/cats/acers.jpg',
                         'price' => '£34.99',
@@ -320,6 +369,8 @@ class DemoController extends Controller
                     ],
                     [
                         'name' => "Imperata 'Red Baron' - Blood Grass",
+                        'sku' => '403891',
+                        'photo' => 'https://s3.amazonaws.com/YouGarden/Web/500x500/PA185.jpg',
                         'url' => 'https://www.yougarden.com/item-p-560017/imperata-red-baron--blood-grass',
                         'image' => 'images/home-preview/live/79-2.jpg',
                         'price' => '£14.97',
@@ -327,6 +378,8 @@ class DemoController extends Controller
                     ],
                     [
                         'name' => "Geranium 'Rozanne' - RHS Plant of the Centenary",
+                        'sku' => '480120',
+                        'photo' => 'https://s3.amazonaws.com/YouGarden/Web/500x500/480120.jpg',
                         'url' => 'https://www.yougarden.com/item-p-480120/geranium-rozanne--rhs-plant-of-the-centenary',
                         'image' => 'images/home-preview/live/81-2.jpg',
                         'price' => '£19.97',
@@ -334,6 +387,8 @@ class DemoController extends Controller
                     ],
                     [
                         'name' => "Nandina 'Obsessed' - Sacred Bamboo",
+                        'sku' => '510759',
+                        'photo' => 'https://s3.amazonaws.com/YouGarden/Web/500x500/510759.jpg',
                         'url' => 'https://www.yougarden.com/item-p-510759/nandina-obsessed--sacred-bamboo',
                         'image' => 'images/home-preview/live/81-3.jpg',
                         'price' => '£14.99',
@@ -362,6 +417,8 @@ class DemoController extends Controller
                     ],
                     [
                         'name' => "Agapanthus 'Navy Blue'",
+                        'sku' => '680130',
+                        'photo' => 'https://s3.amazonaws.com/YouGarden/Web/500x500/680130.jpg',
                         'url' => 'https://www.yougarden.com/item-p-560082/agapanthus-navy-blue',
                         'image' => 'images/home-preview/cats/bulbs.jpg',
                         'price' => '£9.99',
@@ -716,7 +773,31 @@ class DemoController extends Controller
             ),
         ];
 
-        $allDeals = array_merge($topDeals, $moreDeals);
+        // Sale items under £5 from yougarden.com/sale, 17 Dec 2026 (added last so the demo basket items above keep their order)
+        $underFive = array_map(static fn (array $d): array => [
+            'name' => $d[0],
+            'url' => $yg.'/item-p-'.$d[1],
+            'image' => 'https://s3.amazonaws.com/YouGarden/Web/500x500/'.substr($d[1], 0, 6).'.jpg',
+            'price' => $d[2],
+            'discount' => $d[3],
+            'categories' => ['garden', 'clearance'],
+            'rating' => null,
+            'reviews' => null,
+            'bestseller' => false,
+            'featured' => false,
+            'out_of_stock' => false,
+        ], [
+            ['Save our Bees', '160779/save-our-bees', 'Just £0.49', 91],
+            ['Mixed Allium Bulbs', '600614/mixed-allium-bulbs', 'Just £1.99', 80],
+            ["Allium sphaerocephalon 'Drumsticks'", '600137/allium-sphaerocephalon-drumsticks', 'Just £1.99', 80],
+            ["Muscari 'Rainbow' Mixed", '600621/muscari-rainbow-mixed', 'Just £1.99', 80],
+            ['Miniature Daffodil Mix', '600317/miniature-daffodil-mix', 'Just £2.99', 70],
+            ["Tulip 'Apricot Foxx'", '600004/tulip-apricot-foxx', 'Just £3.49', 65],
+            ['Mixed Hyacinths', '630034/mixed-hyacinths', 'Just £3.99', 60],
+            ["Tulip 'Spring Tapestry'", '600623/tulip-spring-tapestry', 'Just £4.99', 61],
+        ]);
+
+        $allDeals = array_merge($topDeals, $moreDeals, $underFive);
         $demoSkus = ['401842', '402156', '403891', '404220', '510317', '404221', '501004'];
 
         $allDeals = array_map(static function (array $deal, int $index) use ($demoSkus): array {
@@ -754,12 +835,22 @@ class DemoController extends Controller
             return $deal;
         }, $allDeals, array_keys($allDeals));
 
+        // "Shop by price" links on the mobile homepage: /sale?max=5, 10, 20 or 30
+        $maxPrice = (int) request()->query('max', 0);
+        if (in_array($maxPrice, [5, 10, 20, 30], true)) {
+            $allDeals = array_values(array_filter($allDeals, static fn (array $deal): bool => $deal['price_value'] < $maxPrice));
+        }
+        $landing = CampaignLanding::sale($allDeals);
+        if ($maxPrice > 0 && in_array($maxPrice, [5, 10, 20, 30], true)) {
+            $landing['grid_title'] = 'Sale offers under £'.$maxPrice;
+        }
+
         return view('demo.sale', [
             'cart' => DemoCart::state(),
             'shop_menu' => DemoArgosNav::shopMenu($yg),
             'trending_links' => DemoArgosNav::trendingLinks($yg),
             'search_placeholder' => 'Search sale plants, roses or fruit',
-            'landing' => CampaignLanding::sale($allDeals),
+            'landing' => $landing,
         ]);
     }
 

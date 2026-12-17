@@ -50,6 +50,17 @@
         if (closeBtn) closeBtn.focus();
     }
 
+    // Other buttons on the page that open the menu (e.g. "Shop all categories").
+    // Focus goes back to them on close, so the page doesn't jump to the header.
+    var returnFocusTo = openBtn;
+
+    document.querySelectorAll('[data-mobile-nav-trigger]').forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+            returnFocusTo = trigger;
+            openMenu();
+        });
+    });
+
     function closeMenu() {
         root.classList.remove('is-open');
         document.body.classList.remove('demo-mobile-nav-open');
@@ -60,7 +71,8 @@
                 resetNavStack();
             }
         }, 220);
-        openBtn.focus();
+        returnFocusTo.focus({ preventScroll: true });
+        returnFocusTo = openBtn;
     }
 
     function toggleMenu() {

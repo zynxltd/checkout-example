@@ -2,7 +2,7 @@
 
 @section('title', 'YouGarden Home - Mock up')
 
-@section('body_class', 'demo-home-argos')
+@section('body_class', 'demo-home-argos'.(empty($mobile_shop) ? '' : ' has-mobile-shop'))
 
 @section('body_attrs')
 data-favourites-width="full" data-favourites-bg="stone" data-favourites-waves="on" data-home-headline-align="center"
@@ -10,7 +10,7 @@ data-favourites-width="full" data-favourites-bg="stone" data-favourites-waves="o
 
 @push('head')
     @php
-        $heroPreload = $hero_slides[0]['image'] ?? $hero_slides[0]['poster'] ?? null;
+        $heroPreload = empty($mobile_shop) ? ($hero_slides[0]['image'] ?? $hero_slides[0]['poster'] ?? null) : 'images/home-preview/mobile-shop/hero-patio-roses-wide.webp';
     @endphp
     @if ($heroPreload)
         <link rel="preload" as="image" href="{{ asset($heroPreload) }}?v={{ \App\Support\AssetVersion::of($heroPreload) }}" fetchpriority="high">
@@ -18,10 +18,21 @@ data-favourites-width="full" data-favourites-bg="stone" data-favourites-waves="o
     <link rel="stylesheet" href="{{ asset('css/yg-drawer-theme.css') }}?v={{ \App\Support\AssetVersion::of('css/yg-drawer-theme.css') }}">
     <link rel="stylesheet" href="{{ asset('css/demo-pdp-reviews-footer.css') }}?v={{ \App\Support\AssetVersion::of('css/demo-pdp-reviews-footer.css') }}">
     <link rel="stylesheet" href="{{ asset('css/home-argos-preview.css') }}?v={{ \App\Support\AssetVersion::of('css/home-argos-preview.css') }}">
+    @if (! empty($mobile_shop))
+        <link rel="stylesheet" href="{{ asset('css/home-mobile-shop.css') }}?v={{ \App\Support\AssetVersion::of('css/home-mobile-shop.css') }}">
+    @endif
 @endpush
 
 @section('content')
+{{-- New Year banner (Fresh Relevance SmartBlock, rendered). Only with ?banner_preview=nye|runup|final|extended in the link --}}
+@if (request()->filled('banner_preview') && is_file(resource_path('views/demo/partials/newyear-banner.html')))
+{!! file_get_contents(resource_path('views/demo/partials/newyear-banner.html')) !!}
+@endif
 <div class="demo-site demo-site--argos-home">
+    @if ($show_xmas_bar)
+        <p class="yg-home-xmas-bar"><strong>Christmas delivery:</strong> order by midnight Sun 20 Dec</p>
+    @endif
+    <h1 class="yg-home-h1">Buy plants online at YouGarden</h1>
     @include('demo.partials.site-chrome-argos', [
         'cart' => $cart,
         'show_trust' => true,
@@ -30,6 +41,10 @@ data-favourites-width="full" data-favourites-bg="stone" data-favourites-waves="o
         'trending_links' => $trending_links,
     ])
 
+    {{-- Default home page. The page below only shows at /home-old --}}
+    @includeWhen(! empty($mobile_shop), 'demo.partials.home-mobile-shop')
+
+    @if (empty($mobile_shop))
     <main class="demo-home-argos__main">
         <div class="yg-home-above" data-above-layout="hero-first" data-hero-layout="banner">
             {{-- Category icon strip — hidden to match yougarden.com (hero then tiles) --}}
@@ -140,9 +155,26 @@ data-favourites-width="full" data-favourites-bg="stone" data-favourites-waves="o
                                     @endif
                                 </div>
                             @else
+                                @if (! empty($slide['mobile']))
+                                    <a
+                                        href="{{ $slide['mobile']['url'] }}"
+                                        class="yg-hero-argos__banner-mobile"
+                                        target="_blank"
+                                        rel="noopener"
+                                        @if ($index !== 0) tabindex="-1" @endif
+                                    >
+                                        <img
+                                            src="{{ asset($slide['mobile']['image']) }}?v={{ \App\Support\AssetVersion::of($slide['mobile']['image']) }}"
+                                            alt="{{ $slide['mobile']['alt'] }}"
+                                            width="800"
+                                            height="600"
+                                            loading="lazy"
+                                        >
+                                    </a>
+                                @endif
                                 <a
                                     href="{{ $slide['url'] }}"
-                                    class="yg-hero-argos__banner yg-hero-argos__banner--full"
+                                    class="yg-hero-argos__banner yg-hero-argos__banner--full{{ ! empty($slide['mobile']) ? ' has-mobile-banner' : '' }}"
                                     target="_blank"
                                     rel="noopener"
                                     @if ($index !== 0) tabindex="-1" @endif
@@ -239,7 +271,41 @@ data-favourites-width="full" data-favourites-bg="stone" data-favourites-waves="o
                         <span class="yg-pager__chev" aria-hidden="true"></span>
                     </button>
                 </div>
+                {{-- Mobile only: four big cards + six small tiles, no swiping (replaces the carousel above) --}}
+                <div class="yg-home-mcats">
+                    @foreach ($mobile_cats as $cat)
+                        <a class="yg-home-mcats__card" href="{{ $cat['url'] }}" target="_blank" rel="noopener">
+                            <img src="{{ asset($cat['image']) }}" alt="" width="400" height="400" loading="lazy">
+                            @include('demo.partials.home-tile-cta', ['label' => $cat['label']])
+                        </a>
+                    @endforeach
+                </div>
+                <div class="yg-home-mcats yg-home-mcats--more">
+                    @foreach ($mobile_more_cats as $cat)
+                        <a class="yg-home-mcats__tile" href="{{ $cat['url'] }}" target="_blank" rel="noopener">
+                            <img src="{{ asset($cat['image']) }}" alt="" width="56" height="56" loading="lazy">
+                            <span>{{ $cat['label'] }}</span>
+                        </a>
+                    @endforeach
+                </div>
+                {{-- Mobile only: opens the mobile menu on its "Shop by category" list --}}
+                <button type="button" class="yg-home-row4__all" data-mobile-nav-trigger aria-haspopup="dialog" aria-controls="demo-mobile-nav">
+                    <svg class="yg-home-row4__all-icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false">
+                        <path fill="currentColor" d="M3 1h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2zm10 0h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2zM3 11h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2zm10 0h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2z"></path>
+                    </svg>
+                    <span class="yg-home-row4__all-label">Shop all categories</span>
+                    <span class="yg-home-row4__all-arrow" aria-hidden="true"></span>
+                </button>
             </section>
+
+            {{-- Mobile only: Sale moved up next to the categories (heatmap: best click rate, but only 15% scrolled to it) --}}
+            <a class="yg-home-msale" href="{{ $sale_banner['url'] }}">
+                <span class="yg-home-msale__text">
+                    <span class="yg-home-msale__title">Sale</span>
+                    <span class="yg-home-msale__sub">From 49p, whilst stocks last</span>
+                </span>
+                <span class="yg-home-msale__cta">Shop the sale</span>
+            </a>
 
             @if (! empty($customer_favourites['products']))
                 <section class="yg-home-favourites" aria-label="{{ $customer_favourites['headline'] }}" data-favourites-carousel>
@@ -250,15 +316,17 @@ data-favourites-width="full" data-favourites-bg="stone" data-favourites-waves="o
                             target="_blank"
                             rel="noopener"
                         >
-                            <span class="yg-home-favourites__headline-text">{{ $customer_favourites['headline'] }}</span>
+                            <span class="yg-home-favourites__headline-text yg-home-favourites__headline-text--desktop">{{ $customer_favourites['headline'] }}</span>
+                            <span class="yg-home-favourites__headline-text yg-home-favourites__headline-text--mobile">Top Picks</span>
                         </a>
+                        <a class="yg-home-favourites__all" href="{{ $customer_favourites['headline_url'] }}" target="_blank" rel="noopener" aria-label="View all top picks">View all</a>
                     </div>
 
                     <div class="yg-home-favourites__carousel yg-home-favourites__carousel--slider">
                         <div class="yg-home-favourites__viewport" data-fav-viewport>
                             <div class="yg-home-favourites__track" data-fav-track>
                                 @foreach ($customer_favourites['products'] as $product)
-                                    <article class="yg-home-favourites__card">
+                                    <article class="yg-home-favourites__card{{ empty($product['sku']) ? ' is-desktop-only' : '' }}">
                                         <div class="yg-home-favourites__image">
                                             <a href="{{ $product['url'] }}" target="_blank" rel="noopener">
                                                 <span class="yg-home-favourites__popular">MOST POPULAR</span>
@@ -268,15 +336,20 @@ data-favourites-width="full" data-favourites-bg="stone" data-favourites-waves="o
                                                         <span class="yg-home-favourites__saving-off">OFF</span>
                                                     </span>
                                                 @endif
-                                                <img
-                                                    src="{{ str_starts_with($product['image'], 'http') ? $product['image'] : asset($product['image']) }}"
-                                                    alt="{{ $product['name'] }}"
-                                                    width="500"
-                                                    height="500"
-                                                    loading="eager"
-                                                    decoding="async"
-                                                    data-fav-product-image
-                                                >
+                                                <picture>
+                                                    @if (! empty($product['photo']))
+                                                        <source media="(max-width: 767px)" srcset="{{ $product['photo'] }}">
+                                                    @endif
+                                                    <img
+                                                        src="{{ str_starts_with($product['image'], 'http') ? $product['image'] : asset($product['image']) }}"
+                                                        alt="{{ $product['name'] }}"
+                                                        width="500"
+                                                        height="500"
+                                                        loading="eager"
+                                                        decoding="async"
+                                                        data-fav-product-image
+                                                    >
+                                                </picture>
                                             </a>
                                         </div>
                                         <h3 class="yg-home-favourites__name">
@@ -288,6 +361,9 @@ data-favourites-width="full" data-favourites-bg="stone" data-favourites-waves="o
                                                 <span class="yg-home-favourites__price-amount">{{ $product['price'] }}</span>
                                             </a>
                                         </p>
+                                        @if (! empty($product['sku']))
+                                            <button type="button" class="yg-home-favourites__add" data-add-to-basket data-pdp-sku="{{ $product['sku'] }}" aria-label="Add {{ $product['name'] }} to basket">Add to basket</button>
+                                        @endif
                                     </article>
                                 @endforeach
                             </div>
@@ -295,6 +371,19 @@ data-favourites-width="full" data-favourites-bg="stone" data-favourites-waves="o
                     </div>
                 </section>
             @endif
+
+            {{-- Mobile only: shop by price --}}
+            <section class="yg-home-price" aria-labelledby="yg-home-price-title">
+                <h2 class="yg-home-price__title" id="yg-home-price-title">Shop by price</h2>
+                <div class="yg-home-price__links">
+                    @foreach ($price_links as $link)
+                        <a class="yg-home-price__card" href="{{ $link['url'] }}">
+                            <img src="{{ asset($link['image']) }}" alt="" width="320" height="320" loading="lazy">
+                            @include('demo.partials.home-tile-cta', ['label' => $link['label']])
+                        </a>
+                    @endforeach
+                </div>
+            </section>
 
         <div class="yg-home-fold-mark" aria-hidden="true">
             <span class="yg-home-fold-mark__line"></span>
@@ -384,7 +473,7 @@ data-favourites-width="full" data-favourites-bg="stone" data-favourites-waves="o
             </section>
 
             <a
-                class="yg-home-banner"
+                class="yg-home-banner yg-home-banner--sale"
                 href="{{ $sale_banner['url'] }}"
                 @if (str_starts_with($sale_banner['url'], 'http')) target="_blank" rel="noopener" @endif
                 aria-label="{{ $sale_banner['label'] }}"
@@ -413,7 +502,7 @@ data-favourites-width="full" data-favourites-bg="stone" data-favourites-waves="o
             </section>
 
             <a
-                class="yg-home-banner"
+                class="yg-home-banner yg-home-banner--club"
                 href="{{ $club_banner['url'] }}"
                 target="_blank"
                 rel="noopener"
@@ -447,6 +536,7 @@ data-favourites-width="full" data-favourites-bg="stone" data-favourites-waves="o
             </section>
         </div>
     </main>
+    @endif
 
     @include('demo.partials.site-shell-footer')
 </div>
@@ -1498,6 +1588,8 @@ data-favourites-width="full" data-favourites-bg="stone" data-favourites-waves="o
     if (viewport) {
         viewport.addEventListener('pointerdown', function (e) {
             if (e.pointerType === 'mouse' && e.button !== 0) return;
+            // Let Add to basket take its own click instead of starting a drag
+            if (e.target.closest && e.target.closest('[data-add-to-basket]')) return;
             dragging = true;
             animating = false;
             stopAuto();

@@ -1198,3 +1198,9 @@ body.demo-basket-page--v2 .checkoutButton {
         row-gap: 26px !important;
     }
 }
+
+/* Club member saving under the normal saving, as on the live basket */
+body.demo-basket-page .saving.saving--club {
+    color: #812881 !important;
+    font-weight: 700;
+}

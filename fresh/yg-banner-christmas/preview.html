@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>YG Christmas Shop Banner — Preview</title>
+	<style>
+		body {
+			margin: 0;
+			font-family: Verdana, Arial, sans-serif;
+			background: #f3f4f0;
+			color: #222;
+		}
+		.preview-chrome {
+			max-width: 1100px;
+			margin: 0 auto;
+			padding: 24px 16px 48px;
+		}
+		.preview-chrome h1 {
+			font-size: 18px;
+			margin: 0 0 6px;
+		}
+		.preview-chrome p {
+			margin: 0 0 18px;
+			font-size: 13px;
+			color: #555;
+		}
+		.preview-frame {
+			background: #fff;
+			border: 1px solid #ddd;
+			box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+			overflow: hidden;
+		}
+		.preview-notes {
+			margin-top: 18px;
+			font-size: 13px;
+			line-height: 1.5;
+		}
+		.preview-notes code {
+			background: #e8ebe3;
+			padding: 1px 5px;
+			border-radius: 3px;
+			font-size: 12px;
+		}
+	</style>
+</head>
+<body>
+	<div class="preview-chrome">
+		<h1>YG — Christmas Shop banner preview</h1>
+		<p>Local preview of the Fresh SmartBlock (snowflakes + Christmas Shop CTA). Source: <code>yg-cart-drawer-demo/fresh/yg-banner-christmas/</code></p>
+
+		<div class="preview-frame">
+			<!-- Preview uses a fixed safeid; DY will inject {{safeid}} live -->
+			<div
+				class="imagecontainer ygpreview__critical-messaging ygpreview__xmas-banner-wrap"
+				data-image-index="0"
+				data-safeid="ygpreview"
+				data-promo-start="2026-12-01"
+				data-promo-end="2026-12-24"
+				data-extended-enabled="false"
+				data-message-before-promo=""
+				data-message-start="Bring Christmas magic to your home and garden. "
+				data-message-during="Bring Christmas magic to your home and garden. "
+				data-message-day-before-end="Bring Christmas magic to your home and garden. "
+				data-suffix-day-before-end=""
+				data-message-final-day="Last chance for Christmas delivery — "
+				data-suffix-final-day=""
+				data-message-extended-day="Bring Christmas magic to your home and garden. "
+				data-suffix-extended-day=""
+				data-cta-text="Visit our Christmas Shop"
+				data-snowflakes="true"
+			>
+				<a href="https://www.yougarden.com/outdoor-living/gifts/christmas" target="_blank" rel="noopener">
+					<div class="ygpreview__container">
+						<div class="ygpreview__snow" aria-hidden="true"></div>
+						<div class="ygpreview__headline">
+							<p class="ygpreview__headline-text">Bring Christmas magic to your home and garden. <span class="ygpreview__cta">Visit our Christmas Shop</span><span class="ygpreview__xmas-ends"></span></p>
+						</div>
+					</div>
+				</a>
+			</div>
+		</div>
+
+		<div class="preview-notes">
+			<p><strong>Defaults:</strong> 1–24 Dec 2026 · links to Christmas Shop · snowflakes on · no promo code.</p>
+			<p>Force preview states with <code>?banner_preview=start</code>, <code>final</code>, <code>before</code>, or <code>after</code>.</p>
+		</div>
+	</div>
+
+<style>
+	.ygpreview__critical-messaging * {
+		box-sizing: border-box;
+		text-decoration: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.ygpreview__critical-messaging,
+	.ygpreview__xmas-banner-wrap {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+		max-width: 100%;
+		overflow-x: hidden;
+		box-sizing: border-box;
+	}
+
+	.ygpreview__critical-messaging > a {
+		display: block;
+		width: 100%;
+		max-width: 100%;
+	}
+
+	.ygpreview__container {
+		position: relative;
+		display: flex;
+		width: 100%;
+		max-width: 100%;
+		min-width: 0;
+		min-height: 48px;
+		overflow: hidden;
+		background: linear-gradient(135deg, #1e4d2b 0%, #0f2e1a 55%, #3a1a1a 100%);
+		box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+	}
+
+	.ygpreview__snow {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		overflow: hidden;
+		z-index: 1;
+	}
+
+	.ygpreview__flake {
+		position: absolute;
+		top: -18px;
+		display: block;
+		width: 12px;
+		height: 12px;
+		opacity: 0;
+		will-change: transform, opacity;
+		animation-name: ygpreview-snow-fall;
+		animation-timing-function: linear;
+		animation-iteration-count: infinite;
+		pointer-events: none;
+		filter: drop-shadow(0 0 2px rgba(255,255,255,0.35));
+	}
+
+	.ygpreview__flake svg {
+		display: block;
+		width: 100%;
+		height: 100%;
+		overflow: visible;
+	}
+
+	.ygpreview__flake--soft {
+		filter: drop-shadow(0 0 3px rgba(255, 220, 140, 0.4));
+	}
+
+	.ygpreview__flake--soft svg {
+		color: #fff8e7;
+	}
+
+	@keyframes ygpreview-snow-fall {
+		0% { transform: translate3d(0, -8px, 0) rotate(0deg); opacity: 0; }
+		8% { opacity: 1; }
+		92% { opacity: 1; }
+		100% { transform: translate3d(var(--dx, 12px), 64px, 0) rotate(var(--rot, 120deg)); opacity: 0; }
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.ygpreview__flake {
+			animation: none !important;
+			opacity: 0.55;
+			top: 10px;
+		}
+	}
+
+	.ygpreview__headline {
+		position: relative;
+		z-index: 2;
+		display: flex;
+		align-items: center;
+		overflow: hidden;
+		flex: 0 1 100%;
+		padding: 10px;
+	}
+
+	.ygpreview__headline p {
+		font-size: 16px;
+		color: #efefef;
+		font-family: Verdana, Arial, sans-serif;
+		font-weight: bold;
+		text-align: center;
+		width: 100%;
+		letter-spacing: 0.02em;
+	}
+
+	.ygpreview__cta {
+		color: #FFD54F;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		display: inline;
+		margin-left: 2px;
+		text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 0 10px rgba(255, 213, 79, 0.22);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	.ygpreview__xmas-ends:not(:empty) {
+		margin-left: 6px;
+	}
+
+	.ygpreview__xmas-banner-wrap[data-xmas-hidden="true"] {
+		display: none !important;
+	}
+
+	@media (max-width: 767px) {
+		.ygpreview__headline p {
+			font-size: 15px;
+			width: max-content !important;
+			max-width: none !important;
+			white-space: nowrap !important;
+		}
+
+		.ygpreview__headline {
+			flex: 1 1 auto;
+			min-width: 0;
+			max-width: 100%;
+			overflow: hidden;
+			position: relative;
+		}
+
+		.ygpreview__headline p.ygpreview__headline-marquee-track {
+			display: inline-flex !important;
+			align-items: center;
+			width: max-content !important;
+			min-width: 0;
+			max-width: none !important;
+			white-space: nowrap !important;
+			color: #efefef !important;
+			will-change: transform;
+			backface-visibility: hidden;
+		}
+
+		.ygpreview__headline-segment {
+			display: inline-flex;
+			align-items: center;
+			flex: 0 0 auto;
+			white-space: nowrap;
+			color: inherit;
+		}
+
+		.ygpreview__headline-segment::after {
+			content: '\00a0\00a0\00a0\00a0\00a0\00a0';
+			display: inline-block;
+		}
+	}
+</style>
+
+<script>
+(function() {
+	'use strict';
+	var wrap = document.querySelector('.ygpreview__xmas-banner-wrap');
+	if (!wrap) return;
+
+	var TZ = 'Europe/London';
+
+	function getDateKeyInTz(date, timeZone) {
+		try {
+			return new Intl.DateTimeFormat('en-CA', {
+				timeZone: timeZone,
+				year: 'numeric',
+				month: '2-digit',
+				day: '2-digit'
+			}).format(date);
+		} catch (e) {
+			var y = date.getFullYear();
+			var m = String(date.getMonth() + 1).padStart(2, '0');
+			var d = String(date.getDate()).padStart(2, '0');
+			return y + '-' + m + '-' + d;
+		}
+	}
+
+	function parseIsoDateKey(isoKey) {
+		if (!isoKey || typeof isoKey !== 'string') return null;
+		var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoKey.trim());
+		if (!m) return null;
+		return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 0, 0, 0));
+	}
+
+	function addDaysUtcDate(utcDate, days) {
+		return new Date(utcDate.getTime() + days * 86400000);
+	}
+
+	function utcDateToIsoKey(utcDate) {
+		var y = utcDate.getUTCFullYear();
+		var m = String(utcDate.getUTCMonth() + 1).padStart(2, '0');
+		var d = String(utcDate.getUTCDate()).padStart(2, '0');
+		return y + '-' + m + '-' + d;
+	}
+
+	var startKey = (wrap.getAttribute('data-promo-start') || '').trim();
+	var endKey = (wrap.getAttribute('data-promo-end') || '').trim();
+	var startUtc = parseIsoDateKey(startKey);
+	var endUtc = parseIsoDateKey(endKey);
+	if (!startUtc || !endUtc) {
+		wrap.setAttribute('data-xmas-hidden', 'true');
+		return;
+	}
+
+	var extendedEnabled = (wrap.getAttribute('data-extended-enabled') || '').toLowerCase() === 'true';
+	var endPlusOneKey = utcDateToIsoKey(addDaysUtcDate(endUtc, 1));
+	var dayBeforeEndKey = utcDateToIsoKey(addDaysUtcDate(endUtc, -1));
+	var dayBeforeStartKey = utcDateToIsoKey(addDaysUtcDate(startUtc, -1));
+	var visibleEndKey = extendedEnabled ? endPlusOneKey : endKey;
+
+	function getParam(name) {
+		var m = new RegExp('[?&]' + name + '=([^&]*)').exec(window.location.search);
+		return m ? decodeURIComponent(m[1]).toLowerCase() : '';
+	}
+
+	function nowFromKey(isoKey) {
+		var d = parseIsoDateKey(isoKey) || startUtc;
+		return new Date(d.getTime() + 12 * 60 * 60 * 1000);
+	}
+
+	var override = getParam('banner_preview') || getParam('xmas_preview') || 'start';
+	var now = new Date();
+
+	if (override === 'after') {
+		now = nowFromKey(utcDateToIsoKey(addDaysUtcDate(parseIsoDateKey(visibleEndKey), 1)));
+	} else if (override === 'before') {
+		now = nowFromKey(dayBeforeStartKey);
+	} else if (override === 'start') {
+		now = nowFromKey(startKey);
+	} else if (override === 'daybefore') {
+		now = nowFromKey(dayBeforeEndKey);
+	} else if (override === 'final') {
+		now = nowFromKey(endKey);
+	} else if (override === 'extended') {
+		now = nowFromKey(endPlusOneKey);
+	} else {
+		// Local preview: if outside the window, force start so snow/CTA are visible
+		var todayKey = getDateKeyInTz(now, TZ);
+		if (todayKey < startKey || todayKey > visibleEndKey) {
+			now = nowFromKey(startKey);
+		}
+	}
+
+	var headlineEl = wrap.querySelector('.ygpreview__headline-text');
+	var endsEl = wrap.querySelector('.ygpreview__xmas-ends');
+	var ctaEl = wrap.querySelector('.ygpreview__cta');
+
+	var msgStart = wrap.getAttribute('data-message-start') || '';
+	var msgDuring = wrap.getAttribute('data-message-during') || '';
+	var msgDayBeforeEnd = wrap.getAttribute('data-message-day-before-end') || msgDuring;
+	var msgFinalDay = wrap.getAttribute('data-message-final-day') || msgDuring;
+	var msgExtendedDay = wrap.getAttribute('data-message-extended-day') || msgFinalDay;
+	var suffixDayBeforeEnd = wrap.getAttribute('data-suffix-day-before-end') || '';
+	var suffixFinalDay = wrap.getAttribute('data-suffix-final-day') || '';
+	var suffixExtendedDay = wrap.getAttribute('data-suffix-extended-day') || '';
+	var ctaText = wrap.getAttribute('data-cta-text') || 'Visit our Christmas Shop';
+	var nowKey = getDateKeyInTz(now, TZ);
+
+	var shouldShow = nowKey >= startKey && nowKey <= visibleEndKey;
+	if (!shouldShow) {
+		wrap.setAttribute('data-xmas-hidden', 'true');
+		return;
+	}
+
+	if (headlineEl && ctaEl) {
+		while (headlineEl.firstChild && headlineEl.firstChild !== ctaEl) {
+			headlineEl.removeChild(headlineEl.firstChild);
+		}
+		var headlinePrefix;
+		if (nowKey === startKey) headlinePrefix = msgStart;
+		else if (nowKey === dayBeforeEndKey) headlinePrefix = msgDayBeforeEnd;
+		else if (nowKey === endKey) headlinePrefix = msgFinalDay;
+		else if (extendedEnabled && nowKey === endPlusOneKey) headlinePrefix = msgExtendedDay;
+		else headlinePrefix = msgDuring;
+
+		headlineEl.insertBefore(document.createTextNode(headlinePrefix), ctaEl);
+		ctaEl.textContent = ctaText;
+	}
+
+	function normalizeSuffix(s) { return (s || '').replace(/^\s+/, ''); }
+	if (endsEl) {
+		if (nowKey === dayBeforeEndKey) endsEl.textContent = normalizeSuffix(suffixDayBeforeEnd);
+		else if (nowKey === endKey) endsEl.textContent = normalizeSuffix(suffixFinalDay);
+		else if (extendedEnabled && nowKey === endPlusOneKey) endsEl.textContent = normalizeSuffix(suffixExtendedDay);
+		else endsEl.textContent = '';
+	}
+
+	var snow = wrap.querySelector('.ygpreview__snow');
+	if (snow && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+		var svgA = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v20M4.5 6.5l15 11M4.5 17.5l15-11"/><path d="M12 5l-1.6-1.6M12 5l1.6-1.6M12 19l-1.6 1.6M12 19l1.6 1.6"/><path d="M6.2 7.7l-2.2.2M6.2 7.7l.2-2.2M17.8 16.3l2.2-.2M17.8 16.3l-.2 2.2"/><path d="M6.2 16.3l-2.2-.2M6.2 16.3l.2 2.2M17.8 7.7l2.2.2M17.8 7.7l-.2-2.2"/></g></svg>';
+		var svgB = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 2v20M3.8 7l16.4 10M3.8 17l16.4-10"/><path d="M12 7l-2-1.2M12 7l2-1.2M12 17l-2 1.2M12 17l2 1.2"/><path d="M7.2 8.2l-1.8-1.4M7.2 8.2l-1.4 1.8M16.8 15.8l1.8 1.4M16.8 15.8l1.4-1.8"/><path d="M7.2 15.8l-1.8 1.4M7.2 15.8l-1.4-1.8M16.8 8.2l1.8-1.4M16.8 8.2l1.4 1.8"/></g></svg>';
+		var svgs = [svgA, svgB];
+		for (var i = 0; i < 14; i++) {
+			var flake = document.createElement('span');
+			flake.className = 'ygpreview__flake' + (i % 4 === 0 ? ' ygpreview__flake--soft' : '');
+			flake.innerHTML = svgs[i % svgs.length];
+			flake.style.color = '#ffffff';
+			var size = 10 + Math.random() * 8;
+			flake.style.width = size.toFixed(1) + 'px';
+			flake.style.height = size.toFixed(1) + 'px';
+			flake.style.left = (Math.random() * 100) + '%';
+			flake.style.setProperty('--dx', ((Math.random() * 28) - 14).toFixed(1) + 'px');
+			flake.style.setProperty('--rot', ((Math.random() * 160) - 40).toFixed(0) + 'deg');
+			flake.style.animationDuration = (2.8 + Math.random() * 3.4).toFixed(2) + 's';
+			flake.style.animationDelay = (-Math.random() * 5).toFixed(2) + 's';
+			flake.style.opacity = (0.45 + Math.random() * 0.4).toFixed(2);
+			snow.appendChild(flake);
+		}
+	}
+
+	var mqMobile = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+	var marqueeRafId = null;
+
+	function stopMarquee() {
+		if (marqueeRafId !== null) {
+			window.cancelAnimationFrame(marqueeRafId);
+			marqueeRafId = null;
+		}
+	}
+
+	function teardownMobileMarquee() {
+		if (!headlineEl) return;
+		stopMarquee();
+		if (headlineEl.hasAttribute('data-marquee-base-html')) {
+			headlineEl.innerHTML = headlineEl.getAttribute('data-marquee-base-html');
+			headlineEl.removeAttribute('data-marquee-base-html');
+		}
+		headlineEl.classList.remove('ygpreview__headline-marquee-track');
+		headlineEl.style.transform = '';
+		headlineEl.removeAttribute('data-marquee-ready');
+	}
+
+	function setupMobileMarquee() {
+		if (!headlineEl || !mqMobile || !mqMobile.matches) return;
+		if (headlineEl.getAttribute('data-marquee-ready') === 'true') return;
+
+		headlineEl.setAttribute('data-marquee-base-html', headlineEl.innerHTML);
+		var firstSegment = document.createElement('span');
+		firstSegment.className = 'ygpreview__headline-segment';
+		while (headlineEl.firstChild) firstSegment.appendChild(headlineEl.firstChild);
+		var secondSegment = firstSegment.cloneNode(true);
+		secondSegment.setAttribute('aria-hidden', 'true');
+		headlineEl.appendChild(firstSegment);
+		headlineEl.appendChild(secondSegment);
+		headlineEl.classList.add('ygpreview__headline-marquee-track');
+
+		var posX = 0, lastTs = 0, speedPxPerSecond = 52, segmentWidth = 0;
+		function measureSegmentWidth() {
+			segmentWidth = Math.ceil(firstSegment.getBoundingClientRect().width);
+			return segmentWidth > 0;
+		}
+		measureSegmentWidth();
+
+		function tick(ts) {
+			if (!mqMobile.matches || headlineEl.getAttribute('data-marquee-ready') !== 'true') return;
+			if (!segmentWidth && !measureSegmentWidth()) {
+				marqueeRafId = window.requestAnimationFrame(tick);
+				return;
+			}
+			if (!lastTs) lastTs = ts;
+			var dt = (ts - lastTs) / 1000;
+			lastTs = ts;
+			posX -= speedPxPerSecond * dt;
+			if (posX <= -segmentWidth) posX += segmentWidth;
+			headlineEl.style.transform = 'translate3d(' + posX + 'px,0,0)';
+			marqueeRafId = window.requestAnimationFrame(tick);
+		}
+
+		headlineEl.setAttribute('data-marquee-ready', 'true');
+		marqueeRafId = window.requestAnimationFrame(tick);
+	}
+
+	function applyResponsiveState() {
+		if (!mqMobile || !headlineEl) return;
+		if (mqMobile.matches) setupMobileMarquee();
+		else teardownMobileMarquee();
+	}
+
+	applyResponsiveState();
+	if (mqMobile) {
+		if (typeof mqMobile.addEventListener === 'function') mqMobile.addEventListener('change', applyResponsiveState);
+		else if (typeof mqMobile.addListener === 'function') mqMobile.addListener(applyResponsiveState);
+	}
+	window.addEventListener('resize', applyResponsiveState);
+})();
+</script>
+</body>
+</html>
