@@ -66,6 +66,7 @@ class DemoController extends Controller
 
         return view('demo.home-argos', [
             'cart' => DemoCart::state(),
+            'feefo' => self::siteFeefo(),
             'shop_menu' => DemoArgosNav::shopMenu($yg),
             'trending_links' => DemoArgosNav::trendingLinks($yg),
             'categories' => [

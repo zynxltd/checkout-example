@@ -55,15 +55,15 @@
         <section class="ms-strip" aria-labelledby="ms-sale-title">
             <h2 id="ms-sale-title">Sale<span class="ms-strip__comma">,</span> <span class="ms-strip__sub">from 49p</span></h2>
             <a class="ms-strip__all" href="{{ route('demo.sale') }}"><span>Shop all sale</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-            @foreach ([5, 10, 20] as $max)
-                <a href="{{ route('demo.sale', ['max' => $max]) }}"><span>Under </span>£{{ $max }}</a>
-            @endforeach
         </section>
         <section class="ms-strip ms-strip--new" aria-labelledby="ms-new-title">
             <h2 id="ms-new-title">New in <span class="ms-strip__sub ms-strip__sub--phone">just landed</span></h2>
             <a class="ms-strip__all" href="{{ route('demo.new') }}"><span>Shop all new</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-            @foreach (['bulbs' => 'Bulbs', 'trees' => 'Trees', 'pots' => 'Pots'] as $type => $label)
-                <a href="{{ route('demo.new', ['type' => $type]) }}" aria-label="New {{ strtolower($label) }}">{{ $label }}</a>
+        </section>
+        <section class="ms-strip ms-strip--price" aria-labelledby="ms-price-title">
+            <h2 id="ms-price-title">Shop by price</h2>
+            @foreach ([5, 10, 20] as $max)
+                <a href="{{ route('demo.sale', ['max' => $max]) }}"><span>Under </span>£{{ $max }}</a>
             @endforeach
         </section>
     </div>
@@ -123,15 +123,24 @@
     </div>
 
     {{-- Six cards. Swap the jobs and plant of the month images and links each month; the two .ms-promo cards have live text --}}
-    <section class="ms-section ms-month" aria-labelledby="ms-month-title">
-        <h2 class="ms-title" id="ms-month-title">Garden tips and inspiration</h2>
-        <div class="ms-promos">
+    <section class="ms-section ms-month" aria-labelledby="ms-month-title" data-ms-carousel>
+        <div class="ms-month__head">
+            <div class="ms-month__copy">
+                <h2 class="ms-title" id="ms-month-title">Garden tips and inspiration</h2>
+                <p class="ms-month__intro">Find the right plants, discover what to grow next and get seasonal advice.</p>
+            </div>
+            <div class="ms-arrows" aria-label="Garden inspiration controls">
+                <button type="button" data-ms-prev aria-label="Previous cards" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+                <button type="button" data-ms-next aria-label="Next cards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+        </div>
+        <div class="ms-promos" data-ms-rail role="region" aria-label="Garden tips and inspiration" tabindex="0">
+            <a class="ms-promo" href="{{ route('demo.plant-finder') }}"><span><strong>Plant Finder</strong>Find the right plants for your garden<b>Get Started<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></b></span><img src="{{ asset('images/home-preview/live/79-4.jpg') }}" alt="" width="500" height="500" loading="lazy"></a>
             <a href="https://www.yougarden.com/blog/gardening-jobs-for-december-3/" target="_blank" rel="noopener"><img src="{{ asset('images/home-preview/mobile-shop/jobs-december.jpg') }}" alt="Gardening jobs for December" width="853" height="480" loading="lazy"></a>
             <a href="https://www.yougarden.com/blog/plant-of-the-month-december-2026/" target="_blank" rel="noopener"><img src="{{ asset('images/home-preview/mobile-shop/plant-of-the-month-december.jpg') }}" alt="Plant of the month: standard holly tree" width="853" height="480" loading="lazy"></a>
             <a class="ms-promo ms-promo--green" href="https://www.yougarden.com/blog/category/plant-care-guides/" target="_blank" rel="noopener"><span><strong>Plant Care Guides</strong>Simple advice to help your plants thrive<b>Read More<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></b></span><img src="{{ asset('images/home-preview/mobile-shop/plant-care.jpg') }}" alt="" width="500" height="500" loading="lazy"></a>
             <a href="{{ route('demo.tv-live') }}"><img src="{{ asset('images/home-preview/live/78-1.jpg') }}" alt="YouGarden TV: every Thursday from 2pm" width="640" height="360" loading="lazy"></a>
             <a href="https://www.yougarden.com/blog/" target="_blank" rel="noopener"><img src="{{ asset('images/home-preview/live/78-2.jpg') }}" alt="YouGarden Blog: inspiration and tips" width="640" height="360" loading="lazy"></a>
-            <a class="ms-promo" href="{{ route('demo.plant-finder') }}"><span><strong>Plant Finder</strong>Find the right plants for your garden<b>Get Started<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></b></span><img src="{{ asset('images/home-preview/live/79-4.jpg') }}" alt="" width="500" height="500" loading="lazy"></a>
         </div>
     </section>
 

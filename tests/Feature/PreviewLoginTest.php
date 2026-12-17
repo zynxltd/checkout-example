@@ -53,6 +53,21 @@ class PreviewLoginTest extends TestCase
         $this->get('/')->assertOk();
     }
 
+    public function test_homepage_shows_feefo_reviews_above_the_footer_and_price_categories(): void
+    {
+        config(['demo-preview.auth_enabled' => false]);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSeeInOrder(['id="pdp-feefo-reviews"', 'id="site-footer"'], false)
+            ->assertSee('Shop all sale')
+            ->assertSee('Shop all new')
+            ->assertSee('Shop by price')
+            ->assertSee('£5')
+            ->assertSee('£10')
+            ->assertSee('£20');
+    }
+
     public function test_demo_account_credentials_grant_preview_and_account_access(): void
     {
         $this->post('/login', [

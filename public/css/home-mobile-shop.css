@@ -27,6 +27,7 @@
 
 .ms-hero, .ms-section { width: 100%; max-width: var(--ms-max); margin-inline: auto; padding-inline: var(--ms-side); }
 .ms-section { padding-top: 38px; }
+.ms-hero + .ms-section, .ms-strips + .ms-section { padding-top: 46px; }
 .ms-strips, .ms-banners { width: calc(100% - 2 * var(--ms-side)); max-width: calc(var(--ms-max) - 2 * var(--ms-side)); margin-inline: auto; }
 .ms .ms-title, .ms .ms-about h2 { color: var(--ms-deep); font-family: var(--yg-heading); font-size: var(--ms-title); font-weight: 700; line-height: 1.1; letter-spacing: -.015em; text-align: left; }
 .ms-btn { display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 8px 20px; border: 2px solid transparent; border-radius: 10px; background: none; font-size: 17px; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; }
@@ -85,9 +86,10 @@
 .is-all .ms-arrows { display: none; }
 
 /* Sale and New */
-.ms-strips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 28px; }
+.ms-strips { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 36px; }
 .ms-strip { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 14px 10px 10px; border-radius: 14px; background: var(--ms-rose); color: #fff; }
 .ms-strip--new { background: #812881; } /* same as NEW in the nav */
+.ms-strip--price { background: #28685c; }
 .ms .ms-strip h2 { grid-column: 1 / -1; min-height: 52px; padding: 0 44px 0 4px; color: #fff; font-family: var(--yg-heading); font-size: clamp(21px, 6.4vw, 25px); font-weight: 700; line-height: 1; letter-spacing: -.015em; text-align: left; white-space: nowrap; }
 .ms-strip a { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 9px; background: rgb(0 0 0 / .2); color: #fff; font-size: clamp(13px, 4vw, 16px); font-weight: 700; text-decoration: none; white-space: nowrap; }
 /* Phones: the whole card opens all sale / all new; an arrow shows it */
@@ -137,9 +139,16 @@
 
 /* Six cards: swipe on phones, two across on tablets, three on desktop */
 .ms-month { padding-bottom: 46px; }
-.ms-month > .ms-title { margin-bottom: 14px; }
+.ms-month__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.ms-month__copy { min-width: 0; }
+.ms-month__head .ms-title { margin: 0; }
+.ms-month__intro { margin-top: 5px; color: var(--ms-muted); font-size: 15px; line-height: 1.35; }
+.ms-month__head .ms-arrows { display: flex; flex: none; gap: 6px; }
+.ms-month__head .ms-arrows button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--ms-line); border-radius: 50%; background: #fff; color: var(--ms-forest); }
+.ms-month__head .ms-arrows button:disabled { opacity: .35; cursor: default; }
+.ms-month__head .ms-arrows svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 .ms-promos { display: flex; gap: 12px; margin-inline: calc(-1 * var(--ms-side)); padding: 4px var(--ms-side); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--ms-side); scrollbar-width: none; }
-.ms-promos a { flex: 0 0 82%; overflow: hidden; border-radius: 14px; scroll-snap-align: start; }
+.ms-promos a { display: block; flex: 0 0 82%; overflow: hidden; border: 1px solid var(--ms-line); border-radius: 14px; box-shadow: 0 2px 8px rgb(22 51 15 / .08); color: inherit; scroll-snap-align: start; text-decoration: none; transition: transform .18s ease, box-shadow .18s ease; }
 .ms-promos img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 /* Cards with live text, matched to yougarden.com's artwork; sizes follow the card's width */
 .ms-promo { container-type: inline-size; position: relative; display: block; aspect-ratio: 16 / 9; background: #f2e8db; color: var(--ms-forest); text-decoration: none; }
@@ -163,11 +172,13 @@
     .ms-btn--rose:hover, .ms-card__add:hover { filter: brightness(.88); }
     .ms-btn--line:hover { background: #eef4ea; }
     .ms-card__name a:hover, .ms-cat:hover span { text-decoration: underline; text-underline-offset: 3px; }
+    .ms-promos a:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgb(22 51 15 / .16); }
 }
 
 @media (min-width: 768px) {
     .ms { --ms-side: clamp(20px, 2.8vw, 40px); --ms-title: 28px; }
     .ms-section { padding-top: 52px; }
+    .ms-hero + .ms-section, .ms-strips + .ms-section { padding-top: 60px; }
 
     .ms-panels { --gap: 14px; }
     .ms-panel { height: 200px; border-radius: 16px; }
@@ -182,6 +193,8 @@
     .ms .ms-tile em { top: 12px; left: 12px; padding: 6px 9px; font-size: 15px; }
 
     .ms-arrows { display: flex; gap: 10px; }
+    .ms-month__head { margin-bottom: 18px; }
+    .ms-month__head .ms-arrows { display: none; }
     .ms-arrows button { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 2px solid var(--ms-forest); border-radius: 50%; background: #fff; color: var(--ms-forest); }
     .ms-arrows button:disabled { opacity: .3; cursor: default; }
     .ms-arrows svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
@@ -195,9 +208,12 @@
     .ms-cat span { position: static; padding: 0; background: none; }
     .ms .is-all .ms-cat { flex-basis: calc((100% - 80px) / 6); }
 
-    .ms-strips { gap: 12px; margin-top: 40px; }
+    .ms-strips { gap: 12px; margin-top: 48px; }
     .ms-strips { grid-template-columns: minmax(0, 1fr); }
     .ms-strip { display: flex; align-items: center; gap: 10px; padding: 8px 20px; border-radius: 12px; }
+    .ms-strip--price { display: flex; gap: 10px; padding: 8px 20px; }
+    .ms-strip--price h2 { flex: 1; min-height: 0; padding: 0; }
+    .ms-strip--price a:not(.ms-strip__all) { flex: 0 1 auto; }
     .ms .ms-strip h2 { flex: 1; min-height: 0; padding: 0; font-size: 22px; letter-spacing: 0; }
     .ms-strip__sub { display: inline; margin: 0; font: inherit; }
     .ms-strip__comma { display: inline; }
@@ -235,7 +251,6 @@
     .ms-club__copy em { margin-top: calc(var(--ch) * .07); padding: .6em 1.2em; border-radius: 10px; background: #fff; color: #822880; font-size: clamp(14px, calc(var(--ch) * .058), 17px); font-style: normal; font-weight: 700; }
 
     .ms-month { padding-bottom: 64px; }
-    .ms-month > .ms-title { margin-bottom: 18px; }
     .ms-promos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; }
 
     .ms-signup { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 0 40px; padding: 34px max(var(--ms-side), calc((100% - var(--ms-max)) / 2 + var(--ms-side))); }
@@ -246,7 +261,8 @@
     .ms { --ms-title: clamp(21px, 1.85vw, 26px); }
     .ms-section { padding-top: 60px; }
     .ms-hero { padding-top: 14px; }
-    .ms-hero + .ms-section { padding-top: 34px; }
+    .ms-hero + .ms-section { padding-top: 42px; }
+    .ms-strips + .ms-section { padding-top: 68px; }
 
     /* All three in one row. Widths animate; the two versions cross-fade */
     .ms-panels { --hh: 28.8cqw; --small: 17.5cqw; --big: calc(100cqw - 2 * var(--small) - 2 * var(--gap)); --art: calc(var(--hh) * 1.8); grid-template-columns: var(--big) var(--small) var(--small); height: var(--hh); transition: grid-template-columns .5s cubic-bezier(.3, .8, .3, 1); }
@@ -272,10 +288,16 @@
 
     .ms .ms-cat { flex-basis: calc((100% - 96px) / 7); }
 
-    .ms-strips { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .ms-strips { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     .ms-strip { gap: clamp(6px, .6vw, 10px); padding: 13px clamp(14px, 1.4vw, 24px); border-radius: 14px; }
-    .ms .ms-strip h2 { font-size: clamp(19px, 1.55vw, 23px); }
+    .ms .ms-strip h2 { font-size: clamp(16px, 1.2vw, 18px); }
+    .ms-strip:not(.ms-strip--price) { display: grid; grid-template-columns: minmax(0, 42%) minmax(0, 1fr); gap: 8px; }
+    .ms .ms-strip:not(.ms-strip--price) h2 { grid-column: auto; flex: none; min-height: 0; padding: 0; text-align: left; white-space: nowrap; }
+    .ms-strip:not(.ms-strip--price) .ms-strip__all { justify-self: end; }
     .ms-strip a, .ms-strip .ms-strip__all { min-height: 42px; padding-inline: clamp(9px, .85vw, 13px); font-size: clamp(14px, 1vw, 15px); }
+    .ms-strip--price { display: grid; grid-template-columns: minmax(0, 42%) repeat(3, minmax(0, 1fr)); gap: clamp(4px, .35vw, 6px); padding-inline: clamp(8px, .8vw, 12px); }
+    .ms .ms-strip--price h2 { grid-column: auto; flex: none; width: auto; text-align: left; }
+    .ms .ms-strip--price a:not(.ms-strip__all) { flex: none; width: 100%; min-width: 0; padding-inline: clamp(2px, .2vw, 4px); font-size: clamp(11px, .82vw, 13px); }
 
     /* Tabs, link and arrows on one line; four products in view */
     .ms .ms-tabbed .ms-tabs { gap: clamp(26px, 2.2vw, 36px); padding: 0; }
@@ -295,7 +317,6 @@
 }
 
 @media (min-width: 1180px) and (max-width: 1420px) {
-    .ms-strips { grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); }
     .ms-big .ms-btn { min-height: 44px; padding-inline: 14px; font-size: 16px; }
     .ms-big .ms-btn svg, .ms-big__copy b span { display: none; }
     .ms-tile { padding: 14px; }
@@ -306,7 +327,7 @@
     .ms { --ms-max: 1680px; --ms-title: 29px; }
     .ms-panels { --hh: 416px; --small: 18cqw; --gap: 18px; --art: calc(var(--hh) * 1.86); }
     .ms-hero { padding-top: 12px; }
-    .ms-hero + .ms-section { padding-top: 30px; }
+    .ms-hero + .ms-section { padding-top: 38px; }
     .ms-cathead { margin-bottom: 8px; }
     .ms-big__copy { gap: 16px; margin-right: -24px; padding: 0 0 0 34px; }
     .ms .ms-big h2 { font-size: 36px; }
@@ -325,5 +346,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .ms-panels, .ms .ms-panel > .ms-big, .ms-tile > *, .ms-tile::after { transition: none; }
+    .ms-panels, .ms .ms-panel > .ms-big, .ms-tile > *, .ms-tile::after, .ms-promos a { transition: none; }
 }
