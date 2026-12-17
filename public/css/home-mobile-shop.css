@@ -173,7 +173,9 @@
     .ms-btn--line:hover { background: #eef4ea; }
     .ms-card__name a:hover, .ms-cat:hover span { text-decoration: underline; text-underline-offset: 3px; }
     .ms-promos a:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgb(22 51 15 / .16); }
+    .ms-strip--price a:not(.ms-strip__all):hover { border-color: #fff; background: #fff; color: #28685c; }
 }
+.ms-strip--price a:not(.ms-strip__all):focus-visible { border-color: #fff; background: #fff; color: #28685c; }
 
 @media (min-width: 768px) {
     .ms { --ms-side: clamp(20px, 2.8vw, 40px); --ms-title: 28px; }
