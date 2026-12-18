@@ -49,12 +49,10 @@
     }
     $yhNav[] = ['label' => 'Sale', 'url' => route('demo.sale'), 'flag' => 'sale', 'current' => request()->routeIs('demo.sale')];
 @endphp
-{{-- Menu: new (default) or current. Prototype tools → Menu, or ?menu=current in the link; kept in this browser. Set before the header shows, so it does not jump --}}
+{{-- The photo menu. ?menu=current in the link shows the previous one. Set before the header shows, so it does not jump --}}
 <script>
 (function (html) {
-    var pick = (location.search.match(/[?&]menu=(new|current)/) || [])[1];
-    try { pick = pick || localStorage.getItem('yg-menu'); } catch (e) {}
-    html.classList.toggle('nav-photo', pick !== 'current');
+    html.classList.toggle('nav-photo', ! /[?&]menu=current/.test(location.search));
     // Menu photos load the first time a menu is opened
     var load = function (box) { box.querySelectorAll('img[data-src]').forEach(function (i) { i.src = i.dataset.src; i.removeAttribute('data-src'); }); };
     ['mouseover', 'focusin'].forEach(function (type) {

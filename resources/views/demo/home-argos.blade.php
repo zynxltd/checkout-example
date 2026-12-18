@@ -563,17 +563,6 @@ data-favourites-width="full" data-favourites-bg="stone" data-favourites-waves="o
                         <label class="demo-toggle"><input type="radio" name="home-visitor" value="new" autocomplete="off" {{ request('visitor') === 'returning' ? '' : 'checked' }}><span>New visitor</span></label>
                         <label class="demo-toggle"><input type="radio" name="home-visitor" value="returning" autocomplete="off" {{ request('visitor') === 'returning' ? 'checked' : '' }}><span>Returning visitor</span></label>
                     </div>
-                    <div class="demo-controls__block" role="radiogroup" aria-label="Menu">
-                        <p class="demo-controls__label">Menu</p>
-                        <label class="demo-toggle"><input type="radio" name="home-menu" value="new" autocomplete="off"><span>New menu with photos (default)</span></label>
-                        <label class="demo-toggle"><input type="radio" name="home-menu" value="current" autocomplete="off"><span>Previous menu</span></label>
-                    </div>
-                    <div class="demo-controls__block" role="radiogroup" aria-label="Season">
-                        <p class="demo-controls__label">Season (changes by itself on 21 December)</p>
-                        <label class="demo-toggle"><input type="radio" name="home-season" value="christmas" autocomplete="off" {{ $mobile_shop['christmas'] ? 'checked' : '' }}><span>Christmas</span></label>
-                        <label class="demo-toggle"><input type="radio" name="home-season" value="after" autocomplete="off" {{ $mobile_shop['christmas'] ? '' : 'checked' }}><span>After Christmas</span></label>
-                    </div>
-                    <label class="demo-toggle"><input type="checkbox" id="toggle-home-hero-full" autocomplete="off" {{ request('hero') === 'boxed' ? '' : 'checked' }}><span>Full-width hero (desktop)</span></label>
                 </section>
             </aside>
             @endif

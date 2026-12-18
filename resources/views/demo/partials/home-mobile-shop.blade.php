@@ -5,13 +5,11 @@
     $hideClub = ! empty($cart['club_member']) || ! empty($cart['club_in_cart']);
     $clubSave = $hideClub ? 0 : (float) ($cart['club_savings'] ?? 0);
 @endphp
-{{-- Full-width hero (desktop) is the default. For the boxed one: Prototype tools → Home page → untick Full-width hero, or add ?hero=boxed to the link.
-     The choice is kept in this browser; the link wins over it. The small script runs before the hero shows, so it does not jump --}}
+{{-- Full-width hero (desktop). ?hero=boxed in the link shows the boxed one --}}
 <main class="ms{{ request('hero') === 'boxed' ? '' : ' ms--hero-full' }}{{ request('visitor') === 'returning' ? ' ms--returning' : '' }}" data-ms>
     {{-- New visitor is the default. Returning visitor: Prototype tools → Home page, or add ?visitor=returning to the link. Live: a returning cookie or a signed-in customer.
-         As with the hero, the choice is kept in this browser and the link wins --}}
+         The choice is kept in this browser; the link wins over it --}}
     <script>try { if (! /[?&]visitor=/.test(location.search) && localStorage.getItem('yg-home-visitor') === 'returning') document.currentScript.parentNode.classList.add('ms--returning'); } catch (e) {}</script>
-    <script>try { if (! /[?&]hero=/.test(location.search) && localStorage.getItem('yg-home-hero-v2') === 'boxed') document.currentScript.parentNode.classList.remove('ms--hero-full'); } catch (e) {}</script>
     {{-- Three offers, moving on every 6 seconds (not on phones: swipe only); the button pauses them, and they hold still under the mouse, a finger or keyboard focus.
          Phones and tablets: a slider, swipe or use the dots. Desktop (from 1180px): the arrows open the next one; the small cards link straight to their product. --}}
     <section class="ms-hero" aria-label="Featured offers">
@@ -205,18 +203,6 @@
 (function () {
     var root = document.querySelector('[data-ms]');
     if (!root) return;
-    // Prototype tools: full-width hero on or off. Keeps the link in step, so it can be copied and shared
-    var wide = document.getElementById('toggle-home-hero-full');
-    if (wide) {
-        wide.checked = root.classList.contains('ms--hero-full');
-        wide.addEventListener('change', function () {
-            root.classList.toggle('ms--hero-full', wide.checked);
-            try { localStorage.setItem('yg-home-hero-v2', wide.checked ? 'full' : 'boxed'); } catch (e) {}
-            var url = new URL(location.href);
-            if (wide.checked) url.searchParams.delete('hero'); else url.searchParams.set('hero', 'boxed');
-            history.replaceState(history.state, '', url);
-        });
-    }
 
     var all = function (s, el) { return Array.prototype.slice.call((el || root).querySelectorAll(s)); };
 
@@ -419,26 +405,6 @@
             if (returning) url.searchParams.set('visitor', 'returning'); else url.searchParams.delete('visitor');
             history.replaceState(history.state, '', url);
             window.scrollTo({ top: 0, behavior: calm ? 'instant' : 'smooth' });
-        });
-    });
-    // Prototype tools: current or new menu (partials/photo-menu)
-    document.querySelectorAll('[name="home-menu"]').forEach(function (r) {
-        r.checked = (r.value === 'new') === document.documentElement.classList.contains('nav-photo');
-        r.addEventListener('change', function () {
-            var url = new URL(location.href);
-            document.documentElement.classList.toggle('nav-photo', r.value === 'new');
-            try { localStorage.setItem('yg-menu', r.value); } catch (e) {}
-            if (r.value === 'current') url.searchParams.set('menu', 'current'); else url.searchParams.delete('menu');
-            history.replaceState(history.state, '', url);
-            window.scrollTo({ top: 0, behavior: calm ? 'instant' : 'smooth' });
-        });
-    });
-    // Prototype tools: Christmas or after Christmas. The server picks the offers and tabs, so this reloads
-    document.querySelectorAll('[name="home-season"]').forEach(function (r) {
-        r.addEventListener('change', function () {
-            var url = new URL(location.href);
-            url.searchParams.set('season', r.value);
-            location.href = url;
         });
     });
 

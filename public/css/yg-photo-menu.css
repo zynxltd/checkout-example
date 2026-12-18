@@ -1,7 +1,7 @@
 /* New category menu (html.nav-photo). Off: none of this shows and the current menu is untouched */
 .pm.yh__list, .pmm { display: none; }
 .nav-photo .yh__list:not(.pm) { display: none; }
-.nav-photo .pm.yh__list { display: flex; justify-content: space-between; align-items: stretch; gap: 0; height: 60px; margin-left: calc(var(--pm-pad) * -1); }
+.nav-photo .pm.yh__list { display: flex; justify-content: space-between; align-items: stretch; gap: 0; height: 52px; margin-left: calc(var(--pm-pad) * -1); }
 .nav-photo .yh__nav-inner { --pm-pad: clamp(6px, .8vw, 13px); max-width: 1440px; padding: 0 28px; }
 .pm { --stone: var(--yg-stone, #f2e7d8); --deep: #16330f; }
 /* Long selectors: they have to beat the header's own ".yh .yh__list .yh__item .yh__top" */
@@ -12,15 +12,15 @@
 /* New and Sale: coloured pills, same size, centred in the bar */
 .pm .pm__new, .pm .pm__sale { align-self: center; }
 .pm .pm__new + .pm__sale { margin-left: -10px; }
-.nav-photo .yh .pm .pm__new .yh__top, .nav-photo .yh .pm .pm__sale .yh__top { height: 38px; padding: 0 clamp(12px, 1.2vw, 18px); border-radius: 99px; }
+.nav-photo .yh .pm .pm__new .yh__top, .nav-photo .yh .pm .pm__sale .yh__top { height: 34px; padding: 0 clamp(12px, 1.2vw, 18px); border-radius: 99px; }
 .nav-photo .yh .pm .pm__new .yh__top { background: #812881; }
 .nav-photo .yh .pm .pm__sale .yh__top { background: #d9144f; }
 .nav-photo .yh .pm .pm__new:hover .yh__top { background: #6b1f6b; }
 .nav-photo .yh .pm .pm__sale:hover .yh__top { background: #b80f42; }
-.nav-photo .yh.is-stuck .pm.yh__list { height: 64px; margin-left: 0; }
+.nav-photo .yh.is-stuck .pm.yh__list { height: 52px; margin-left: 0; }
 
 .pm .yh__panel, .pm .yh__item.is-open .yh__panel { left: 0; right: 0; width: auto; border-radius: 0; background: var(--stone); color: var(--deep); transform: none; }
-.pm__in { max-width: 1440px; max-height: calc(100vh - 170px); margin: 0 auto; padding: 24px 28px 26px; overflow: auto; }
+.pm__in { max-width: 1440px; max-height: calc(100vh - 162px); margin: 0 auto; padding: 24px 28px 26px; overflow: auto; }
 .pm__lead { display: grid; grid-template-columns: minmax(0, 1fr) clamp(280px, 26vw, 380px); gap: clamp(20px, 3vw, 48px); align-items: center; padding-bottom: 20px; border-bottom: 1px solid #d9cbb6; }
 .pm a:not(.yh__top) { color: var(--deep) !important; font-family: var(--yg-body); text-decoration: none; }
 .pm .pm__photos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
