@@ -140,7 +140,7 @@
 
 /* Welcome: one heading, one text size */
 .ms-about { text-align: center; }
-.ms .ms-about h2 { display: flex; align-items: center; justify-content: center; gap: 0; margin-bottom: 12px; font-size: min(var(--ms-title), 6.2vw); text-align: center; white-space: nowrap; }
+.ms .ms-about h2 { display: flex; align-items: center; justify-content: center; gap: 0; margin-bottom: 12px; font-size: min(calc(var(--ms-title) * 1.3), 7.2vw); text-align: center; white-space: nowrap; }
 .ms-about h2 img { flex: none; align-self: flex-start; width: 30px; height: auto; margin: 8px -11px 0 0; }
 .ms-about h2 span + img { margin: 8px 0 0 -11px; }
 .ms .ms-about p { max-width: 54em; margin-inline: auto; font-family: var(--yg-heading); font-size: 16.5px; line-height: 1.55; text-wrap: pretty; }
