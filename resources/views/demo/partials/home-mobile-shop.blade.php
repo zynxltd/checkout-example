@@ -207,12 +207,12 @@
     var all = function (s, el) { return Array.prototype.slice.call((el || root).querySelectorAll(s)); };
 
     var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var phone = matchMedia('(max-width: 767.98px)'); // the hero stays still; the edge of the next offer shows there is more
+    var phone = matchMedia('(max-width: 767.98px)'); // no dots or pause button here: the hero goes round once, then stops. A swipe stops it too
     var flat = matchMedia('(min-width: 1180px)'); // desktop: one wide offer, two tiles. Below that: a slider
 
     // Hero: moves on every 6 seconds. Mouse over, touch, keyboard focus or the button holds it; hovering a card does not open it
     var box = root.querySelector('[data-ms-panels]'), dots = all('[data-ms-dot]'), panels = all('[data-ms-panel]'), home = box.dataset.open;
-    var EVERY = 6000, timer, held = false, focused = false, stage = root.querySelector('[data-ms-stage]'), pauseBtn = stage.querySelector('[data-ms-pause]'), paused = calm;
+    var EVERY = 6000, timer, held = false, focused = false, stage = root.querySelector('[data-ms-stage]'), pauseBtn = stage.querySelector('[data-ms-pause]'), paused = calm, turns = 0;
     // Desktop: the open offer is always on the left, where its stone panel runs into the header. It fades over the last one, so the curve
     // and badge seem to stay put while the photo and words change; the small cards move along. --o is each card's place in the row
     var place = function (id) {
@@ -281,13 +281,13 @@
     // Restart the 6 seconds, or stop while something holds it
     var play = function () {
         clearTimeout(timer);
-        if (phone.matches || paused || held || focused || document.hidden) return;
-        timer = setTimeout(function () { step(1); play(); }, EVERY);
+        if ((phone.matches && turns >= panels.length) || paused || held || focused || document.hidden) return;
+        timer = setTimeout(function () { turns++; step(1); play(); }, EVERY);
     };
     var hold = function (on) { held = on; play(); };
     stage.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hold(true); });
     stage.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hold(false); });
-    box.addEventListener('touchstart', function () { hold(true); }, { passive: true });
+    box.addEventListener('touchstart', function () { if (phone.matches) turns = panels.length; hold(true); }, { passive: true });
     ['touchend', 'touchcancel'].forEach(function (t) { box.addEventListener(t, function () { hold(false); }, { passive: true }); });
     stage.addEventListener('focusin', function (e) { focused = e.target.matches(':focus-visible'); play(); });
     stage.addEventListener('focusout', function () { focused = false; play(); });

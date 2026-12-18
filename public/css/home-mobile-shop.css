@@ -221,8 +221,8 @@
     .ms-cat .ms-cat__big { gap: 3px; font-size: 14.5px; }
     .ms-cat__big b { font-size: clamp(30px, 36cqw, 46px); }
     .ms-hero { padding-top: 0; }
-    .ms-panels { --gap: 6px; --hh: clamp(230px, 66cqw, 330px); margin-inline: calc(-1 * var(--ms-side)); }
-    .ms-panel { flex-basis: calc(100% - 28px); border-radius: 0; }
+    .ms-panels { --gap: 0px; --hh: clamp(230px, 66cqw, 330px); margin-inline: calc(-1 * var(--ms-side)); }
+    .ms-panel { border-radius: 0; } /* one offer fills the screen */
     .ms .ms-big__line { margin-top: 7px; }
     .ms-panel::after { border-width: 0 0 1px; }
 }
@@ -426,21 +426,24 @@
    --w = width of the page content, so the height does not grow with the window. The open offer's words line up with it */
 @media (min-width: 1180px) {
     .ms--hero-full .ms-hero { max-width: none; padding: 0; }
-    .ms--hero-full .ms-panels { --gap: 6px; --w: calc(min(100cqw, var(--ms-max)) - 2 * var(--ms-side)); --full: calc(var(--w) * .335); --art: calc(var(--w) * .54); --above: 300px; --small: 15cqw; --cat: calc((var(--w) - 96px) / 7 * var(--ms-cat-k, 1)); --edge: calc((100cqw - var(--w)) / 2); }
+    .ms--hero-full .ms-panels { --gap: 6px; --w: calc(min(100cqw, var(--ms-max)) - 2 * var(--ms-side)); --full: calc(var(--w) * .348); --art: calc(var(--w) * .54); --above: 284px; --small: 15cqw; --cat: calc((var(--w) - 96px) / 7 * var(--ms-cat-k, 1)); --edge: calc((100cqw - var(--w)) / 2); }
     .ms--hero-full .ms-panel { border-radius: 0; }
     .ms--hero-full .ms-panel::after { border-width: 0 0 1px; }
     .ms--hero-full .ms-tile strong { font-size: max(15px, calc(var(--small) * .086)); }
     .ms .ms-panel .ms-big__copy { padding-left: max(var(--edge), 30px); }
     .ms .ms-big h2 { font-size: clamp(24px, 2.5vw, 42px); }
+    .ms--hero-full .ms-hero + .ms-section { padding-top: 28px; } /* the banner has the height instead */
     .ms--hero-full .ms-hero__nav { right: 20px; }
     .ms--hero-full .ms-hero__arrow { height: 84px; }
 }
 @media (min-width: 1680px) {
     .ms--hero-full .ms-hero__arrow { width: 32px; }
-    .ms--hero-full .ms-panels { --full: 505px; --art: 880px; --above: 288px; --cat: calc((var(--w) - 196px) / 8 * var(--ms-cat-k, 1)); }
+    .ms--hero-full .ms-hero + .ms-section { padding-top: 22px; }
+    .ms--hero-full .ms-panels { --full: 524px; --art: 880px; --above: 274px; --cat: calc((var(--w) - 196px) / 8 * var(--ms-cat-k, 1)); }
 }
 @media (min-width: 1180px) and (max-height: 780px) {
-    .ms--hero-full .ms-panels { --above: 274px; }
+    .ms--hero-full .ms-panels { --above: 268px; }
+    .ms--hero-full .ms-hero + .ms-section { padding-top: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
