@@ -4,8 +4,10 @@
     $money = fn (float $v): string => '£'.number_format($v, 2);
     $hideClub = ! empty($cart['club_member']) || ! empty($cart['club_in_cart']);
 @endphp
-{{-- Test: add ?hero=full to the link to see the three offers edge to edge on desktop --}}
+{{-- Full-width hero (desktop): Prototype tools → Home page → Full-width hero, or add ?hero=full to the link.
+     The choice is kept in this browser; the link wins over it. The small script runs before the hero shows, so it does not jump --}}
 <main class="ms{{ request('hero') === 'full' ? ' ms--hero-full' : '' }}" data-ms>
+    <script>try { if (! /[?&]hero=/.test(location.search) && localStorage.getItem('yg-home-hero') === 'full') document.currentScript.parentNode.classList.add('ms--hero-full'); } catch (e) {}</script>
     {{-- Three offers. Phones and tablets: a slider, one offer at a time; swipe, use the dots, or let it move on every 6 seconds.
          Desktop (from 1180px): they open in turn every 6 seconds. Hovering a tile opens it and holds it; the button pauses. --}}
     <section class="ms-hero" aria-label="Featured offers">
@@ -174,6 +176,19 @@
 (function () {
     var root = document.querySelector('[data-ms]');
     if (!root) return;
+    // Prototype tools: full-width hero on or off. Keeps the link in step, so it can be copied and shared
+    var wide = document.getElementById('toggle-home-hero-full');
+    if (wide) {
+        wide.checked = root.classList.contains('ms--hero-full');
+        wide.addEventListener('change', function () {
+            root.classList.toggle('ms--hero-full', wide.checked);
+            try { localStorage.setItem('yg-home-hero', wide.checked ? 'full' : 'boxed'); } catch (e) {}
+            var url = new URL(location.href);
+            if (wide.checked) url.searchParams.set('hero', 'full'); else url.searchParams.delete('hero');
+            history.replaceState(history.state, '', url);
+        });
+    }
+
     var all = function (s, el) { return Array.prototype.slice.call((el || root).querySelectorAll(s)); };
 
     var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
