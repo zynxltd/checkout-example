@@ -3,7 +3,7 @@
 
 .nav-photo .yh { --yh-stone: var(--yg-stone, #f2e7d8); --yh-strip: 46px; --yh-side: 28px; top: calc(-1 * var(--yh-strip)); background: var(--yh-stone); font-family: var(--yg-body); }
 .nav-photo .usp-wrapper { display: none !important; }
-/* Scrolled: the promises go, and solid stone sits behind the bar, level with its bottom edge */
+/* Scrolled: the promises go, and solid stone ends half way down the bar, as at the top of the homepage */
 .nav-photo .yh::before { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--yh-stone); box-shadow: 0 6px 16px -6px rgba(20, 30, 16, .3); opacity: 0; transition: opacity .2s; pointer-events: none; }
 .nav-photo .yh.is-scrolled { box-shadow: none; }
 .nav-photo .yh.is-scrolled::before { opacity: 1; }
@@ -45,8 +45,7 @@
     .nav-photo .yh__nav { background: none; }
     .nav-photo .yh__nav-inner { position: relative; max-width: none; width: min(1440px - 2 * var(--yh-side), 100% - 2 * var(--yh-side)); margin: 0 auto; padding: 0 10px 0 24px; border-radius: 16px; background: var(--yh-green); box-shadow: 0 8px 20px rgba(22, 51, 15, .2); }
     .nav-photo .yh.is-scrolled { background: none; }
-    .nav-photo .yh.is-scrolled::before { bottom: 14px; transition: none; } /* pages without the overlap have 14px under the bar */
-    .nav-photo .yh.is-scrolled .yh__nav-inner { border-radius: 16px 16px 12px 12px; box-shadow: none; }
+    .nav-photo .yh.is-scrolled::before { bottom: 40px; transition: none; } /* half the bar (26px) and the 14px under it */
     .nav-photo .yh__nav-inner:has(.yh__item.is-open) { border-radius: 16px 16px 0 0; }
     .nav-photo .pm .yh__panel, .nav-photo .pm .yh__item.is-open .yh__panel { overflow: hidden; border-radius: 0 0 16px 16px; }
     .nav-photo .pm__in { max-height: calc(100vh - 232px); padding-inline: 24px; }
@@ -68,7 +67,7 @@
 @media (min-width: 1280px) {
     .nav-photo body.demo-home-argos:has(.ms--hero-full) .yh { margin-bottom: -26px; padding-bottom: 0; background: linear-gradient(var(--yh-stone) calc(100% - 25px), transparent 0); }
     .nav-photo body.demo-home-argos:has(.ms--hero-full) .yh.is-scrolled { background: none; }
-    .nav-photo body.demo-home-argos:has(.ms--hero-full) .yh.is-scrolled::before { bottom: 0; }
+    .nav-photo body.demo-home-argos:has(.ms--hero-full) .yh.is-scrolled::before { bottom: 26px; }
     .nav-photo .ms--hero-full .ms-big__copy { padding-top: 26px; } /* centred in the part of the hero below the bar */
 }
 
