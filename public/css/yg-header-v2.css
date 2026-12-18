@@ -856,7 +856,6 @@ html.yh-menu-open .yh-backdrop { opacity: 1; visibility: visible; transition-del
 }
 @media (max-width: 1000px) { .yh .yh__util-count { display: none; } }
 
-/* USP bar: slimmer on desktop; purple club star like the one in the header */
+/* USP bar: purple club star like the one in the header */
 .usp-icon--club { display: inline-flex; align-items: center; justify-content: center; color: #812881; }
 .usp-icon--club svg { width: 26px; height: 26px; }
-@media (min-width: 1001px) { body.yg-header-argos[class] .usp-wrapper { min-height: 0; padding-block: 7px; } }
