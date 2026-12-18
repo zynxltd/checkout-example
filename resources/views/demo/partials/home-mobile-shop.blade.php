@@ -4,7 +4,8 @@
     $money = fn (float $v): string => '£'.number_format($v, 2);
     $hideClub = ! empty($cart['club_member']) || ! empty($cart['club_in_cart']);
 @endphp
-<main class="ms" data-ms>
+{{-- Test: add ?hero=full to the link to see the three offers edge to edge on desktop --}}
+<main class="ms{{ request('hero') === 'full' ? ' ms--hero-full' : '' }}" data-ms>
     {{-- Three offers. Phones and tablets: a slider, one offer at a time; swipe, use the dots, or let it move on every 6 seconds.
          Desktop (from 1180px): they open in turn every 6 seconds. Hovering a tile opens it and holds it; the button pauses. --}}
     <section class="ms-hero" aria-label="Featured offers">
