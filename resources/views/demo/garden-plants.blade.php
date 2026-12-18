@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="{{ asset('css/demo-pdp-reviews-footer.css') }}?v={{ \App\Support\AssetVersion::of('css/demo-pdp-reviews-footer.css') }}">
     <link rel="stylesheet" href="{{ asset('css/demo-listing.css') }}?v={{ \App\Support\AssetVersion::of('css/demo-listing.css') }}">
     <link rel="stylesheet" href="{{ asset('css/demo-garden-plants.css') }}?v={{ \App\Support\AssetVersion::of('css/demo-garden-plants.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/yg-shop-pages.css') }}?v={{ \App\Support\AssetVersion::of('css/yg-shop-pages.css') }}">
 @endpush
 
 @section('content')

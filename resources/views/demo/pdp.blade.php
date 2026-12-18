@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="{{ asset('css/demo-pdp-plant-calendar.css') }}?v={{ \App\Support\AssetVersion::of('css/demo-pdp-plant-calendar.css') }}">
     <link rel="stylesheet" href="{{ asset('css/demo-pdp-content.css') }}?v={{ \App\Support\AssetVersion::of('css/demo-pdp-content.css') }}">
     <link rel="stylesheet" href="{{ asset('css/demo-pdp-reviews-footer.css') }}?v={{ \App\Support\AssetVersion::of('css/demo-pdp-reviews-footer.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/yg-shop-pages.css') }}?v={{ \App\Support\AssetVersion::of('css/yg-shop-pages.css') }}">
 @endpush
 
 @section('content')
@@ -27,7 +28,7 @@
     @include('demo.partials.site-chrome', [
         'cart' => $cart,
         'show_trust' => true,
-        'search_placeholder' => 'Allium',
+        'search_placeholder' => 'Search plants, trees or outdoor living',
     ])
 
     <div class="breadcrumb-wrapper">
@@ -266,7 +267,7 @@
                             id="demo-add-to-basket"
                             data-pdp-sku="{{ $defaultVariant['sku'] }}"
                             data-pdp-variant="{{ $defaultVariant['label'] }}"
-                        >ADD TO BASKET</button>
+                        >Add to basket</button>
                     </div>
                 </div>
 
@@ -353,7 +354,17 @@
         @include('demo.partials.pdp-live-below', ['product' => $product])
     </div>
 
-    @include('demo.partials.pdp-reviews-footer', ['product' => $product])
+    {{-- Reviews, then the same footer as every other page --}}
+    @include('demo.partials.pdp-reviews-footer', ['product' => ['feefo' => $product['feefo'] ?? null, 'footer' => null]])
+    {{-- yg-pdp-601.js copies these card logos into the Secure checkout row --}}
+    <div class="footerMiddle" hidden>
+        <div class="footerCards">
+            @foreach (['visa', 'amex', 'mastercard', 'paypal', 'amz', 'apple'] as $card)
+                <div class="cards footer-sprite {{ $card }}"></div>
+            @endforeach
+        </div>
+    </div>
+    @include('demo.partials.live-footer')
 
     <div class="demo-prototype-stack" id="demo-prototype-stack">
         <button type="button" class="demo-prototype-stack__dock" data-prototype-dock aria-expanded="false" aria-controls="demo-prototype-stack-body">Prototype tools</button>

@@ -539,7 +539,7 @@ data-favourites-width="full" data-favourites-bg="stone" data-favourites-waves="o
     @endif
 
     {{-- No Feefo reviews above the footer on the default home page (still on /home-old) --}}
-    @include('demo.partials.site-shell-footer', empty($mobile_shop) ? [] : ['feefo' => null, 'footer_home' => true])
+    @include('demo.partials.site-shell-footer', empty($mobile_shop) ? ['footer_home' => false] : ['feefo' => null])
 </div>
 
 <div id="yg-drawer-mount">

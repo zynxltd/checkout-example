@@ -77,9 +77,8 @@
 .ms-pause:not(.is-paused) .ms-pause__off, .is-paused .ms-pause__on { display: none; }
 .ms-hero__arrow { display: none; } /* desktop only, below */
 /* No ready-made artwork: the same curve and badge, drawn over the product photo */
-.ms-big__pair { display: grid; gap: 3px; height: 100%; --curve: radial-gradient(circle at calc(var(--hh) * -.983) 50%, transparent calc(var(--hh) * 1.208), #000 calc(var(--hh) * 1.208 + 1px)); -webkit-mask: var(--curve); mask: var(--curve); }
-.ms-big__pair img { min-height: 0; object-position: 50% 50%; }
-.ms-big__pair img + img { display: none; }
+.ms-big__one { height: 100%; --curve: radial-gradient(circle at calc(var(--hh) * -.983) 50%, transparent calc(var(--hh) * 1.208), #000 calc(var(--hh) * 1.208 + 1px)); -webkit-mask: var(--curve); mask: var(--curve); }
+.ms-big__one img { object-position: 50% 36%; }
 .ms .ms-roundel { position: absolute; top: 50%; left: calc(var(--hh) * .005); display: flex; flex-direction: column; align-items: center; justify-content: center; width: calc(var(--hh) * .383); height: calc(var(--hh) * .383); border: 4px solid #fff; border-radius: 50%; background: #e5165c; color: #fff; font-family: var(--yg-heading); font-size: calc(var(--hh) * .083); font-weight: 500; line-height: 1; transform: translateY(-50%); }
 .ms-roundel b { font-size: 1.5em; font-weight: 700; }
 
@@ -377,8 +376,6 @@
     .ms-panel:not(.is-open) > .ms-tile:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
     .ms-tile strong { font-size: clamp(18px, 1.53vw, 23px); }
 
-    .ms-big__pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .ms .ms-big__pair img + img { display: block; }
 
     .ms .ms-cat { flex-basis: calc((100% - 96px) / 7); }
 

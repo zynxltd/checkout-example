@@ -1,6 +1,7 @@
 {{-- Site footer, matched to yougarden.com (17 Dec 2026). Styles: css/yg-live-footer.css. Phones: the columns fold like the live site.
-    Homepage ($footer_home): same links and wording in the homepage's style. Styles: css/home-footer.css --}}
+    Every page uses the homepage's style (css/home-footer.css). Pass 'footer_home' => false for the plain one: only /home-old does. --}}
 @php
+    $footer_home = $footer_home ?? true;
     $yg = 'https://www.yougarden.com';
     $support = 'https://support.yougarden.com/support/home';
     $columns = [

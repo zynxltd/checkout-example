@@ -27,7 +27,7 @@
                         @isset($offer['wide'])
                             <div class="ms-big__art"><img src="{{ $offer['wide'] }}{{ $loop->first ? '?v='.\App\Support\AssetVersion::of('images/home-preview/mobile-shop/hero-patio-roses-wide.webp') : '' }}" alt="{{ $offer['alt'] }}" width="1142" height="600" @if ($loop->first) fetchpriority="high" @else loading="lazy" @endif></div>
                         @else
-                            <div class="ms-big__art"><div class="ms-big__pair"><img src="{{ $offer['photos'][0] }}" alt="{{ $offer['alt'] }}" width="500" height="500" loading="lazy"><img src="{{ $offer['photos'][1] }}" alt="" width="500" height="500" loading="lazy"></div><p class="ms-roundel" aria-hidden="true">Save <b>£{{ $save }}</b></p></div>
+                            <div class="ms-big__art"><div class="ms-big__one"><img src="{{ $offer['photo'] }}" alt="{{ $offer['alt'] }}" width="500" height="500" loading="lazy"></div><p class="ms-roundel" aria-hidden="true">Save <b>£{{ $save }}</b></p></div>
                         @endisset
                     </div>
                     <a class="ms-tile" href="{{ $offer['product']['url'] }}" target="_blank" rel="noopener"><img src="{{ $offer['tile'] }}" alt="" width="500" height="500" loading="lazy"><strong>{{ $offer['short'] }}</strong><span>Shop now <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
