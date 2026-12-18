@@ -67,7 +67,7 @@ class PreviewLoginTest extends TestCase
             ->assertSee('View details')
             ->assertDontSee('with Club')
             ->assertSee('Shop all sale')
-            ->assertSee('Shop all new')
+            ->assertSee('Shrubs')
             ->assertSee('Shop by price')
             ->assertSee('£5')
             ->assertSee('£10')

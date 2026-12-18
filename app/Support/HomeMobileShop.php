@@ -44,16 +44,16 @@ class HomeMobileShop
                 ['id' => 'holly', 'title' => 'Pair of holly trees', 'line' => 'Dress your door for Christmas.', 'short' => 'Pair of holly trees', 'cta' => 'Shop holly trees', 'alt' => 'Front door with a wreath and two standard holly trees', 'wide' => asset('images/home-preview/mobile-shop/hero-holly-door-wide.webp'), 'tile' => self::image('511603'), 'product' => self::product('511603')],
                 ['id' => 'cactus', 'title' => 'Christmas cactus', 'line' => 'A gift that comes back every year.', 'short' => 'Christmas cactus', 'cta' => 'Shop cactus', 'alt' => "Christmas cactus 'Quartet' in a pot", 'photos' => [self::image('800362'), self::image('800362_5')], 'tile' => self::image('800362'), 'product' => self::product('800362')],
             ],
-            // Most viewed first (GA4, 10-16 Dec 2026). Phones show the first four until View all is tapped
+            // Phones show the first five, after Sale. Shrubs: 7,949 opens from the homepage in 12 months (GA4), more than Pots or Houseplants
             'cats' => [
                 $cat('Perennials', '/garden-plants/perennial-plants-and-flowers', 'live/79-3.jpg'),
                 $cat('Fruit trees', '/grow-your-own-fruit-and-veg/fruit-trees', 'cats/plum-trees.jpg'),
                 $cat('Bulbs', '/garden-plants/garden-bulbs', 'cats/bulbs.jpg'),
                 $cat('Roses', '/garden-plants/roses', 'live/80-1.jpg'),
+                $cat('Shrubs', '/trees-and-shrubs/garden-shrubs', 'cats/shrubs.jpg'),
                 $cat('Houseplants', '/houseplants', 'cats/houseplants.jpg'),
                 $cat('Pots', '/outdoor-living/pots-and-planters', 'live/80-4.jpg'),
                 $cat('Fruit & veg', '/grow-your-own-fruit-and-veg', 'cats/fruit-veg.jpg'),
-                $cat('Shrubs', '/trees-and-shrubs/garden-shrubs', 'cats/shrubs.jpg'),
                 $cat('Plant feeds', '/outdoor-living/feeds-and-fertilisers', 'cats/feeds-fertilisers.jpg'),
                 $cat('Climbers', '/garden-plants/climbing-plants', 'cats/climbing.jpg'),
                 $cat('Seed potatoes', '/grow-your-own-fruit-and-veg/seed-potatoes', 'cats/seed-potatoes.jpg'),

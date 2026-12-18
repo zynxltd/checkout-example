@@ -21,8 +21,6 @@
                         <div class="ms-big__copy">
                             <h2>{{ $offer['title'] }}</h2>
                             <p class="ms-big__line">{{ $offer['line'] }}</p>
-                            {{-- Banner prices always read "From just £X"; no RRP --}}
-                            <p><strong><small>From just</small> {{ $money($offer['product']['price']) }}</strong></p>
                             <a class="ms-btn ms-btn--rose" href="{{ $offer['product']['url'] }}" target="_blank" rel="noopener">{{ $offer['cta'] }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
                         </div>
                         @isset($offer['wide'])
@@ -31,7 +29,7 @@
                             <div class="ms-big__art"><div class="ms-big__pair"><img src="{{ $offer['photos'][0] }}" alt="{{ $offer['alt'] }}" width="500" height="500" loading="lazy"><img src="{{ $offer['photos'][1] }}" alt="" width="500" height="500" loading="lazy"></div><p class="ms-roundel" aria-hidden="true">Save <b>£{{ $save }}</b></p></div>
                         @endisset
                     </div>
-                    <a class="ms-tile" href="{{ $offer['product']['url'] }}" target="_blank" rel="noopener"><img src="{{ $offer['tile'] }}" alt="" width="500" height="500" loading="lazy"><strong>{{ $offer['short'] }}</strong><span><small>From just</small> {{ $money($offer['product']['price']) }} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
+                    <a class="ms-tile" href="{{ $offer['product']['url'] }}" target="_blank" rel="noopener"><img src="{{ $offer['tile'] }}" alt="" width="500" height="500" loading="lazy"><strong>{{ $offer['short'] }}</strong><span>Shop now <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
                 </article>
             @endforeach
         </div>
@@ -60,18 +58,12 @@
             </div>
         </div>
         <div class="ms-cats" id="ms-cats" data-ms-rail>
-            {{-- Sale leads (most opened page from the homepage in GA4); New closes the row: the last tile in view on every screen except small tablets (see .ms-cat--new in the CSS) --}}
+            {{-- Sale leads: the most opened page from the homepage in GA4 --}}
             <a class="ms-cat ms-cat--sale" href="{{ route('demo.sale') }}" aria-label="Sale from 49p, Shop all sale">
                 <span class="ms-cat__big"><b>Sale</b> from 49p</span>
                 <span>Shop all sale</span>
             </a>
             @foreach ($ms['cats'] as $cat)
-                @if ($loop->index === 6)
-                    <a class="ms-cat ms-cat--new" href="{{ route('demo.new') }}" aria-label="New, just landed, Shop all new">
-                        <span class="ms-cat__big"><b>New</b> just landed</span>
-                        <span>Shop all new</span>
-                    </a>
-                @endif
                 <a class="ms-cat" href="{{ $cat['url'] }}" target="_blank" rel="noopener">
                     <img src="{{ asset($cat['image']) }}" alt="" width="160" height="160" loading="lazy">
                     <span>{{ $cat['label'] }}</span>
