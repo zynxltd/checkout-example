@@ -16,7 +16,7 @@
 
 /* Links */
 .yf--home .yf__main { position: relative; padding: 140px 0 30px; }
-.yf--home .yf__main::before { content: ''; position: absolute; right: 0; bottom: calc(100% - 1px); left: 0; height: 26px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20C60 0 120 0 180 20S300 40 360 20V40H0Z' fill='%23264f1c'/%3E%3C/svg%3E") repeat-x 50% 100% / 240px 26px; }
+.yf--home .yf__main::before { content: ''; position: absolute; right: 0; bottom: calc(100% - 8px); left: 0; height: 39px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -10 360 60' preserveAspectRatio='none'%3E%3Cpath d='M0 20C60 0 120 0 180 20S300 40 360 20V40H0Z' fill='%23264f1c'/%3E%3C/svg%3E") repeat-x 50% 100% / 240px 39px; }
 .yf--home .yf__cols, .yf--home .yf__social { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--side); }
 .yf--home .yf__col { margin: 0; }
 .yf--home .yf__col h2 { min-height: 58px; border-color: rgba(255, 255, 255, .22); font-size: 20px; line-height: 1.2; }
@@ -45,7 +45,7 @@
     .yf--home .yf__promise h2 { margin-bottom: 20px; font-size: clamp(27px, 2.5vw, 36px); }
     .yf--home .yf__promise li { font-size: 17px; }
     .yf--home .yf__main { padding: 206px 0 44px; }
-    .yf--home .yf__main::before { height: 34px; background-size: 320px 34px; }
+    .yf--home .yf__main::before { bottom: calc(100% - 10px); height: 51px; background-size: 320px 51px; }
     .yf--home .yf__cols { grid-template-columns: 1fr 1fr 1fr minmax(282px, 1.15fr); gap: 32px; }
     .yf--home .yf__col h2 { min-height: 0; margin: 0 0 12px; border: 0; font-size: 22px; }
     .yf--home .yf__col li a { display: inline-block; padding: 5px 0; font-size: 16px; line-height: 1.35; }
