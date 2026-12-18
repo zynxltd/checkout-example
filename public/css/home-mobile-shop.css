@@ -324,14 +324,14 @@
     .ms-hero { padding-top: 14px; }
     .ms-hero + .ms-section { padding-top: 42px; }
 
-    /* All three in one row. Widths animate; the two versions cross-fade */
+    /* All three in one row */
     /* The banner gives up height on shorter windows, so the category names below it are in view without scrolling.
        --above = header and nav, the gaps and the category heading; --cat = one category card */
-    .ms-panels { --full: 28.8cqw; --least: 260px; --above: 360px; --cat: calc((100cqw - 96px) / 7 * var(--ms-cat-k, 1)); --hh: clamp(var(--least), calc(100svh - var(--above) - var(--cat)), var(--full)); --photo: min(calc(var(--small) * 1.22), calc(var(--hh) * .86)); --small: 17.5cqw; --big: calc(100cqw - 2 * var(--small) - 2 * var(--gap)); --art: calc(var(--full) * 1.8); display: grid; overflow: visible; grid-template-columns: var(--big) var(--small) var(--small); height: var(--hh); transition: grid-template-columns .5s cubic-bezier(.3, .8, .3, 1); }
-    .ms-panels:is([data-open='holly'], [data-open='lemon']) { grid-template-columns: var(--small) var(--big) var(--small); }
-    .ms-panels:is([data-open='cactus'], [data-open='orchard']) { grid-template-columns: var(--small) var(--small) var(--big); }
-    .ms-panel { grid-column: auto; height: 100%; }
-    .ms .ms-panel > .ms-big { display: grid; grid-template-columns: minmax(0, 1fr) var(--art); width: var(--big); opacity: 0; transition: opacity .3s; }
+    .ms-panels { --full: 28.8cqw; --least: 260px; --above: 360px; --cat: calc((100cqw - 96px) / 7 * var(--ms-cat-k, 1)); --hh: clamp(var(--least), calc(100svh - var(--above) - var(--cat)), var(--full)); --photo: min(calc(var(--small) * 1.22), calc(var(--hh) * .86)); --small: 17.5cqw; --big: calc(100cqw - 2 * var(--small) - 2 * var(--gap)); --art: calc(var(--full) * 1.8); display: grid; overflow: visible; grid-template-columns: var(--big) var(--small) var(--small); position: relative; height: var(--hh); overflow: clip; }
+    /* The open offer is always first; the script sets --o */
+    .ms-panel { grid-column: auto; order: var(--o, 0); height: 100%; }
+    .ms-panel.is-open { z-index: 1; }
+    .ms .ms-panel > .ms-big { display: grid; grid-template-columns: minmax(0, 1fr) var(--art); width: var(--big); opacity: 0; }
     .ms .ms-panel.is-open > .ms-big { opacity: 1; }
     .ms-panel:not(.is-open)::after { content: none; }
     .ms-hero__nav { position: absolute; z-index: 5; right: 12px; bottom: 12px; margin: 0; }
@@ -423,14 +423,14 @@
 }
 
 /* Full-width hero, the default (?hero=boxed turns it off): the three offers run edge to edge, about 38px taller than the boxed version.
-   --w = width of the page content, so the height does not grow with the window. The first offer's words line up with it */
+   --w = width of the page content, so the height does not grow with the window. The open offer's words line up with it */
 @media (min-width: 1180px) {
     .ms--hero-full .ms-hero { max-width: none; padding: 0; }
     .ms--hero-full .ms-panels { --gap: 6px; --w: calc(min(100cqw, var(--ms-max)) - 2 * var(--ms-side)); --full: calc(var(--w) * .335); --art: calc(var(--w) * .54); --above: 292px; --small: 15cqw; --cat: calc((var(--w) - 96px) / 7 * var(--ms-cat-k, 1)); --edge: calc((100cqw - var(--w)) / 2); }
     .ms--hero-full .ms-panel { border-radius: 0; }
     .ms--hero-full .ms-panel::after { border-width: 0 0 1px; }
-    .ms--hero-full .ms-panel--roses .ms-big__copy { padding-left: var(--edge); }
-    .ms--hero-full .ms-big__copy { padding-left: clamp(30px, 3cqw, 56px); }
+    .ms--hero-full .ms-tile strong { font-size: max(15px, calc(var(--small) * .086)); }
+    .ms .ms-panel .ms-big__copy { padding-left: max(var(--edge), 30px); }
     .ms .ms-big h2 { font-size: clamp(24px, 2.5vw, 42px); }
     .ms--hero-full .ms-hero__nav { right: 20px; }
     .ms--hero-full .ms-hero__arrow { height: 84px; }

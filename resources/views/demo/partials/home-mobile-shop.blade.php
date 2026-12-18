@@ -213,12 +213,50 @@
     // Hero: moves on every 6 seconds. Mouse over, touch, keyboard focus or the button holds it; hovering a card does not open it
     var box = root.querySelector('[data-ms-panels]'), dots = all('[data-ms-dot]'), panels = all('[data-ms-panel]'), home = box.dataset.open;
     var EVERY = 6000, timer, held = false, focused = false, stage = root.querySelector('[data-ms-stage]'), pauseBtn = stage.querySelector('[data-ms-pause]'), paused = calm;
+    // Desktop: the open offer is always on the left, where its stone panel runs into the header. It fades over the last one, so the curve
+    // and badge seem to stay put while the photo and words change; the small cards move along. --o is each card's place in the row
+    var place = function (id) {
+        var at = panels.findIndex(function (p) { return p.dataset.msPanel === id; });
+        panels.forEach(function (p, i) { p.style.setProperty('--o', (i - at + panels.length) % panels.length); });
+    };
+    var change = function (id) {
+        var was = panels.filter(function (p) { return p.classList.contains('is-open'); })[0], now = panels.filter(function (p) { return p.dataset.msPanel === id; })[0];
+        var left = function (p) { return p.getBoundingClientRect().left; }, from = panels.map(left);
+        var last = was.querySelector('.ms-big').cloneNode(true), card = now.cloneNode(true), edge = left(box), small = now.offsetWidth, by = small + parseFloat(getComputedStyle(box).columnGap);
+        all('.ms-ghost').forEach(function (g) { g.remove(); });
+        // The card that is opening carries on out of the row, so no gap shows behind it
+        card.className = 'ms-panel ms-ghost';
+        card.querySelector('.ms-big').remove();
+        card.inert = true;
+        card.setAttribute('aria-hidden', 'true');
+        card.removeAttribute('data-ms-panel');
+        card.style.cssText = 'position:absolute;z-index:0;top:0;width:' + small + 'px;left:' + (left(now) - edge) + 'px';
+        var back = now.style.getPropertyValue('--o') === '2';
+        place(id);
+        last.classList.add('ms-ghost');
+        last.inert = true;
+        last.setAttribute('aria-hidden', 'true');
+        now.insertBefore(last, now.firstChild);
+        var big = now.querySelector('.ms-big:not(.ms-ghost)'), how = { duration: 650, easing: 'cubic-bezier(.3, .7, .2, 1)' };
+        big.animate([{ opacity: 0 }, { opacity: 1 }], how).onfinish = function () { last.remove(); card.remove(); };
+        // The old words clear first, then the new ones come in
+        last.querySelector('.ms-big__copy').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'forwards' });
+        big.querySelector('.ms-big__copy').animate([{ opacity: 0, transform: 'translateX(-24px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 200, easing: 'ease-out', fill: 'backwards' });
+        box.appendChild(card);
+        card.animate([{ transform: 'none' }, { transform: 'translateX(' + (back ? by : -by) + 'px)' }], how);
+        panels.forEach(function (p, i) {
+            if (p === now) return;
+            var x = p === was ? (back ? -by : by) : from[i] - left(p);
+            p.animate([{ transform: 'translateX(' + x + 'px)' }, { transform: 'none' }], how);
+        });
+    };
     var open = function (id) {
+        if (flat.matches && !calm && id !== box.dataset.open) change(id); else place(id);
         box.dataset.open = id;
         panels.forEach(function (p) {
             var on = p.dataset.msPanel === id, tile = p.querySelector('.ms-tile');
             p.classList.toggle('is-open', on);
-            p.querySelector('.ms-big').inert = !on;
+            p.querySelector('.ms-big:not(.ms-ghost)').inert = !on;
             // Stays clickable when open (the whole banner is the link), but the button is enough for keyboards and screen readers
             tile.tabIndex = on ? -1 : 0;
             if (on) tile.setAttribute('aria-hidden', 'true'); else tile.removeAttribute('aria-hidden');

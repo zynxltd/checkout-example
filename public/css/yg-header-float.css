@@ -1,19 +1,18 @@
 /* Header with the floating green menu bar. Only with the photo menu (html.nav-photo); ?menu=current shows the previous header untouched */
 .yh__promises { display: none; }
 
-.nav-photo .yh { --yh-stone: var(--yg-stone, #f2e7d8); --yh-strip: 40px; --yh-side: 28px; top: calc(-1 * var(--yh-strip)); background: var(--yh-stone); font-family: var(--yg-body); }
+.nav-photo .yh { --yh-stone: var(--yg-stone, #f2e7d8); --yh-strip: 38px; --yh-side: 28px; top: calc(-1 * var(--yh-strip)); background: var(--yh-stone); font-family: var(--yg-body); }
 .nav-photo .usp-wrapper { display: none !important; }
 /* Scrolled: the promises go, and solid stone sits behind the bar so the page does not show beside it */
 .nav-photo .yh::before { content: ''; position: absolute; z-index: -1; inset: 0 0 -10px; background: var(--yh-stone); box-shadow: 0 6px 16px -6px rgba(20, 30, 16, .3); opacity: 0; transition: opacity .2s; pointer-events: none; }
 .nav-photo .yh.is-scrolled { box-shadow: none; }
 .nav-photo .yh.is-scrolled::before { opacity: 1; }
 
-/* The four promises on stone, with fine dividers and a line that fades out at both ends */
-.nav-photo .yh__promises { position: relative; display: flex; align-items: center; justify-content: space-between; height: var(--yh-strip); padding: 0 max(var(--yh-side), calc((100% - 1440px) / 2 + var(--yh-side))); color: #23301f; }
-.nav-photo .yh__promises::after { content: ''; position: absolute; right: 0; bottom: 0; left: 0; height: 1px; background: linear-gradient(90deg, transparent, #c9b594 18%, #c9b594 82%, transparent); }
+/* The four promises: white on green, with fine dividers */
+.nav-photo .yh__promises { position: relative; display: flex; align-items: center; justify-content: space-between; height: var(--yh-strip); padding: 0 max(var(--yh-side), calc((100% - 1440px) / 2 + var(--yh-side))); background: var(--yh-green); color: #fff; }
 .yh__promises p { display: flex; align-items: center; justify-content: center; gap: 9px; margin: 0; font-size: 14.5px; font-weight: 700; line-height: 1; white-space: nowrap; }
-.yh__promises img { width: auto; height: 23px; }
-.yh__promises svg { width: 22px; height: 22px; color: #812881; }
+.yh__promises img { width: auto; height: 23px; filter: brightness(0) invert(1); }
+.yh__promises svg { width: 22px; height: 22px; color: #ccea81; }
 
 /* Logo, search and icons */
 .nav-photo .yh__main { border: 0; background: none; }
@@ -27,7 +26,7 @@
 
 @media (min-width: 1001px) {
     .nav-photo .yh { padding-bottom: 14px; }
-    .nav-photo .yh__main-inner { height: 94px; padding: 4px var(--yh-side) 0; gap: 32px; }
+    .nav-photo .yh__main-inner { height: 98px; padding: 8px var(--yh-side) 0; gap: 32px; }
     .nav-photo .yh .yh__search { max-width: none; margin: 0; }
     .nav-photo .yh .yh__search .demo-header__search-input { height: 52px; padding-right: 60px; font-size: 17px; }
     .nav-photo .yh__utils { align-items: center; gap: 18px; }
@@ -39,7 +38,7 @@
     .nav-photo .yh__line2 { display: block; }
     .nav-photo .yh .yh__util--club .yh__util-text { text-align: center; line-height: 1.15; }
     /* Dividers sit midway between the promises */
-    .nav-photo .yh__promises p + p::before { content: ''; align-self: center; width: 1px; height: 18px; margin-right: clamp(6px, 1.5vw, 30px); background: #c9b594; }
+    .nav-photo .yh__promises p + p::before { content: ''; align-self: center; width: 1px; height: 18px; margin-right: clamp(6px, 1.5vw, 30px); background: rgba(255, 255, 255, .35); }
     /* Basket: total under the word */
     .nav-photo .yh .yh__basket .yh__util--basket .yh__util-label { display: block !important; font-size: 14px; line-height: 1.15; }
     .nav-photo .yh .yh__basket .yh__util--basket .yh__util-sub { display: block; font-family: var(--yg-body); font-size: 17px; line-height: 1.15; }
