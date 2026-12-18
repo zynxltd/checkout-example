@@ -851,10 +851,21 @@ html.yh-menu-open .yh-backdrop { opacity: 1; visibility: visible; transition-del
   .yh .yh__util .yh__util-text { display: block; text-align: center; line-height: 1; }
   .yh .yh__util .yh__util-label, .yh .yh__basket .yh__util--basket .yh__util-label { color: var(--yh-ink); font-size: 14px; font-weight: 600; }
   .yh .yh__util .yh__util-sub { display: none; }
+  /* Basket: "Basket · £134.89". The count is on the badge; an empty basket shows just the word */
+  .yh .yh__basket .yh__util--basket { width: auto; min-width: 66px; padding-inline: 6px; }
+  .yh .yh__basket .yh__util--basket .yh__util-text { white-space: nowrap; }
+  .yh .yh__basket .yh__util--basket .yh__util-sub { display: inline; color: var(--yh-ink); font-size: 14px; font-weight: 700; }
+  .yh .yh__basket .yh__util--basket .yh__util-sub::before { content: '\00b7\00a0'; }
+  .yh .yh__basket .yh__util--basket .yh__util-count { display: none; }
+  .yh .yh__basket .yh__util--basket:has(.yh__badge[hidden]) .yh__util-sub { display: none; }
   .yh .yh__basket .yh__badge--mobile:not([hidden]) { display: block; top: -6px; right: -10px; }
 }
 @media (min-width: 1361px) {
   .yh__logo img { width: 202px; }
+}
+@media (min-width: 1001px) and (max-width: 1240px) { /* less room: just the total under the wheelbarrow */
+  .yh .yh__basket .yh__util--basket:not(:has(.yh__badge[hidden])) .yh__util-label { display: none; }
+  .yh .yh__basket .yh__util--basket .yh__util-sub::before { content: none; }
 }
 
 /* USP bar: no 2px nudge on the icons, it cut the base off the plant pot.
