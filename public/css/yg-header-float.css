@@ -1,18 +1,19 @@
 /* Header with the floating green menu bar. Only with the photo menu (html.nav-photo); ?menu=current shows the previous header untouched */
 .yh__promises { display: none; }
 
-.nav-photo .yh { --yh-stone: var(--yg-stone, #f2e7d8); --yh-strip: 36px; --yh-side: 28px; top: calc(-11px - var(--yh-strip)); background: var(--yh-stone); font-family: var(--yg-body); }
+.nav-photo .yh { --yh-stone: var(--yg-stone, #f2e7d8); --yh-strip: 40px; --yh-side: 28px; top: calc(-1 * var(--yh-strip)); background: var(--yh-stone); font-family: var(--yg-body); }
 .nav-photo .usp-wrapper { display: none !important; }
-/* Scrolled: the strip and its wave go, and solid stone sits behind the bar so the page does not show beside it */
+/* Scrolled: the promises go, and solid stone sits behind the bar so the page does not show beside it */
 .nav-photo .yh::before { content: ''; position: absolute; z-index: -1; inset: 0 0 -10px; background: var(--yh-stone); box-shadow: 0 6px 16px -6px rgba(20, 30, 16, .3); opacity: 0; transition: opacity .2s; pointer-events: none; }
 .nav-photo .yh.is-scrolled { box-shadow: none; }
 .nav-photo .yh.is-scrolled::before { opacity: 1; }
 
-/* Green strip with a wavy edge */
-.nav-photo .yh__promises { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 24px; height: var(--yh-strip); padding: 0 max(var(--yh-side), calc((100% - 1440px) / 2 + var(--yh-side))); background: var(--yh-green); color: #fff; }
-.nav-photo .yh__promises::after { content: ''; position: absolute; top: calc(100% - 4px); right: 0; left: 0; height: 18px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -10 360 60' preserveAspectRatio='none'%3E%3Cpath d='M0 20C60 0 120 0 180 20S300 40 360 20V0H0Z' fill='%23264f1c'/%3E%3C/svg%3E") repeat-x 50% 0 / 220px 18px; pointer-events: none; } /* the picture has clear space above and below the wave, or a thin line shows when the browser is zoomed */
-.yh__promises p { display: flex; align-items: center; gap: 7px; margin: 0; font-size: 14.5px; font-weight: 700; line-height: 1; white-space: nowrap; }
-.nav-photo .yh__promises img { width: 66px; height: 22px; margin-right: 3px; filter: brightness(0) invert(1); } /* the Feefo logo in white */
+/* The four promises on stone, with fine dividers and a line that fades out at both ends */
+.nav-photo .yh__promises { position: relative; display: flex; align-items: center; justify-content: space-between; height: var(--yh-strip); padding: 0 max(var(--yh-side), calc((100% - 1440px) / 2 + var(--yh-side))); color: #23301f; }
+.nav-photo .yh__promises::after { content: ''; position: absolute; right: 0; bottom: 0; left: 0; height: 1px; background: linear-gradient(90deg, transparent, #c9b594 18%, #c9b594 82%, transparent); }
+.yh__promises p { display: flex; align-items: center; justify-content: center; gap: 9px; margin: 0; font-size: 14.5px; font-weight: 700; line-height: 1; white-space: nowrap; }
+.yh__promises img { width: auto; height: 23px; }
+.yh__promises svg { width: 22px; height: 22px; color: #812881; }
 
 /* Logo, search and icons */
 .nav-photo .yh__main { border: 0; background: none; }
@@ -26,7 +27,7 @@
 
 @media (min-width: 1001px) {
     .nav-photo .yh { padding-bottom: 14px; }
-    .nav-photo .yh__main-inner { height: 98px; padding: 10px var(--yh-side) 0; gap: 32px; }
+    .nav-photo .yh__main-inner { height: 94px; padding: 4px var(--yh-side) 0; gap: 32px; }
     .nav-photo .yh .yh__search { max-width: none; margin: 0; }
     .nav-photo .yh .yh__search .demo-header__search-input { height: 52px; padding-right: 60px; font-size: 17px; }
     .nav-photo .yh__utils { align-items: center; gap: 18px; }
@@ -36,6 +37,9 @@
     .nav-photo .yh .yh__util:hover .yh__util-label { text-decoration: underline; text-underline-offset: 4px; }
     .nav-photo .yh__long { display: none; }
     .nav-photo .yh__line2 { display: block; }
+    .nav-photo .yh .yh__util--club .yh__util-text { text-align: center; line-height: 1.15; }
+    /* Dividers sit midway between the promises */
+    .nav-photo .yh__promises p + p::before { content: ''; align-self: center; width: 1px; height: 18px; margin-right: clamp(6px, 1.5vw, 30px); background: #c9b594; }
     /* Basket: total under the word */
     .nav-photo .yh .yh__basket .yh__util--basket .yh__util-label { display: block !important; font-size: 14px; line-height: 1.15; }
     .nav-photo .yh .yh__basket .yh__util--basket .yh__util-sub { display: block; font-family: var(--yg-body); font-size: 17px; line-height: 1.15; }
@@ -53,10 +57,16 @@
 }
 @media (min-width: 1001px) and (max-width: 1279.98px) {
     .nav-photo .yh { --yh-side: 18px; }
+    .nav-photo .yh__promises p { gap: 6px; font-size: clamp(12.5px, 1.2vw, 14px); }
+    .nav-photo .yh__promises img { height: 19px; }
+    .nav-photo .yh__promises svg { width: 18px; height: 18px; }
     .nav-photo .yh__main-inner { gap: 20px; }
     .nav-photo .yh__utils { gap: 12px; }
     .nav-photo .yh .yh__util--tv .yh__util-text, .nav-photo .yh .yh__util--club .yh__util-text { display: none; }
     .nav-photo .yh__nav-inner { padding: 0 8px 0 16px; }
+}
+@media (min-width: 1001px) and (max-width: 1239.98px) { /* all four fit: words only, after the Feefo logo */
+    .nav-photo .yh__promises p + p::before, .nav-photo .yh__promises p + p img, .nav-photo .yh__promises svg { display: none; }
 }
 /* Homepage: the bar sits half over the full-width hero */
 @media (min-width: 1280px) {
@@ -66,18 +76,24 @@
 
 /* Phones and tablets */
 @media (max-width: 1000px) {
-    .nav-photo .yh { --yh-strip: 32px; --yh-side: 16px; padding-bottom: 6px; border-bottom: 0; }
-    .nav-photo .yh__main-inner { padding: 18px var(--yh-side) 4px; row-gap: 12px; }
+    .nav-photo .yh { --yh-strip: 36px; --yh-side: 16px; padding-bottom: 6px; border-bottom: 0; }
+    .nav-photo .yh__main-inner { padding: 12px var(--yh-side) 4px; row-gap: 12px; }
     .nav-photo .yh .yh__burger { width: 44px; height: 44px; border-radius: 50%; background: #fff; }
     .nav-photo .yh__burger-txt { display: none; }
     .nav-photo .yh__utils { gap: 10px; }
     .nav-photo .yh .yh__util { width: 44px; height: 44px; }
     .nav-photo .yh .yh__search .demo-header__search-input { height: 50px; font-size: 16px; }
 }
-@media (max-width: 767.98px) {
-    .nav-photo .yh__promises { justify-content: center; }
-    .nav-photo .yh__promises p + p { display: none; }
-    .nav-photo .yh__promises p { font-size: clamp(12.5px, 3.7vw, 14.5px); }
+/* Phones and tablets: one promise at a time. With reduced motion, the first one stays */
+@media (max-width: 1000px) {
+    .nav-photo .yh__promises p { position: absolute; inset: 0; font-size: clamp(13px, 3.9vw, 15px); opacity: 0; visibility: hidden; animation: yh-promise 16s infinite; }
+    .nav-photo .yh__promises p:nth-child(2) { animation-delay: 4s; }
+    .nav-photo .yh__promises p:nth-child(3) { animation-delay: 8s; }
+    .nav-photo .yh__promises p:nth-child(4) { animation-delay: 12s; }
 }
-@media (min-width: 768px) and (max-width: 1000px) { .nav-photo .yh__promises p:nth-child(3) { display: none; } }
+@keyframes yh-promise { 0%, 25% { opacity: 1; visibility: visible; } 27%, 98% { opacity: 0; visibility: hidden; } 100% { opacity: 1; visibility: visible; } }
+@media (max-width: 1000px) and (prefers-reduced-motion: reduce) {
+    .nav-photo .yh__promises p { animation: none; }
+    .nav-photo .yh__promises p:first-child { opacity: 1; visibility: visible; }
+}
 .nav-photo .yh .yh__search .demo-header__search-input { text-overflow: ellipsis; }
