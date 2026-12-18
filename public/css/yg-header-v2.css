@@ -832,30 +832,32 @@ html.yh-menu-open .yh-backdrop { opacity: 1; visibility: visible; transition-del
   .yh .yh__search { max-width: none; }
 }
 
-/* Shorter header, wider search (18/12/2026). Same size when scrolling.
-   TV and Club are compact so the search gets the room. Phones and tablets keep their own layout. */
+/* Clean header (18/12/2026): 92px row, search centred at 600px, and four matching items on the right:
+   icon with one word under it. Basket count is the badge. Phones and tablets keep their own layout. */
 @media (min-width: 1001px) {
-  .yh__main-inner { height: 92px; padding-block: 0; gap: 16px; }
+  .yh__main-inner { height: 92px; padding-block: 0; gap: 32px; }
+  .yh .yh__search { max-width: 600px; margin-inline: auto; }
   .yh__utils { gap: 4px; }
-  .yh .yh__search { max-width: 600px; }
-  .yh .yh__util--tv, .yh .yh__util--club { gap: 6px; padding-inline: 3px; }
-  .yh .yh__util--tv .yh__ico { width: 24px; height: 24px; }
-  .yh .yh__util--club .yh__ico { width: 28px; height: 28px; padding: 6px; }
-  .yh .yh__util--tv .yh__util-label, .yh .yh__util--club .yh__util-label { font-size: 13px; }
-  .yh .yh__util--tv .yh__util-sub, .yh .yh__util--club .yh__util-sub { font-size: 12px; }
-  .yh .yh__util--acc { gap: 6px; padding-inline: 4px; }
-  .yh .yh__util--acc .yh__ico { width: 28px; height: 28px; }
-  .yh .yh__util--acc .yh__util-label { font-size: 14px; }
-}
-@media (min-width: 1241px) {
-  .yh .yh__basket .yh__util-count { display: inline; margin-right: 0; }
-  .yh .yh__basket .yh__util-count::after { content: ' \00b7\00a0'; }
+  .yh .yh__util, .yh .yh__basket .yh__util--basket {
+    flex-direction: column; justify-content: center; gap: 5px;
+    width: 66px; height: 62px; padding: 0; border-radius: 10px; background: none;
+  }
+  .yh .yh__util:hover, .yh .yh__util:focus-visible, .yh .yh__basket .yh__util--basket:hover { background: var(--yh-cream); }
+  .yh .yh__util .yh__ico, .yh .yh__basket .yh__util--basket .yh__ico--basket { width: 30px !important; height: 30px !important; padding: 0; }
+  .yh .yh__util--club .yh__ico { padding: 6px; }
+  .yh .yh__basket .yh__util--basket .yh__ico--basket { width: 36px !important; overflow: visible; }
+  .yh .yh__basket .yh__util--basket .yh__ico--basket img { width: 36px; }
+  .yh .yh__util .yh__util-text { display: block; text-align: center; line-height: 1; }
+  .yh .yh__util .yh__util-label, .yh .yh__basket .yh__util--basket .yh__util-label { color: var(--yh-ink); font-size: 14px; font-weight: 600; }
+  .yh .yh__util .yh__util-sub { display: none; }
+  .yh .yh__basket .yh__badge--mobile:not([hidden]) { display: block; top: -6px; right: -10px; }
 }
 @media (min-width: 1361px) {
   .yh__logo img { width: 202px; }
 }
-@media (max-width: 1000px) { .yh .yh__util-count { display: none; } }
 
-/* USP bar: purple club star like the one in the header */
+/* USP bar: no 2px nudge on the icons, it cut the base off the plant pot.
+   Purple club star like the one in the header */
+body.yg-header-argos[class] .usp-icon { transform: none; }
 .usp-icon--club { display: inline-flex; align-items: center; justify-content: center; color: #812881; }
 .usp-icon--club svg { width: 26px; height: 26px; }

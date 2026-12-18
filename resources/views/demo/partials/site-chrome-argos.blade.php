@@ -81,19 +81,19 @@
             </div>
 
             <div class="yh__utils">
-                <a class="yh__util yh__util--tv" href="{{ route('demo.tv-live') }}">
+                <a class="yh__util yh__util--tv" href="{{ route('demo.tv-live') }}" aria-label="YouGarden TV, watch live">
                     <span class="yh__ico" aria-hidden="true">{!! $yhIcons['play'] !!}</span>
-                    <span class="yh__util-text"><span class="yh__util-label">YouGarden TV</span><span class="yh__util-sub">Watch live</span></span>
+                    <span class="yh__util-text"><span class="yh__util-label">TV</span></span>
                 </a>
 
                 <a
                     class="yh__util yh__util--club"
                     href="{{ $accountClubMember ? route('demo.account.club') : route('demo.club') }}"
+                    aria-label="{{ $accountClubMember ? 'Your Club membership' : 'Club discounts, join now' }}"
                 >
                     <span class="yh__ico" aria-hidden="true">{!! $yhIcons['star'] !!}</span>
                     <span class="yh__util-text">
-                        <span class="yh__util-label">Club Discounts</span>
-                        <span class="yh__util-sub">{{ $accountClubMember ? 'Member' : 'Join Now' }}</span>
+                        <span class="yh__util-label">Club</span>
                     </span>
                 </a>
 
@@ -105,12 +105,7 @@
                     >
                         <span class="yh__ico" aria-hidden="true">{!! $yhIcons['user'] !!}</span>
                         <span class="yh__util-text">
-                            @if ($accountLoggedIn)
-                                <span class="yh__util-label">Hi, {{ $accountFirstName }}</span>
-                                <span class="yh__util-sub">My account</span>
-                            @else
-                                <span class="yh__util-label">My Account</span>
-                            @endif
+                            <span class="yh__util-label">Account</span>
                         </span>
                     </a>
                     <div class="yh__acc-drop">

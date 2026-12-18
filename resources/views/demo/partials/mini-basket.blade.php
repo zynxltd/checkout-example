@@ -27,7 +27,7 @@
             <span class="yh__badge yh__badge--mobile js-header-cart-count" @if ($miniCount < 1) hidden @endif>{{ $miniCount }}</span>
         </span>
         <span class="yh__util-text">
-            <span class="yh__util-label">Your Basket</span>
+            <span class="yh__util-label">Basket</span>
             <span class="yh__util-sub"><span class="yh__util-count"><span data-header-item-count>{{ $miniCount }}</span> <span data-header-item-word>{{ $miniCount === 1 ? 'item' : 'items' }}</span></span>£<span id="topbar-cart-total">{{ number_format($miniTotal, 2) }}</span></span>
         </span>
     </button>
