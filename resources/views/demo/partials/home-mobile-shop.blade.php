@@ -81,9 +81,9 @@
                 <a class="ms-price" href="{{ route('demo.price', ['max' => $band['max']]) }}">
                     <span class="ms-price__copy">
                         <strong><small>Under</small> £{{ $band['max'] }}</strong>
-                        <span class="ms-price__btn">Shop now</span>
+                        <span class="ms-price__btn">Shop now<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
                     </span>
-                    <img src="{{ $band['image'] }}" alt="" width="500" height="500" loading="lazy">
+                    <span class="ms-price__art"><img src="{{ $band['image'] }}" alt="" width="500" height="500" loading="lazy"></span>
                 </a>
             @endforeach
         </div>
