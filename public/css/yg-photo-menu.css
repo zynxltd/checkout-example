@@ -17,7 +17,6 @@
 .nav-photo .yh .pm .pm__sale .yh__top { background: #d9144f; }
 .nav-photo .yh .pm .pm__new:hover .yh__top { background: #6b1f6b; }
 .nav-photo .yh .pm .pm__sale:hover .yh__top { background: #b80f42; }
-.pm .pm__sale small { font-family: var(--yg-body); font-size: 13.5px; font-weight: 700; }
 .nav-photo .yh.is-stuck .pm.yh__list { height: 64px; margin-left: 0; }
 
 .pm .yh__panel, .pm .yh__item.is-open .yh__panel { left: 0; right: 0; width: auto; border-radius: 0; background: var(--stone); color: var(--deep); transform: none; }
@@ -46,7 +45,6 @@
     .pm__photo-houseplants { display: none; }
     .nav-photo .yh__nav-inner { --pm-pad: 7px; }
     .nav-photo .yh .pm .yh__item .yh__top { gap: 4px; }
-    .pm .pm__sale small { display: none; }
     .pm__photos a { font-size: 15px; }
     .pm__photos img { width: 88px; height: 88px; }
     .pm__cols { column-gap: 16px; }
@@ -61,9 +59,8 @@
 .nav-photo [data-nav-view='root'] .pmm + .demo-mobile-nav__list + .demo-mobile-nav__divider,
 .nav-photo [data-nav-view='root'] .pmm ~ .demo-mobile-nav__list--plain li:nth-child(-n + 2) { display: none; }
 .pmm__top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 14px 16px 8px; }
-.pmm__top a { display: block; padding: 13px 16px; border-radius: 14px; background: #264f1c; color: #fff !important; font-family: var(--yg-heading); font-size: 24px; font-weight: 700; line-height: 1.1; text-decoration: none; }
+.pmm__top a { display: block; padding: 13px 16px; border-radius: 14px; background: #264f1c; color: #fff !important; font-family: var(--yg-heading); font-size: 24px; font-weight: 700; line-height: 1.1; text-align: center; text-decoration: none; }
 .pmm__top .pmm__sale { background: #d9144f; }
-.pmm__top small { display: block; margin-top: 4px; font-family: var(--yg-body); font-size: 14.5px; font-weight: 700; }
 .pmm__row img { flex: none; width: 52px; height: 52px; border-radius: 50%; background: #f2e7d8; object-fit: cover; }
 .demo-mobile-nav--currys .demo-mobile-nav__row.pmm__row { min-height: 66px; padding-block: 7px; gap: 14px; }
 .demo-mobile-nav--currys .pmm__row .demo-mobile-nav__label { font-size: 18px; font-weight: 700; }

@@ -1,8 +1,8 @@
 {{-- New category menu, phones and tablets: top of the menu's first screen. The pages behind each row are in photo-menu-mobile-views --}}
 <div class="pmm">
     <div class="pmm__top">
-        <a class="pmm__sale" href="{{ route('demo.sale') }}">Sale<small>from 49p</small></a>
-        <a class="pmm__new" href="{{ route('demo.new') }}">New<small>just landed</small></a>
+        <a class="pmm__sale" href="{{ route('demo.sale') }}">Sale</a>
+        <a class="pmm__new" href="{{ route('demo.new') }}">New</a>
     </div>
     <ul class="demo-mobile-nav__list" role="list">
         @php($rows = \App\Support\PhotoMenu::items())

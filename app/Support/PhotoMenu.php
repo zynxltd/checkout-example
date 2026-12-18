@@ -3,7 +3,7 @@
 namespace App\Support;
 
 /**
- * The new category menu (Prototype tools → Menu → New, or ?menu=new). The current one is $yhNav in site-chrome-argos.
+ * The category menu (default). The previous one is $yhNav in site-chrome-argos: Prototype tools → Menu, or ?menu=current.
  * Order from GA4 page views, 19 Sep - 17 Dec 2026: Perennials 36,108, Spring bulbs 21,562 and Roses 14,425 each beat Garden Plants (10,455).
  * Links are yougarden.com's own category pages, 18 Dec 2026. Bulbs peak in autumn: swap with Bedding in spring.
  */

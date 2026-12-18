@@ -428,7 +428,7 @@
             var url = new URL(location.href);
             document.documentElement.classList.toggle('nav-photo', r.value === 'new');
             try { localStorage.setItem('yg-menu', r.value); } catch (e) {}
-            if (r.value === 'new') url.searchParams.set('menu', 'new'); else url.searchParams.delete('menu');
+            if (r.value === 'current') url.searchParams.set('menu', 'current'); else url.searchParams.delete('menu');
             history.replaceState(history.state, '', url);
             window.scrollTo({ top: 0, behavior: calm ? 'instant' : 'smooth' });
         });

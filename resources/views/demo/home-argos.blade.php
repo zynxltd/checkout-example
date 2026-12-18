@@ -565,8 +565,8 @@ data-favourites-width="full" data-favourites-bg="stone" data-favourites-waves="o
                     </div>
                     <div class="demo-controls__block" role="radiogroup" aria-label="Menu">
                         <p class="demo-controls__label">Menu</p>
-                        <label class="demo-toggle"><input type="radio" name="home-menu" value="current" autocomplete="off"><span>Current menu</span></label>
-                        <label class="demo-toggle"><input type="radio" name="home-menu" value="new" autocomplete="off"><span>New menu with photos</span></label>
+                        <label class="demo-toggle"><input type="radio" name="home-menu" value="new" autocomplete="off"><span>New menu with photos (default)</span></label>
+                        <label class="demo-toggle"><input type="radio" name="home-menu" value="current" autocomplete="off"><span>Previous menu</span></label>
                     </div>
                     <div class="demo-controls__block" role="radiogroup" aria-label="Season">
                         <p class="demo-controls__label">Season (changes by itself on 21 December)</p>

@@ -34,5 +34,5 @@
         </li>
     @endforeach
     <li class="yh__item pm__new"><a class="yh__top" href="{{ route('demo.new') }}">New</a></li>
-    <li class="yh__item pm__sale"><a class="yh__top" href="{{ route('demo.sale') }}">Sale <small>from 49p</small></a></li>
+    <li class="yh__item pm__sale"><a class="yh__top" href="{{ route('demo.sale') }}">Sale</a></li>
 </ul>
