@@ -34,7 +34,7 @@ class HomeMobileShop
 
         return ['mobile_shop' => [
             'spare' => $pick(array_keys(array_diff_key(self::products(), $shown))),
-            // Hero: the first is open, the others are tiles. Desktop: hover or the arrows open them. All in stock on yougarden.com, 17 Dec 2026.
+            // Hero: the first is open, the others are tiles. Desktop: the arrows open them. All in stock on yougarden.com, 17 Dec 2026.
             // qty = how many plants are in the set; the banner works out the price of each
             // wide = ready-made banner artwork (curve and Save badge included); photos = two product photos, curve and badge added in CSS
             'offers' => [

@@ -335,6 +335,10 @@
     .ms .ms-tile img { inset: 0 0 auto; height: var(--photo); }
     .ms-tile::after { background: linear-gradient(transparent calc(var(--photo) * .64), #14200f calc(var(--photo) * .98)); }
     .ms-tile > *, .ms-tile::after { transition: opacity .3s; }
+    /* Small cards: the photo zooms a little and the name is underlined. Nothing changes size */
+    .ms .ms-tile img { transform-origin: 50% 100%; transition: opacity .3s, transform .4s ease; }
+    .ms .ms-panel:not(.is-open) > .ms-tile:hover img { transform: scale(1.05); }
+    .ms-panel:not(.is-open) > .ms-tile:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
     .ms-tile strong { font-size: clamp(18px, 1.53vw, 23px); }
 
     .ms-big__pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -428,5 +432,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .ms-panels, .ms .ms-panel > .ms-big, .ms-tile > *, .ms-tile::after, .ms-tips a { transition: none; }
+    .ms-panels, .ms .ms-panel > .ms-big, .ms .ms-tile > *, .ms-tile::after, .ms-tips a { transition: none; }
 }

@@ -10,9 +10,9 @@
 <main class="ms{{ request('hero') === 'boxed' ? '' : ' ms--hero-full' }}" data-ms>
     <script>try { if (! /[?&]hero=/.test(location.search) && localStorage.getItem('yg-home-hero-v2') === 'boxed') document.currentScript.parentNode.classList.remove('ms--hero-full'); } catch (e) {}</script>
     {{-- Three offers; nothing moves by itself. Phones and tablets: a slider, swipe or use the dots.
-         Desktop (from 1180px): hover a tile, or use the arrows, to open it. --}}
+         Desktop (from 1180px): the arrows open the next one; the small cards link straight to their product. --}}
     <section class="ms-hero" aria-label="Featured offers">
-        <div class="ms-stage" data-ms-stage>
+        <div class="ms-stage">
         <div class="ms-panels" data-ms-panels data-open="{{ $ms['offers'][0]['id'] }}">
             @foreach ($ms['offers'] as $offer)
                 @php($save = round($offer['product']['was'] - $offer['product']['price']))
@@ -225,8 +225,8 @@
     var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     var flat = matchMedia('(min-width: 1180px)'); // desktop: one wide offer, two tiles. Below that: a slider
 
-    // Hero: opens on hover, the arrows or the dots. It never moves by itself
-    var box = root.querySelector('[data-ms-panels]'), stage = root.querySelector('[data-ms-stage]'), dots = all('[data-ms-dot]'), panels = all('[data-ms-panel]'), home = box.dataset.open, wait;
+    // Hero: opens with the arrows or the dots. It never moves by itself or on hover
+    var box = root.querySelector('[data-ms-panels]'), dots = all('[data-ms-dot]'), panels = all('[data-ms-panel]'), home = box.dataset.open;
     var open = function (id) {
         box.dataset.open = id;
         panels.forEach(function (p) {
@@ -251,17 +251,8 @@
         var at = panels.findIndex(function (p) { return p.dataset.msPanel === box.dataset.open; });
         go(panels[(at + by + panels.length) % panels.length].dataset.msPanel);
     };
-    panels.forEach(function (p) {
-        p.addEventListener('pointerenter', function (e) {
-            if (e.pointerType !== 'mouse' || !flat.matches) return;
-            clearTimeout(wait);
-            wait = setTimeout(function () { open(p.dataset.msPanel); }, 110);
-        });
-    });
-    stage.addEventListener('pointerleave', function () { clearTimeout(wait); });
     all('[data-ms-hero-step]').forEach(function (b) {
-        b.addEventListener('pointerenter', function () { clearTimeout(wait); });
-        b.addEventListener('click', function () { clearTimeout(wait); step(+b.dataset.msHeroStep); });
+        b.addEventListener('click', function () { step(+b.dataset.msHeroStep); });
     });
     // Slider: follow the swipe
     var settle;
