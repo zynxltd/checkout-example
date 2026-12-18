@@ -3,8 +3,8 @@
 
 .nav-photo .yh { --yh-stone: var(--yg-stone, #f2e7d8); --yh-strip: 38px; --yh-side: 28px; top: calc(-1 * var(--yh-strip)); background: var(--yh-stone); font-family: var(--yg-body); }
 .nav-photo .usp-wrapper { display: none !important; }
-/* Scrolled: the promises go, and solid stone sits behind the bar so the page does not show beside it */
-.nav-photo .yh::before { content: ''; position: absolute; z-index: -1; inset: 0 0 -10px; background: var(--yh-stone); box-shadow: 0 6px 16px -6px rgba(20, 30, 16, .3); opacity: 0; transition: opacity .2s; pointer-events: none; }
+/* Scrolled: the promises go, and solid stone sits behind the bar, level with its bottom edge */
+.nav-photo .yh::before { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--yh-stone); box-shadow: 0 6px 16px -6px rgba(20, 30, 16, .3); opacity: 0; transition: opacity .2s; pointer-events: none; }
 .nav-photo .yh.is-scrolled { box-shadow: none; }
 .nav-photo .yh.is-scrolled::before { opacity: 1; }
 
@@ -12,7 +12,8 @@
 .nav-photo .yh__promises { position: relative; display: flex; align-items: center; justify-content: space-between; height: var(--yh-strip); padding: 0 max(var(--yh-side), calc((100% - 1440px) / 2 + var(--yh-side))); background: var(--yh-green); color: #fff; }
 .yh__promises p { display: flex; align-items: center; justify-content: center; gap: 9px; margin: 0; font-size: 14.5px; font-weight: 700; line-height: 1; white-space: nowrap; }
 .yh__promises img { width: auto; height: 23px; filter: brightness(0) invert(1); }
-.yh__promises svg { width: 22px; height: 22px; color: #ccea81; }
+.yh__club-star { display: grid; place-items: center; width: 25px; height: 25px; border: 1.5px solid #fff; border-radius: 50%; background: #812881; } /* plain purple would not show on the green */
+.yh__promises svg { width: 14px; height: 14px; color: #fff; }
 
 /* Logo, search and icons */
 .nav-photo .yh__main { border: 0; background: none; }
@@ -34,9 +35,9 @@
     .nav-photo .yh .yh__util .yh__util-text { text-align: left; line-height: 1.2; }
     .nav-photo .yh .yh__util .yh__util-label, .nav-photo .yh .yh__basket .yh__util--basket .yh__util-label { font-family: var(--yg-body); font-size: 15.5px; font-weight: 700; }
     .nav-photo .yh .yh__util:hover .yh__util-label { text-decoration: underline; text-underline-offset: 4px; }
-    .nav-photo .yh__long { display: none; }
+    .nav-photo .yh__long { display: block; }
     .nav-photo .yh__line2 { display: block; }
-    .nav-photo .yh .yh__util--club .yh__util-text { text-align: center; line-height: 1.15; }
+    .nav-photo .yh :is(.yh__util--club, .yh__util--tv) .yh__util-text { text-align: center; line-height: 1.15; }
     /* Dividers sit midway between the promises */
     .nav-photo .yh__promises p + p::before { content: ''; align-self: center; width: 1px; height: 18px; margin-right: clamp(6px, 1.5vw, 30px); background: rgba(255, 255, 255, .35); }
     /* Basket: total under the word */
@@ -49,6 +50,9 @@
     /* Floating menu bar */
     .nav-photo .yh__nav { background: none; }
     .nav-photo .yh__nav-inner { position: relative; max-width: none; width: min(1440px - 2 * var(--yh-side), 100% - 2 * var(--yh-side)); margin: 0 auto; padding: 0 10px 0 24px; border-radius: 16px; background: var(--yh-green); box-shadow: 0 8px 20px rgba(22, 51, 15, .2); }
+    .nav-photo .yh.is-scrolled { background: none; }
+    .nav-photo .yh.is-scrolled::before { bottom: 14px; transition: none; } /* pages without the overlap have 14px under the bar */
+    .nav-photo .yh.is-scrolled .yh__nav-inner { border-radius: 16px 16px 0 0; box-shadow: none; }
     .nav-photo .yh__nav-inner:has(.yh__item.is-open) { border-radius: 16px 16px 0 0; }
     .nav-photo .pm .yh__panel, .nav-photo .pm .yh__item.is-open .yh__panel { overflow: hidden; border-radius: 0 0 16px 16px; }
     .nav-photo .pm__in { max-height: calc(100vh - 224px); padding-inline: 24px; }
@@ -58,18 +62,19 @@
     .nav-photo .yh { --yh-side: 18px; }
     .nav-photo .yh__promises p { gap: 6px; font-size: clamp(12.5px, 1.2vw, 14px); }
     .nav-photo .yh__promises img { height: 19px; }
-    .nav-photo .yh__promises svg { width: 18px; height: 18px; }
     .nav-photo .yh__main-inner { gap: 20px; }
     .nav-photo .yh__utils { gap: 12px; }
     .nav-photo .yh .yh__util--tv .yh__util-text, .nav-photo .yh .yh__util--club .yh__util-text { display: none; }
     .nav-photo .yh__nav-inner { padding: 0 8px 0 16px; }
 }
 @media (min-width: 1001px) and (max-width: 1239.98px) { /* all four fit: words only, after the Feefo logo */
-    .nav-photo .yh__promises p + p::before, .nav-photo .yh__promises p + p img, .nav-photo .yh__promises svg { display: none; }
+    .nav-photo .yh__promises p + p::before, .nav-photo .yh__promises p + p img, .nav-photo .yh__club-star { display: none; }
 }
 /* Homepage: the bar sits half over the full-width hero */
 @media (min-width: 1280px) {
     .nav-photo body.demo-home-argos:has(.ms--hero-full) .yh { margin-bottom: -26px; padding-bottom: 0; background: linear-gradient(var(--yh-stone) calc(100% - 25px), transparent 0); }
+    .nav-photo body.demo-home-argos:has(.ms--hero-full) .yh.is-scrolled { background: none; }
+    .nav-photo body.demo-home-argos:has(.ms--hero-full) .yh.is-scrolled::before { bottom: 0; }
     .nav-photo .ms--hero-full .ms-big__copy { padding-top: 26px; } /* centred in the part of the hero below the bar */
 }
 

@@ -67,11 +67,11 @@
 </script>
 <div class="yh-spacer" aria-hidden="true"></div>
 <header class="yh" id="yh" role="banner" data-yh>
-    {{-- The four promises, same words as the bar below ($show_trust), which only shows with ?menu=current. Styles: css/yg-header-float.css --}}
+    {{-- The four promises, as in the bar below ($show_trust), which only shows with ?menu=current. Styles: css/yg-header-float.css --}}
     <div class="yh__promises" aria-label="Store promises">
         <p><img src="{{ asset('images/usp_bar/icon_4_YG.png') }}?v={{ \App\Support\AssetVersion::of('images/usp_bar/icon_4_YG.png') }}" alt="feefo" width="72" height="24">Rated {{ \App\Support\FeefoScore::RATING }}/5 From {{ \App\Support\FeefoScore::roundedReviews() }} Reviews</p>
         <p><img src="{{ asset('images/usp_bar/icon_3_YG.png') }}?v={{ \App\Support\AssetVersion::of('images/usp_bar/icon_3_YG.png') }}" alt="" width="26" height="24">Double Guarantee On Hardy Plants</p>
-        <p>{!! $yhIcons['star'] !!}<span data-club-saving data-club-default="Join The Club To SAVE 15% Today" data-club-saved="Join The Club To SAVE {save} Today">Join The Club To SAVE {{ $clubSave ? '£'.number_format($clubSave, 2) : '15%' }} Today</span></p>
+        <p><span class="yh__club-star">{!! $yhIcons['star'] !!}</span>Join The Club To SAVE 15% Today</p>
         <p><img src="{{ asset('images/usp_bar/icon_1_YG.png') }}?v={{ \App\Support\AssetVersion::of('images/usp_bar/icon_1_YG.png') }}" alt="" width="26" height="24">Trusted By Over 800k Gardeners</p>
     </div>
     <div class="yh__main">
