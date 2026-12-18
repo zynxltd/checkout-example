@@ -297,7 +297,10 @@
 
 /* Landscape tablets and small laptops: category names in view without scrolling */
 @media (min-width: 960px) and (max-width: 1179.98px) {
-    .ms-panels { --hh: clamp(236px, calc(100svh - 586px), 360px); }
+    .ms-panels { --hh: clamp(250px, calc(100svh - 512px), 360px); }
+    .ms-strips--sale { margin-top: 10px; }
+    .ms-strips--sale .ms-strip { padding-block: 5px; }
+    .ms .ms-strips--sale + .ms-section { padding-top: 18px; }
     .ms-hero + .ms-section { padding-top: 30px; }
     .ms .ms-cat { flex-basis: calc((100% - 96px) / 7); }
 }
