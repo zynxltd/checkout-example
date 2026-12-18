@@ -858,6 +858,17 @@
                 });
             }
 
+            /* Club saving in pounds (USP bar, home page Club banner); back to 15% when there is nothing to save */
+            if (cart.club_savings != null) {
+                const save = cart.club_member || cart.club_in_cart ? 0 : Number(cart.club_savings);
+                document.querySelectorAll('[data-club-saving]').forEach((el) => {
+                    el.textContent = save > 0
+                        ? el.dataset.clubSaved.replace('{save}', () => `£${save.toFixed(2)}`)
+                        : el.dataset.clubDefault;
+                    el.classList.toggle('is-saved', save > 0);
+                });
+            }
+
             const viewBasket = document.getElementById('demo-view-basket');
             if (viewBasket) {
                 viewBasket.textContent = `View basket (${count})`;

@@ -559,6 +559,7 @@ data-favourites-width="full" data-favourites-bg="stone" data-favourites-waves="o
                 <section class="demo-controls__section">
                     <h3 class="demo-controls__heading">Home page</h3>
                     <label class="demo-toggle"><input type="checkbox" id="toggle-home-hero-full" autocomplete="off" {{ request('hero') === 'boxed' ? '' : 'checked' }}><span>Full-width hero (desktop)</span></label>
+                    <label class="demo-toggle"><input type="checkbox" id="toggle-home-recent" autocomplete="off"><span>Recently viewed row (examples)</span></label>
                 </section>
             </aside>
             @endif

@@ -384,4 +384,72 @@ class CampaignLanding
             ],
         ];
     }
+
+    /**
+     * Every home page product under £5, £10 or £20 (App\Support\HomeProducts), full price and sale together, cheapest first.
+     *
+     * @return array<string, mixed>
+     */
+    public static function shopByPrice(int $max): array
+    {
+        $types = ['bulbs' => 'Bulbs', 'perennials' => 'Perennials', 'fruit-trees' => 'Fruit trees', 'christmas' => 'Christmas', 'new' => 'New in', 'sale' => 'Sale'];
+        $found = [];
+        foreach (HomeProducts::TABS as $tab => $rows) {
+            foreach ($rows as $sku => [$name, $price, $was, $code, $path, $variant]) {
+                $sku = (string) $sku;
+                [$from, $label, $off, $rating, $reviews] = HomeProducts::CARDS[$sku] ?? [$price, 'Just', $was ? (int) floor((1 - $price / $was) * 100) : null, null, null];
+                if ($from >= $max) {
+                    continue;
+                }
+                $found[$sku] ??= [
+                    'sku' => $sku,
+                    'name' => $name,
+                    'url' => 'https://www.yougarden.com'.$path,
+                    'image' => self::s3($code),
+                    'price' => $from,
+                    'price_label' => $label,
+                    'was' => $off ? $was : null,
+                    'discount' => (int) $off,
+                    'rating' => $reviews ? $rating : null,
+                    'reviews' => $reviews ?: null,
+                    'variant' => $variant,
+                    'tags' => [],
+                ];
+                $found[$sku]['tags'][] = $tab;
+            }
+        }
+        usort($found, static fn (array $a, array $b): int => $a['price'] <=> $b['price']);
+        $products = array_map(static fn (array $p, int $i): array => self::card($p, $i), $found, array_keys($found));
+
+        $cats = [['label' => 'Everything', 'filter' => 'all', 'image' => $products[0]['image'] ?? '']];
+        foreach ($types as $tag => $label) {
+            $inType = array_values(array_filter($products, static fn (array $p): bool => in_array($tag, $p['tags'], true)));
+            if ($inType) {
+                $cats[] = ['label' => $label, 'filter' => $tag, 'image' => $inType[intdiv(count($inType), 2)]['image']];
+            }
+        }
+
+        return [
+            'key' => 'category',
+            'crumb' => 'Under £'.$max,
+            'hero' => [
+                'kicker' => 'Shop by price',
+                'title' => 'Everything under £'.$max,
+                'lede' => 'Plants, bulbs, trees and gifts from across the range, all under £'.$max.'.',
+                'cta' => 'Shop all '.count($products),
+                'points' => [],
+                'mosaic' => array_slice(array_column($cats, 'image'), 1, 3),
+            ],
+            'cats_label' => 'Shop under £'.$max,
+            'cats' => $cats,
+            'sort' => [
+                ['value' => 'order', 'label' => 'Price: low to high'],
+                ['value' => 'price-desc', 'label' => 'Price: high to low'],
+                ['value' => 'discount', 'label' => 'Biggest saving'],
+                ['value' => 'rating', 'label' => 'Top rated'],
+            ],
+            'grid_title' => 'Everything under £'.$max,
+            'products' => $products,
+        ];
+    }
 }

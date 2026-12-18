@@ -9,4 +9,4 @@
         <svg class="ms-stars__{{ $layer }}" viewBox="0 0 107 19" width="107" height="19" aria-hidden="true"@if ($cut) style="clip-path: inset(0 {{ $cut }}% 0 0)"@endif>@for ($i = 0; $i < 5; $i++)<use href="#ms-star" x="{{ $i * 22 }}" width="19" height="19"/>@endfor</svg>
     @endforeach
 </span>
-<span class="ms-stars__count" aria-hidden="true">({{ $reviews }})</span>
+@if (empty($hideCount))<span class="ms-stars__count" aria-hidden="true">({{ $reviews }})</span>@endif

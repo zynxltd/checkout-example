@@ -1,0 +1,13 @@
+{{-- Home page product card, as on yougarden.com's category pages. $p: App\Support\HomeMobileShop::product(). data-sku feeds Recently viewed --}}
+<article class="ms-card" data-sku="{{ $p['sku'] }}">
+    <a class="ms-card__photo" href="{{ $p['url'] }}" tabindex="-1" aria-hidden="true">
+        <img src="{{ $p['image'] }}" alt="" width="500" height="500" loading="lazy">
+        @if ($p['card']['off'])
+            <span class="ms-card__off"><span>{{ $p['card']['off'] }}<small>%</small></span>OFF</span>
+        @endif
+    </a>
+    <h3 class="ms-card__name"><a href="{{ $p['url'] }}">{{ $p['name'] }}</a></h3>
+    <div class="ms-stars">@if ($p['card']['reviews'])@include('demo.partials.feefo-stars-live', ['rating' => $p['card']['rating'], 'reviews' => $p['card']['reviews']])@endif</div>
+    <p class="ms-card__price">{{ $p['card']['label'] }} <strong>{{ '£'.number_format($p['card']['price'], 2) }}</strong></p>
+    <a class="ms-card__view" href="{{ $p['url'] }}" aria-label="View details: {{ $p['name'] }}">View details</a>
+</article>

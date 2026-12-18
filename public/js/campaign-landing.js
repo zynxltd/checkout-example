@@ -21,6 +21,18 @@
     var refines = Array.prototype.slice.call(root.querySelectorAll('[data-cl-refine]'));
     var resets = Array.prototype.slice.call(root.querySelectorAll('[data-cl-reset]'));
 
+    // Opening a product adds it to Recently viewed on the home page (resources/views/demo/partials/home-mobile-shop.blade.php)
+    ['click', 'auxclick'].forEach(function (type) {
+        root.addEventListener(type, function (e) {
+            var card = e.target.closest('.cl-card__link') && e.target.closest('[data-sku]');
+            if (!card || e.button > 1) return;
+            try {
+                var sku = card.getAttribute('data-sku'), list = JSON.parse(localStorage.getItem('yg-recent-products')) || [];
+                localStorage.setItem('yg-recent-products', JSON.stringify([sku].concat(list.filter(function (s) { return s !== sku; })).slice(0, 30)));
+            } catch (err) {}
+        });
+    });
+
     var state = { filter: 'all', sort: sortSel ? sortSel.value : 'order', inStock: false };
 
     function num(card, key) {

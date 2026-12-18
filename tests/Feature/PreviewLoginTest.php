@@ -74,6 +74,15 @@ class PreviewLoginTest extends TestCase
             ->assertSee('£20');
     }
 
+    public function test_shop_by_price_shows_full_price_products_as_well_as_sale_items(): void
+    {
+        config(['demo-preview.auth_enabled' => false]);
+
+        $this->get('/')->assertSee(route('demo.price', ['max' => 10]), false);
+        $this->get('/shop-by-price?max=10')->assertOk()->assertSee('Everything under £10')->assertSee('Tulip');
+        $this->get('/shop-by-price?max=abc')->assertOk()->assertSee('Everything under £20');
+    }
+
     public function test_demo_account_credentials_grant_preview_and_account_access(): void
     {
         $this->post('/login', [

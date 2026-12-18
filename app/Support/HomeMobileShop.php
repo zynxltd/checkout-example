@@ -29,8 +29,12 @@ class HomeMobileShop
         $pick = fn (array $skus): array => array_map(fn (int|string $sku): array => self::product((string) $sku), $skus);
         $cat = fn (string $label, string $path, string $image): array => ['label' => $label, 'url' => self::YG.$path, 'image' => 'images/home-preview/'.$image];
 
+        // Cards for Recently viewed that are not in one of the tabs
+        $shown = array_replace(...array_map(fn (string $tab): array => HomeProducts::TABS[$tab], ['christmas', 'perennials', 'fruit-trees', 'bulbs']));
+
         return ['mobile_shop' => [
-            // Hero: the first is open, the others are tiles. Desktop: they open in turn every 6 seconds, or on hover. All in stock on yougarden.com, 17 Dec 2026.
+            'spare' => $pick(array_keys(array_diff_key(self::products(), $shown))),
+            // Hero: the first is open, the others are tiles. Desktop: hover or the arrows open them. All in stock on yougarden.com, 17 Dec 2026.
             // qty = how many plants are in the set; the banner works out the price of each
             // wide = ready-made banner artwork (curve and Save badge included); photos = two product photos, curve and badge added in CSS
             'offers' => [

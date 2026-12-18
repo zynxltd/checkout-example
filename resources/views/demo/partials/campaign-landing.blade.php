@@ -110,6 +110,7 @@
                 <article
                     class="cl-card{{ $oos ? ' is-oos' : '' }}"
                     data-cl-card
+                    data-sku="{{ $p['sku'] }}"
                     data-qv-card
                     data-tags="{{ implode(' ', $p['tags']) }}"
                     data-price="{{ $p['price'] }}"
