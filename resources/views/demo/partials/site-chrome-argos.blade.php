@@ -67,6 +67,12 @@
 </script>
 <div class="yh-spacer" aria-hidden="true"></div>
 <header class="yh" id="yh" role="banner" data-yh>
+    {{-- Promises: part of the header with the photo menu (css/yg-header-float.css); ?menu=current has them in the bar below instead --}}
+    <div class="yh__promises" aria-label="Store promises">
+        <p>{!! $yhIcons['star'] !!}Rated {{ \App\Support\FeefoScore::RATING }}/5 on Feefo from {{ \App\Support\FeefoScore::roundedReviews() }} reviews</p>
+        <p>Double guarantee on hardy plants</p>
+        <p>Trusted by over 800k gardeners</p>
+    </div>
     <div class="yh__main">
         <div class="yh__main-inner">
             <button
@@ -90,7 +96,7 @@
                     aria-label="Search"
                     autocomplete="off"
                 >
-                <button type="button" class="demo-header__search-btn" aria-label="Search"><span class="yh__ico" aria-hidden="true">{!! $yhIcons['search'] !!}</span></button>
+                <button type="button" class="demo-header__search-btn" aria-label="Search"><span class="yh__ico" aria-hidden="true">{!! $yhIcons['search'] !!}</span><span class="yh__search-txt" aria-hidden="true">Search</span></button>
                 <div class="yg-search-suggest" id="yg-search-suggest" data-search-suggest-panel hidden>
                     <p class="yg-search-suggest__label">Recommended searches</p>
                     <ul class="yg-search-suggest__list" data-search-suggest-list role="listbox" aria-label="Recommended searches"></ul>
@@ -100,7 +106,7 @@
             <div class="yh__utils">
                 <a class="yh__util yh__util--tv" href="{{ route('demo.tv-live') }}" aria-label="YouGarden TV, watch live">
                     <span class="yh__ico" aria-hidden="true">{!! $yhIcons['play'] !!}</span>
-                    <span class="yh__util-text"><span class="yh__util-label">YouGarden TV</span></span>
+                    <span class="yh__util-text"><span class="yh__util-label"><span class="yh__long">YouGarden </span>TV</span></span>
                 </a>
 
                 <a
