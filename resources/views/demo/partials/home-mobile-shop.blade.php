@@ -7,9 +7,12 @@
 @endphp
 {{-- Full-width hero (desktop) is the default. For the boxed one: Prototype tools → Home page → untick Full-width hero, or add ?hero=boxed to the link.
      The choice is kept in this browser; the link wins over it. The small script runs before the hero shows, so it does not jump --}}
-<main class="ms{{ request('hero') === 'boxed' ? '' : ' ms--hero-full' }}" data-ms>
+<main class="ms{{ request('hero') === 'boxed' ? '' : ' ms--hero-full' }}{{ request('visitor') === 'returning' ? ' ms--returning' : '' }}" data-ms>
+    {{-- New visitor is the default. Returning visitor: Prototype tools → Home page, or add ?visitor=returning to the link. Live: a returning cookie or a signed-in customer.
+         As with the hero, the choice is kept in this browser and the link wins --}}
+    <script>try { if (! /[?&]visitor=/.test(location.search) && localStorage.getItem('yg-home-visitor') === 'returning') document.currentScript.parentNode.classList.add('ms--returning'); } catch (e) {}</script>
     <script>try { if (! /[?&]hero=/.test(location.search) && localStorage.getItem('yg-home-hero-v2') === 'boxed') document.currentScript.parentNode.classList.remove('ms--hero-full'); } catch (e) {}</script>
-    {{-- Three offers, moving on every 6 seconds; the button pauses them, and they hold still under the mouse, a finger or keyboard focus.
+    {{-- Three offers, moving on every 6 seconds (not on phones: swipe only); the button pauses them, and they hold still under the mouse, a finger or keyboard focus.
          Phones and tablets: a slider, swipe or use the dots. Desktop (from 1180px): the arrows open the next one; the small cards link straight to their product. --}}
     <section class="ms-hero" aria-label="Featured offers">
         <div class="ms-stage" data-ms-stage>
@@ -72,7 +75,7 @@
         </div>
     </section>
 
-    {{-- Shop by price: one real product under each price, from App\Support\HomeMobileShop --}}
+    {{-- Shop by price: each card opens everything under that price --}}
     <section class="ms-section ms-prices" aria-labelledby="ms-price-title">
         <h2 class="ms-title" id="ms-price-title">Shop by price</h2>
         <div class="ms-prices__grid">
@@ -80,9 +83,9 @@
                 <a class="ms-price" href="{{ route('demo.price', ['max' => $band['max']]) }}">
                     <span class="ms-price__copy">
                         <strong><small>Under</small> £{{ $band['max'] }}</strong>
-                        <span class="ms-price__eg">{{ $band['example'] }}, <b>{{ $money($band['product']['price']) }}</b></span>
+                        <span class="ms-price__btn">Shop now</span>
                     </span>
-                    <img src="{{ $band['product']['image'] }}" alt="" width="500" height="500" loading="lazy">
+                    <img src="{{ $band['image'] }}" alt="" width="500" height="500" loading="lazy">
                 </a>
             @endforeach
         </div>
@@ -90,36 +93,26 @@
 
     {{-- Product carousels. Cards match yougarden.com's category pages: saving roundel, Feefo stars, Just / From price, View details --}}
     <svg width="0" height="0" style="position: absolute" aria-hidden="true"><symbol id="ms-star" viewBox="0 0 28 27"><path d="m9.692 9.111-9.087.674a.66.66 0 0 0-.379 1.162l5.025 4.258c2.642-.777 4.48-3.27 4.44-6.096l.001.002"/><path d="m26.912 9.798-9.093-.674-3.45-8.442a.661.661 0 0 0-1.224 0l-1.613 3.951c.58 1.075.939 2.312 1.035 3.658.27 3.737-1.917 7.252-5.399 8.553l.018.014-2.166 8.859a.66.66 0 0 0 .99.719l7.748-4.8 7.75 4.8a.66.66 0 0 0 .99-.72l-2.166-8.858 6.959-5.895a.66.66 0 0 0-.38-1.163v-.002"/></symbol></svg>
-    {{-- Recently viewed: shown once someone has opened a product. Kept in their browser (yg-recent-products: product codes, newest first).
-         The cards come from the tabs below, plus the spare ones in the template. Live: use Fresh Relevance's recently viewed --}}
-    @if (\App\Support\HomeMobileShop::SHOW_RECENT)
-    <section class="ms-section ms-recent" aria-labelledby="ms-recent-title" data-ms-recent data-ms-carousel hidden>
-        <div class="ms-cathead">
-            <h2 class="ms-title" id="ms-recent-title">Recently viewed</h2>
-            <div class="ms-arrows">
-                <button type="button" data-ms-prev aria-label="Previous recently viewed products" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-                <button type="button" data-ms-next aria-label="More recently viewed products"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-            </div>
-        </div>
-        <div class="ms-grid" data-ms-rail></div>
-    </section>
-    <template data-ms-recent-spare>
-        @foreach ($ms['spare'] as $p)
-            @include('demo.partials.home-product-card', ['p' => $p])
-        @endforeach
-    </template>
-    @endif
-
     <section class="ms-section ms-tabbed" aria-label="Featured plants" data-ms-tabs>
         <div class="ms-arrows">
             <button type="button" data-ms-prev aria-label="Previous products" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
             <button type="button" data-ms-next aria-label="More products"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
         <div class="ms-tabs" role="tablist" aria-label="Featured plants">
+            {{-- Returning visitors only: first, and open. The script below shows it and fills it in --}}
+            <button type="button" role="tab" id="ms-tab-viewed" aria-controls="ms-panel-viewed" aria-selected="false" tabindex="-1" data-ms-viewed-tab hidden>Recently viewed</button>
             @foreach ($ms['tabs'] as $tab)
                 <button type="button" role="tab" id="ms-tab-{{ $tab['id'] }}" aria-controls="ms-panel-{{ $tab['id'] }}" aria-selected="{{ $loop->first ? 'true' : 'false' }}" @unless ($loop->first) tabindex="-1" @endunless>{{ $tab['label'] }}</button>
             @endforeach
         </div>
+        <div role="tabpanel" id="ms-panel-viewed" aria-labelledby="ms-tab-viewed" hidden>
+            <div class="ms-grid" data-ms-rail data-ms-viewed></div>
+        </div>
+        <template data-ms-spare>
+            @foreach ($ms['spare'] as $p)
+                @include('demo.partials.home-product-card', ['p' => $p])
+            @endforeach
+        </template>
         @foreach ($ms['tabs'] as $tab)
             <div role="tabpanel" id="ms-panel-{{ $tab['id'] }}" aria-labelledby="ms-tab-{{ $tab['id'] }}" @unless ($loop->first) hidden @endunless>
                 <div class="ms-grid" data-ms-rail>
@@ -152,10 +145,10 @@
         </div>
     </section>
 
+    {{-- Under the Feefo reviews for SEO. Hidden for returning visitors in CSS, so it is always in the page --}}
     <section class="ms-section ms-about">
         <h2><img src="{{ asset('images/home-preview/philosophy-leaf-left.png') }}" alt="" width="153" height="59" loading="lazy"><span>Welcome to YouGarden <small>Where gardening is for everyone!</small></span><img src="{{ asset('images/home-preview/philosophy-leaf-right.png') }}" alt="" width="152" height="59" loading="lazy"></h2>
-        <p>That's right; you do not even need a garden to get growing. Many of our plants can be grown on balconies, small patios and decking, so you can catch the growing bug, and even grow your own freshest fruit and vegetables too.</p>
-        <p>We have only chosen plants that are easy to grow and will give successful results with a minimum of experience. From the thousands of plants available, we have picked those that really work and perform. We have done the sifting and choosing for you, to bring you the best.</p>
+        <p>Easy-to-grow plants for gardens, balconies and patios, picked to give great results with very little experience.</p>
     </section>
 
     {{-- Club and catalogue, side by side on desktop --}}
@@ -228,6 +221,7 @@
     var all = function (s, el) { return Array.prototype.slice.call((el || root).querySelectorAll(s)); };
 
     var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var phone = matchMedia('(max-width: 767.98px)'); // the hero stays still; the edge of the next offer shows there is more
     var flat = matchMedia('(min-width: 1180px)'); // desktop: one wide offer, two tiles. Below that: a slider
 
     // Hero: moves on every 6 seconds. Mouse over, touch, keyboard focus or the button holds it; hovering a card does not open it
@@ -263,7 +257,7 @@
     // Restart the 6 seconds, or stop while something holds it
     var play = function () {
         clearTimeout(timer);
-        if (paused || held || focused || document.hidden) return;
+        if (phone.matches || paused || held || focused || document.hidden) return;
         timer = setTimeout(function () { step(1); play(); }, EVERY);
     };
     var hold = function (on) { held = on; play(); };
@@ -293,44 +287,35 @@
     dots.forEach(function (d) { d.addEventListener('click', function () { go(d.dataset.msDot); play(); }); });
     var reset = function () { box.scrollLeft = 0; go(home, true); showPause(); play(); };
     flat.addEventListener('change', reset);
+    phone.addEventListener('change', play);
     reset();
 
-    @if (\App\Support\HomeMobileShop::SHOW_RECENT)
-    // Recently viewed. Opening a product here or on a category page adds it; the row updates when they come back to this page
-    var recent = root.querySelector('[data-ms-recent]'), cards = {};
-    all('.ms-card[data-sku]').concat(all('.ms-card[data-sku]', root.querySelector('[data-ms-recent-spare]').content)).forEach(function (c) { cards[c.dataset.sku] = cards[c.dataset.sku] || c; });
+    // Recently viewed, for returning visitors. Opening a product here or on a category page adds it (yg-recent-products: product codes, newest first)
+    // The cards are copies of the ones in the other tabs, plus the spare ones in the template
+    var examples = @json($ms['viewed_examples']), viewedTab = root.querySelector('[data-ms-viewed-tab]'), viewedRail = root.querySelector('[data-ms-viewed]'), cards = {};
+    all('.ms-card[data-sku]').concat(all('.ms-card[data-sku]', root.querySelector('[data-ms-spare]').content)).forEach(function (c) { cards[c.dataset.sku] = cards[c.dataset.sku] || c; });
     var viewed = function () { try { return JSON.parse(localStorage.getItem('yg-recent-products')) || []; } catch (e) { return []; } };
-    var keepViewed = function (list) { try { localStorage.setItem('yg-recent-products', JSON.stringify(list.slice(0, 30))); } catch (e) {} };
-    var sample = document.getElementById('toggle-home-recent');
     var showViewed = function () {
-        var list = viewed().filter(function (sku) { return cards[sku]; }).slice(0, 10), rail = recent.querySelector('[data-ms-rail]');
-        if (rail.dataset.list === list.join()) return;
-        rail.dataset.list = list.join();
-        rail.textContent = '';
-        list.forEach(function (sku) { rail.appendChild(document.importNode(cards[sku], true)); });
-        recent.hidden = !list.length;
-        rail.scrollLeft = 0;
-        recent.querySelector('.ms-arrows').style.visibility = rail.scrollWidth > rail.clientWidth + 1 ? '' : 'hidden';
-        if (sample) sample.checked = !!list.length;
+        var list = viewed().filter(function (sku) { return cards[sku]; });
+        list = list.concat(examples.filter(function (sku) { return list.indexOf(sku) < 0; })).slice(0, 20); // live: drop the examples
+        if (viewedRail.dataset.list === list.join()) return;
+        viewedRail.dataset.list = list.join();
+        viewedRail.textContent = '';
+        list.forEach(function (sku) { viewedRail.appendChild(document.importNode(cards[sku], true)); });
+        viewedRail.scrollLeft = 0;
         window.dispatchEvent(new Event('resize')); // the arrows check whether there is more to see
     };
     ['click', 'auxclick'].forEach(function (type) {
         root.addEventListener(type, function (e) {
             var link = e.target.closest('a'), item = link && link.closest('[data-sku]');
             if (!item || e.button > 1) return;
-            keepViewed([item.dataset.sku].concat(viewed().filter(function (sku) { return sku !== item.dataset.sku; })));
+            try { localStorage.setItem('yg-recent-products', JSON.stringify([item.dataset.sku].concat(viewed().filter(function (sku) { return sku !== item.dataset.sku; })).slice(0, 30))); } catch (err) {}
         });
     });
     showViewed();
     window.addEventListener('pageshow', showViewed);
     document.addEventListener('visibilitychange', function () { if (!document.hidden) showViewed(); });
-    // Prototype tools: fill the row with examples, or empty it
-    if (sample) sample.addEventListener('change', function () {
-        keepViewed(sample.checked ? all('[role="tabpanel"]').reduce(function (list, t) { return list.concat(all('.ms-card', t).slice(1, 3).map(function (c) { return c.dataset.sku; })); }, []) : []);
-        showViewed();
-    });
 
-    @endif
     // Carousels (categories, recently viewed, and the open product tab): arrows move most of a screen
     var syncs = all('[data-ms-carousel], [data-ms-tabs]').map(function (box) {
         var prev = box.querySelector('[data-ms-prev]'), next = box.querySelector('[data-ms-next]');
@@ -406,11 +391,54 @@
         bar.scrollTo({ left: tab.offsetLeft - bar.offsetLeft - (bar.clientWidth - tab.offsetWidth) / 2, behavior: 'smooth' });
         if (focus) tab.focus({ preventScroll: true });
     }
-    tabs.forEach(function (tab, i) {
+    tabs.forEach(function (tab) {
         tab.addEventListener('click', function () { select(tab); });
         tab.addEventListener('keydown', function (e) {
             var step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-            if (step) { e.preventDefault(); select(tabs[(i + step + tabs.length) % tabs.length], true); }
+            if (!step) return;
+            e.preventDefault();
+            var shown = tabs.filter(function (t) { return !t.hidden; });
+            select(shown[(shown.indexOf(tab) + step + shown.length) % shown.length], true);
+        });
+    });
+
+    // New or returning visitor. Returning: the product tabs start with Recently viewed, and open on it
+    var visitors = Array.prototype.slice.call(document.querySelectorAll('[name="home-visitor"]'));
+    var showVisitor = function (returning) {
+        root.classList.toggle('ms--returning', returning);
+        visitors.forEach(function (v) { v.checked = (v.value === 'returning') === returning; });
+        viewedTab.hidden = !returning || !viewedRail.children.length;
+        select(tabs.filter(function (t) { return !t.hidden; })[0]);
+    };
+    showVisitor(root.classList.contains('ms--returning'));
+    visitors.forEach(function (v) {
+        v.addEventListener('change', function () {
+            var returning = v.value === 'returning', url = new URL(location.href);
+            showVisitor(returning);
+            try { localStorage.setItem('yg-home-visitor', v.value); } catch (e) {}
+            if (returning) url.searchParams.set('visitor', 'returning'); else url.searchParams.delete('visitor');
+            history.replaceState(history.state, '', url);
+            window.scrollTo({ top: 0, behavior: calm ? 'instant' : 'smooth' });
+        });
+    });
+    // Prototype tools: current or new menu (partials/photo-menu)
+    document.querySelectorAll('[name="home-menu"]').forEach(function (r) {
+        r.checked = (r.value === 'new') === document.documentElement.classList.contains('nav-photo');
+        r.addEventListener('change', function () {
+            var url = new URL(location.href);
+            document.documentElement.classList.toggle('nav-photo', r.value === 'new');
+            try { localStorage.setItem('yg-menu', r.value); } catch (e) {}
+            if (r.value === 'new') url.searchParams.set('menu', 'new'); else url.searchParams.delete('menu');
+            history.replaceState(history.state, '', url);
+            window.scrollTo({ top: 0, behavior: calm ? 'instant' : 'smooth' });
+        });
+    });
+    // Prototype tools: Christmas or after Christmas. The server picks the offers and tabs, so this reloads
+    document.querySelectorAll('[name="home-season"]').forEach(function (r) {
+        r.addEventListener('change', function () {
+            var url = new URL(location.href);
+            url.searchParams.set('season', r.value);
+            location.href = url;
         });
     });
 

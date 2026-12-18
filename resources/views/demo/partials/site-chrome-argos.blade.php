@@ -49,6 +49,24 @@
     }
     $yhNav[] = ['label' => 'Sale', 'url' => route('demo.sale'), 'flag' => 'sale', 'current' => request()->routeIs('demo.sale')];
 @endphp
+{{-- Menu: current (default) or new. Prototype tools → Menu, or ?menu=new in the link; kept in this browser. Set before the header shows, so it does not jump --}}
+<script>
+(function (html) {
+    var pick = (location.search.match(/[?&]menu=(new|current)/) || [])[1];
+    try { pick = pick || localStorage.getItem('yg-menu'); } catch (e) {}
+    html.classList.toggle('nav-photo', pick === 'new');
+    // Menu photos load the first time a menu is opened
+    var load = function (box) { box.querySelectorAll('img[data-src]').forEach(function (i) { i.src = i.dataset.src; i.removeAttribute('data-src'); }); };
+    ['mouseover', 'focusin'].forEach(function (type) {
+        document.addEventListener(type, function (e) { var item = e.target.closest && e.target.closest('.pm .yh__item'); if (item) load(item); });
+    });
+    document.addEventListener('click', function (e) {
+        if (! html.classList.contains('nav-photo') || ! e.target.closest('#demo-mobile-nav-open, [data-mobile-nav-trigger], [data-nav-open]')) return;
+        var open = e.target.closest('[data-nav-open]'), view = document.querySelector('[data-nav-view="' + (open ? open.dataset.navOpen : 'root') + '"]');
+        if (view) load(view);
+    });
+})(document.documentElement);
+</script>
 <div class="yh-spacer" aria-hidden="true"></div>
 <header class="yh" id="yh" role="banner" data-yh>
     <div class="yh__main">
@@ -185,6 +203,7 @@
                     </li>
                 @endforeach
             </ul>
+            @include('demo.partials.photo-menu')
             <div class="yh__nav-utils">
                 <button type="button" class="yh__nav-btn yh__nav-search" aria-label="Search" aria-expanded="false" data-yh-search-toggle><span class="yh__ico" aria-hidden="true">{!! $yhIcons['search'] !!}</span></button>
                 <a class="yh__nav-btn yh__nav-acc" href="{{ $accountLoggedIn ? route('demo.account.home') : route('demo.account.login') }}" aria-label="Your account"><span class="yh__ico" aria-hidden="true">{!! $yhIcons['user'] !!}</span></a>

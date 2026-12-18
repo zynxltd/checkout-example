@@ -19,6 +19,7 @@
                 </header>
 
                 <div class="demo-mobile-nav__scroll">
+                    @include('demo.partials.photo-menu-mobile')
                     <ul class="demo-mobile-nav__list" role="list">
                         @foreach ($shop_menu as $deptIndex => $dept)
                             <li>
@@ -96,6 +97,8 @@
                     </ul>
                 </div>
             </div>
+
+            @include('demo.partials.photo-menu-mobile-views')
 
             {{-- Trending sub-panel --}}
             <div class="demo-mobile-nav__view" data-nav-view="trending" hidden>

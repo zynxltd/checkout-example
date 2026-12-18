@@ -23,8 +23,15 @@ class HomeMobileShop
         return $all ??= array_replace(self::PRODUCTS, ...array_values(HomeProducts::TABS));
     }
 
-    /** Recently viewed row and its Prototype tools switch. Off for now (18 Dec 2026): set to true to bring both back */
-    public const SHOW_RECENT = false;
+    /** Christmas page until the delivery cut-off (midnight, Sunday 20 December 2026), then the after-Christmas one. ?season=christmas or ?season=after shows either */
+    private static function isChristmas(): bool
+    {
+        return match (request('season')) {
+            'christmas' => true,
+            'after' => false,
+            default => now('Europe/London')->lessThan('2026-12-21 00:00:00'),
+        };
+    }
 
     /** @return array<string, mixed> */
     public static function viewData(): array
@@ -32,18 +39,23 @@ class HomeMobileShop
         $pick = fn (array $skus): array => array_map(fn (int|string $sku): array => self::product((string) $sku), $skus);
         $cat = fn (string $label, string $path, string $image): array => ['label' => $label, 'url' => self::YG.$path, 'image' => 'images/home-preview/'.$image];
 
-        // Cards for Recently viewed that are not in one of the tabs
-        $shown = array_replace(...array_map(fn (string $tab): array => HomeProducts::TABS[$tab], ['christmas', 'perennials', 'fruit-trees', 'bulbs']));
+        $christmas = self::isChristmas();
 
         return ['mobile_shop' => [
-            'spare' => $pick(array_keys(array_diff_key(self::products(), $shown))),
+            'christmas' => $christmas,
+            // Recently viewed tab (returning visitors): cards for products that are not in one of the other tabs
+            'spare' => $pick(array_keys(array_diff_key(self::products(), ...array_map(fn (string $tab): array => HomeProducts::TABS[$tab], [...($christmas ? ['christmas'] : []), 'new', 'perennials', 'fruit-trees', 'bulbs'])))),
+            // Prototype only: shown when Returning visitor is picked and nothing has been viewed yet
+            'viewed_examples' => ['680020', '530211', '561309', '630050', '300004', '560739'],
             // Hero: the first is open, the others are tiles. They move on every 6 seconds; on desktop the arrows open them too. All in stock on yougarden.com, 17 Dec 2026.
             // wide = ready-made banner artwork (curve and Save badge included); photos = two product photos, curve and badge added in CSS
-            'offers' => [
+            'offers' => array_values(array_filter([
                 ['id' => 'roses', 'title' => 'Four patio roses', 'line' => 'Red, yellow, pink and white.', 'short' => 'Patio roses, set of 4', 'cta' => 'Shop patio roses', 'alt' => 'Four standard roses in terracotta pots', 'wide' => asset('images/home-preview/mobile-shop/hero-patio-roses-wide.webp'), 'tile' => self::image('530199_1'), 'product' => self::product('530199')],
-                ['id' => 'holly', 'title' => 'Pair of holly trees', 'line' => 'Dress your door for Christmas.', 'short' => 'Pair of holly trees', 'cta' => 'Shop holly trees', 'alt' => 'Front door with a wreath and two standard holly trees', 'wide' => asset('images/home-preview/mobile-shop/hero-holly-door-wide.webp'), 'tile' => self::image('511603'), 'product' => self::product('511603')],
-                ['id' => 'cactus', 'title' => 'Christmas cactus', 'line' => 'A gift that comes back every year.', 'short' => 'Christmas cactus', 'cta' => 'Shop cactus', 'alt' => "Christmas cactus 'Quartet' in a pot", 'photos' => [self::image('800362'), self::image('800362_5')], 'tile' => self::image('800362'), 'product' => self::product('800362')],
-            ],
+                $christmas ? ['id' => 'holly', 'title' => 'Pair of holly trees', 'line' => 'Dress your door for Christmas.', 'short' => 'Pair of holly trees', 'cta' => 'Shop holly trees', 'alt' => 'Front door with a wreath and two standard holly trees', 'wide' => asset('images/home-preview/mobile-shop/hero-holly-door-wide.webp'), 'tile' => self::image('511603'), 'product' => self::product('511603')] : null,
+                $christmas ? ['id' => 'cactus', 'title' => 'Christmas cactus', 'line' => 'A gift that comes back every year.', 'short' => 'Christmas cactus', 'cta' => 'Shop cactus', 'alt' => "Christmas cactus 'Quartet' in a pot", 'photos' => [self::image('800362'), self::image('800362_5')], 'tile' => self::image('800362'), 'product' => self::product('800362')] : null,
+                $christmas ? null : ['id' => 'lemon', 'title' => 'Sicilian lemon trees', 'line' => 'Fresh lemons from your own patio.', 'short' => 'Sicilian lemon trees', 'cta' => 'Shop lemon trees', 'alt' => 'Lemon tree in a pot on a patio', 'photos' => [self::image('PA680020'), self::image('PA680020_1')], 'tile' => self::image('PA680020'), 'product' => self::product('680020')],
+                $christmas ? null : ['id' => 'orchard', 'title' => 'Mini orchard', 'line' => 'Three bare root fruit trees to plant this winter.', 'short' => 'Mini orchard, 3 trees', 'cta' => 'Shop the orchard', 'alt' => 'Fruit trees trained along a garden fence', 'photos' => [self::image('300004_1'), self::image('300004_2')], 'tile' => self::image('300004_2'), 'product' => self::product('300004')],
+            ])),
             // Phones show the first five, after Sale. Shrubs: 7,949 opens from the homepage in 12 months (GA4), more than Pots or Houseplants
             'cats' => [
                 $cat('Perennials', '/garden-plants/perennial-plants-and-flowers', 'live/79-3.jpg'),
@@ -59,19 +71,20 @@ class HomeMobileShop
                 $cat('Seed potatoes', '/grow-your-own-fruit-and-veg/seed-potatoes', 'cats/seed-potatoes.jpg'),
                 $cat('Acers', '/trees-and-shrubs/garden-trees/japanese-acer-trees', 'live/80-2.jpg'),
             ],
-            // Shop by price: a product that really is under each price; its price shows on the card
+            // Shop by price: photo of a product that really is under each price. No product name, as the card opens the whole list
             'prices' => [
-                ['max' => 5, 'example' => '100 allium bulbs', 'product' => self::product('600137')],
-                ['max' => 10, 'example' => 'Double hellebore', 'product' => self::product('560739')],
-                ['max' => 20, 'example' => 'Five hybrid tea roses', 'product' => self::product('530211')],
+                ['max' => 5, 'image' => self::product('600137')['image']],
+                ['max' => 10, 'image' => self::product('560739')['image']],
+                ['max' => 20, 'image' => self::product('530211')['image']],
             ],
-            // Top four categories this week (GA4 views, 10-16 Dec 2026), leaving out Sale and New: they have their own tiles in Shop by category.
-            'tabs' => [
-                ['id' => 'christmas', 'label' => 'Christmas', 'more' => 'View all Christmas', 'url' => route('demo.christmas'), 'products' => $pick(array_keys(HomeProducts::TABS['christmas']))],
+            // Top four categories this week (GA4 views, 10-16 Dec 2026), plus New in. Sale has its own tile in Shop by category
+            'tabs' => array_values(array_filter([
+                $christmas ? ['id' => 'christmas', 'label' => 'Christmas', 'more' => 'View all Christmas', 'url' => route('demo.christmas'), 'products' => $pick(array_keys(HomeProducts::TABS['christmas']))] : null,
+                ['id' => 'new', 'label' => 'New in', 'more' => 'View all new', 'url' => route('demo.new'), 'products' => $pick(array_keys(HomeProducts::TABS['new']))],
                 ['id' => 'perennials', 'label' => 'Perennials', 'more' => 'View all perennials', 'url' => self::YG.'/garden-plants/perennial-plants-and-flowers', 'products' => $pick(array_keys(HomeProducts::TABS['perennials']))],
                 ['id' => 'fruit-trees', 'label' => 'Fruit trees', 'more' => 'View all fruit trees', 'url' => self::YG.'/grow-your-own-fruit-and-veg/fruit-trees', 'products' => $pick(array_keys(HomeProducts::TABS['fruit-trees']))],
                 ['id' => 'bulbs', 'label' => 'Bulbs', 'more' => 'View all bulbs', 'url' => self::YG.'/garden-plants/garden-bulbs', 'products' => $pick(array_keys(HomeProducts::TABS['bulbs']))],
-            ],
+            ])),
         ]];
     }
 
@@ -86,10 +99,16 @@ class HomeMobileShop
             'name' => $name,
             'price' => $price,
             'was' => $was,
-            'card' => ['price' => $from, 'label' => $label, 'off' => $off, 'rating' => $rating, 'reviews' => $reviews],
+            'card' => ['price' => $from, 'label' => $label, 'off' => $off, 'rating' => $rating, 'reviews' => $reviews, 'was' => self::cardWas($price, $was, $from, $off)],
             'image' => self::image($image),
             'url' => $path ? self::YG.$path : route('demo.christmas'),
         ];
+    }
+
+    /** RRP for the card, only when it matches the saving shown on the photo */
+    private static function cardWas(float $price, ?float $was, float $from, ?int $off): ?float
+    {
+        return $off && $was && $from === $price && abs(($was - $price) / $was * 100 - $off) <= 1 ? $was : null;
     }
 
     private static function image(string $image): string

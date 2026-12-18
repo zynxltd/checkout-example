@@ -61,6 +61,17 @@
         { label: 'Outdoor living', meta: 'Category', image: IMG.outdoor, url: 'https://www.yougarden.com/outdoor-living' },
     ];
 
+    /* Shown when the box is tapped, before typing. Top searches on yougarden.com, GA4, 20 Nov - 17 Dec 2026, spellings added together */
+    var CATS = '/images/home-preview/cats/', YG = 'https://www.yougarden.com';
+    var POPULAR = [
+        { label: 'Bulbs', image: CATS + 'bulbs.jpg', url: YG + '/garden-plants/garden-bulbs' },
+        { label: 'Roses', image: '/images/home-preview/live/80-1.jpg', url: YG + '/garden-plants/roses' },
+        { label: 'Tulips', image: '/images/home-preview/cat-sale.jpg', url: YG + '/garden-plants/garden-bulbs/spring-flowering-bulbs/tulip-bulbs' },
+        { label: 'Compost', image: IMG.compost, url: YG + '/outdoor-living/compost' },
+        { label: 'Hellebores', image: 'https://s3.amazonaws.com/YouGarden/Web/500x500/561309_1.jpg', url: YG + '/garden-plants/perennial-plants-and-flowers/hellebore-plants' },
+        { label: 'Lemon trees', image: CATS + 'mediterranean.jpg', url: YG + '/trees-and-shrubs/mediterranean-plants-for-uk-gardens/citrus-trees-and-plants/lemon-trees' },
+    ];
+
     function escapeHtml(value) {
         return String(value ?? '')
             .replace(/&/g, '&amp;')
@@ -84,6 +95,7 @@
 
     function filterSuggestions(query) {
         var q = String(query || '').trim().toLowerCase();
+        if (!q) return POPULAR;
         if (q.length < 2) return [];
         return SUGGESTIONS.filter(function (item) {
             return item.label.toLowerCase().indexOf(q) !== -1;
@@ -95,6 +107,7 @@
         var panel = root.querySelector('[data-search-suggest-panel]');
         var list = root.querySelector('[data-search-suggest-list]');
         var btn = root.querySelector('.demo-header__search-btn');
+        var label = root.querySelector('.yg-search-suggest__label');
         if (!input || !panel || !list) return;
 
         var activeIndex = -1;
@@ -111,6 +124,7 @@
 
         function render(query) {
             currentItems = filterSuggestions(query);
+            if (label) label.textContent = String(query || '').trim() ? 'Recommended searches' : 'Popular searches';
             if (!currentItems.length) {
                 list.innerHTML = '';
                 setOpen(false);
@@ -191,9 +205,7 @@
         });
 
         input.addEventListener('focus', function () {
-            if (input.value.trim().length >= 2) {
-                render(input.value);
-            }
+            render(input.value);
         });
 
         input.addEventListener('keydown', function (e) {

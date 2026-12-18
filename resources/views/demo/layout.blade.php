@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="{{ asset('css/yg-cart-drawer.css') }}?v={{ \App\Support\AssetVersion::of('css/yg-cart-drawer.css') }}">
     <link rel="stylesheet" href="{{ asset('css/yg-drawer-theme.css') }}?v={{ \App\Support\AssetVersion::of('css/yg-drawer-theme.css') }}">
     <link rel="stylesheet" href="{{ asset('css/yg-header-v2.css') }}?v={{ \App\Support\AssetVersion::of('css/yg-header-v2.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/yg-photo-menu.css') }}?v={{ \App\Support\AssetVersion::of('css/yg-photo-menu.css') }}">
     @stack('head')
 </head>
 <body class="@yield('body_class') yg-header-argos" @yield('body_attrs')>

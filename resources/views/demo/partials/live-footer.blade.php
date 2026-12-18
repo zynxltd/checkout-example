@@ -1,4 +1,5 @@
-{{-- Site footer, matched to yougarden.com (17 Dec 2026). Styles: css/yg-live-footer.css. Phones: the columns fold like the live site. --}}
+{{-- Site footer, matched to yougarden.com (17 Dec 2026). Styles: css/yg-live-footer.css. Phones: the columns fold like the live site.
+    Homepage ($footer_home): same links and wording in the homepage's style. Styles: css/home-footer.css --}}
 @php
     $yg = 'https://www.yougarden.com';
     $support = 'https://support.yougarden.com/support/home';
@@ -10,12 +11,28 @@
     $chevron = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg>';
 @endphp
 <link rel="stylesheet" href="{{ asset('css/yg-live-footer.css') }}?v={{ \App\Support\AssetVersion::of('css/yg-live-footer.css') }}">
-<footer class="yf" id="site-footer">
+@if (! empty($footer_home))
+<link rel="stylesheet" href="{{ asset('css/home-footer.css') }}?v={{ \App\Support\AssetVersion::of('css/home-footer.css') }}">
+@endif
+<footer class="yf{{ empty($footer_home) ? '' : ' yf--home' }}" id="site-footer">
+    @if (! empty($footer_home))
+        <div class="yf__promise">
+            <div class="yf__promise-copy">
+                <h2>Our double guarantee to you</h2>
+                <ol>
+                    <li>If you're not totally happy with your order, return it within 30 days and we'll replace or refund in full!</li>
+                    <li>Should any hardy plant fail to thrive thereafter, we'll replace free of charge - you just pay the P&amp;P</li>
+                </ol>
+                <a href="{{ route('demo.lifetime-guarantee') }}">Lifetime guarantee</a>
+            </div>
+            <img src="{{ asset('images/home-preview/mobile-shop/bulb-clearance-wide.jpg') }}" alt="" width="800" height="600" loading="lazy" decoding="async">
+        </div>
+    @endif
     <div class="yf__main">
         <div class="yf__cols">
             @foreach ($columns as $title => $links)
                 <div class="yf__col">
-                    <h2>{{ $title }}<button type="button" aria-expanded="false" aria-controls="yf-{{ $loop->index }}" aria-label="{{ rtrim($title, ':') }}" data-yf-toggle>{!! $chevron !!}</button></h2>
+                    <h2>{{ empty($footer_home) ? $title : rtrim($title, ':') }}<button type="button" aria-expanded="false" aria-controls="yf-{{ $loop->index }}" aria-label="{{ rtrim($title, ':') }}" data-yf-toggle>{!! $chevron !!}</button></h2>
                     <ul id="yf-{{ $loop->index }}">
                         @foreach ($links as [$label, $url])
                             <li><a href="{{ $url }}">{{ $label }}</a></li>
@@ -23,6 +40,7 @@
                     </ul>
                 </div>
             @endforeach
+            @if (empty($footer_home))
             <div class="yf__col yf__col--wide">
                 <h2>Double guarantee to you:<button type="button" aria-expanded="false" aria-controls="yf-guarantee" aria-label="Double guarantee to you" data-yf-toggle>{!! $chevron !!}</button></h2>
                 <ol id="yf-guarantee">
@@ -30,6 +48,7 @@
                     <li>Should any hardy plant fail to thrive thereafter, we'll replace free of charge - you just pay the P&amp;P</li>
                 </ol>
             </div>
+            @endif
             <div class="yf__col yf__col--pay">
                 <h2>All major payments accepted</h2>
                 <ul class="yf__cards">

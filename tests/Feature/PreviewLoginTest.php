@@ -57,13 +57,12 @@ class PreviewLoginTest extends TestCase
     {
         config(['demo-preview.auth_enabled' => false]);
 
-        $this->get('/')
+        $this->get('/?season=christmas')
             ->assertOk()
             ->assertDontSee('id="pdp-feefo-reviews"', false)
             ->assertSee('id="site-footer"', false)
-            ->assertSeeInOrder(['id="ms-tab-christmas"', 'id="ms-tab-perennials"', 'id="ms-tab-fruit-trees"', 'id="ms-tab-bulbs"'], false)
+            ->assertSeeInOrder(['id="ms-tab-christmas"', 'id="ms-tab-new"', 'id="ms-tab-perennials"', 'id="ms-tab-fruit-trees"', 'id="ms-tab-bulbs"'], false)
             ->assertDontSee('id="ms-tab-sale"', false)
-            ->assertDontSee('id="ms-tab-new"', false)
             ->assertSee('View details')
             ->assertDontSee('with Club')
             ->assertSee('Shop all sale')
@@ -72,6 +71,15 @@ class PreviewLoginTest extends TestCase
             ->assertSee('£5')
             ->assertSee('£10')
             ->assertSee('£20');
+    }
+
+    public function test_homepage_has_new_and_returning_visitor_versions_and_drops_christmas_after_the_cut_off(): void
+    {
+        config(['demo-preview.auth_enabled' => false]);
+
+        $this->get('/')->assertOk()->assertDontSee(' ms--returning"', false)->assertSee('New visitor');
+        $this->get('/?visitor=returning')->assertOk()->assertSee(' ms--returning"', false)->assertSee('id="ms-tab-viewed"', false);
+        $this->get('/?season=after')->assertOk()->assertDontSee('id="ms-tab-christmas"', false)->assertSee('Mini orchard')->assertDontSee('order by midnight Sun 20 Dec');
     }
 
     public function test_shop_by_price_shows_full_price_products_as_well_as_sale_items(): void

@@ -29,7 +29,7 @@ data-favourites-width="full" data-favourites-bg="stone" data-favourites-waves="o
 {!! file_get_contents(resource_path('views/demo/partials/newyear-banner.html')) !!}
 @endif
 <div class="demo-site demo-site--argos-home">
-    @if ($show_xmas_bar)
+    @if (empty($mobile_shop) ? $show_xmas_bar : $mobile_shop['christmas'])
         <p class="yg-home-xmas-bar"><strong>Christmas delivery:</strong> order by midnight Sun 20 Dec</p>
     @endif
     <h1 class="yg-home-h1">Buy plants online at YouGarden</h1>
@@ -539,7 +539,7 @@ data-favourites-width="full" data-favourites-bg="stone" data-favourites-waves="o
     @endif
 
     {{-- No Feefo reviews above the footer on the default home page (still on /home-old) --}}
-    @include('demo.partials.site-shell-footer', empty($mobile_shop) ? [] : ['feefo' => null])
+    @include('demo.partials.site-shell-footer', empty($mobile_shop) ? [] : ['feefo' => null, 'footer_home' => true])
 </div>
 
 <div id="yg-drawer-mount">
@@ -558,10 +558,22 @@ data-favourites-width="full" data-favourites-bg="stone" data-favourites-waves="o
             <aside class="demo-controls" aria-label="Home page controls">
                 <section class="demo-controls__section">
                     <h3 class="demo-controls__heading">Home page</h3>
+                    <div class="demo-controls__block" role="radiogroup" aria-label="Visitor">
+                        <p class="demo-controls__label">Visitor</p>
+                        <label class="demo-toggle"><input type="radio" name="home-visitor" value="new" autocomplete="off" {{ request('visitor') === 'returning' ? '' : 'checked' }}><span>New visitor</span></label>
+                        <label class="demo-toggle"><input type="radio" name="home-visitor" value="returning" autocomplete="off" {{ request('visitor') === 'returning' ? 'checked' : '' }}><span>Returning visitor</span></label>
+                    </div>
+                    <div class="demo-controls__block" role="radiogroup" aria-label="Menu">
+                        <p class="demo-controls__label">Menu</p>
+                        <label class="demo-toggle"><input type="radio" name="home-menu" value="current" autocomplete="off"><span>Current menu</span></label>
+                        <label class="demo-toggle"><input type="radio" name="home-menu" value="new" autocomplete="off"><span>New menu with photos</span></label>
+                    </div>
+                    <div class="demo-controls__block" role="radiogroup" aria-label="Season">
+                        <p class="demo-controls__label">Season (changes by itself on 21 December)</p>
+                        <label class="demo-toggle"><input type="radio" name="home-season" value="christmas" autocomplete="off" {{ $mobile_shop['christmas'] ? 'checked' : '' }}><span>Christmas</span></label>
+                        <label class="demo-toggle"><input type="radio" name="home-season" value="after" autocomplete="off" {{ $mobile_shop['christmas'] ? '' : 'checked' }}><span>After Christmas</span></label>
+                    </div>
                     <label class="demo-toggle"><input type="checkbox" id="toggle-home-hero-full" autocomplete="off" {{ request('hero') === 'boxed' ? '' : 'checked' }}><span>Full-width hero (desktop)</span></label>
-                    @if (\App\Support\HomeMobileShop::SHOW_RECENT)
-                    <label class="demo-toggle"><input type="checkbox" id="toggle-home-recent" autocomplete="off"><span>Recently viewed row (examples)</span></label>
-                    @endif
                 </section>
             </aside>
             @endif
