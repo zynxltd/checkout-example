@@ -129,7 +129,7 @@
                     >
                         <span class="yh__ico" aria-hidden="true">{!! $yhIcons['user'] !!}</span>
                         <span class="yh__util-text">
-                            <span class="yh__util-label">Account</span>
+                            <span class="yh__util-label"><span class="yh__my">My </span>Account</span>
                         </span>
                     </a>
                     <div class="yh__acc-drop">

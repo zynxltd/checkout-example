@@ -426,7 +426,7 @@
    --w = width of the page content, so the height does not grow with the window. The open offer's words line up with it */
 @media (min-width: 1180px) {
     .ms--hero-full .ms-hero { max-width: none; padding: 0; }
-    .ms--hero-full .ms-panels { --gap: 6px; --w: calc(min(100cqw, var(--ms-max)) - 2 * var(--ms-side)); --full: calc(var(--w) * .335); --art: calc(var(--w) * .54); --above: 292px; --small: 15cqw; --cat: calc((var(--w) - 96px) / 7 * var(--ms-cat-k, 1)); --edge: calc((100cqw - var(--w)) / 2); }
+    .ms--hero-full .ms-panels { --gap: 6px; --w: calc(min(100cqw, var(--ms-max)) - 2 * var(--ms-side)); --full: calc(var(--w) * .335); --art: calc(var(--w) * .54); --above: 300px; --small: 15cqw; --cat: calc((var(--w) - 96px) / 7 * var(--ms-cat-k, 1)); --edge: calc((100cqw - var(--w)) / 2); }
     .ms--hero-full .ms-panel { border-radius: 0; }
     .ms--hero-full .ms-panel::after { border-width: 0 0 1px; }
     .ms--hero-full .ms-tile strong { font-size: max(15px, calc(var(--small) * .086)); }
@@ -437,10 +437,10 @@
 }
 @media (min-width: 1680px) {
     .ms--hero-full .ms-hero__arrow { width: 32px; }
-    .ms--hero-full .ms-panels { --full: 505px; --art: 880px; --above: 280px; --cat: calc((var(--w) - 196px) / 8 * var(--ms-cat-k, 1)); }
+    .ms--hero-full .ms-panels { --full: 505px; --art: 880px; --above: 288px; --cat: calc((var(--w) - 196px) / 8 * var(--ms-cat-k, 1)); }
 }
 @media (min-width: 1180px) and (max-height: 780px) {
-    .ms--hero-full .ms-panels { --above: 266px; }
+    .ms--hero-full .ms-panels { --above: 274px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

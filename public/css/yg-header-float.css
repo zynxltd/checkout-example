@@ -1,7 +1,7 @@
 /* Header with the floating green menu bar. Only with the photo menu (html.nav-photo); ?menu=current shows the previous header untouched */
-.yh__promises { display: none; }
+.yh__promises, .yh__my { display: none; }
 
-.nav-photo .yh { --yh-stone: var(--yg-stone, #f2e7d8); --yh-strip: 38px; --yh-side: 28px; top: calc(-1 * var(--yh-strip)); background: var(--yh-stone); font-family: var(--yg-body); }
+.nav-photo .yh { --yh-stone: var(--yg-stone, #f2e7d8); --yh-strip: 46px; --yh-side: 28px; top: calc(-1 * var(--yh-strip)); background: var(--yh-stone); font-family: var(--yg-body); }
 .nav-photo .usp-wrapper { display: none !important; }
 /* Scrolled: the promises go, and solid stone sits behind the bar, level with its bottom edge */
 .nav-photo .yh::before { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--yh-stone); box-shadow: 0 6px 16px -6px rgba(20, 30, 16, .3); opacity: 0; transition: opacity .2s; pointer-events: none; }
@@ -12,8 +12,8 @@
 .nav-photo .yh__promises { position: relative; display: flex; align-items: center; justify-content: space-between; height: var(--yh-strip); padding: 0 max(var(--yh-side), calc((100% - 1440px) / 2 + var(--yh-side))); background: var(--yh-green); color: #fff; }
 .yh__promises p { display: flex; align-items: center; justify-content: center; gap: 9px; margin: 0; font-size: 14.5px; font-weight: 700; line-height: 1; white-space: nowrap; }
 .yh__promises img { width: auto; height: 23px; filter: brightness(0) invert(1); }
-.yh__club-star { display: grid; place-items: center; width: 25px; height: 25px; border: 1.5px solid #fff; border-radius: 50%; background: #812881; } /* plain purple would not show on the green */
-.yh__promises svg { width: 14px; height: 14px; color: #fff; }
+.yh__club-star { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #812881; } /* plain purple would not show on the green */
+.yh__promises svg { width: 16px; height: 16px; color: #fff; }
 
 /* Logo, search and icons */
 .nav-photo .yh__main { border: 0; background: none; }
@@ -32,30 +32,24 @@
     .nav-photo .yh .yh__search .demo-header__search-input { height: 52px; padding-right: 60px; font-size: 17px; }
     .nav-photo .yh__utils { align-items: center; gap: 18px; }
     .nav-photo .yh .yh__util, .nav-photo .yh .yh__basket .yh__util--basket { flex-direction: row; justify-content: flex-start; gap: 10px; width: auto; min-width: 0; height: 48px; padding: 0; background: none !important; }
-    .nav-photo .yh .yh__util .yh__util-text { text-align: left; line-height: 1.2; }
-    .nav-photo .yh .yh__util .yh__util-label, .nav-photo .yh .yh__basket .yh__util--basket .yh__util-label { font-family: var(--yg-body); font-size: 15.5px; font-weight: 700; }
+    /* All four the same: two lines, one size, left-aligned beside the icon */
+    .nav-photo .yh .yh__util .yh__util-text { display: block; text-align: left; line-height: 1.2; }
+    .nav-photo .yh .yh__util .yh__util-label, .nav-photo .yh .yh__basket .yh__util--basket :is(.yh__util-label, .yh__util-sub) { display: block !important; margin: 0; color: #23301f; font-family: var(--yg-body); font-size: 15.5px; font-weight: 700; line-height: 1.2; }
+    .nav-photo .yh .yh__basket .yh__util--basket .yh__util-sub::before { content: none; }
     .nav-photo .yh .yh__util:hover .yh__util-label { text-decoration: underline; text-underline-offset: 4px; }
-    .nav-photo .yh__long { display: block; }
-    .nav-photo .yh__line2 { display: block; }
-    .nav-photo .yh :is(.yh__util--club, .yh__util--tv) .yh__util-text { text-align: center; line-height: 1.15; }
+    .nav-photo :is(.yh__long, .yh__line2, .yh__my) { display: block; }
     /* Dividers sit midway between the promises */
     .nav-photo .yh__promises p + p::before { content: ''; align-self: center; width: 1px; height: 18px; margin-right: clamp(6px, 1.5vw, 30px); background: rgba(255, 255, 255, .35); }
-    /* Basket: total under the word */
-    .nav-photo .yh .yh__basket .yh__util--basket .yh__util-label { display: block !important; font-size: 14px; line-height: 1.15; }
-    .nav-photo .yh .yh__basket .yh__util--basket .yh__util-sub { display: block; font-family: var(--yg-body); font-size: 17px; line-height: 1.15; }
-    .nav-photo .yh .yh__basket .yh__util--basket .yh__util-sub::before { content: none; }
-    .nav-photo .yh .yh__basket .yh__util--basket:has(.yh__badge[hidden]) .yh__util-sub { display: none; }
-    .nav-photo .yh .yh__basket .yh__util--basket:has(.yh__badge[hidden]) .yh__util-label { font-size: 15.5px; }
 
     /* Floating menu bar */
     .nav-photo .yh__nav { background: none; }
     .nav-photo .yh__nav-inner { position: relative; max-width: none; width: min(1440px - 2 * var(--yh-side), 100% - 2 * var(--yh-side)); margin: 0 auto; padding: 0 10px 0 24px; border-radius: 16px; background: var(--yh-green); box-shadow: 0 8px 20px rgba(22, 51, 15, .2); }
     .nav-photo .yh.is-scrolled { background: none; }
     .nav-photo .yh.is-scrolled::before { bottom: 14px; transition: none; } /* pages without the overlap have 14px under the bar */
-    .nav-photo .yh.is-scrolled .yh__nav-inner { border-radius: 16px 16px 0 0; box-shadow: none; }
+    .nav-photo .yh.is-scrolled .yh__nav-inner { border-radius: 16px 16px 12px 12px; box-shadow: none; }
     .nav-photo .yh__nav-inner:has(.yh__item.is-open) { border-radius: 16px 16px 0 0; }
     .nav-photo .pm .yh__panel, .nav-photo .pm .yh__item.is-open .yh__panel { overflow: hidden; border-radius: 0 0 16px 16px; }
-    .nav-photo .pm__in { max-height: calc(100vh - 224px); padding-inline: 24px; }
+    .nav-photo .pm__in { max-height: calc(100vh - 232px); padding-inline: 24px; }
     .nav-photo .yh.is-scrolled .pm__in { max-height: calc(100vh - 188px); }
 }
 @media (min-width: 1001px) and (max-width: 1279.98px) {
@@ -80,7 +74,7 @@
 
 /* Phones and tablets */
 @media (max-width: 1000px) {
-    .nav-photo .yh { --yh-strip: 36px; --yh-side: 16px; padding-bottom: 6px; border-bottom: 0; }
+    .nav-photo .yh { --yh-strip: 40px; --yh-side: 16px; padding-bottom: 6px; border-bottom: 0; }
     .nav-photo .yh__main-inner { padding: 12px var(--yh-side) 4px; row-gap: 12px; }
     .nav-photo .yh .yh__burger { width: 44px; height: 44px; border-radius: 50%; background: #fff; }
     .nav-photo .yh__burger-txt { display: none; }
