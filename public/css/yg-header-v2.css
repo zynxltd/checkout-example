@@ -833,7 +833,7 @@ html.yh-menu-open .yh-backdrop { opacity: 1; visibility: visible; transition-del
 }
 
 /* Clean header (18/12/2026): 92px row, search centred at 600px, and four matching items on the right:
-   icon with one word under it. Basket count is the badge. Phones and tablets keep their own layout. */
+   icon with a short label under it. Basket count is the badge. Phones and tablets keep their own layout. */
 @media (min-width: 1001px) {
   .yh__main-inner { height: 92px; padding-block: 0; gap: 32px; }
   .yh .yh__search { max-width: 600px; margin-inline: auto; }
@@ -844,6 +844,7 @@ html.yh-menu-open .yh-backdrop { opacity: 1; visibility: visible; transition-del
   }
   .yh .yh__util:hover, .yh .yh__util:focus-visible, .yh .yh__basket .yh__util--basket:hover { background: var(--yh-cream); }
   .yh .yh__util .yh__ico, .yh .yh__basket .yh__util--basket .yh__ico--basket { width: 30px !important; height: 30px !important; padding: 0; }
+  .yh .yh__util--tv, .yh .yh__util--club { width: 104px; }
   .yh .yh__util--club .yh__ico { padding: 6px; }
   .yh .yh__basket .yh__util--basket .yh__ico--basket { width: 36px !important; overflow: visible; }
   .yh .yh__basket .yh__util--basket .yh__ico--basket img { width: 36px; }

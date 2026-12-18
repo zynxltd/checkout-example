@@ -83,7 +83,7 @@
             <div class="yh__utils">
                 <a class="yh__util yh__util--tv" href="{{ route('demo.tv-live') }}" aria-label="YouGarden TV, watch live">
                     <span class="yh__ico" aria-hidden="true">{!! $yhIcons['play'] !!}</span>
-                    <span class="yh__util-text"><span class="yh__util-label">TV</span></span>
+                    <span class="yh__util-text"><span class="yh__util-label">YouGarden TV</span></span>
                 </a>
 
                 <a
@@ -93,7 +93,7 @@
                 >
                     <span class="yh__ico" aria-hidden="true">{!! $yhIcons['star'] !!}</span>
                     <span class="yh__util-text">
-                        <span class="yh__util-label">Club</span>
+                        <span class="yh__util-label">{{ $accountClubMember ? 'Your Club' : 'Join the Club' }}</span>
                     </span>
                 </a>
 
