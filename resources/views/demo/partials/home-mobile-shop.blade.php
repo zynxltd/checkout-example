@@ -5,9 +5,10 @@
     $hideClub = ! empty($cart['club_member']) || ! empty($cart['club_in_cart']);
 @endphp
 <main class="ms" data-ms>
-    {{-- Three offers, all on show: the first open, the others as photo tiles. Phones and tablets: tiles sit underneath.
-         Desktop (from 1180px): hover a tile and it opens to the full banner while the others shrink; it stays open until another is hovered. --}}
+    {{-- Three offers. Phones and tablets: a slider, one offer at a time; swipe, use the dots, or let it move on every 6 seconds.
+         Desktop (from 1180px): they open in turn every 6 seconds. Hovering a tile opens it and holds it; the button pauses. --}}
     <section class="ms-hero" aria-label="Featured offers">
+        <div class="ms-stage" data-ms-stage>
         <div class="ms-panels" data-ms-panels data-open="{{ $ms['offers'][0]['id'] }}">
             @foreach ($ms['offers'] as $offer)
                 @php($save = round($offer['product']['was'] - $offer['product']['price']))
@@ -29,12 +30,22 @@
                 </article>
             @endforeach
         </div>
+        <div class="ms-hero__nav">
+            <div class="ms-dots">
+                @foreach ($ms['offers'] as $offer)
+                    <button type="button" data-ms-dot="{{ $offer['id'] }}" aria-label="Offer {{ $loop->iteration }}: {{ $offer['title'] }}"></button>
+                @endforeach
+            </div>
+            <button type="button" class="ms-pause" data-ms-pause aria-label="Pause the offers"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ms-pause__on" d="M8 5v14M16 5v14"/><path class="ms-pause__off" d="M8 5l11 7-11 7z"/></svg></button>
+        </div>
+        </div>
     </section>
 
     <section class="ms-section" aria-labelledby="ms-cats-title" data-ms-carousel>
         <div class="ms-cathead">
             <h2 class="ms-title" id="ms-cats-title">Shop by category</h2>
-            <button type="button" class="ms-viewall" data-ms-all aria-expanded="false" aria-controls="ms-cats"><span data-ms-all-label>View all</span><span class="ms-viewall__more"> categories</span></button>
+            {{-- Phones only: opens the mobile menu, which starts on its "Shop by category" list --}}
+            <button type="button" class="ms-viewall" data-mobile-nav-trigger aria-haspopup="dialog" aria-controls="demo-mobile-nav">View all</button>
             <div class="ms-arrows">
                 <button type="button" data-ms-prev aria-label="Previous categories" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
                 <button type="button" data-ms-next aria-label="More categories"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -68,6 +79,8 @@
         </section>
     </div>
 
+    {{-- Product carousels. Cards match yougarden.com's category pages: saving roundel, Feefo stars, Just / From price, View details --}}
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true"><symbol id="ms-star" viewBox="0 0 28 27"><path d="m9.692 9.111-9.087.674a.66.66 0 0 0-.379 1.162l5.025 4.258c2.642-.777 4.48-3.27 4.44-6.096l.001.002"/><path d="m26.912 9.798-9.093-.674-3.45-8.442a.661.661 0 0 0-1.224 0l-1.613 3.951c.58 1.075.939 2.312 1.035 3.658.27 3.737-1.917 7.252-5.399 8.553l.018.014-2.166 8.859a.66.66 0 0 0 .99.719l7.748-4.8 7.75 4.8a.66.66 0 0 0 .99-.72l-2.166-8.858 6.959-5.895a.66.66 0 0 0-.38-1.163v-.002"/></symbol></svg>
     <section class="ms-section ms-tabbed" aria-label="Featured plants" data-ms-tabs>
         <div class="ms-arrows">
             <button type="button" data-ms-prev aria-label="Previous products" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -85,14 +98,14 @@
                         <article class="ms-card">
                             <a class="ms-card__photo" href="{{ $p['url'] }}" tabindex="-1" aria-hidden="true">
                                 <img src="{{ $p['image'] }}" alt="" width="500" height="500" loading="lazy">
-                                @if ($p['off'])
-                                    <span class="ms-card__off">Save {{ $p['off'] }}%</span>
+                                @if ($p['card']['off'])
+                                    <span class="ms-card__off"><span>{{ $p['card']['off'] }}<small>%</small></span>OFF</span>
                                 @endif
                             </a>
                             <h3 class="ms-card__name"><a href="{{ $p['url'] }}">{{ $p['name'] }}</a></h3>
-                            <p class="ms-card__price{{ $p['was'] ? ' is-sale' : '' }}"><strong>{{ $money($p['price']) }}</strong>@if ($p['was']) <s>RRP {{ $money($p['was']) }}</s>@endif</p>
-                            <p class="ms-card__club">{{ $money($p['club']) }} with Club</p>
-                            <button type="button" class="ms-card__add" data-add-to-basket data-pdp-sku="{{ $p['sku'] }}" aria-label="Add {{ $p['name'] }} to basket">Add to basket</button>
+                            <div class="ms-stars">@if ($p['card']['reviews'])@include('demo.partials.feefo-stars-live', ['rating' => $p['card']['rating'], 'reviews' => $p['card']['reviews']])@endif</div>
+                            <p class="ms-card__price">{{ $p['card']['label'] }} <strong>{{ $money($p['card']['price']) }}</strong></p>
+                            <a class="ms-card__view" href="{{ $p['url'] }}" aria-label="View details: {{ $p['name'] }}">View details</a>
                         </article>
                     @endforeach
                 </div>
@@ -111,7 +124,6 @@
     <div class="ms-banners">
     {{-- Same banner as yougarden.com; hidden for Club members and when Club is in the basket --}}
     <a class="ms-club" href="{{ $club_banner['url'] }}" data-ms-club aria-label="Join the Club: 15% off plants and accessories" @if ($hideClub) hidden @endif>
-        <img class="ms-club__full" src="{{ asset($club_banner['image']) }}" alt="" width="1300" height="510" loading="lazy">
         <img class="ms-club__photo" src="{{ asset('images/home-preview/mobile-shop/club-photo.jpg') }}" alt="" width="813" height="510" loading="lazy">
         <span class="ms-club__copy"><strong>Join the club!</strong><b>15% Off</b>Plants &amp; Accessories<em>Find Out More</em></span>
     </a>
@@ -122,26 +134,26 @@
     </a>
     </div>
 
-    {{-- Six cards. Swap the jobs and plant of the month images and links each month; the two .ms-promo cards have live text --}}
+    {{-- Same artwork as yougarden.com (16:9 images, words included): one large card and four small. Swap the images and links each month.
+         Plant care and Plant Finder have no artwork yet, so .ms-promo copies the style with live text; replace them with an <img> once made --}}
     <section class="ms-section ms-month" aria-labelledby="ms-month-title" data-ms-carousel>
         <div class="ms-month__head">
             <div class="ms-month__copy">
                 <h2 class="ms-title" id="ms-month-title">Garden tips and inspiration</h2>
-                <p class="ms-month__intro">Find the right plants, discover what to grow next and get seasonal advice.</p>
             </div>
             <div class="ms-arrows" aria-label="Garden inspiration controls">
                 <button type="button" data-ms-prev aria-label="Previous cards" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
                 <button type="button" data-ms-next aria-label="Next cards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
             </div>
         </div>
-        <div class="ms-promos" data-ms-rail role="region" aria-label="Garden tips and inspiration" tabindex="0">
-            <a class="ms-promo" href="{{ route('demo.plant-finder') }}"><span><strong>Plant Finder</strong>Find the right plants for your garden<b>Get Started<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></b></span><img src="{{ asset('images/home-preview/live/79-4.jpg') }}" alt="" width="500" height="500" loading="lazy"></a>
-            <a href="https://www.yougarden.com/blog/gardening-jobs-for-december-3/" target="_blank" rel="noopener"><img src="{{ asset('images/home-preview/mobile-shop/jobs-december.jpg') }}" alt="Gardening jobs for December" width="853" height="480" loading="lazy"></a>
+        <div class="ms-tips" data-ms-rail role="region" aria-label="Garden tips and inspiration" tabindex="0">
+            <a class="ms-tips__lead" href="https://www.yougarden.com/blog/gardening-jobs-for-december-3/" target="_blank" rel="noopener"><img src="{{ asset('images/home-preview/mobile-shop/jobs-december.jpg') }}" alt="Gardening jobs for December" width="853" height="480" loading="lazy"></a>
             <a href="https://www.yougarden.com/blog/plant-of-the-month-december-2026/" target="_blank" rel="noopener"><img src="{{ asset('images/home-preview/mobile-shop/plant-of-the-month-december.jpg') }}" alt="Plant of the month: standard holly tree" width="853" height="480" loading="lazy"></a>
             <a class="ms-promo ms-promo--green" href="https://www.yougarden.com/blog/category/plant-care-guides/" target="_blank" rel="noopener"><span><strong>Plant Care Guides</strong>Simple advice to help your plants thrive<b>Read More<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></b></span><img src="{{ asset('images/home-preview/mobile-shop/plant-care.jpg') }}" alt="" width="500" height="500" loading="lazy"></a>
+            <a class="ms-promo" href="{{ route('demo.plant-finder') }}"><span><strong>Plant Finder</strong>Find the right plants for your garden<b>Get Started<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></b></span><img src="{{ asset('images/home-preview/live/79-4.jpg') }}" alt="" width="500" height="500" loading="lazy"></a>
             <a href="{{ route('demo.tv-live') }}"><img src="{{ asset('images/home-preview/live/78-1.jpg') }}" alt="YouGarden TV: every Thursday from 2pm" width="640" height="360" loading="lazy"></a>
-            <a href="https://www.yougarden.com/blog/" target="_blank" rel="noopener"><img src="{{ asset('images/home-preview/live/78-2.jpg') }}" alt="YouGarden Blog: inspiration and tips" width="640" height="360" loading="lazy"></a>
         </div>
+        <a class="ms-btn ms-btn--line ms-month__blog" href="https://www.yougarden.com/blog/" target="_blank" rel="noopener">Visit the blog</a>
     </section>
 
     {{-- Hidden for now: remove "hidden" to bring the email sign-up strip back --}}
@@ -165,10 +177,11 @@
     var all = function (s, el) { return Array.prototype.slice.call((el || root).querySelectorAll(s)); };
 
     var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var flat = matchMedia('(min-width: 1180px)'); // desktop: tiles open on hover
+    var flat = matchMedia('(min-width: 1180px)'); // desktop: one wide offer, two tiles. Below that: a slider
 
-    // Hero: hovering a tile opens it to the full banner; it stays open until another is hovered
-    var box = root.querySelector('[data-ms-panels]'), panels = all('[data-ms-panel]'), home = box.dataset.open, wait;
+    // Hero: the offers open in turn, every 6 seconds. Hover, touch, keyboard focus or the button holds them
+    var box = root.querySelector('[data-ms-panels]'), stage = root.querySelector('[data-ms-stage]'), dots = all('[data-ms-dot]'), panels = all('[data-ms-panel]'), home = box.dataset.open, wait;
+    var EVERY = 6000, timer, hovered = false, focused = false, pauseBtn = stage.querySelector('[data-ms-pause]'), paused = calm;
     var open = function (id) {
         box.dataset.open = id;
         panels.forEach(function (p) {
@@ -179,14 +192,60 @@
             tile.tabIndex = on ? -1 : 0;
             if (on) tile.setAttribute('aria-hidden', 'true'); else tile.removeAttribute('aria-hidden');
         });
+        dots.forEach(function (d) { d.setAttribute('aria-current', d.dataset.msDot === id ? 'true' : 'false'); });
     };
-    var openSoon = function (id) { clearTimeout(wait); wait = setTimeout(function () { open(id); }, 110); };
+    // Open an offer. On the slider that means sliding to it; the scroll listener below then marks it open
+    var go = function (id, jump) {
+        var p = panels.filter(function (x) { return x.dataset.msPanel === id; })[0];
+        if (flat.matches) return open(id);
+        box.scrollTo({ left: p.offsetLeft - panels[0].offsetLeft, behavior: jump || calm ? 'instant' : 'smooth' });
+        if (jump) open(id);
+    };
+    // Restart the 6 seconds, or stop while something holds it
+    var play = function () {
+        clearTimeout(timer);
+        if (paused || hovered || focused || document.hidden) return;
+        timer = setTimeout(function () {
+            var at = panels.findIndex(function (p) { return p.dataset.msPanel === box.dataset.open; });
+            go(panels[(at + 1) % panels.length].dataset.msPanel);
+            play();
+        }, EVERY);
+    };
+    var showPause = function () {
+        pauseBtn.classList.toggle('is-paused', paused);
+        pauseBtn.setAttribute('aria-label', paused ? 'Play the offers' : 'Pause the offers');
+    };
     panels.forEach(function (p) {
-        p.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && flat.matches) openSoon(p.dataset.msPanel); });
+        p.addEventListener('pointerenter', function (e) {
+            if (e.pointerType !== 'mouse' || !flat.matches) return;
+            clearTimeout(wait);
+            wait = setTimeout(function () { open(p.dataset.msPanel); }, 110);
+        });
     });
-    box.addEventListener('pointerleave', function () { clearTimeout(wait); }); // the last one opened stays open
-    open(home);
-    flat.addEventListener('change', function () { open(home); });
+    stage.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hovered = true; play(); } });
+    stage.addEventListener('pointerleave', function () { clearTimeout(wait); hovered = false; play(); });
+    stage.addEventListener('focusin', function (e) { focused = e.target.matches(':focus-visible'); play(); });
+    stage.addEventListener('focusout', function () { focused = false; play(); });
+    document.addEventListener('visibilitychange', play);
+    pauseBtn.addEventListener('pointerenter', function () { clearTimeout(wait); });
+    pauseBtn.addEventListener('click', function () { paused = !paused; showPause(); play(); });
+    // Slider: follow the swipe, and start the 6 seconds again once it stops
+    var settle;
+    box.addEventListener('scroll', function () {
+        if (flat.matches) return;
+        clearTimeout(timer);
+        clearTimeout(settle);
+        settle = setTimeout(function () {
+            open(panels[Math.max(0, Math.min(panels.length - 1, Math.round(box.scrollLeft / box.clientWidth)))].dataset.msPanel);
+            play();
+        }, 120);
+    }, { passive: true });
+    box.addEventListener('touchstart', function () { hovered = true; play(); }, { passive: true });
+    ['touchend', 'touchcancel'].forEach(function (t) { box.addEventListener(t, function () { hovered = false; play(); }, { passive: true }); });
+    dots.forEach(function (d) { d.addEventListener('click', function () { go(d.dataset.msDot); }); });
+    var reset = function () { box.scrollLeft = 0; go(home, true); showPause(); play(); };
+    flat.addEventListener('change', reset);
+    reset();
 
     // Carousels (categories, and the open product tab): arrows move most of a screen
     var syncs = all('[data-ms-carousel], [data-ms-tabs]').map(function (box) {
@@ -207,13 +266,38 @@
         return sync;
     });
 
-    // Show every category at once
-    var allCats = root.querySelector('[data-ms-all]');
-    allCats.addEventListener('click', function () {
-        var on = allCats.parentNode.parentNode.classList.toggle('is-all');
-        allCats.setAttribute('aria-expanded', on ? 'true' : 'false');
-        allCats.querySelector('[data-ms-all-label]').textContent = on ? 'Show fewer' : 'View all';
-        syncs.forEach(function (sync) { sync(); });
+    // Mouse: drag a carousel to swipe it. Touch screens and trackpads already swipe by themselves
+    all('[data-ms-rail]').forEach(function (r) {
+        var from = null, start, moved, lastX, lastT, speed;
+        r.addEventListener('dragstart', function (e) { e.preventDefault(); }); // stops the browser dragging the photo or link
+        r.addEventListener('pointerdown', function (e) {
+            moved = false;
+            if (e.pointerType !== 'mouse' || e.button || r.scrollWidth <= r.clientWidth + 1) return;
+            from = lastX = e.clientX; lastT = e.timeStamp; start = r.scrollLeft; speed = 0;
+        });
+        window.addEventListener('pointermove', function (e) {
+            if (from === null || e.pointerType !== 'mouse') return;
+            if (!e.buttons) return drop();
+            if (!moved && Math.abs(e.clientX - from) < 6) return; // a small wobble is still a click
+            if (!moved) { moved = true; r.classList.add('is-dragging'); }
+            speed = (lastX - e.clientX) / Math.max(1, e.timeStamp - lastT);
+            lastX = e.clientX; lastT = e.timeStamp;
+            r.scrollLeft = start + from - e.clientX;
+        });
+        var drop = function () {
+            if (from === null) return;
+            from = null;
+            if (!moved) return;
+            // Carry on a little, then settle on the nearest card
+            var card = r.children[1].offsetLeft - r.children[0].offsetLeft, most = r.scrollWidth - r.clientWidth;
+            var to = Math.round((r.scrollLeft + speed * 250) / card) * card;
+            r.scrollTo({ left: Math.max(0, Math.min(most, to)), behavior: calm ? 'instant' : 'smooth' });
+            setTimeout(function () { r.classList.remove('is-dragging'); }, 450);
+        };
+        window.addEventListener('pointerup', drop);
+        window.addEventListener('pointercancel', drop);
+        // The end of a drag must not open the card under the pointer
+        r.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
     });
 
     // Email sign-up (prototype: confirms, sends nothing)
@@ -246,19 +330,10 @@
         });
     });
 
-    // Club banner goes once Club is in the basket; buttons confirm the add
-    var last = null;
-    root.addEventListener('click', function (e) { last = e.target.closest('[data-add-to-basket]'); });
+    // Club banner goes once Club is in the basket
     document.addEventListener('yg:cart-updated', function (e) {
         var cart = e.detail || {}, box = root.querySelector('[data-ms-club]');
         if (box && cart.subtotal != null) box.hidden = !!(cart.club_member || cart.club_in_cart);
-        if (last) {
-            var btn = last, text = btn.textContent;
-            last = null;
-            btn.textContent = 'Added';
-            btn.classList.add('is-added');
-            setTimeout(function () { btn.textContent = text; btn.classList.remove('is-added'); }, 2500);
-        }
     });
 })();
 </script>

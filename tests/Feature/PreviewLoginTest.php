@@ -53,13 +53,19 @@ class PreviewLoginTest extends TestCase
         $this->get('/')->assertOk();
     }
 
-    public function test_homepage_shows_feefo_reviews_above_the_footer_and_price_categories(): void
+    public function test_homepage_shows_top_categories_and_price_links_without_feefo_reviews(): void
     {
         config(['demo-preview.auth_enabled' => false]);
 
         $this->get('/')
             ->assertOk()
-            ->assertSeeInOrder(['id="pdp-feefo-reviews"', 'id="site-footer"'], false)
+            ->assertDontSee('id="pdp-feefo-reviews"', false)
+            ->assertSee('id="site-footer"', false)
+            ->assertSeeInOrder(['id="ms-tab-christmas"', 'id="ms-tab-perennials"', 'id="ms-tab-fruit-trees"', 'id="ms-tab-bulbs"'], false)
+            ->assertDontSee('id="ms-tab-sale"', false)
+            ->assertDontSee('id="ms-tab-new"', false)
+            ->assertSee('View details')
+            ->assertDontSee('with Club')
             ->assertSee('Shop all sale')
             ->assertSee('Shop all new')
             ->assertSee('Shop by price')

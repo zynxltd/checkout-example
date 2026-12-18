@@ -538,7 +538,8 @@ data-favourites-width="full" data-favourites-bg="stone" data-favourites-waves="o
     </main>
     @endif
 
-    @include('demo.partials.site-shell-footer')
+    {{-- No Feefo reviews above the footer on the default home page (still on /home-old) --}}
+    @include('demo.partials.site-shell-footer', empty($mobile_shop) ? [] : ['feefo' => null])
 </div>
 
 <div id="yg-drawer-mount">

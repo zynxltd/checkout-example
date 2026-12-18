@@ -30,7 +30,7 @@ class HomeMobileShop
         $cat = fn (string $label, string $path, string $image): array => ['label' => $label, 'url' => self::YG.$path, 'image' => 'images/home-preview/'.$image];
 
         return ['mobile_shop' => [
-            // Hero: the first is open, the others are tiles. Desktop: hover opens a tile. All in stock on yougarden.com, 17 Dec 2026.
+            // Hero: the first is open, the others are tiles. Desktop: they open in turn every 6 seconds, or on hover. All in stock on yougarden.com, 17 Dec 2026.
             // qty = how many plants are in the set; the banner works out the price of each
             // wide = ready-made banner artwork (curve and Save badge included); photos = two product photos, curve and badge added in CSS
             'offers' => [
@@ -53,13 +53,12 @@ class HomeMobileShop
                 $cat('Seed potatoes', '/grow-your-own-fruit-and-veg/seed-potatoes', 'cats/seed-potatoes.jpg'),
                 $cat('Acers', '/trees-and-shrubs/garden-trees/japanese-acer-trees', 'live/80-2.jpg'),
             ],
-            // The four most viewed categories in GA4 (Sale 22,542 views, Christmas 12,683, New 12,031, Perennials 8,496), plus top picks. Christmas leads in December.
+            // Top four categories this week (GA4 views, 10-16 Dec 2026), leaving out Sale and New: they have their own strips above.
             'tabs' => [
                 ['id' => 'christmas', 'label' => 'Christmas', 'more' => 'View all Christmas', 'url' => route('demo.christmas'), 'products' => $pick(array_keys(HomeProducts::TABS['christmas']))],
-                ['id' => 'sale', 'label' => 'Sale', 'more' => 'View the whole sale', 'url' => route('demo.sale'), 'products' => $pick(array_keys(HomeProducts::TABS['sale']))],
-                ['id' => 'new', 'label' => 'New', 'more' => 'View all new plants', 'url' => route('demo.new'), 'products' => $pick(array_keys(HomeProducts::TABS['new']))],
                 ['id' => 'perennials', 'label' => 'Perennials', 'more' => 'View all perennials', 'url' => self::YG.'/garden-plants/perennial-plants-and-flowers', 'products' => $pick(array_keys(HomeProducts::TABS['perennials']))],
-                ['id' => 'picks', 'label' => 'Top picks', 'more' => 'View all top picks', 'url' => self::YG.'/garden-plants/popular-garden-plants', 'products' => $pick(array_keys(HomeProducts::TABS['picks']))],
+                ['id' => 'fruit-trees', 'label' => 'Fruit trees', 'more' => 'View all fruit trees', 'url' => self::YG.'/grow-your-own-fruit-and-veg/fruit-trees', 'products' => $pick(array_keys(HomeProducts::TABS['fruit-trees']))],
+                ['id' => 'bulbs', 'label' => 'Bulbs', 'more' => 'View all bulbs', 'url' => self::YG.'/garden-plants/garden-bulbs', 'products' => $pick(array_keys(HomeProducts::TABS['bulbs']))],
             ],
         ]];
     }
@@ -68,14 +67,14 @@ class HomeMobileShop
     private static function product(string $sku): array
     {
         [$name, $price, $was, $image, $path] = self::products()[$sku];
+        [$from, $label, $off, $rating, $reviews] = HomeProducts::CARDS[$sku] ?? [$price, 'Just', null, 0, 0];
 
         return [
             'sku' => $sku,
             'name' => $name,
             'price' => $price,
             'was' => $was,
-            'off' => $was ? (int) floor((1 - $price / $was) * 100) : null,
-            'club' => round($price * 0.85, 2),
+            'card' => ['price' => $from, 'label' => $label, 'off' => $off, 'rating' => $rating, 'reviews' => $reviews],
             'image' => self::image($image),
             'url' => $path ? self::YG.$path : route('demo.christmas'),
         ];
