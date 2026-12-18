@@ -9,10 +9,10 @@
      The choice is kept in this browser; the link wins over it. The small script runs before the hero shows, so it does not jump --}}
 <main class="ms{{ request('hero') === 'boxed' ? '' : ' ms--hero-full' }}" data-ms>
     <script>try { if (! /[?&]hero=/.test(location.search) && localStorage.getItem('yg-home-hero-v2') === 'boxed') document.currentScript.parentNode.classList.remove('ms--hero-full'); } catch (e) {}</script>
-    {{-- Three offers; nothing moves by itself. Phones and tablets: a slider, swipe or use the dots.
-         Desktop (from 1180px): the arrows open the next one; the small cards link straight to their product. --}}
+    {{-- Three offers, moving on every 6 seconds; the button pauses them, and they hold still under the mouse, a finger or keyboard focus.
+         Phones and tablets: a slider, swipe or use the dots. Desktop (from 1180px): the arrows open the next one; the small cards link straight to their product. --}}
     <section class="ms-hero" aria-label="Featured offers">
-        <div class="ms-stage">
+        <div class="ms-stage" data-ms-stage>
         <div class="ms-panels" data-ms-panels data-open="{{ $ms['offers'][0]['id'] }}">
             @foreach ($ms['offers'] as $offer)
                 @php($save = round($offer['product']['was'] - $offer['product']['price']))
@@ -21,7 +21,8 @@
                         <div class="ms-big__copy">
                             <h2>{{ $offer['title'] }}</h2>
                             <p class="ms-big__line">{{ $offer['line'] }}</p>
-                            <p><strong>{{ $money($offer['product']['price']) }}</strong><s>RRP {{ $money($offer['product']['was']) }}</s>@isset($offer['qty'])<b><span>Only </span>{{ $money($offer['product']['price'] / $offer['qty']) }} each</b>@endisset</p>
+                            {{-- Banner prices always read "From just £X"; no RRP --}}
+                            <p><strong><small>From just</small> {{ $money($offer['product']['price']) }}</strong></p>
                             <a class="ms-btn ms-btn--rose" href="{{ $offer['product']['url'] }}" target="_blank" rel="noopener">{{ $offer['cta'] }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
                         </div>
                         @isset($offer['wide'])
@@ -30,7 +31,7 @@
                             <div class="ms-big__art"><div class="ms-big__pair"><img src="{{ $offer['photos'][0] }}" alt="{{ $offer['alt'] }}" width="500" height="500" loading="lazy"><img src="{{ $offer['photos'][1] }}" alt="" width="500" height="500" loading="lazy"></div><p class="ms-roundel" aria-hidden="true">Save <b>£{{ $save }}</b></p></div>
                         @endisset
                     </div>
-                    <a class="ms-tile" href="{{ $offer['product']['url'] }}" target="_blank" rel="noopener"><img src="{{ $offer['tile'] }}" alt="" width="500" height="500" loading="lazy"><strong>{{ $offer['short'] }}</strong><span>{{ $money($offer['product']['price']) }} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
+                    <a class="ms-tile" href="{{ $offer['product']['url'] }}" target="_blank" rel="noopener"><img src="{{ $offer['tile'] }}" alt="" width="500" height="500" loading="lazy"><strong>{{ $offer['short'] }}</strong><span><small>From just</small> {{ $money($offer['product']['price']) }} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
                 </article>
             @endforeach
         </div>
@@ -43,18 +44,10 @@
                     <button type="button" data-ms-dot="{{ $offer['id'] }}" aria-label="Offer {{ $loop->iteration }}: {{ $offer['title'] }}"></button>
                 @endforeach
             </div>
+            <button type="button" class="ms-pause" data-ms-pause aria-label="Pause the offers"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ms-pause__on" d="M8 5v14M16 5v14"/><path class="ms-pause__off" d="M8 5l11 7-11 7z"/></svg></button>
         </div>
         </div>
     </section>
-
-    {{-- Order set by homepage clicks in GA4 (Dec 2025 to Dec 2026): Sale gets over four times as many as New.
-         Sale sits under the hero, Shop by price under the categories, New under the product carousels --}}
-    <div class="ms-strips ms-strips--sale">
-        <section class="ms-strip" aria-labelledby="ms-sale-title">
-            <h2 id="ms-sale-title">Sale<span class="ms-strip__comma">,</span> <span class="ms-strip__sub">from 49p</span></h2>
-            <a class="ms-strip__all" href="{{ route('demo.sale') }}"><span>Shop all sale</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-        </section>
-    </div>
 
     <section class="ms-section" aria-labelledby="ms-cats-title" data-ms-carousel>
         <div class="ms-cathead">
@@ -67,7 +60,18 @@
             </div>
         </div>
         <div class="ms-cats" id="ms-cats" data-ms-rail>
+            {{-- Sale leads (most opened page from the homepage in GA4); New closes the row: the last tile in view on every screen except small tablets (see .ms-cat--new in the CSS) --}}
+            <a class="ms-cat ms-cat--sale" href="{{ route('demo.sale') }}" aria-label="Sale from 49p, Shop all sale">
+                <span class="ms-cat__big"><b>Sale</b> from 49p</span>
+                <span>Shop all sale</span>
+            </a>
             @foreach ($ms['cats'] as $cat)
+                @if ($loop->index === 6)
+                    <a class="ms-cat ms-cat--new" href="{{ route('demo.new') }}" aria-label="New, just landed, Shop all new">
+                        <span class="ms-cat__big"><b>New</b> just landed</span>
+                        <span>Shop all new</span>
+                    </a>
+                @endif
                 <a class="ms-cat" href="{{ $cat['url'] }}" target="_blank" rel="noopener">
                     <img src="{{ asset($cat['image']) }}" alt="" width="160" height="160" loading="lazy">
                     <span>{{ $cat['label'] }}</span>
@@ -76,15 +80,21 @@
         </div>
     </section>
 
-    {{-- Shop by price: a way to browse, so it sits with the categories --}}
-    <div class="ms-strips">
-        <section class="ms-strip ms-strip--price" aria-labelledby="ms-price-title">
-            <h2 id="ms-price-title">Shop by price</h2>
-            @foreach ([5, 10, 20] as $max)
-                <a href="{{ route('demo.price', ['max' => $max]) }}"><span>Under </span>£{{ $max }}</a>
+    {{-- Shop by price: one real product under each price, from App\Support\HomeMobileShop --}}
+    <section class="ms-section ms-prices" aria-labelledby="ms-price-title">
+        <h2 class="ms-title" id="ms-price-title">Shop by price</h2>
+        <div class="ms-prices__grid">
+            @foreach ($ms['prices'] as $band)
+                <a class="ms-price" href="{{ route('demo.price', ['max' => $band['max']]) }}">
+                    <span class="ms-price__copy">
+                        <strong><small>Under</small> £{{ $band['max'] }}</strong>
+                        <span class="ms-price__eg">{{ $band['example'] }}, <b>{{ $money($band['product']['price']) }}</b></span>
+                    </span>
+                    <img src="{{ $band['product']['image'] }}" alt="" width="500" height="500" loading="lazy">
+                </a>
             @endforeach
-        </section>
-    </div>
+        </div>
+    </section>
 
     {{-- Product carousels. Cards match yougarden.com's category pages: saving roundel, Feefo stars, Just / From price, View details --}}
     <svg width="0" height="0" style="position: absolute" aria-hidden="true"><symbol id="ms-star" viewBox="0 0 28 27"><path d="m9.692 9.111-9.087.674a.66.66 0 0 0-.379 1.162l5.025 4.258c2.642-.777 4.48-3.27 4.44-6.096l.001.002"/><path d="m26.912 9.798-9.093-.674-3.45-8.442a.661.661 0 0 0-1.224 0l-1.613 3.951c.58 1.075.939 2.312 1.035 3.658.27 3.737-1.917 7.252-5.399 8.553l.018.014-2.166 8.859a.66.66 0 0 0 .99.719l7.748-4.8 7.75 4.8a.66.66 0 0 0 .99-.72l-2.166-8.858 6.959-5.895a.66.66 0 0 0-.38-1.163v-.002"/></symbol></svg>
@@ -129,13 +139,6 @@
             </div>
         @endforeach
     </section>
-
-    <div class="ms-strips">
-        <section class="ms-strip ms-strip--new" aria-labelledby="ms-new-title">
-            <h2 id="ms-new-title">New in <span class="ms-strip__sub ms-strip__sub--phone">just landed</span></h2>
-            <a class="ms-strip__all" href="{{ route('demo.new') }}"><span>Shop all new</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-        </section>
-    </div>
 
     {{-- Feefo service score and two real reviews: App\Support\FeefoScore --}}
     <section class="ms-section ms-reviews" aria-labelledby="ms-reviews-title">
@@ -235,8 +238,9 @@
     var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     var flat = matchMedia('(min-width: 1180px)'); // desktop: one wide offer, two tiles. Below that: a slider
 
-    // Hero: opens with the arrows or the dots. It never moves by itself or on hover
+    // Hero: moves on every 6 seconds. Mouse over, touch, keyboard focus or the button holds it; hovering a card does not open it
     var box = root.querySelector('[data-ms-panels]'), dots = all('[data-ms-dot]'), panels = all('[data-ms-panel]'), home = box.dataset.open;
+    var EVERY = 6000, timer, held = false, focused = false, stage = root.querySelector('[data-ms-stage]'), pauseBtn = stage.querySelector('[data-ms-pause]'), paused = calm;
     var open = function (id) {
         box.dataset.open = id;
         panels.forEach(function (p) {
@@ -262,19 +266,40 @@
         go(panels[(at + by + panels.length) % panels.length].dataset.msPanel);
     };
     all('[data-ms-hero-step]').forEach(function (b) {
-        b.addEventListener('click', function () { step(+b.dataset.msHeroStep); });
+        b.addEventListener('click', function () { step(+b.dataset.msHeroStep); play(); });
     });
+    // Restart the 6 seconds, or stop while something holds it
+    var play = function () {
+        clearTimeout(timer);
+        if (paused || held || focused || document.hidden) return;
+        timer = setTimeout(function () { step(1); play(); }, EVERY);
+    };
+    var hold = function (on) { held = on; play(); };
+    stage.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hold(true); });
+    stage.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hold(false); });
+    box.addEventListener('touchstart', function () { hold(true); }, { passive: true });
+    ['touchend', 'touchcancel'].forEach(function (t) { box.addEventListener(t, function () { hold(false); }, { passive: true }); });
+    stage.addEventListener('focusin', function (e) { focused = e.target.matches(':focus-visible'); play(); });
+    stage.addEventListener('focusout', function () { focused = false; play(); });
+    document.addEventListener('visibilitychange', play);
+    var showPause = function () {
+        pauseBtn.classList.toggle('is-paused', paused);
+        pauseBtn.setAttribute('aria-label', paused ? 'Play the offers' : 'Pause the offers');
+    };
+    pauseBtn.addEventListener('click', function () { paused = !paused; showPause(); play(); });
     // Slider: follow the swipe
     var settle;
     box.addEventListener('scroll', function () {
         if (flat.matches) return;
+        clearTimeout(timer);
         clearTimeout(settle);
         settle = setTimeout(function () {
             open(panels[Math.max(0, Math.min(panels.length - 1, Math.round(box.scrollLeft / box.clientWidth)))].dataset.msPanel);
+            play();
         }, 120);
     }, { passive: true });
-    dots.forEach(function (d) { d.addEventListener('click', function () { go(d.dataset.msDot); }); });
-    var reset = function () { box.scrollLeft = 0; go(home, true); };
+    dots.forEach(function (d) { d.addEventListener('click', function () { go(d.dataset.msDot); play(); }); });
+    var reset = function () { box.scrollLeft = 0; go(home, true); showPause(); play(); };
     flat.addEventListener('change', reset);
     reset();
 

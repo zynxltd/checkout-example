@@ -37,12 +37,11 @@ class HomeMobileShop
 
         return ['mobile_shop' => [
             'spare' => $pick(array_keys(array_diff_key(self::products(), $shown))),
-            // Hero: the first is open, the others are tiles. Desktop: the arrows open them. All in stock on yougarden.com, 17 Dec 2026.
-            // qty = how many plants are in the set; the banner works out the price of each
+            // Hero: the first is open, the others are tiles. They move on every 6 seconds; on desktop the arrows open them too. All in stock on yougarden.com, 17 Dec 2026.
             // wide = ready-made banner artwork (curve and Save badge included); photos = two product photos, curve and badge added in CSS
             'offers' => [
-                ['id' => 'roses', 'title' => 'Four patio roses', 'line' => 'Red, yellow, pink and white.', 'qty' => 4, 'short' => 'Patio roses, set of 4', 'cta' => 'Shop patio roses', 'alt' => 'Four standard roses in terracotta pots', 'wide' => asset('images/home-preview/mobile-shop/hero-patio-roses-wide.webp'), 'tile' => self::image('530199_1'), 'product' => self::product('530199')],
-                ['id' => 'holly', 'title' => 'Pair of holly trees', 'line' => 'Dress your door for Christmas.', 'qty' => 2, 'short' => 'Pair of holly trees', 'cta' => 'Shop holly trees', 'alt' => 'Front door with a wreath and two standard holly trees', 'wide' => asset('images/home-preview/mobile-shop/hero-holly-door-wide.webp'), 'tile' => self::image('511603'), 'product' => self::product('511603')],
+                ['id' => 'roses', 'title' => 'Four patio roses', 'line' => 'Red, yellow, pink and white.', 'short' => 'Patio roses, set of 4', 'cta' => 'Shop patio roses', 'alt' => 'Four standard roses in terracotta pots', 'wide' => asset('images/home-preview/mobile-shop/hero-patio-roses-wide.webp'), 'tile' => self::image('530199_1'), 'product' => self::product('530199')],
+                ['id' => 'holly', 'title' => 'Pair of holly trees', 'line' => 'Dress your door for Christmas.', 'short' => 'Pair of holly trees', 'cta' => 'Shop holly trees', 'alt' => 'Front door with a wreath and two standard holly trees', 'wide' => asset('images/home-preview/mobile-shop/hero-holly-door-wide.webp'), 'tile' => self::image('511603'), 'product' => self::product('511603')],
                 ['id' => 'cactus', 'title' => 'Christmas cactus', 'line' => 'A gift that comes back every year.', 'short' => 'Christmas cactus', 'cta' => 'Shop cactus', 'alt' => "Christmas cactus 'Quartet' in a pot", 'photos' => [self::image('800362'), self::image('800362_5')], 'tile' => self::image('800362'), 'product' => self::product('800362')],
             ],
             // Most viewed first (GA4, 10-16 Dec 2026). Phones show the first four until View all is tapped
@@ -60,7 +59,13 @@ class HomeMobileShop
                 $cat('Seed potatoes', '/grow-your-own-fruit-and-veg/seed-potatoes', 'cats/seed-potatoes.jpg'),
                 $cat('Acers', '/trees-and-shrubs/garden-trees/japanese-acer-trees', 'live/80-2.jpg'),
             ],
-            // Top four categories this week (GA4 views, 10-16 Dec 2026), leaving out Sale and New: they have their own strips above.
+            // Shop by price: a product that really is under each price; its price shows on the card
+            'prices' => [
+                ['max' => 5, 'example' => '100 allium bulbs', 'product' => self::product('600137')],
+                ['max' => 10, 'example' => 'Double hellebore', 'product' => self::product('560739')],
+                ['max' => 20, 'example' => 'Five hybrid tea roses', 'product' => self::product('530211')],
+            ],
+            // Top four categories this week (GA4 views, 10-16 Dec 2026), leaving out Sale and New: they have their own tiles in Shop by category.
             'tabs' => [
                 ['id' => 'christmas', 'label' => 'Christmas', 'more' => 'View all Christmas', 'url' => route('demo.christmas'), 'products' => $pick(array_keys(HomeProducts::TABS['christmas']))],
                 ['id' => 'perennials', 'label' => 'Perennials', 'more' => 'View all perennials', 'url' => self::YG.'/garden-plants/perennial-plants-and-flowers', 'products' => $pick(array_keys(HomeProducts::TABS['perennials']))],
