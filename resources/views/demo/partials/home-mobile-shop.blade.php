@@ -89,6 +89,7 @@
     <svg width="0" height="0" style="position: absolute" aria-hidden="true"><symbol id="ms-star" viewBox="0 0 28 27"><path d="m9.692 9.111-9.087.674a.66.66 0 0 0-.379 1.162l5.025 4.258c2.642-.777 4.48-3.27 4.44-6.096l.001.002"/><path d="m26.912 9.798-9.093-.674-3.45-8.442a.661.661 0 0 0-1.224 0l-1.613 3.951c.58 1.075.939 2.312 1.035 3.658.27 3.737-1.917 7.252-5.399 8.553l.018.014-2.166 8.859a.66.66 0 0 0 .99.719l7.748-4.8 7.75 4.8a.66.66 0 0 0 .99-.72l-2.166-8.858 6.959-5.895a.66.66 0 0 0-.38-1.163v-.002"/></symbol></svg>
     {{-- Recently viewed: shown once someone has opened a product. Kept in their browser (yg-recent-products: product codes, newest first).
          The cards come from the tabs below, plus the spare ones in the template. Live: use Fresh Relevance's recently viewed --}}
+    @if (\App\Support\HomeMobileShop::SHOW_RECENT)
     <section class="ms-section ms-recent" aria-labelledby="ms-recent-title" data-ms-recent data-ms-carousel hidden>
         <div class="ms-cathead">
             <h2 class="ms-title" id="ms-recent-title">Recently viewed</h2>
@@ -104,6 +105,7 @@
             @include('demo.partials.home-product-card', ['p' => $p])
         @endforeach
     </template>
+    @endif
 
     <section class="ms-section ms-tabbed" aria-label="Featured plants" data-ms-tabs>
         <div class="ms-arrows">
@@ -268,6 +270,7 @@
     flat.addEventListener('change', reset);
     reset();
 
+    @if (\App\Support\HomeMobileShop::SHOW_RECENT)
     // Recently viewed. Opening a product here or on a category page adds it; the row updates when they come back to this page
     var recent = root.querySelector('[data-ms-recent]'), cards = {};
     all('.ms-card[data-sku]').concat(all('.ms-card[data-sku]', root.querySelector('[data-ms-recent-spare]').content)).forEach(function (c) { cards[c.dataset.sku] = cards[c.dataset.sku] || c; });
@@ -302,6 +305,7 @@
         showViewed();
     });
 
+    @endif
     // Carousels (categories, recently viewed, and the open product tab): arrows move most of a screen
     var syncs = all('[data-ms-carousel], [data-ms-tabs]').map(function (box) {
         var prev = box.querySelector('[data-ms-prev]'), next = box.querySelector('[data-ms-next]');

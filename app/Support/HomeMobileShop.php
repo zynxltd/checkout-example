@@ -23,6 +23,9 @@ class HomeMobileShop
         return $all ??= array_replace(self::PRODUCTS, ...array_values(HomeProducts::TABS));
     }
 
+    /** Recently viewed row and its Prototype tools switch. Off for now (18 Dec 2026): set to true to bring both back */
+    public const SHOW_RECENT = false;
+
     /** @return array<string, mixed> */
     public static function viewData(): array
     {
