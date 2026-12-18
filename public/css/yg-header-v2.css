@@ -831,3 +831,32 @@ html.yh-menu-open .yh-backdrop { opacity: 1; visibility: visible; transition-del
 @media (max-width: 1000px) {
   .yh .yh__search { max-width: none; }
 }
+
+/* Shorter header, wider search (18/12/2026). Same size when scrolling.
+   TV and Club are compact so the search gets the room. Phones and tablets keep their own layout. */
+@media (min-width: 1001px) {
+  .yh__main-inner { height: 92px; padding-block: 0; gap: 16px; }
+  .yh__utils { gap: 4px; }
+  .yh .yh__search { max-width: 600px; }
+  .yh .yh__util--tv, .yh .yh__util--club { gap: 6px; padding-inline: 3px; }
+  .yh .yh__util--tv .yh__ico { width: 24px; height: 24px; }
+  .yh .yh__util--club .yh__ico { width: 28px; height: 28px; padding: 6px; }
+  .yh .yh__util--tv .yh__util-label, .yh .yh__util--club .yh__util-label { font-size: 13px; }
+  .yh .yh__util--tv .yh__util-sub, .yh .yh__util--club .yh__util-sub { font-size: 12px; }
+  .yh .yh__util--acc { gap: 6px; padding-inline: 4px; }
+  .yh .yh__util--acc .yh__ico { width: 28px; height: 28px; }
+  .yh .yh__util--acc .yh__util-label { font-size: 14px; }
+}
+@media (min-width: 1241px) {
+  .yh .yh__basket .yh__util-count { display: inline; margin-right: 0; }
+  .yh .yh__basket .yh__util-count::after { content: ' \00b7\00a0'; }
+}
+@media (min-width: 1361px) {
+  .yh__logo img { width: 202px; }
+}
+@media (max-width: 1000px) { .yh .yh__util-count { display: none; } }
+
+/* USP bar: slimmer on desktop; purple club star like the one in the header */
+.usp-icon--club { display: inline-flex; align-items: center; justify-content: center; color: #812881; }
+.usp-icon--club svg { width: 26px; height: 26px; }
+@media (min-width: 1001px) { body.yg-header-argos[class] .usp-wrapper { min-height: 0; padding-block: 7px; } }

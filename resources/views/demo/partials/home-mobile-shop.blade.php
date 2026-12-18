@@ -153,7 +153,6 @@
             <a class="ms-promo" href="{{ route('demo.plant-finder') }}"><span><strong>Plant Finder</strong>Find the right plants for your garden<b>Get Started<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></b></span><img src="{{ asset('images/home-preview/live/79-4.jpg') }}" alt="" width="500" height="500" loading="lazy"></a>
             <a href="{{ route('demo.tv-live') }}"><img src="{{ asset('images/home-preview/live/78-1.jpg') }}" alt="YouGarden TV: every Thursday from 2pm" width="640" height="360" loading="lazy"></a>
         </div>
-        <a class="ms-btn ms-btn--line ms-month__blog" href="https://www.yougarden.com/blog/" target="_blank" rel="noopener">Visit the blog</a>
     </section>
 
     {{-- Hidden for now: remove "hidden" to bring the email sign-up strip back --}}

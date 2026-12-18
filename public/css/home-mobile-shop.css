@@ -181,7 +181,6 @@
 .ms-promo b { display: flex; align-items: center; gap: 1.6cqw; margin-top: 4.2cqw; padding: .7cqw .8cqw .7cqw 2.2cqw; border-radius: 99px; background: #1f4a1c; color: #fff; font-size: 3.4cqw; font-weight: 700; line-height: 1; }
 .ms-promo svg { width: 4.4cqw; height: 4.4cqw; padding: .9cqw; border-radius: 50%; background: #fff; fill: none; stroke: #1f4a1c; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .ms .ms-promo img { position: absolute; inset: 0 0 0 50%; width: 50%; height: 100%; aspect-ratio: auto; }
-.ms-month__blog { margin-top: 18px; }
 
 /* Email sign-up */
 .ms-signup { padding: 30px 16px; background: #eef4ea; }
@@ -284,7 +283,6 @@
     .ms-tips { gap: 18px; }
     .ms-tips a { flex-basis: 44%; }
     .ms-month { position: relative; }
-    .ms .ms-month__blog { position: absolute; top: 52px; right: calc(var(--ms-side) + 112px); min-height: 44px; margin: 0; padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 4px; }
 
     .ms-signup { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 0 40px; padding: 34px max(var(--ms-side), calc((100% - var(--ms-max)) / 2 + var(--ms-side))); }
     .ms-signup form, .ms .ms-signup__done:not(:empty) { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
@@ -353,7 +351,6 @@
     .ms-banners { margin-top: 64px; }
 
     .ms-month { padding-bottom: 80px; }
-    .ms .ms-month__blog { top: 52px; right: var(--ms-side); }
     .ms-month__head .ms-arrows { display: none; }
     /* All 16:9, so the large card and two rows of small ones come out level */
     .ms-tips { display: grid; margin: 0; padding: 0; overflow: visible; grid-template-columns: calc(50% - 9px) repeat(2, minmax(0, 1fr)); }

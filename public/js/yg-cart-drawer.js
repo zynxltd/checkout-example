@@ -846,6 +846,9 @@
             document.querySelectorAll('[data-header-item-count]').forEach((el) => {
                 el.textContent = count;
             });
+            document.querySelectorAll('[data-header-item-word]').forEach((el) => {
+                el.textContent = Number(count) === 1 ? 'item' : 'items';
+            });
 
             const total = cart?.basket_total;
             if (total != null) {

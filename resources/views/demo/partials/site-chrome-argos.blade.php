@@ -109,8 +109,7 @@
                                 <span class="yh__util-label">Hi, {{ $accountFirstName }}</span>
                                 <span class="yh__util-sub">My account</span>
                             @else
-                                <span class="yh__util-label">Sign in</span>
-                                <span class="yh__util-sub">or register</span>
+                                <span class="yh__util-label">My Account</span>
                             @endif
                         </span>
                     </a>
@@ -224,16 +223,11 @@
     <div class="usp-inner-wrapper">
         <div class="usp-carousel" id="usp-carousel">
             <div class="usp-track" id="usp-track">
+                {{-- First slot is the Feefo placeholder: swap in the new Feefo message when it is ready --}}
                 <div class="usp-box">
                     <div class="usp-text">
-                        <img src="{{ asset('images/usp_bar/icon_1_YG.png') }}?v={{ \App\Support\AssetVersion::of('images/usp_bar/icon_1_YG.png') }}" class="usp-icon" height="26" width="26" alt="">
-                        Free 30 Day Refund &amp; Replacement
-                    </div>
-                </div>
-                <div class="usp-box">
-                    <div class="usp-text">
-                        <img src="{{ asset('images/usp_bar/icon_2_YG.png') }}?v={{ \App\Support\AssetVersion::of('images/usp_bar/icon_2_YG.png') }}" class="usp-icon" height="26" width="26" alt="">
-                        Affordable Plants Straight to Your Door
+                        <img src="{{ asset('images/usp_bar/icon_4_YG.png') }}?v={{ \App\Support\AssetVersion::of('images/usp_bar/icon_4_YG.png') }}" class="usp-icon usp-icon--feefo" height="26" width="78" alt="feefo">
+                        10 Years Of Trusted Service Award
                     </div>
                 </div>
                 <div class="usp-box">
@@ -242,10 +236,16 @@
                         Double Guarantee On Hardy Plants
                     </div>
                 </div>
+                <div class="usp-box">
+                    <div class="usp-text">
+                        <span class="usp-icon usp-icon--club" aria-hidden="true">{!! $yhIcons['star'] !!}</span>
+                        Join The Club To SAVE 15% Today
+                    </div>
+                </div>
                 <div class="usp-box usp-box--right">
                     <div class="usp-text">
-                        <img src="{{ asset('images/usp_bar/icon_4_YG.png') }}?v={{ \App\Support\AssetVersion::of('images/usp_bar/icon_4_YG.png') }}" class="usp-icon usp-icon--feefo" height="26" width="78" alt="feefo">
-                        10 Years Of Trusted Service Award
+                        <img src="{{ asset('images/usp_bar/icon_1_YG.png') }}?v={{ \App\Support\AssetVersion::of('images/usp_bar/icon_1_YG.png') }}" class="usp-icon" height="26" width="26" alt="">
+                        Trusted By Over 800k Gardeners
                     </div>
                 </div>
             </div>
