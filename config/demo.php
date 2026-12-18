@@ -11,7 +11,8 @@ return [
     | Proxima Nova, then paste the kit ID (from use.typekit.net/xxxx.css).
     |
     */
-    'adobe_fonts_kit' => env('ADOBE_FONTS_KIT'),
+    // Kit IDs are public (they show in the page source). The default means every host gets Gelica and Proxima Nova, not Georgia
+    'adobe_fonts_kit' => env('ADOBE_FONTS_KIT') ?: 'gun3rdv',
 
     /*
     |--------------------------------------------------------------------------

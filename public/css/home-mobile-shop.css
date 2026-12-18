@@ -62,7 +62,6 @@
 .ms .ms-tile img { position: absolute; z-index: 0; inset: 0; width: 100%; max-width: none; height: 100%; object-fit: cover; }
 .ms-panel--roses .ms-tile img { object-position: 78% 50%; }
 .ms .ms-tile:focus-visible { outline-color: #fff; outline-offset: -6px; }
-.ms .ms-tile em { position: absolute; top: 10px; left: 10px; padding: 5px 8px; border-radius: 6px; background: var(--ms-rose); font-size: 14px; font-style: normal; font-weight: 700; line-height: 1; }
 .ms-tile strong { font-family: var(--yg-heading); font-size: clamp(15.5px, 4.6cqw, 24px); }
 .ms-tile span { display: flex; align-items: center; gap: 6px; margin-top: 3px; font-size: 20px; font-weight: 700; }
 .ms-tile svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
@@ -214,6 +213,15 @@
     .ms-big__copy b span { display: none; } /* "Only": no room beside the Save badge */
 }
 
+/* Large phones and small tablets: four categories in one row, Sale and New side by side */
+@media (min-width: 560px) and (max-width: 767.98px) {
+    .ms-cats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 560px) and (max-width: 1179.98px) {
+    .ms-strips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ms-strip--price { grid-column: 1 / -1; }
+}
+
 @media (min-width: 768px) {
     .ms { --ms-side: clamp(20px, 2.8vw, 40px); --ms-title: 28px; }
     .ms-section { padding-top: 52px; }
@@ -228,11 +236,9 @@
     .ms-tile { padding: 18px; }
     .ms-tile span { gap: 8px; margin-top: 5px; font-size: 25px; }
     .ms-tile svg { width: 24px; height: 24px; }
-    .ms .ms-tile em { top: 12px; left: 12px; padding: 6px 9px; font-size: 15px; }
 
     .ms-arrows { display: flex; gap: 10px; }
     .ms-month__head { margin-bottom: 18px; }
-    .ms-month__head .ms-arrows { display: none; }
     .ms-arrows button { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 2px solid var(--ms-forest); border-radius: 50%; background: #fff; color: var(--ms-forest); }
     .ms-arrows button:disabled { opacity: .3; cursor: default; }
     .ms-arrows svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
@@ -247,13 +253,12 @@
     .ms .ms-cat { display: block; flex: 0 0 calc((100% - 80px) / 5.5); font-size: 17px; }
 
     .ms-strips { gap: 12px; margin-top: 48px; }
-    .ms-strips { grid-template-columns: minmax(0, 1fr); }
     .ms-strip { gap: 10px; min-height: 0; padding: 8px 20px; border-radius: 12px; }
     .ms-strip--price a { flex: 0 1 auto; flex-direction: row; box-shadow: none; color: #fff; }
     .ms-strip__sub { display: inline; margin: 0; font: inherit; }
     .ms-strip__comma { display: inline; }
     .ms-strip__sub--phone { display: none; }
-    .ms-strip a, .ms-strip .ms-strip__all { position: static; min-height: 40px; padding: 0 16px; border: 1.5px solid #fff; border-radius: 8px; background: none; font-size: 15px; align-items: center; justify-content: center; }
+    .ms-strip a, .ms-strip .ms-strip__all { position: static; min-height: 44px; padding: 0 16px; border: 1.5px solid #fff; border-radius: 8px; background: none; font-size: 15px; align-items: center; justify-content: center; }
     .ms-strip a:not(.ms-strip__all) span { font: inherit; white-space: pre; }
     .ms-strip__all span { position: static; width: auto; height: auto; clip-path: none; }
     .ms-strip .ms-strip__all { background: #fff; color: #a80d3b; }
@@ -271,17 +276,25 @@
     .ms-about small { font-size: 1em; }
     .ms .ms-about p { max-width: 68em; font-size: 18px; text-wrap: balance; }
 
-    .ms-banners { --shape: 2.4; gap: 18px; margin-top: 56px; }
+    .ms-banners { --w: calc((100cqw - 18px) / 2); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 56px; }
+    .ms-club[hidden] + .ms-catalogue { grid-column: 1 / -1; height: auto; aspect-ratio: 1300 / 415; }
     .ms-club, .ms-catalogue { border-radius: 0 0 16px 16px; }
 
     .ms-month { padding-bottom: 64px; }
-    .ms-tips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; overflow: visible; }
-    .ms-tips__lead { grid-column: 1 / -1; }
+    .ms-tips { gap: 18px; }
+    .ms-tips a { flex-basis: 44%; }
     .ms-month { position: relative; }
-    .ms .ms-month__blog { position: absolute; top: 45px; right: var(--ms-side); min-height: 44px; margin: 0; padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 4px; }
+    .ms .ms-month__blog { position: absolute; top: 52px; right: calc(var(--ms-side) + 112px); min-height: 44px; margin: 0; padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 4px; }
 
     .ms-signup { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 0 40px; padding: 34px max(var(--ms-side), calc((100% - var(--ms-max)) / 2 + var(--ms-side))); }
     .ms-signup form, .ms .ms-signup__done:not(:empty) { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+}
+
+/* Landscape tablets and small laptops: category names in view without scrolling */
+@media (min-width: 960px) and (max-width: 1179.98px) {
+    .ms-panels { --hh: clamp(250px, calc(100svh - 512px), 360px); }
+    .ms-hero + .ms-section { padding-top: 30px; }
+    .ms .ms-cat { flex-basis: calc((100% - 96px) / 7); }
 }
 
 @media (min-width: 1180px) {
@@ -294,7 +307,7 @@
     /* All three in one row. Widths animate; the two versions cross-fade */
     /* The banner gives up height on shorter windows, so the category names below it are in view without scrolling.
        --above = header and nav, the gaps and the category heading; --cat = one category card */
-    .ms-panels { --full: 28.8cqw; --least: 260px; --above: 360px; --cat: calc((100cqw - 96px) / 7); --hh: clamp(var(--least), calc(100svh - var(--above) - var(--cat)), var(--full)); --photo: min(calc(var(--small) * 1.22), calc(var(--hh) * .86)); --small: 17.5cqw; --big: calc(100cqw - 2 * var(--small) - 2 * var(--gap)); --art: calc(var(--full) * 1.8); display: grid; overflow: visible; grid-template-columns: var(--big) var(--small) var(--small); height: var(--hh); transition: grid-template-columns .5s cubic-bezier(.3, .8, .3, 1); }
+    .ms-panels { --full: 28.8cqw; --least: 260px; --above: 360px; --cat: calc((100cqw - 96px) / 7 * var(--ms-cat-k, 1)); --hh: clamp(var(--least), calc(100svh - var(--above) - var(--cat)), var(--full)); --photo: min(calc(var(--small) * 1.22), calc(var(--hh) * .86)); --small: 17.5cqw; --big: calc(100cqw - 2 * var(--small) - 2 * var(--gap)); --art: calc(var(--full) * 1.8); display: grid; overflow: visible; grid-template-columns: var(--big) var(--small) var(--small); height: var(--hh); transition: grid-template-columns .5s cubic-bezier(.3, .8, .3, 1); }
     .ms-panels[data-open='holly'] { grid-template-columns: var(--small) var(--big) var(--small); }
     .ms-panels[data-open='cactus'] { grid-template-columns: var(--small) var(--small) var(--big); }
     .ms-panel { grid-column: auto; height: 100%; }
@@ -327,7 +340,7 @@
     .ms-strip a, .ms-strip .ms-strip__all { min-height: 42px; padding-inline: clamp(9px, .85vw, 13px); font-size: clamp(14px, 1vw, 15px); }
     .ms-strip--price { display: grid; grid-template-columns: auto repeat(3, minmax(0, 1fr)); gap: clamp(4px, .35vw, 6px); padding-inline: clamp(8px, .8vw, 12px); }
     .ms .ms-strip--price h2 { grid-column: auto; flex: none; width: auto; margin-right: clamp(2px, .5vw, 10px); text-align: left; }
-    .ms .ms-strip--price a:not(.ms-strip__all) { flex: none; width: 100%; min-width: 0; padding-inline: clamp(2px, .2vw, 4px); font-size: clamp(11px, .82vw, 13px); }
+    .ms .ms-strip--price a:not(.ms-strip__all) { flex: none; width: 100%; min-width: 0; padding-inline: clamp(2px, .2vw, 4px); font-size: clamp(12px, .85vw, 13px); }
 
     /* Tabs, link and arrows on one line; four products in view */
     .ms .ms-tabbed .ms-tabs { gap: clamp(26px, 2.2vw, 36px); padding: 0; }
@@ -337,13 +350,13 @@
     .ms-card { flex-basis: calc((100% - 54px) / 4); }
 
     /* Club left, catalogue right, same height */
-    .ms-banners { --shape: 2.1; --w: calc((100cqw - 18px) / 2); grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 64px; }
-    .ms-club[hidden] + .ms-catalogue { grid-column: 1 / -1; height: auto; aspect-ratio: 1300 / 415; }
+    .ms-banners { margin-top: 64px; }
 
     .ms-month { padding-bottom: 80px; }
-    .ms .ms-month__blog { top: 52px; }
+    .ms .ms-month__blog { top: 52px; right: var(--ms-side); }
+    .ms-month__head .ms-arrows { display: none; }
     /* All 16:9, so the large card and two rows of small ones come out level */
-    .ms-tips { grid-template-columns: calc(50% - 9px) repeat(2, minmax(0, 1fr)); }
+    .ms-tips { display: grid; margin: 0; padding: 0; overflow: visible; grid-template-columns: calc(50% - 9px) repeat(2, minmax(0, 1fr)); }
     .ms-tips__lead { grid-column: 1; grid-row: 1 / span 2; }
     .ms .ms-tips__lead img { height: 100%; aspect-ratio: auto; }
 }
@@ -354,19 +367,22 @@
     .ms-tile { padding: 14px; }
 }
 
-/* Laptops: shallower category cards as well */
+/* Laptops: shallower category cards as well, so the banner keeps its height */
+@media (min-width: 1180px) and (min-height: 780.02px) and (max-height: 900px) {
+    .ms { --ms-cat-shape: 4 / 3; --ms-cat-k: .75; }
+}
 @media (min-width: 1180px) and (max-height: 780px) {
-    .ms { --ms-cat-shape: 16 / 9; }
+    .ms { --ms-cat-shape: 16 / 9; --ms-cat-k: .5625; }
     .ms-hero + .ms-section { padding-top: 24px; }
     .ms-cathead { margin-bottom: 6px; }
-    .ms-panels { --least: 224px; --above: 334px; --cat: calc((100cqw - 96px) / 7 * .5625); }
+    .ms-panels { --least: 224px; --above: 334px; }
     .ms-big__copy { gap: 10px; }
 }
 
 /* Wide screens: the page opens out to 1600px. The offers get wider, not taller */
 @media (min-width: 1680px) {
     .ms { --ms-max: 1680px; --ms-title: 26px; }
-    .ms-panels { --full: 416px; --least: 330px; --above: 350px; --cat: calc((100cqw - 196px) / 8); --small: 18cqw; --gap: 18px; --art: calc(var(--full) * 1.86); }
+    .ms-panels { --full: 416px; --least: 330px; --above: 350px; --cat: calc((100cqw - 196px) / 8 * var(--ms-cat-k, 1)); --small: 18cqw; --gap: 18px; --art: calc(var(--full) * 1.86); }
     .ms-hero { padding-top: 12px; }
     .ms-hero + .ms-section { padding-top: 38px; }
     .ms-cathead { margin-bottom: 8px; }

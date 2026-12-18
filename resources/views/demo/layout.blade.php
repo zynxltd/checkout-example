@@ -6,6 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'YouGarden — Cart Drawer V2 Prototype')</title>
     @if ($kit = config('demo.adobe_fonts_kit'))
+    <link rel="preconnect" href="https://use.typekit.net" crossorigin>
     <link rel="stylesheet" href="https://use.typekit.net/{{ $kit }}.css">
     @endif
     <link rel="stylesheet" href="{{ asset('css/yg-fonts.css') }}">
