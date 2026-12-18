@@ -96,8 +96,10 @@
 .is-dragging { scroll-snap-type: none !important; cursor: grabbing; user-select: none; }
 .is-dragging * { cursor: grabbing; }
 
-/* Sale and New */
+/* Sale, Shop by price and New: one strip each, in three places down the page */
 .ms-strips { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 36px; }
+.ms-strips--sale { margin-top: 12px; } /* straight under the hero */
+.ms .ms-strips--sale + .ms-section { padding-top: 30px; }
 .ms-strip { position: relative; display: flex; align-items: center; gap: 6px; min-height: 76px; padding: 10px 12px; border-radius: 14px; background: var(--ms-rose); color: #fff; }
 .ms-strip--new { background: #812881; } /* same as NEW in the nav */
 .ms-strip--price { background: #28685c; }
@@ -219,13 +221,9 @@
     .ms-big__copy b span { display: none; } /* "Only": no room beside the Save badge */
 }
 
-/* Large phones and small tablets: four categories in one row, Sale and New side by side */
+/* Large phones and small tablets: four categories in one row */
 @media (min-width: 560px) and (max-width: 767.98px) {
     .ms-cats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-@media (min-width: 560px) and (max-width: 1179.98px) {
-    .ms-strips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .ms-strip--price { grid-column: 1 / -1; }
 }
 
 @media (min-width: 768px) {
@@ -259,6 +257,7 @@
     .ms .ms-cat { display: block; flex: 0 0 calc((100% - 80px) / 5.5); font-size: 17px; }
 
     .ms-strips { gap: 12px; margin-top: 48px; }
+    .ms-strips--sale { margin-top: 14px; }
     .ms-strip { gap: 10px; min-height: 0; padding: 8px 20px; border-radius: 12px; }
     .ms-strip--price a { flex: 0 1 auto; flex-direction: row; box-shadow: none; color: #fff; }
     .ms-strip__sub { display: inline; margin: 0; font: inherit; }
@@ -298,7 +297,7 @@
 
 /* Landscape tablets and small laptops: category names in view without scrolling */
 @media (min-width: 960px) and (max-width: 1179.98px) {
-    .ms-panels { --hh: clamp(250px, calc(100svh - 512px), 360px); }
+    .ms-panels { --hh: clamp(236px, calc(100svh - 586px), 360px); }
     .ms-hero + .ms-section { padding-top: 30px; }
     .ms .ms-cat { flex-basis: calc((100% - 96px) / 7); }
 }
@@ -312,8 +311,8 @@
 
     /* All three in one row. Widths animate; the two versions cross-fade */
     /* The banner gives up height on shorter windows, so the category names below it are in view without scrolling.
-       --above = header and nav, the gaps and the category heading; --cat = one category card */
-    .ms-panels { --full: 28.8cqw; --least: 260px; --above: 360px; --cat: calc((100cqw - 96px) / 7 * var(--ms-cat-k, 1)); --hh: clamp(var(--least), calc(100svh - var(--above) - var(--cat)), var(--full)); --photo: min(calc(var(--small) * 1.22), calc(var(--hh) * .86)); --small: 17.5cqw; --big: calc(100cqw - 2 * var(--small) - 2 * var(--gap)); --art: calc(var(--full) * 1.8); display: grid; overflow: visible; grid-template-columns: var(--big) var(--small) var(--small); height: var(--hh); transition: grid-template-columns .5s cubic-bezier(.3, .8, .3, 1); }
+       --above = header and nav, the gaps and the category heading; --sale = what the Sale strip adds; --cat = one category card */
+    .ms-panels { --full: 28.8cqw; --least: 260px; --above: 360px; --sale: 54px; --cat: calc((100cqw - 96px) / 7 * var(--ms-cat-k, 1)); --hh: clamp(var(--least), calc(100svh - var(--above) - var(--sale) - var(--cat)), var(--full)); --photo: min(calc(var(--small) * 1.22), calc(var(--hh) * .86)); --small: 17.5cqw; --big: calc(100cqw - 2 * var(--small) - 2 * var(--gap)); --art: calc(var(--full) * 1.8); display: grid; overflow: visible; grid-template-columns: var(--big) var(--small) var(--small); height: var(--hh); transition: grid-template-columns .5s cubic-bezier(.3, .8, .3, 1); }
     .ms-panels[data-open='holly'] { grid-template-columns: var(--small) var(--big) var(--small); }
     .ms-panels[data-open='cactus'] { grid-template-columns: var(--small) var(--small) var(--big); }
     .ms-panel { grid-column: auto; height: 100%; }
@@ -346,15 +345,13 @@
 
     .ms .ms-cat { flex-basis: calc((100% - 96px) / 7); }
 
-    .ms-strips { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     .ms-strip { gap: clamp(6px, .6vw, 10px); padding: 13px clamp(14px, 1.4vw, 24px); border-radius: 14px; }
     .ms-strip:not(.ms-strip--price) { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; }
     .ms .ms-strip:not(.ms-strip--price) h2 { grid-column: auto; flex: none; min-height: 0; padding: 0; text-align: left; white-space: nowrap; }
     .ms-strip:not(.ms-strip--price) .ms-strip__all { justify-self: end; }
     .ms-strip a, .ms-strip .ms-strip__all { min-height: 42px; padding-inline: clamp(9px, .85vw, 13px); font-size: clamp(14px, 1vw, 15px); }
-    .ms-strip--price { display: grid; grid-template-columns: auto repeat(3, minmax(0, 1fr)); gap: clamp(4px, .35vw, 6px); padding-inline: clamp(8px, .8vw, 12px); }
-    .ms .ms-strip--price h2 { grid-column: auto; flex: none; width: auto; margin-right: clamp(2px, .5vw, 10px); text-align: left; }
-    .ms .ms-strip--price a:not(.ms-strip__all) { flex: none; width: 100%; min-width: 0; padding-inline: clamp(2px, .2vw, 4px); font-size: clamp(12px, .85vw, 13px); }
+    .ms .ms-strips--sale + .ms-section { padding-top: 26px; }
+    .ms-strips--sale .ms-strip { padding-block: 7px; }
 
     /* Tabs, link and arrows on one line; four products in view */
     .ms .ms-tabbed .ms-tabs { gap: clamp(26px, 2.2vw, 36px); padding: 0; }
@@ -405,7 +402,6 @@
     .ms-big__copy strong { font-size: 38px; }
     .ms-tile { padding: 22px; }
     .ms-tile strong { font-size: 25px; }
-    .ms-strips { gap: 18px; }
     .ms-strip a, .ms-strip .ms-strip__all { padding-inline: 18px; font-size: 16px; }
     .ms-cats { gap: 28px; }
     .ms-grid { gap: 20px; }

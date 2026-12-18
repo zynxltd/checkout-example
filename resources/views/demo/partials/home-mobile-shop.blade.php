@@ -47,6 +47,15 @@
         </div>
     </section>
 
+    {{-- Order set by homepage clicks in GA4 (Dec 2025 to Dec 2026): Sale gets over four times as many as New.
+         Sale sits under the hero, Shop by price under the categories, New under the product carousels --}}
+    <div class="ms-strips ms-strips--sale">
+        <section class="ms-strip" aria-labelledby="ms-sale-title">
+            <h2 id="ms-sale-title">Sale<span class="ms-strip__comma">,</span> <span class="ms-strip__sub">from 49p</span></h2>
+            <a class="ms-strip__all" href="{{ route('demo.sale') }}"><span>Shop all sale</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        </section>
+    </div>
+
     <section class="ms-section" aria-labelledby="ms-cats-title" data-ms-carousel>
         <div class="ms-cathead">
             <h2 class="ms-title" id="ms-cats-title">Shop by category</h2>
@@ -67,16 +76,8 @@
         </div>
     </section>
 
-    {{-- Sale and New, side by side on desktop. The New links open /new already filtered by type --}}
+    {{-- Shop by price: a way to browse, so it sits with the categories --}}
     <div class="ms-strips">
-        <section class="ms-strip" aria-labelledby="ms-sale-title">
-            <h2 id="ms-sale-title">Sale<span class="ms-strip__comma">,</span> <span class="ms-strip__sub">from 49p</span></h2>
-            <a class="ms-strip__all" href="{{ route('demo.sale') }}"><span>Shop all sale</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-        </section>
-        <section class="ms-strip ms-strip--new" aria-labelledby="ms-new-title">
-            <h2 id="ms-new-title">New in <span class="ms-strip__sub ms-strip__sub--phone">just landed</span></h2>
-            <a class="ms-strip__all" href="{{ route('demo.new') }}"><span>Shop all new</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-        </section>
         <section class="ms-strip ms-strip--price" aria-labelledby="ms-price-title">
             <h2 id="ms-price-title">Shop by price</h2>
             @foreach ([5, 10, 20] as $max)
@@ -128,6 +129,13 @@
             </div>
         @endforeach
     </section>
+
+    <div class="ms-strips">
+        <section class="ms-strip ms-strip--new" aria-labelledby="ms-new-title">
+            <h2 id="ms-new-title">New in <span class="ms-strip__sub ms-strip__sub--phone">just landed</span></h2>
+            <a class="ms-strip__all" href="{{ route('demo.new') }}"><span>Shop all new</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        </section>
+    </div>
 
     {{-- Feefo service score and two real reviews: App\Support\FeefoScore --}}
     <section class="ms-section ms-reviews" aria-labelledby="ms-reviews-title">
