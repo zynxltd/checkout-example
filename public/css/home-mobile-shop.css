@@ -397,7 +397,7 @@
     .ms-card { flex-basis: calc((100% - 80px) / 5); }
 }
 
-/* Test (?hero=full): the three offers run edge to edge, about 38px taller than the boxed version.
+/* Full-width hero, the default (?hero=boxed turns it off): the three offers run edge to edge, about 38px taller than the boxed version.
    --w = width of the page content, so the height does not grow with the window. The first offer's words line up with it */
 @media (min-width: 1180px) {
     .ms--hero-full .ms-hero { max-width: none; padding: 0; }

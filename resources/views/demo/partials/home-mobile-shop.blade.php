@@ -4,10 +4,10 @@
     $money = fn (float $v): string => '£'.number_format($v, 2);
     $hideClub = ! empty($cart['club_member']) || ! empty($cart['club_in_cart']);
 @endphp
-{{-- Full-width hero (desktop): Prototype tools → Home page → Full-width hero, or add ?hero=full to the link.
+{{-- Full-width hero (desktop) is the default. For the boxed one: Prototype tools → Home page → untick Full-width hero, or add ?hero=boxed to the link.
      The choice is kept in this browser; the link wins over it. The small script runs before the hero shows, so it does not jump --}}
-<main class="ms{{ request('hero') === 'full' ? ' ms--hero-full' : '' }}" data-ms>
-    <script>try { if (! /[?&]hero=/.test(location.search) && localStorage.getItem('yg-home-hero') === 'full') document.currentScript.parentNode.classList.add('ms--hero-full'); } catch (e) {}</script>
+<main class="ms{{ request('hero') === 'boxed' ? '' : ' ms--hero-full' }}" data-ms>
+    <script>try { if (! /[?&]hero=/.test(location.search) && localStorage.getItem('yg-home-hero-v2') === 'boxed') document.currentScript.parentNode.classList.remove('ms--hero-full'); } catch (e) {}</script>
     {{-- Three offers. Phones and tablets: a slider, one offer at a time; swipe, use the dots, or let it move on every 6 seconds.
          Desktop (from 1180px): they open in turn every 6 seconds. Hovering a tile opens it and holds it; the button pauses. --}}
     <section class="ms-hero" aria-label="Featured offers">
@@ -182,9 +182,9 @@
         wide.checked = root.classList.contains('ms--hero-full');
         wide.addEventListener('change', function () {
             root.classList.toggle('ms--hero-full', wide.checked);
-            try { localStorage.setItem('yg-home-hero', wide.checked ? 'full' : 'boxed'); } catch (e) {}
+            try { localStorage.setItem('yg-home-hero-v2', wide.checked ? 'full' : 'boxed'); } catch (e) {}
             var url = new URL(location.href);
-            if (wide.checked) url.searchParams.set('hero', 'full'); else url.searchParams.delete('hero');
+            if (wide.checked) url.searchParams.delete('hero'); else url.searchParams.set('hero', 'boxed');
             history.replaceState(history.state, '', url);
         });
     }
