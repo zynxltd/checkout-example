@@ -10,6 +10,7 @@ use App\Http\Controllers\ListingController;
 use App\Http\Controllers\PreviewLoginController;
 use App\Http\Controllers\StripeController;
 use App\Http\Controllers\TvLiveController;
+use App\Http\Controllers\WishlistController;
 use App\Http\Controllers\CmsAuth;
 use App\Http\Controllers\CmsController;
 use Illuminate\Support\Facades\Route;
@@ -69,6 +70,7 @@ Route::middleware(['demo.preview', 'demo.drawer-variant'])->group(function () {
     Route::get('/products/{sku}/{slug?}', [DemoController::class, 'product'])->where('sku', '[A-Za-z0-9-]+')->name('demo.product');
     Route::get('/shop/{path}', [DemoController::class, 'category'])->where('path', '[A-Za-z0-9/_-]+')->name('demo.category');
     Route::get('/search', [ListingController::class, 'search'])->name('demo.search');
+    Route::get('/wishlist', [WishlistController::class, 'show'])->name('demo.wishlist');
     Route::get('/search/suggest', [ListingController::class, 'suggest'])->name('demo.search.suggest');
     Route::get('/pages/{slug}', [DemoController::class, 'page'])->where('slug', '[a-z0-9-]+')->name('demo.page');
     Route::get('/blog', [DemoController::class, 'blog'])->name('demo.blog');

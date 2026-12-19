@@ -70,7 +70,7 @@ class Links
             ['Under £5', route('demo.price', ['max' => 5], false)], ['Under £10', route('demo.price', ['max' => 10], false)], ['Under £20', route('demo.price', ['max' => 20], false)],
             ['Plant Finder', route('demo.plant-finder', [], false)], ['YouGarden TV', route('demo.tv-live', [], false)], ['Join the Club', route('demo.club', [], false)],
             ['Delivery', route('demo.standard-delivery', [], false)], ['Lifetime guarantee', route('demo.lifetime-guarantee', [], false)], ['About us', route('demo.about-us', [], false)],
-            ['Blog', route('demo.blog', [], false)], ['Basket', route('demo.basket', [], false)], ['My account', route('demo.account.home', [], false)], ['My orders', route('demo.account.orders', [], false)],
+            ['Blog', route('demo.blog', [], false)], ['Basket', route('demo.basket', [], false)], ['My account', route('demo.account.home', [], false)], ['My orders', route('demo.account.orders', [], false)], ['Wishlist', route('demo.wishlist', [], false)],
         ];
         foreach (Pages::all() as $p) {
             if (! isset(Pages::FIXED[$p['slug']])) {

@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="{{ asset('css/yg-header-v2.css') }}?v={{ \App\Support\AssetVersion::of('css/yg-header-v2.css') }}">
     <link rel="stylesheet" href="{{ asset('css/yg-photo-menu.css') }}?v={{ \App\Support\AssetVersion::of('css/yg-photo-menu.css') }}">
     <link rel="stylesheet" href="{{ asset('css/yg-header-float.css') }}?v={{ \App\Support\AssetVersion::of('css/yg-header-float.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/yg-wishlist.css') }}?v={{ \App\Support\AssetVersion::of('css/yg-wishlist.css') }}">
     @stack('head')
 </head>
 <body class="@yield('body_class') yg-header-argos" @yield('body_attrs')>
@@ -53,6 +54,7 @@
     <script src="{{ asset('js/demo-mobile-nav.js') }}?v={{ \App\Support\AssetVersion::of('js/demo-mobile-nav.js') }}" defer></script>
     <script src="{{ asset('js/yg-argos-nav.js') }}?v={{ \App\Support\AssetVersion::of('js/yg-argos-nav.js') }}" defer></script>
     <script src="{{ asset('js/yg-header-v2.js') }}?v={{ \App\Support\AssetVersion::of('js/yg-header-v2.js') }}" defer></script>
+    <script src="{{ asset('js/yg-wishlist.js') }}?v={{ \App\Support\AssetVersion::of('js/yg-wishlist.js') }}" data-page="{{ route('demo.wishlist') }}" defer></script>
     @stack('scripts')
 </body>
 </html>

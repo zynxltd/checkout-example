@@ -14,6 +14,8 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->trustProxies(at: '*');
 
+        $middleware->encryptCookies(except: [\App\Http\Controllers\WishlistController::COOKIE]); // written by js/yg-wishlist.js
+
         $middleware->web(append: [\App\Http\Middleware\CmsOnSite::class, \App\Http\Middleware\KeepLinksInPrototype::class]);
 
         $middleware->alias([

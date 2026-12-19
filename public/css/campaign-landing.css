@@ -406,31 +406,7 @@
 .cl-card:hover .cl-card__cta { background: var(--cl-green-2); }
 .cl-card.is-oos .cl-card__cta { background: #6b6b6b; }
 
-/* quick view: appears at the foot of the photo on hover / keyboard focus (photo is square = card width) */
 .cl-card { container-type: inline-size; }
-.cl-card__qv {
-  position: absolute;
-  left: 50%;
-  top: calc(100cqw - 56px);
-  transform: translate(-50%, 8px);
-  padding: 9px 18px;
-  border: 0;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .96);
-  color: var(--cl-green);
-  font-size: 13px;
-  font-weight: 800;
-  white-space: nowrap;
-  box-shadow: 0 8px 18px -8px rgba(0, 0, 0, .45);
-  opacity: 0;
-  pointer-events: none;
-  cursor: pointer;
-  transition: opacity .15s ease, transform .15s ease;
-}
-.cl-card:hover .cl-card__qv,
-.cl-card__qv:focus-visible { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
-.cl-card__qv:hover { background: #fff; color: var(--cl-green-2); }
-.cl-card__qv:focus-visible { outline: 3px solid var(--cl-green); outline-offset: 2px; }
 
 .cl-empty { padding: 48px 16px; text-align: center; color: var(--cl-muted); }
 .cl-empty p { margin: 0 0 14px; font-size: 16px; }
@@ -529,7 +505,6 @@
   .cl-flag { top: 8px; left: 8px; padding: 4px 8px; font-size: 10px; }
   .cl-roundel { top: 8px; right: 8px; width: 48px; height: 48px; font-size: 9.5px; }
   .cl-roundel strong { font-size: 14px; }
-  .cl-card__qv { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

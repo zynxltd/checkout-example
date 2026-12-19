@@ -2,6 +2,7 @@
     $nav = [
         'home' => ['label' => 'Account Home', 'route' => 'demo.account.home', 'icon' => 'home'],
         'orders' => ['label' => 'Orders', 'route' => 'demo.account.orders', 'icon' => 'orders'],
+        'wishlist' => ['label' => 'Wishlist', 'route' => 'demo.wishlist', 'icon' => 'wish'],
         'information' => ['label' => 'Account Information', 'route' => 'demo.account.information', 'icon' => 'info'],
         'delivery' => ['label' => 'Delivery Information', 'route' => 'demo.account.delivery', 'icon' => 'delivery'],
     ];

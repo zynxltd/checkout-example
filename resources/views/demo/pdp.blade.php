@@ -274,6 +274,8 @@
                     </div>
                 </div>
 
+                @include('demo.partials.wish-button', ['sku' => $product['sku'], 'name' => $product['title'], 'text' => true])
+
                 <div class="pp-wrapper">
                     <div class="inner">
                         <p class="demo-pdp-pay-later-live">
