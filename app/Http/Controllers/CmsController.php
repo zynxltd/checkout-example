@@ -6,6 +6,7 @@ use App\Cms\Categories;
 use App\Cms\Cms;
 use App\Cms\Documents;
 use App\Cms\Links;
+use App\Cms\LiveContent;
 use App\Cms\Pages;
 use App\Cms\Products;
 use App\Cms\Schema;
@@ -20,6 +21,7 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\Response;
+use Throwable;
 
 class CmsController extends Controller
 {
@@ -226,6 +228,28 @@ class CmsController extends Controller
         Cms::make()->put('product/'.$sku, $clean + $doc['data']);
 
         return response()->json(['message' => 'Saved']);
+    }
+
+    /** Fill products from their pages on yougarden.com. Local machines only: it writes to the project's own files. */
+    public function import(): View
+    {
+        abort_unless(app()->environment('local'), 404);
+        $done = LiveContent::all();
+        $skus = array_values(array_filter(array_map(strval(...), array_keys(Products::all())), static fn (string $sku): bool => LiveContent::url($sku) !== null));
+
+        return view('cms.import', ['skus' => $skus, 'missing' => array_values(array_filter($skus, static fn (string $sku): bool => ! isset($done[$sku])))]);
+    }
+
+    public function importOne(string $sku): JsonResponse
+    {
+        abort_unless(app()->environment('local') && Products::find($sku), 404);
+        try {
+            return response()->json(['found' => LiveContent::import(strtoupper($sku)) !== null]);
+        } catch (Throwable $e) {
+            report($e);
+
+            return response()->json(['message' => 'yougarden.com did not answer for '.$sku.'.'], 502);
+        }
     }
 
     public function find(): JsonResponse

@@ -25,7 +25,7 @@ class Products
         'rating' => null, 'reviews' => null, 'popular_views' => null,
         'bullet_points' => [], 'features' => [],
         'description' => '', 'care' => '', 'tips' => '', 'delivery' => '',
-        'planting_months' => [], 'flowering_months' => [],
+        'planting_months' => [], 'flowering_months' => [], 'fruiting_months' => [],
         'also_bought' => [], 'handpicked' => [],
         'seo_title' => '', 'seo_description' => '',
     ];
@@ -176,13 +176,13 @@ class Products
         ]));
 
         $calendar = null;
-        if ($p['planting_months'] || $p['flowering_months']) {
+        if ($p['planting_months'] || $p['flowering_months'] || $p['fruiting_months']) {
             $season = static fn (string $id, array $months): array => ['id' => $id, 'ranges' => array_map(static function (string $m): array {
                 $i = (int) array_search($m, self::MONTHS, true);
 
                 return ['from' => $i, 'to' => $i];
             }, $months)];
-            $calendar = ['months' => self::MONTHS, 'seasons' => [$season('planting', $p['planting_months']), $season('flowering', $p['flowering_months'])]];
+            $calendar = ['months' => self::MONTHS, 'seasons' => array_values(array_filter([$season('planting', $p['planting_months']), $season('flowering', $p['flowering_months']), $season('fruiting', $p['fruiting_months'])], static fn (array $s): bool => $s['ranges'] !== []))];
         }
 
         $related = static fn (array $skus): array => array_values(array_filter(array_map(self::find(...), $skus), static fn (?array $r): bool => $r !== null && $r['status'] === 'live' && $r['sku'] !== $p['sku']));
@@ -296,10 +296,51 @@ class Products
                     $add((string) $sku, [], ['name' => $c['name'], 'price' => (float) $c['price'], 'was_price' => $c['was_price'] ?? null, 'variant' => (string) ($c['variant'] ?? ''), 'image' => self::photo($c['image'])]);
                 }
             }
+            foreach (LiveContent::all() as $sku => $live) {
+                if (isset($all[$sku])) {
+                    $all[$sku] = self::withLive($all[$sku], $live, $aliases);
+                }
+            }
             Cms::make()->remember('products:default-aliases', static fn () => $aliases);
 
             return $all;
         });
+    }
+
+    /**
+     * Fills what the mock-up's own data leaves empty with the words and photos from yougarden.com. Names, prices and ratings stay as they are.
+     *
+     * @param  array<string, mixed>  $p
+     * @param  array<string, mixed>  $live
+     * @param  array<string, string>  $aliases
+     * @return array<string, mixed>
+     */
+    private static function withLive(array $p, array $live, array &$aliases): array
+    {
+        foreach (['tagline', 'variant', 'gallery', 'vimeo_id', 'features', 'bullet_points', 'description', 'care', 'tips', 'delivery', 'planting_months', 'flowering_months', 'fruiting_months', 'also_bought'] as $field) {
+            if (empty($p[$field]) && ! empty($live[$field])) {
+                $p[$field] = $live[$field];
+            }
+        }
+        if (! $p['variants']) {
+            // Not a pack that is a product of its own here
+            $packs = array_values(array_filter($live['variants'] ?? [], static fn (array $v): bool => ($aliases[$v['sku']] ?? $p['sku']) === $p['sku']));
+            if (count($packs) > 1) {
+                // The pack at the advertised price comes first, so cards, page and basket agree
+                usort($packs, static fn (array $a, array $b): int => (! $b['out_of_stock'] && $b['price'] === (float) $p['price']) <=> (! $a['out_of_stock'] && $a['price'] === (float) $p['price']));
+                $p['variants'] = $packs;
+                if ((float) self::mainPack($p)['price'] !== (float) $p['price']) {
+                    $p['card_price'] ??= $p['price'];
+                }
+                foreach ($packs as $v) {
+                    $aliases[$v['sku']] = $p['sku'];
+                }
+            } elseif ($packs && $p['variant'] === '') {
+                $p['variant'] = $packs[0]['label'];
+            }
+        }
+
+        return $p;
     }
 
     /** "/item-s-pa185/imperata" => "PA185" */

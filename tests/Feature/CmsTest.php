@@ -262,7 +262,7 @@ class CmsTest extends TestCase
     public function test_every_product_page_has_the_same_design(): void
     {
         foreach (['511603', '300165', '600004'] as $sku) {
-            $this->get(Products::url(Products::all()[$sku]))->assertOk()->assertSee('demo-pdp--yg-live', false)->assertSee('yg-pdp-601.js', false)->assertSee('Supplied as')->assertSee('tab-content-description', false);
+            $this->get(Products::url(Products::all()[$sku]))->assertOk()->assertSee('demo-pdp--yg-live', false)->assertSee('yg-pdp-601.js', false)->assertSee('class="points"', false)->assertSee('tab-content-description', false);
         }
         $this->assertNotContains('600004', \App\Cms\Categories::skus('grow-your-own-fruit-and-veg/fruit-trees')); // Tulip 'Apricot Foxx'
     }

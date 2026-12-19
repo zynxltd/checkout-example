@@ -38,6 +38,7 @@
                 <div class="table-key">
                     <div class="row plant"><span class="swatch" aria-hidden="true"></span> Planting Time</div>
                     <div class="row flower"><span class="swatch" aria-hidden="true"></span> Flowering Time</div>
+                    @if (collect($cal['seasons'])->contains('id', 'fruiting'))<div class="row fruit"><span class="swatch" aria-hidden="true"></span> Fruiting Time</div>@endif
                 </div>
 
                 <table class="blooming-table" aria-label="Plant calendar">
@@ -53,7 +54,7 @@
                             <tr class="blooming-row blooming-row--{{ $season['id'] }}">
                                 @for ($m = 0; $m < $monthCount; $m++)
                                     @php $on = $isActive($m, $season['ranges']); @endphp
-                                    <td class="{{ $on ? ($season['id'] === 'flowering' ? 'shade-flower' : 'shade-plant') : '' }}">
+                                    <td class="{{ $on ? ['planting' => 'shade-plant', 'flowering' => 'shade-flower', 'fruiting' => 'shade-fruit'][$season['id']] : '' }}">
                                         @if ($on)<span class="bar" aria-hidden="true"></span>@endif
                                     </td>
                                 @endfor

@@ -120,6 +120,8 @@ Route::prefix('cms')->name('cms.')->group(function () {
         Route::delete('pictures/{file}', [CmsController::class, 'removePicture'])->where('file', '[A-Za-z0-9._-]+')->name('pictures.delete');
         Route::get('choices', [CmsController::class, 'choices'])->name('choices');
         Route::get('find', [CmsController::class, 'find'])->name('find');
+        Route::get('import', [CmsController::class, 'import'])->name('import');
+        Route::post('import/{sku}', [CmsController::class, 'importOne'])->where('sku', '[A-Za-z0-9]+')->name('import.one');
         Route::post('draft/{key}', [CmsController::class, 'draft'])->where('key', '.+')->name('draft');
         Route::post('quick/{sku}', [CmsController::class, 'quick'])->where('sku', '[A-Za-z0-9]+')->name('quick');
     });

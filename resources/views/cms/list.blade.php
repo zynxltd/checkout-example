@@ -24,6 +24,9 @@
     @endif
     <button type="submit" class="btn">Create</button>
 </form>
+@if ($type === 'products' && app()->environment('local'))
+    <p class="help"><a href="{{ route('cms.import') }}">Fill in products from yougarden.com</a></p>
+@endif
 <form class="find" method="get">
     <input type="search" name="q" value="{{ $q }}" placeholder="Search by {{ $by }}" aria-label="Search by {{ $by }}">
     @if ($show)<input type="hidden" name="show" value="{{ $show }}">@endif
