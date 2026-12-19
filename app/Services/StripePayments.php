@@ -17,8 +17,8 @@ class StripePayments
 
     private const API_VERSION = '2026-12-16.endive';
 
-    /** Apple Pay and Google Pay are part of "card". Klarna, Clearpay and Link are left out on purpose. */
-    public const METHODS = ['card', 'paypal', 'amazon_pay'];
+    /** Apple Pay and Google Pay are part of "card"; Stripe calls Clearpay "afterpay_clearpay". Link is left out on purpose. */
+    public const METHODS = ['card', 'paypal', 'amazon_pay', 'klarna', 'afterpay_clearpay'];
 
     private const PENDING = 'stripe_pending';
 
@@ -142,11 +142,9 @@ class StripePayments
     {
         $details = $intent['latest_charge']['payment_method_details'] ?? [];
 
-        if (($details['type'] ?? '') === 'paypal') {
-            return 'PayPal';
-        }
-        if (($details['type'] ?? '') === 'amazon_pay') {
-            return 'Amazon Pay';
+        $names = ['paypal' => 'PayPal', 'amazon_pay' => 'Amazon Pay', 'klarna' => 'Klarna', 'afterpay_clearpay' => 'Clearpay'];
+        if (isset($names[$details['type'] ?? ''])) {
+            return $names[$details['type']];
         }
 
         $card = $details['card'] ?? [];

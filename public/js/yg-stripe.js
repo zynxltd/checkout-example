@@ -81,16 +81,15 @@
         const express = elements.create('expressCheckout', {
             buttonHeight: isPhone ? 44 : 48,
             buttonTheme: { applePay: 'black', googlePay: 'black', paypal: 'gold' },
-            buttonType: { applePay: 'plain', googlePay: 'plain', paypal: 'checkout' },
-            paymentMethodOrder: ['paypal', 'amazon_pay', 'apple_pay', 'google_pay'],
+            buttonType: { applePay: 'plain', googlePay: 'plain', paypal: 'checkout', klarna: 'pay' },
+            paymentMethodOrder: ['paypal', 'amazon_pay', 'apple_pay', 'google_pay', 'klarna'],
             // Same rule as the mock-up: Apple Pay on Apple devices, Google Pay everywhere else
             paymentMethods: {
                 applePay: isApple && cfg.showApplePay ? 'always' : 'never',
                 googlePay: isApple ? 'never' : 'always',
                 link: 'never',
-                klarna: 'never',
             },
-            layout: { maxColumns: isPhone ? 2 : 3, overflow: 'never' },
+            layout: { maxColumns: isPhone ? 2 : 4, overflow: 'never' },
             emailRequired: true,
             phoneNumberRequired: false,
             billingAddressRequired: true,
@@ -160,7 +159,7 @@
 
             const details = Object.fromEntries(new FormData(form).entries());
             const method = details.payment_method || 'card';
-            if (method !== 'card' && method !== 'paypal') throw new Error('Please choose card or PayPal.');
+            if (!['card', 'paypal', 'klarna', 'clearpay'].includes(method)) throw new Error('Please choose a way to pay.');
 
             const clientSecret = await startPayment(details);
 
@@ -171,19 +170,35 @@
             }
 
             const value = (key) => (details[`billing_${key}`] || '').trim() || undefined;
+            const billing = {
+                name: [value('first_name'), value('last_name')].filter(Boolean).join(' ') || undefined,
+                email: (details.email || '').trim() || undefined,
+                address: {
+                    line1: value('address1'),
+                    line2: value('address2'),
+                    city: value('city'),
+                    postal_code: value('postcode'),
+                    country: value('region') || 'GB',
+                },
+            };
+
+            if (method === 'klarna' || method === 'clearpay') {
+                // Both send the customer to their own site and back to returnUrl
+                const confirm = method === 'klarna' ? stripe.confirmKlarnaPayment : stripe.confirmAfterpayClearpayPayment;
+                const { error } = await confirm.call(stripe, clientSecret, {
+                    payment_method: { billing_details: billing },
+                    return_url: cfg.returnUrl,
+                });
+                if (error) throw error;
+                return;
+            }
+
             const { error, paymentIntent } = await stripe.confirmCardPayment(clientSecret, {
                 payment_method: {
                     card: cardNumber,
                     billing_details: {
-                        name: form.querySelector('[autocomplete="cc-name"]')?.value.trim() || undefined,
-                        email: (details.email || '').trim() || undefined,
-                        address: {
-                            line1: value('address1'),
-                            line2: value('address2'),
-                            city: value('city'),
-                            postal_code: value('postcode'),
-                            country: value('region') || 'GB',
-                        },
+                        ...billing,
+                        name: form.querySelector('[autocomplete="cc-name"]')?.value.trim() || billing.name,
                     },
                 },
             });

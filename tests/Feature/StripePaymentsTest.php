@@ -82,7 +82,7 @@ class StripePaymentsTest extends TestCase
 
         Http::assertSent(fn ($r) => (int) $r['amount'] === $this->pence()
             && $r['currency'] === 'gbp'
-            && $r['allowed_payment_method_types'] === ['card', 'paypal', 'amazon_pay']
+            && $r['allowed_payment_method_types'] === ['card', 'paypal', 'amazon_pay', 'klarna', 'afterpay_clearpay']
             && $r['shipping']['address']['postal_code'] === 'PE1 1AA');
     }
 
