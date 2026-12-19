@@ -124,8 +124,9 @@
                 </a>
 
                 {{-- Shows once something is saved, so the header stays clean --}}
-                <a class="yh__util yh__util--wish" href="{{ route('demo.wishlist') }}" data-wish-link hidden aria-label="Your wishlist">
+                <a class="yh__util yh__util--wish" href="{{ route('demo.wishlist') }}" data-wish-link hidden title="Wishlist">
                     <span class="yh__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 20.3S3.8 15.2 3.8 9.4A4.5 4.5 0 0 1 12 6.8a4.5 4.5 0 0 1 8.2 2.6c0 5.8-8.2 10.9-8.2 10.9z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span class="yh__badge" data-wish-count></span></span>
+                    <span class="yh__util-text"><span class="yh__util-label">Wishlist</span></span>
                 </a>
 
                 <div class="yh__acc">

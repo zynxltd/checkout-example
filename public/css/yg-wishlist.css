@@ -29,3 +29,5 @@
 .wl__empty { padding: 40px 20px 60px; text-align: center; font-size: 18px; }
 .wl__empty[hidden], .wl__note[hidden] { display: none; }
 .wl__btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 10px; background: #264f1c; color: #fff !important; font-weight: 700; text-decoration: none !important; }
+/* No room for the word on smaller laptops: icon only, still read out by screen readers */
+@media (max-width: 1339.98px) { .nav-photo .yh .yh__util--wish .yh__util-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
