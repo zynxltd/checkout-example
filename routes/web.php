@@ -8,6 +8,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PlantFinderController;
 use App\Http\Controllers\ListingController;
 use App\Http\Controllers\PreviewLoginController;
+use App\Http\Controllers\StripeController;
 use App\Http\Controllers\TvLiveController;
 use Illuminate\Support\Facades\Route;
 
@@ -68,6 +69,8 @@ Route::middleware(['demo.preview', 'demo.drawer-variant'])->group(function () {
     Route::post('/checkout/complete', [CheckoutController::class, 'complete'])->name('demo.checkout.complete');
     Route::post('/checkout/voucher', [CheckoutController::class, 'applyVoucher'])->name('demo.checkout.voucher');
     Route::delete('/checkout/voucher', [CheckoutController::class, 'removeVoucher'])->name('demo.checkout.voucher.remove');
+    Route::post('/checkout/stripe/intent', [StripeController::class, 'intent'])->name('demo.stripe.intent');
+    Route::get('/checkout/stripe/return', [StripeController::class, 'return'])->name('demo.stripe.return');
     Route::get('/checkout/confirmation', [CheckoutController::class, 'confirmation'])->name('demo.checkout.confirmation');
 
     Route::prefix('cart')->group(function () {

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Services\DemoAccount;
 use App\Services\DemoCart;
+use App\Services\StripePayments;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -64,9 +65,22 @@ class CheckoutController extends Controller
                 ->with('checkout_notice', 'Your basket is empty — add items before checkout.');
         }
 
+        $skip = $request->boolean('prototype_skip');
+
+        // With Stripe on, an order with something to pay is only placed once Stripe confirms the payment.
+        if (! $skip && StripePayments::enabled() && DemoCart::state()['total'] > 0) {
+            $message = 'Your payment did not go through. Please try again.';
+
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json(['error' => $message, 'redirect' => route('demo.checkout')], 402);
+            }
+
+            return redirect()->route('demo.checkout')->with('checkout_notice', $message);
+        }
+
         // Backstop for the client-side checks in yg-checkout.js: never place an order from an empty form.
         // Prototype tools "Skip to order confirmation" places the order without the form checks.
-        $problems = $request->boolean('prototype_skip') ? [] : self::checkoutProblems($request);
+        $problems = $skip ? [] : self::checkoutProblems($request, ! StripePayments::enabled());
         if ($problems !== []) {
             $message = 'Please check your details: '.implode(' ', $problems);
 
@@ -100,6 +114,26 @@ class CheckoutController extends Controller
                 ->with('checkout_notice', 'Could not complete payment. Please try again.');
         }
 
+        $redirect = self::confirmationUrl($order);
+
+        if ($request->expectsJson() || $request->ajax()) {
+            return response()->json([
+                'ok' => true,
+                'order_number' => $order['number'] ?? null,
+                'redirect' => $redirect,
+            ]);
+        }
+
+        return redirect()->to($redirect);
+    }
+
+    /**
+     * Keep the receipt and return its confirmation page address.
+     *
+     * @param  array<string, mixed>  $order
+     */
+    public static function confirmationUrl(array $order): string
+    {
         $receipt = Str::random(40);
         // Always use file cache — demo/cloud has no database (CACHE_STORE=database 500s).
         try {
@@ -113,17 +147,7 @@ class CheckoutController extends Controller
         session()->flash('demo_checkout_order', $order);
         session()->save();
 
-        $redirect = route('demo.checkout.confirmation', ['receipt' => $receipt]);
-
-        if ($request->expectsJson() || $request->ajax()) {
-            return response()->json([
-                'ok' => true,
-                'order_number' => $order['number'] ?? null,
-                'redirect' => $redirect,
-            ]);
-        }
-
-        return redirect()->to($redirect);
+        return route('demo.checkout.confirmation', ['receipt' => $receipt]);
     }
 
     public function confirmation(Request $request): View|RedirectResponse
@@ -225,7 +249,7 @@ class CheckoutController extends Controller
      *
      * @return list<string>
      */
-    private static function checkoutProblems(Request $request): array
+    public static function checkoutProblems(Request $request, bool $checkCard = true): array
     {
         $problems = [];
         $loggedIn = DemoAccount::checkoutPrefill() !== null;
@@ -245,7 +269,7 @@ class CheckoutController extends Controller
             $problems[] = 'Enter your delivery address.';
         }
 
-        if ($value('payment_method') === '' || $value('payment_method') === 'card') {
+        if ($checkCard && ($value('payment_method') === '' || $value('payment_method') === 'card')) {
             $digits = preg_replace('/\D/', '', $value('card_number'));
             if (strlen($digits) < 13 || strlen($digits) > 19 || ! self::luhn($digits)) {
                 $problems[] = 'Enter a valid card number.';

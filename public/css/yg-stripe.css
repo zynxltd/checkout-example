@@ -1,0 +1,31 @@
+/* Stripe payment buttons and card fields (only loaded when Stripe test keys are set) */
+.yg-stripe-express {
+    position: absolute;
+    visibility: hidden;
+    width: 100%;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+}
+.payment-grid-wrap,
+.co-express { position: relative; }
+.yg-stripe-ready .yg-stripe-express {
+    position: static;
+    visibility: visible;
+    pointer-events: auto;
+}
+.yg-stripe-ready > .payment-grid,
+.yg-stripe-ready > .co-express__buttons { display: none !important; }
+
+.yg-stripe-field { cursor: text; }
+.yg-stripe-field > .__PrivateStripeElement { width: 100%; }
+.yg-stripe-field.is-focused { border-color: #005c2f; box-shadow: 0 0 0 1px #005c2f; }
+.yg-stripe-field.is-invalid { border-color: #b3261e; }
+
+.yg-stripe-error {
+    margin: 10px 0;
+    color: #b3261e;
+    font-size: 14px;
+    line-height: 1.4;
+}
+.yg-stripe-error[hidden] { display: none; }

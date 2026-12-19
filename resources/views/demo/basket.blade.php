@@ -118,6 +118,7 @@
                         </div>
                         @endif
                     </div>
+                    @include('demo.partials.stripe-express')
                 </div>
 
                 @if(!empty($cart['show_welcome_back']))
@@ -435,6 +436,7 @@
         </div>
     </div>
 </div>
+@include('demo.partials.stripe-scripts')
 <script src="{{ asset('js/demo-prototype-stack.js') }}?v={{ \App\Support\AssetVersion::of('js/demo-prototype-stack.js') }}" defer></script>
 <script src="{{ asset('js/demo-basket-page.js') }}?v={{ \App\Support\AssetVersion::of('js/demo-basket-page.js') }}" defer></script>
 @endsection

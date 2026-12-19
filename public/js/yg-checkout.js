@@ -890,6 +890,16 @@
 
             form.classList.add('is-submitting');
             btn.setAttribute('aria-busy', 'true');
+
+            // Stripe on: take the payment first; Stripe then sends the customer to the confirmation page
+            if (!skip && window.__YG_STRIPE) {
+                e.preventDefault();
+                window.YGStripe.pay(form).finally(() => {
+                    form.classList.remove('is-submitting');
+                    btn.removeAttribute('aria-busy');
+                });
+                return;
+            }
             // Do not disable the button here — that can cancel the native submit
             // in some browsers. CSS (.is-submitting) blocks double clicks.
         });

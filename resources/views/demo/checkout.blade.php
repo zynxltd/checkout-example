@@ -31,6 +31,7 @@ data-co-line-count="{{ count($cart['items']) }}"
     $totalSavings = (float) ($cart['total_savings'] ?? 0);
     $payImg = fn (string $file) => asset('images/payments/' . $file);
     $ygPay = fn (string $file) => asset('images/payments/footer/' . $file);
+    $stripeOn = \App\Services\StripePayments::enabled() && $cart['total'] > 0;
     $checkoutAccount = $checkout_account ?? null;
     $checkoutBilling = $checkoutAccount['billing'] ?? [];
     $checkoutDelivery = $checkoutAccount['delivery'] ?? [];
@@ -78,6 +79,7 @@ data-co-line-count="{{ count($cart['items']) }}"
                 <h2 id="co-express-title" class="co-express__title">Choose an express checkout</h2>
                 <input type="hidden" id="demo-show-apple-pay" value="{{ ($cart['show_apple_pay'] ?? true) ? '1' : '0' }}">
                 @include('demo.partials.checkout-express-buttons')
+                @include('demo.partials.stripe-express')
             </section>
 
             @if(!empty($cart['checkout_codes_top']))
@@ -460,6 +462,23 @@ data-co-line-count="{{ count($cart['items']) }}"
                                 </span>
                             </label>
                             <div class="co-payopt__panel" id="co-payopt-card">
+                                @if($stripeOn)
+                                {{-- Stripe's own secure fields: card details never reach this site --}}
+                                <div class="co-field">
+                                    <span class="co-field__label" id="yg-stripe-number-label">Card number</span>
+                                    <div class="co-field__input yg-stripe-field" id="yg-stripe-number" aria-labelledby="yg-stripe-number-label"></div>
+                                </div>
+                                <div class="co-field-row">
+                                    <div class="co-field">
+                                        <span class="co-field__label" id="yg-stripe-expiry-label">Expiry date (MM / YY)</span>
+                                        <div class="co-field__input yg-stripe-field" id="yg-stripe-expiry" aria-labelledby="yg-stripe-expiry-label"></div>
+                                    </div>
+                                    <div class="co-field">
+                                        <span class="co-field__label" id="yg-stripe-cvc-label">Security code</span>
+                                        <div class="co-field__input yg-stripe-field" id="yg-stripe-cvc" aria-labelledby="yg-stripe-cvc-label"></div>
+                                    </div>
+                                </div>
+                                @else
                                 <label class="co-field">
                                     <span class="co-field__label">Card number</span>
                                     <input type="text" name="card_number" class="co-field__input" inputmode="numeric" autocomplete="cc-number" maxlength="23" placeholder=" ">
@@ -474,6 +493,7 @@ data-co-line-count="{{ count($cart['items']) }}"
                                         <input type="text" class="co-field__input" autocomplete="cc-csc" inputmode="numeric" maxlength="4" placeholder=" ">
                                     </label>
                                 </div>
+                                @endif
                                 <label class="co-field">
                                     <span class="co-field__label">Name on card</span>
                                     <input type="text" class="co-field__input" autocomplete="cc-name">
@@ -518,6 +538,9 @@ data-co-line-count="{{ count($cart['items']) }}"
                 @include('demo.partials.checkout-marketing-opt-out')
                 @endif
 
+                @if($stripeOn)
+                <p class="yg-stripe-error" id="yg-stripe-pay-error" role="alert" hidden></p>
+                @endif
                 <button type="submit" class="co-pay-now" id="co-pay-now">
                     <svg class="co-pay-now__lock" aria-hidden="true" viewBox="0 0 448 512" width="13" height="15"><path fill="currentColor" d="M400 224h-24v-72C376 68.2 307.8 0 224 0S72 68.2 72 152v72H48c-26.5 0-48 21.5-48 48v192c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V272c0-26.5-21.5-48-48-48zm-104 0H152v-72c0-39.7 32.3-72 72-72s72 32.3 72 72v72z"/></svg>
                     <span>Pay now · £{{ number_format($cart['total'], 2) }}</span>
@@ -688,6 +711,7 @@ data-co-line-count="{{ count($cart['items']) }}"
         window.__YG_CHECKOUT_ACCOUNT = @json($checkoutAccountJs);
     </script>
     @endif
+    @include('demo.partials.stripe-scripts')
     <script src="{{ asset('js/demo-prototype-stack.js') }}?v={{ \App\Support\AssetVersion::of('js/demo-prototype-stack.js') }}" defer></script>
     <script src="{{ asset('js/yg-checkout.js') }}?v={{ \App\Support\AssetVersion::of('js/yg-checkout.js') }}" defer></script>
 @endpush

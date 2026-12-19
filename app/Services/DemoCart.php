@@ -2319,9 +2319,10 @@ class DemoCart
      * Simulate checkout completion: snapshot basket, clear cart, store receipt in session.
      *
      * @param  array<string, mixed>  $input
+     * @param  string|null  $paidWith  How it was really paid (from Stripe); null for a pretend payment
      * @return array<string, mixed>
      */
-    public static function placeOrder(array $input): array
+    public static function placeOrder(array $input, ?string $paidWith = null): array
     {
         $cart = self::state();
 
@@ -2350,7 +2351,7 @@ class DemoCart
         $last4 = strlen($cardNumber) >= 4 ? substr($cardNumber, -4) : '4242';
         $paymentMethod = (string) ($input['payment_method'] ?? 'card');
 
-        $paymentSummary = match ($paymentMethod) {
+        $paymentSummary = $paidWith ?? match ($paymentMethod) {
             'paypal' => 'PayPal',
             'clearpay' => 'Clearpay',
             'klarna' => 'Klarna',
