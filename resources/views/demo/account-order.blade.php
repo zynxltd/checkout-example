@@ -88,7 +88,6 @@
             <a
                 href="{{ \App\Services\DemoAccount::orderTrackingUrl($order) }}"
                 class="demo-account-btn demo-account-btn--track"
-                @if (! empty($order['tracking_url'])) target="_blank" rel="noopener" @endif
             >Track Order</a>
         </div>
     @endif

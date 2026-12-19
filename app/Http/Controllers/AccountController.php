@@ -198,14 +198,6 @@ class AccountController extends Controller
             return redirect()->route('demo.account.orders');
         }
 
-        if (! empty($order['tracking_url'])) {
-            return redirect()->away($order['tracking_url']);
-        }
-
-        if (($order['id'] ?? '') === 'OR15284193' && ! empty($order['tracking'])) {
-            return redirect()->away(DemoAccount::WHISTL_DEMO_TRACKING_URL);
-        }
-
         if (empty($order['tracking'])) {
             return redirect()->route('demo.account.order', ['orderId' => $orderId]);
         }

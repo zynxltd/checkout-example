@@ -6,8 +6,6 @@ class DemoAccount
 {
     public const SESSION_KEY = 'demo_account_user';
 
-    public const WHISTL_DEMO_TRACKING_URL = 'https://despatch.whistl.co.uk/Tracking/reference/H06A8A0004034411';
-
     public static function defaultUser(): array
     {
         return self::guestUser();
@@ -769,7 +767,7 @@ class DemoAccount
     }
 
     /**
-     * Shared Patio Potato demo order — OR15284193 with live Whistl tracking.
+     * Shared Patio Potato demo order — OR15284193 with its tracking history.
      *
      * @param  array<string, mixed>  $billing
      * @param  array<string, mixed>  $delivery
@@ -784,7 +782,6 @@ class DemoAccount
             'subtotal' => 12.72,
             'status' => 'Order completed',
             'tracking' => 'H06A8A0004034411',
-            'tracking_url' => self::WHISTL_DEMO_TRACKING_URL,
             'sender_reference' => 'SD14690111',
             'recipient_reference' => 'OR15284193',
             'carrier' => 'Evri',
@@ -808,14 +805,6 @@ class DemoAccount
     /** @return array<string, string>|null */
     public static function orderTrackingUrl(array $order): ?string
     {
-        if (! empty($order['tracking_url'])) {
-            return (string) $order['tracking_url'];
-        }
-
-        if (($order['id'] ?? '') === 'OR15284193' && ! empty($order['tracking'])) {
-            return self::WHISTL_DEMO_TRACKING_URL;
-        }
-
         if (empty($order['tracking'])) {
             return null;
         }
