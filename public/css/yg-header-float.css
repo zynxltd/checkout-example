@@ -96,9 +96,3 @@
     .nav-photo .yh__promises p:first-child { opacity: 1; visibility: visible; }
 }
 .nav-photo .yh .yh__search .demo-header__search-input { text-overflow: ellipsis; }
-
-/* Homepage: white header under the stone promises. Delete this block to go back to all stone */
-.nav-photo body.demo-home-argos .yh { --yh-strip-bg: var(--yg-stone, #f2e7d8); --yh-stone: #fff; --yh-fill: #f7f0e6; }
-.nav-photo body.demo-home-argos .yh .yh__promises { background: var(--yh-strip-bg); }
-.nav-photo body.demo-home-argos .yh .yh__search .demo-header__search-input,
-.nav-photo body.demo-home-argos .yh :is(.yh__burger, .yh__util:not(.yh__util--club) .yh__ico, .yh__basket .yh__util--basket .yh__ico--basket) { background: var(--yh-fill); }
