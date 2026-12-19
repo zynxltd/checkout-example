@@ -23,6 +23,12 @@ class CmsAuth extends Controller
         return (string) config('cms.password') === '' && app()->environment('local');
     }
 
+    /** Whether this visitor may use the CMS right now. */
+    public static function allowed(): bool
+    {
+        return self::signedIn() || self::openLocally();
+    }
+
     public function show(): View|RedirectResponse
     {
         if (self::signedIn() || self::openLocally()) {

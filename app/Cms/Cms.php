@@ -46,6 +46,31 @@ class Cms
         $this->memo = [];
     }
 
+    /** Show a draft for the rest of this request only. Nothing is saved. @param array<string, mixed> $data */
+    public function showDraft(string $key, array $data): void
+    {
+        $this->memo = ['doc:'.$key => $data];
+        if (str_contains($key, '/')) {
+            [$type, $id] = explode('/', $key, 2);
+            $ids = $this->ids($type);
+            $this->memo['ids:'.$type] = array_values(array_unique([...$ids, $id]));
+        }
+    }
+
+    /** The last things saved, newest first. @return list<array{key: string, time: int}> */
+    public function recent(int $max): array
+    {
+        $found = [];
+        foreach (self::disk()->getDriver()->listContents('content', true) as $file) {
+            if ($file->isFile() && str_ends_with($file->path(), '.json')) {
+                $found[] = ['key' => str_replace('~', '/', substr($file->path(), 8, -5)), 'time' => (int) $file->lastModified()];
+            }
+        }
+        usort($found, static fn (array $a, array $b): int => $b['time'] <=> $a['time']);
+
+        return array_slice($found, 0, $max);
+    }
+
     public function forget(string $key): void
     {
         $this->backup($key);

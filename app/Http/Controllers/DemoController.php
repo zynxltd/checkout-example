@@ -902,7 +902,7 @@ class DemoController extends Controller
     {
         DemoCart::seed();
 
-        return view('demo.pdp', ['cart' => DemoCart::state(), 'product' => Products::page($p) + ['feefo' => $p['sku'] === 'PA021' ? DemoCart::pdpProduct()['feefo'] : null]]);
+        return view('demo.pdp', ['cart' => DemoCart::state(), 'product' => Products::page($p) + ['feefo' => $p['sku'] === 'PA021' ? DemoCart::pdpProduct()['feefo'] : ($p['reviews'] ? ['rating' => (float) $p['rating'], 'max_rating' => 5, 'review_count' => (int) $p['reviews'], 'reviews' => []] : null)]]);
     }
 
     /** /pages/{slug} and /blog/{slug} */

@@ -90,7 +90,9 @@ class Categories
                 $pattern = $words ? '~\b(?:'.implode('|', array_map(static fn (string $w): string => preg_quote($w, '~'), $words)).')(?:s|es)?\b~iu' : null;
                 $tag = self::TAGS[$path] ?? null;
                 foreach (Products::live() as $sku => $p) {
-                    if (($pattern && preg_match($pattern, $p['name'])) || ($tag && in_array($tag, $p['categories'], true)) || in_array($path, $p['categories'], true)) {
+                    // Not the variety in quotes: Tulip 'Apricot Foxx' is not an apricot
+                    $name = preg_replace("~(?<=^|\s)['‘][^'’]+['’](?=[\s,]|$)~u", '', $p['name']);
+                    if (($pattern && preg_match($pattern, (string) $name)) || ($tag && in_array($tag, $p['categories'], true)) || in_array($path, $p['categories'], true)) {
                         $found[$sku] = true;
                     }
                 }
@@ -180,6 +182,20 @@ class Categories
             // Photos sit on a different name for a few categories the menu lists twice
             $all['garden-plants/climbing-plants']['match'] = 'clematis, honeysuckle, jasmine, passion flower, wisteria';
             $all['garden-plants/roses']['match'] = 'rose';
+            // Where one word of the name would bring in the wrong plants
+            foreach ([
+                'garden-plants/roses/climbing-roses' => 'climbing rose, 2019 climbing', 'garden-plants/roses/standard-roses' => 'standard rose',
+                'outdoor-living/bird-feeders-and-feed' => 'bird feeder, bird feed, bird food', 'outdoor-living/grass-seed-and-lawncare' => 'grass seed, lawn',
+                'outdoor-living/plant-protection-and-pest-control/tree-stakes-and-ties' => 'tree stake, tree tie',
+                'trees-and-shrubs/garden-trees/flowering-cherry' => 'flowering cherry',
+                'trees-and-shrubs/hedging-plants/bare-root-hedging-plants/bird-cherry-hedging-plants' => 'bird cherry', 'trees-and-shrubs/hedging-plants/bare-root-hedging-plants/dog-rose-hedging-plants' => 'dog rose',
+                'trees-and-shrubs/hedging-plants/bare-root-hedging-plants/hazel-hedging-plants' => 'hazel hedging', 'trees-and-shrubs/hedging-plants/bare-root-hedging-plants/mixed-native-hedging' => 'native hedging',
+                'trees-and-shrubs/mediterranean-plants-for-uk-gardens/citrus-trees-and-plants/orange-trees' => 'orange tree',
+            ] as $path => $match) {
+                if (isset($all[$path])) {
+                    $all[$path]['match'] = $match;
+                }
+            }
             ksort($all);
 
             return $all;

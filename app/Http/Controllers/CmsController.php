@@ -9,10 +9,13 @@ use App\Cms\Links;
 use App\Cms\Pages;
 use App\Cms\Products;
 use App\Cms\Schema;
+use App\Http\Middleware\CmsOnSite;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
@@ -24,38 +27,67 @@ class CmsController extends Controller
 
     public function dashboard(): View
     {
-        return view('cms.dashboard', [
-            'counts' => ['products' => count(Products::all()), 'pages' => count(Pages::all()), 'categories' => count(Categories::all())],
-        ]);
+        $recent = [];
+        foreach (Cms::make()->recent(8) as $r) {
+            if ($doc = Documents::find($r['key'])) {
+                $recent[] = ['title' => $doc['title'], 'key' => $r['key'], 'when' => Carbon::createFromTimestamp($r['time'])->diffForHumans()];
+            }
+        }
+        $hidden = static fn (array $all): int => count(array_filter($all, static fn (array $x): bool => $x['status'] === 'hidden'));
+        $todo = array_filter([
+            [count(array_filter(Pages::all(), self::needsWording(...))), 'page needs its final wording', 'pages need their final wording', route('cms.list', ['pages', 'show' => 'todo'])],
+            [count(array_filter(Products::all(), static fn (array $p): bool => ! Products::inStock($p))), 'product is out of stock', 'products are out of stock', route('cms.list', ['products', 'show' => 'out'])],
+            [$hidden(Products::all()), 'product is hidden', 'products are hidden', route('cms.list', ['products', 'show' => 'hidden'])],
+            [$hidden(Pages::all()), 'page is hidden', 'pages are hidden', route('cms.list', ['pages', 'show' => 'hidden'])],
+            [$hidden(Categories::all()), 'category is hidden', 'categories are hidden', route('cms.list', ['categories', 'show' => 'hidden'])],
+        ], static fn (array $t): bool => $t[0] > 0);
+
+        return view('cms.dashboard', ['recent' => $recent, 'todo' => $todo]);
     }
 
     public function index(Request $request, string $type): View
     {
         $q = trim($request->string('q')->toString());
         $show = $request->string('show')->toString();
+        $in = $type === 'products' && Categories::find($request->string('in')->toString()) ? $request->string('in')->toString() : '';
         $rows = match ($type) {
-            'products' => array_map(static fn (array $p): array => ['key' => 'product/'.$p['sku'], 'title' => $p['name'], 'sub' => 'SKU '.$p['sku'].' · £'.number_format((float) Products::mainPack($p)['price'], 2), 'image' => $p['image'], 'url' => Products::url($p), 'status' => $p['status'], 'out' => ! Products::inStock($p), 'search' => $p['sku'].' '.implode(' ', array_column($p['variants'], 'sku'))], Products::all()),
-            'pages' => array_map(static fn (array $p): array => ['key' => 'page/'.$p['slug'], 'title' => $p['title'], 'sub' => ($p['type'] === 'blog' ? 'Blog post · ' : '').Pages::url($p), 'image' => '', 'url' => Pages::url($p), 'status' => $p['status'], 'out' => false, 'search' => $p['slug']], Pages::all()),
-            'categories' => array_map(static fn (array $c): array => ['key' => 'category/'.$c['path'], 'title' => $c['title'], 'sub' => Categories::url($c['path']).' · '.count(Categories::skus($c['path'])).' products', 'image' => $c['image'], 'url' => Categories::url($c['path']), 'status' => $c['status'], 'out' => false, 'search' => $c['path']], Categories::all()),
+            'products' => array_map(static fn (array $p): array => ['key' => 'product/'.$p['sku'], 'sku' => (string) $p['sku'], 'title' => $p['name'], 'sub' => 'SKU '.$p['sku'], 'image' => $p['image'], 'url' => Products::url($p), 'status' => $p['status'], 'out' => ! Products::inStock($p), 'price' => (float) Products::mainPack($p)['price'], 'packs' => count($p['variants']), 'search' => $p['sku'].' '.implode(' ', array_column($p['variants'], 'sku'))], Products::all()),
+            'pages' => array_map(static fn (array $p): array => ['key' => 'page/'.$p['slug'], 'title' => $p['title'], 'sub' => $p['type'] === 'blog' ? 'Blog post' : 'Information page', 'url' => Pages::url($p), 'status' => $p['status'], 'out' => false, 'todo' => self::needsWording($p), 'search' => $p['slug']], Pages::all()),
+            'categories' => array_map(static fn (array $c): array => ['key' => 'category/'.$c['path'], 'path' => $c['path'], 'title' => $c['title'], 'count' => count(Categories::skus($c['path'])), 'url' => Categories::url($c['path']), 'status' => $c['status'], 'out' => false, 'search' => $c['path']], Categories::all()),
         };
         $edited = array_flip(Cms::make()->ids(['products' => 'product', 'pages' => 'page', 'categories' => 'category'][$type]));
+        $inside = $in === '' ? null : array_flip(array_map(strval(...), Categories::skus($in)));
         foreach ($rows as &$row) {
             $row['edited'] = isset($edited[explode('/', $row['key'], 2)[1]]);
         }
         unset($row);
         $rows = array_values(array_filter($rows, static fn (array $r): bool => ($q === '' || mb_stripos($r['title'].' '.$r['search'], $q) !== false)
+            && ($inside === null || isset($inside[$r['sku']]))
             && match ($show) {
-                'hidden' => $r['status'] === 'hidden', 'out' => $r['out'], 'edited' => $r['edited'], default => true
+                'hidden' => $r['status'] === 'hidden', 'out' => $r['out'], 'edited' => $r['edited'], 'todo' => ! empty($r['todo']), default => true
             }));
+        // Categories show as a tree unless they are being searched
+        $tree = null;
+        if ($type === 'categories' && $q === '' && $show === '') {
+            foreach ($rows as $row) {
+                $tree[Categories::parent($row['path']) ?? ''][] = $row;
+            }
+        }
         if ($type !== 'categories') {
             usort($rows, static fn (array $a, array $b): int => strnatcasecmp($a['title'], $b['title']));
         }
         $page = LengthAwarePaginator::resolveCurrentPage();
 
         return view('cms.list', [
-            'type' => $type, 'q' => $q, 'show' => $show,
-            'rows' => (new LengthAwarePaginator(array_slice($rows, ($page - 1) * 40, 40), count($rows), 40, $page, ['path' => route('cms.list', $type)]))->appends(array_filter(['q' => $q, 'show' => $show])),
+            'type' => $type, 'q' => $q, 'show' => $show, 'in' => $in, 'tree' => $tree,
+            'rows' => (new LengthAwarePaginator(array_slice($rows, ($page - 1) * 40, 40), count($rows), 40, $page, ['path' => route('cms.list', $type)]))->appends(array_filter(['q' => $q, 'show' => $show, 'in' => $in])),
         ]);
+    }
+
+    /** @param array<string, mixed> $p */
+    private static function needsWording(array $p): bool
+    {
+        return str_contains($p['body'], 'To do:');
     }
 
     public function create(Request $request, string $type): RedirectResponse
@@ -93,7 +125,7 @@ class CmsController extends Controller
         abort_if(! $doc, 404);
 
         return view('cms.edit', [
-            'doc' => $doc, 'edited' => Cms::make()->get($key) !== null, 'undo' => Cms::make()->hasPrevious($key), 'rev' => self::revision($doc['data']),
+            'doc' => $doc, 'sections' => Documents::sections($key), 'edited' => Cms::make()->get($key) !== null, 'undo' => Cms::make()->hasPrevious($key), 'rev' => self::revision($doc['data']),
         ]);
     }
 
@@ -162,6 +194,43 @@ class CmsController extends Controller
         return $doc['deletable']
             ? redirect()->route('cms.list', $doc['back'])->with('done', $doc['title'].' has been deleted.')
             : redirect()->route('cms.edit', $key)->with('done', 'This is back to its starting content.');
+    }
+
+    /** Keep what is on the editor's screen for an hour, so the preview can show it before it is saved. */
+    public function draft(Request $request, string $key): JsonResponse
+    {
+        $doc = Documents::find($key);
+        abort_if(! $doc, 404);
+        $errors = []; // unfinished is fine in a preview
+        $data = Schema::clean($doc['fields'], $request->input('data'), $errors);
+        Cache::put(CmsOnSite::cacheKey(), ['key' => $key, 'data' => array_intersect_key($doc['data'], ['sku' => 1, 'slug' => 1, 'path' => 1]) + $data], now()->addHour());
+
+        return response()->json(['ok' => true]);
+    }
+
+    /** One price, stock or status change from the product list. */
+    public function quick(Request $request, string $sku): JsonResponse
+    {
+        $doc = Documents::find('product/'.$sku);
+        abort_if(! $doc, 404);
+        $name = $request->string('field')->toString();
+        if (! in_array($name, ['price', 'in_stock', 'status'], true) || ($name !== 'status' && $doc['data']['variants'])) {
+            return response()->json(['message' => 'Open the product to change this.'], 422);
+        }
+        $errors = [];
+        $value = $request->input('value');
+        $clean = Schema::clean([$name => $doc['fields'][$name] + ($name === 'price' ? ['required' => true] : [])], [$name => $value], $errors);
+        if ($errors) {
+            return response()->json(['message' => reset($errors)], 422);
+        }
+        Cms::make()->put('product/'.$sku, $clean + $doc['data']);
+
+        return response()->json(['message' => 'Saved']);
+    }
+
+    public function find(): JsonResponse
+    {
+        return response()->json(Documents::index());
     }
 
     /** What links and product boxes can point to. */

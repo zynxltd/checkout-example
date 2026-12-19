@@ -266,3 +266,10 @@ a.cl-pages__item:hover { border-color: var(--sp-forest); }
     html.yg601 .demo-pdp--yg-live .images-wrapper { grid-template-columns: clamp(60px, 6vw, 80px) minmax(0, 1fr) !important; }
     html.yg601 .demo-pdp--yg-live #main-image-wrapper { max-width: none !important; }
 }
+
+/* One photo: no thumbnails, arrows or dots, and the photo keeps the whole column. One pack: nothing to choose */
+html.yg601 .demo-pdp--yg-live .images-wrapper.is-single { grid-template-columns: minmax(0, 1fr) !important; }
+html.yg601 body.demo-pdp--yg-live .images-wrapper.is-single #main-image-carousel :is(.previous-button, .next-button, .slick-dots), html.yg601 body.demo-pdp--yg-live .images-wrapper.is-single .slick-dots { display: none !important; }
+html.yg601 .demo-pdp--yg-live .options-wrapper[hidden] { display: none !important; }
+html.yg601 .demo-pdp--yg-live .style-options-head { max-width: 100%; box-sizing: border-box; }
+html.yg601 .demo-pdp--yg-live .style-options-head > span { min-width: 0; white-space: normal; overflow-wrap: anywhere; }

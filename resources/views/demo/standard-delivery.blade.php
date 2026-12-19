@@ -25,7 +25,7 @@
         {!! $page['body'] !!}
     </main>
 
-    @include('demo.partials.site-shell-footer', ['feefo' => $feefo])
+    @include('demo.partials.site-shell-footer', ['feefo' => null])
 </div>
 
 <div id="yg-drawer-mount">

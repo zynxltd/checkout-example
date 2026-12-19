@@ -201,4 +201,69 @@ class CmsTest extends TestCase
         $this->get('/basket')->assertSee('holly trees');
         $this->from('/pages/fast-order')->post('/fast-order', ['codes' => ['nope'], 'qty' => [1]])->assertRedirect('/pages/fast-order')->assertSessionHas('fast_order');
     }
+
+    public function test_the_preview_shows_a_draft_without_saving_it(): void
+    {
+        $this->signIn();
+        $data = array_replace(Documents::data('home'), ['welcome' => ['title' => 'Only a draft', 'subtitle' => '', 'text' => '']]);
+        $this->postJson('/cms/draft/home', ['data' => $data])->assertOk();
+        $this->get('/?cms_preview=1')->assertOk()->assertSee('Only a draft');
+        $this->get('/')->assertOk()->assertDontSee('Only a draft');
+        $this->assertNull(Cms::make()->get('home'));
+        $this->postJson('/cms/draft/product/511603', ['data' => ['tagline' => 'Draft line'] + Products::all()['511603']])->assertOk();
+        $this->get(Products::url(Products::all()['511603']).'?cms_preview=1')->assertOk()->assertSee('Draft line');
+
+        $this->post('/cms/logout');
+        $this->get('/?cms_preview=1')->assertDontSee('Only a draft')->assertDontSee('Edit this page');
+        $this->postJson('/cms/draft/home', ['data' => $data])->assertUnauthorized();
+    }
+
+    public function test_the_edit_button_opens_the_right_screen_for_editors_only(): void
+    {
+        $this->get('/sale')->assertDontSee('Edit this page');
+        $this->signIn();
+        foreach (['/' => 'home', '/sale' => 'listing/sale', '/pdp' => 'product/PA021', '/products/511603/pair-of-holly-trees-with-pinecone-planters' => 'product/511603', '/shop/garden-plants/roses' => 'category/garden-plants/roses', '/pages/contact-us' => 'page/contact-us', '/about-us' => 'page/about-us', '/basket' => 'texts'] as $url => $key) {
+            $this->get($url)->assertOk()->assertSee(route('cms.edit', $key, false).'"', false);
+        }
+    }
+
+    public function test_quick_changes_from_the_product_list(): void
+    {
+        $this->signIn();
+        $this->postJson('/cms/quick/511603', ['field' => 'price', 'value' => '31.25'])->assertOk();
+        $this->postJson('/cms/quick/511603', ['field' => 'in_stock', 'value' => '0'])->assertOk();
+        $this->assertSame(31.25, Products::all()['511603']['price']);
+        $this->assertFalse(Products::all()['511603']['in_stock']);
+        foreach ([['price', ''], ['price', '-4'], ['name', 'x']] as [$field, $value]) {
+            $this->postJson('/cms/quick/511603', ['field' => $field, 'value' => $value])->assertStatus(422);
+        }
+        $this->postJson('/cms/quick/PA021', ['field' => 'price', 'value' => '1'])->assertStatus(422);
+        $this->get('/cms')->assertSee('Pair of holly trees')->assertSee('out of stock');
+        $this->get('/cms/list/products?in=garden-plants/roses')->assertOk()->assertSee('Rose of the Year')->assertDontSee('Pair of holly');
+    }
+
+    public function test_search_and_tabs_cover_everything(): void
+    {
+        $this->signIn();
+        $found = collect($this->getJson('/cms/find')->assertOk()->json());
+        $this->assertTrue($found->contains(fn (array $x): bool => $x['label'] === 'Footer: Social and company' && str_contains($x['words'], 'Social icons')));
+        foreach ($found->where('label', '!=', 'Pictures') as $x) {
+            $this->assertNotNull(Documents::find(str_replace('/cms/edit/', '', strtok($x['url'], '#'))), $x['url']);
+        }
+        foreach ([...array_keys(Documents::SINGLE), 'product/511603', 'page/about-us', 'category/houseplants'] as $key) {
+            $tabs = Documents::sections($key);
+            $this->assertNotContains('more', array_column($tabs, 'id'), $key);
+            if ($tabs) {
+                $this->assertEqualsCanonicalizing(array_keys(Documents::find($key)['fields']), array_merge(...array_column($tabs, 'fields')));
+            }
+        }
+    }
+
+    public function test_every_product_page_has_the_same_design(): void
+    {
+        foreach (['511603', '300165', '600004'] as $sku) {
+            $this->get(Products::url(Products::all()[$sku]))->assertOk()->assertSee('demo-pdp--yg-live', false)->assertSee('yg-pdp-601.js', false)->assertSee('Supplied as')->assertSee('tab-content-description', false);
+        }
+        $this->assertNotContains('600004', \App\Cms\Categories::skus('grow-your-own-fruit-and-veg/fruit-trees')); // Tulip 'Apricot Foxx'
+    }
 }

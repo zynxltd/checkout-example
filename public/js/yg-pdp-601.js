@@ -15,7 +15,8 @@
   root.classList.add('yg601-loading');
   var failSafe = setTimeout(function () { root.classList.remove('yg601-loading'); }, 2500);
   var path = location.pathname || '';
-  if (!/^\/pdp\/?$/i.test(path) && !/^\/item-/i.test(path)) { done(false); return; }
+  // Every product page in the demo, whatever its address, and the live /item- pages
+  if (!document.body.classList.contains('demo-pdp') && !/^\/item-/i.test(path)) { done(false); return; }
 
   /* Sections open on load (not tracked as accordion opens) */
   var OPEN_BY_DEFAULT = ['description'];
@@ -1104,7 +1105,7 @@
     }
     sweep();
     // Demo fallback: rebuild Handpicked as the CE Popular Picks card (exact yg601-picks markup)
-    buildDemoPicks(holder, calCard);
+    buildDemoPicks(calCard ? holder : document.querySelector('.yg601-left') || holder, calCard);
     var handpicked = document.querySelector('.demo-handpicked');
     if (handpicked && !holder.contains(handpicked) && !document.querySelector('.yg601-picks')) {
       handpicked.classList.add('yg601-handpicked');

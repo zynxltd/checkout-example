@@ -11,7 +11,7 @@ class RequireCmsAuth
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if (CmsAuth::signedIn() || CmsAuth::openLocally()) {
+        if (CmsAuth::allowed()) {
             $response = $next($request);
             $response->headers->set('X-Robots-Tag', 'noindex');
             $response->headers->set('X-Frame-Options', 'SAMEORIGIN');

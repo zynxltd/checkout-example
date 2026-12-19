@@ -10,7 +10,7 @@ body.demo-plant-finder {
 }
 
 .yg-plant-finder {
-    --yg-pf-max: 1200px;
+    --yg-pf-max: 1440px;
     --yg-pf-line: #e0d6cb;
     font-family: var(--yg-font-body, 'proxima-nova', sans-serif);
     color: var(--yg-pebble, #483f3a);

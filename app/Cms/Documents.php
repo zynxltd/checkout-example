@@ -7,18 +7,112 @@ use App\Services\DemoCart;
 use App\Services\TvLiveShow;
 use App\Support\FeefoScore;
 use App\Support\PhotoMenu;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 /** Everything that can be edited in the CMS: its fields, its starting content and the page it shows on. */
 class Documents
 {
-    /** One-off documents for the sidebar: key => [label, group] */
+    /** One-off documents, in sidebar order: key => [label, group] */
     public const SINGLE = [
-        'home' => ['Home page', 'Pages'],
-        'listing/sale' => ['Sale', 'Pages'], 'listing/new' => ['New in', 'Pages'], 'listing/christmas' => ['Christmas', 'Pages'],
-        'listing/perennials' => ['Perennials', 'Pages'], 'listing/price' => ['Shop by price', 'Pages'], 'hub' => ['Garden plants', 'Pages'],
-        'club' => ['Join the Club', 'Pages'], 'tv' => ['YouGarden TV', 'Pages'], 'texts' => ['Basket, account and search', 'Pages'],
-        'header' => ['Header', 'Site-wide'], 'menu' => ['Menu bar', 'Site-wide'], 'footer' => ['Footer', 'Site-wide'], 'settings' => ['Settings', 'Site-wide'],
+        'home' => ['Home page', 'Pages'], 'hub' => ['Garden plants', 'Pages'], 'club' => ['Join the Club', 'Pages'], 'tv' => ['YouGarden TV', 'Pages'],
+        'texts' => ['Basket, account and search', 'Pages'],
+        'listing/sale' => ['Sale', 'Shop'], 'listing/new' => ['New in', 'Shop'], 'listing/christmas' => ['Christmas', 'Shop'],
+        'listing/perennials' => ['Perennials', 'Shop'], 'listing/price' => ['Shop by price', 'Shop'],
+        'menu' => ['Menu bar', 'On every page'], 'header' => ['Header', 'On every page'], 'footer' => ['Footer', 'On every page'], 'settings' => ['Settings', 'On every page'],
     ];
+
+    /** The tabs of the editor: tab => its fields. Types without any show as one page. */
+    private const SECTIONS = [
+        'home' => ['Banners' => ['offers', 'delivery_bar'], 'Categories' => ['cats_title', 'cats', 'sale_tile'], 'Products and prices' => ['tabs', 'prices_title', 'prices'], 'Club and catalogue' => ['club', 'catalogue'], 'Reviews and welcome' => ['reviews', 'welcome'], 'Garden tips' => ['tips_title', 'tips'], 'Google' => ['page_title', 'seo_description', 'heading']],
+        'product' => ['Name and price' => ['name', 'status', 'price', 'was_price', 'variant', 'in_stock', 'variants', 'tagline'], 'Pictures' => ['image', 'gallery', 'vimeo_id'], 'Words' => ['bullet_points', 'description', 'features', 'care', 'tips', 'delivery', 'planting_months', 'flowering_months'], 'Where it shows' => ['categories', 'card_label', 'card_price', 'card_discount', 'also_bought', 'handpicked'], 'Reviews' => ['rating', 'reviews', 'popular_views'], 'Google' => ['seo_title', 'seo_description']],
+        'page' => ['Content' => ['title', 'status', 'type', 'date', 'intro', 'image', 'body'], 'Google' => ['seo_title', 'seo_description']],
+        'category' => ['Name and banner' => ['title', 'status', 'intro', 'image', 'read_more'], 'Products' => ['match', 'products'], 'Google' => ['seo_title', 'seo_description']],
+        'listing' => ['Top of the page' => ['title', 'kicker', 'lede', 'read_more', 'banner_image'], 'Products' => ['grid_title', 'products'], 'Filter buttons' => ['filters_label', 'filters'], 'Google' => ['page_title', 'seo_description']],
+        'menu' => ['Menu buttons' => ['items'], 'New and Sale buttons' => ['buttons']],
+        'footer' => ['Links' => ['columns'], 'Guarantee' => ['guarantee_title', 'guarantee_points', 'guarantee_link', 'guarantee_url', 'guarantee_image'], 'Social and company' => ['social', 'payments_title', 'legal']],
+        'hub' => ['Top of the page' => ['title', 'subtitle', 'seo_intro'], 'Category tiles' => ['tiles'], 'Questions' => ['faqs'], 'Google' => ['page_title', 'seo_description']],
+        'club' => ['Top of the page' => ['title', 'eyebrow', 'intro'], 'Memberships' => ['auto_title', 'auto_text', 'manual_title', 'manual_text'], 'Benefits' => ['benefits_title', 'benefits_intro', 'benefits'], 'Google' => ['page_title', 'seo_description']],
+        'tv' => ['Content' => ['title', 'heading', 'intro', 'perks'], 'Google' => ['page_title', 'seo_description']],
+        'texts' => ['Basket' => ['basket_title', 'basket_empty'], 'Plant Finder' => ['finder_title', 'finder_intro'], 'Sign in' => ['login_title', 'login_intro'], 'Blog' => ['blog_title', 'blog_intro']],
+    ];
+
+    /** @return list<array{id: string, label: string, fields: list<string>}> */
+    public static function sections(string $key): array
+    {
+        $type = explode('/', $key, 2)[0];
+        $has = array_keys(self::fields(isset(self::SINGLE[$key]) ? $key : $type));
+        $out = [];
+        $used = [];
+        foreach (self::SECTIONS[$type] ?? [] as $label => $names) {
+            if ($names = array_values(array_intersect($names, $has))) {
+                $out[] = ['id' => Str::slug($label), 'label' => $label, 'fields' => $names];
+                array_push($used, ...$names);
+            }
+        }
+        if ($out && $rest = array_values(array_diff($has, $used))) { // a field nobody put in a tab still has to show
+            $out[] = ['id' => 'more', 'label' => 'More', 'fields' => $rest];
+        }
+
+        return $out;
+    }
+
+    /** What the "Edit this page" button on the site opens, or null where there is nothing to edit. */
+    public static function keyForRequest(Request $request): ?string
+    {
+        $name = (string) $request->route()?->getName();
+        foreach (Listings::KEYS as $id => [, $route]) {
+            if ($route === $name) {
+                return 'listing/'.$id;
+            }
+        }
+        $key = match ($name) {
+            'demo.home' => 'home', 'demo.listing.garden-plants' => 'hub', 'demo.club' => 'club', 'demo.tv-live' => 'tv',
+            'demo.basket', 'demo.plant-finder', 'demo.account.login', 'demo.blog' => 'texts',
+            'demo.product' => 'product/'.(Products::find((string) $request->route('sku'))['sku'] ?? ''), 'demo.pdp' => 'product/'.(Products::find(DemoCart::PDP_SKU)['sku'] ?? ''),
+            'demo.category' => 'category/'.trim(strtolower((string) $request->route('path')), '/'),
+            'demo.page', 'demo.blog.post' => 'page/'.$request->route('slug'),
+            default => ($slug = array_search($name, Pages::FIXED, true)) ? 'page/'.$slug : '',
+        };
+
+        return $key !== '' && self::find($key) ? $key : null;
+    }
+
+    /**
+     * Everything the CMS search can open. Tabs are listed too, with the names of their fields, so "logo" or "social" finds the right screen.
+     *
+     * @return list<array{label: string, small: string, url: string, words: string, image: string}>
+     */
+    public static function index(): array
+    {
+        $list = [];
+        $add = static function (string $label, string $small, string $url, string $words = '', string $image = '') use (&$list): void {
+            $list[] = ['label' => $label, 'small' => $small, 'url' => $url, 'words' => $words, 'image' => $image === '' ? '' : asset($image)];
+        };
+        foreach (self::SINGLE as $key => [$label, $group]) {
+            $url = route('cms.edit', $key, false);
+            $fields = self::fields($key);
+            $names = static fn (array $keys): string => implode(' ', array_map(static fn (string $k): string => $fields[$k]['label'], $keys));
+            $sections = self::sections($key);
+            $add($label, $group, $url, $sections ? '' : $names(array_keys($fields)));
+            foreach ($sections as $s) {
+                $add($label.': '.$s['label'], $group, $url.'#'.$s['id'], $names($s['fields']));
+            }
+        }
+        $add('Pictures', 'Upload and delete', route('cms.pictures', [], false), 'images photos');
+        foreach (Pages::all() as $p) {
+            $add($p['title'], $p['type'] === 'blog' ? 'Blog post' : 'Information page', route('cms.edit', 'page/'.$p['slug'], false), $p['slug']);
+        }
+        foreach (Categories::all() as $path => $c) {
+            $parent = Categories::parent($path);
+            $add($c['title'], 'Category'.($parent ? ' in '.Categories::all()[$parent]['title'] : ''), route('cms.edit', 'category/'.$path, false), $path);
+        }
+        foreach (Products::all() as $p) {
+            $add($p['name'], 'Product, SKU '.$p['sku'], route('cms.edit', 'product/'.$p['sku'], false), implode(' ', array_column($p['variants'], 'sku')), $p['image']);
+        }
+
+        return $list;
+    }
 
     /** A document's content: the saved version or the default. @return array<string, mixed> */
     public static function data(string $key): array
@@ -102,7 +196,7 @@ class Documents
                 'social' => array_map(static fn (string $n): array => ['network' => $n, 'url' => $r('demo.page', ['follow-us']).'#'.$n], ['youtube', 'facebook', 'instagram', 'pinterest']),
                 'legal' => ['Registered Company Name: YouGarden. Registered Company Address: Eventus House, Sunderland Road, Market Deeping, Peterborough, PE6 8FD.', 'Registered Company Number: 07864712. Registered in England & Wales.', 'YouGarden is a Shopping @ Home Limited Company.'],
             ],
-            'settings' => ['per_page' => 24, 'site_header_on_checkout' => true],
+            'settings' => ['per_page' => 24, 'site_header_on_checkout' => false],
             'home' => Home::defaults(),
             'hub' => self::hub(),
             'tv' => ['page_title' => 'YouGarden TV | Watch live from the Potting Shed', 'seo_description' => ''] + TvLiveShow::pageCopy() + ['title' => 'Live from the Potting Shed'],
@@ -170,7 +264,7 @@ class Documents
             ],
             'settings' => [
                 'per_page' => S::field('number', 'Products on each page of a category', ['min' => 4, 'max' => 100, 'whole' => true, 'help' => 'Page numbers show when a category has more than this.']),
-                'site_header_on_checkout' => S::field('bool', 'Show the full header and footer on the checkout', ['help' => 'Off shows the short checkout header, with no menu to click away on.']),
+                'site_header_on_checkout' => S::field('bool', 'Show the full header and footer on the checkout', ['help' => 'Off shows the simple checkout header and footer, with no menu to click away on.']),
             ],
             'home' => Home::fields($seo),
             'club' => Club::fields($seo),
@@ -199,7 +293,7 @@ class Documents
                 'card_price' => S::field('number', 'Different price on cards, £', ['blank' => true, 'help' => 'For "From" prices. Leave empty to show the real price.']),
                 'card_discount' => S::field('number', 'Percent off on cards', ['blank' => true, 'max' => 99, 'whole' => true, 'help' => 'Leave empty to work it out from the was price.']),
                 'categories' => S::field('tags', 'Show in', ['options' => self::productCategories()]),
-                'bullet_points' => S::field('lines', 'Key points', ['help' => 'One per line.']),
+                'bullet_points' => S::field('lines', 'Key points', ['help' => 'One per line. Leave empty for the standard ones: pack size, returns, delivery and Club saving.']),
                 'features' => S::list('Feature icons', 'Feature', ['label' => S::field('text', 'Words', ['required' => true]), 'image' => S::field('image', 'Icon')], ['title' => 'label']),
                 'description' => S::field('html', 'Description'), 'care' => S::field('html', 'Care information'), 'tips' => S::field('html', 'Top tips'), 'delivery' => S::field('html', 'Delivery information', ['help' => 'Leave empty for the standard wording.']),
                 'planting_months' => S::field('tags', 'Planting months', ['options' => array_combine(Products::MONTHS, Products::MONTHS)]),

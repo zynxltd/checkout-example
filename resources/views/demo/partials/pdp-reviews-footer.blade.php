@@ -20,10 +20,11 @@
             </div>
             <p class="yg-pdp-reviews__meta">
                 Independent Service Rating based on {{ number_format($feefo['review_count']) }} verified reviews.
-                <a href="#pdp-feefo-reviews" class="yg-pdp-reviews__link">Read all reviews</a>
+                @if($feefo['reviews'])<a href="#pdp-feefo-reviews" class="yg-pdp-reviews__link">Read all reviews</a>@endif
             </p>
         </div>
 
+        @if($feefo['reviews'])
         <div class="yg-pdp-reviews__cards">
             @foreach($feefo['reviews'] as $review)
             <article class="yg-pdp-review-card">
@@ -38,11 +39,12 @@
             </article>
             @endforeach
         </div>
+        @endif
     </div>
 </section>
 @endif
 
-@if($feefo || $footer)
+@if($footer)
 <div class="yg-pdp-wave" aria-hidden="true">
     <svg viewBox="0 0 1440 110" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M0,54 C280,98 520,10 760,52 C1000,96 1240,8 1440,50 L1440,110 L0,110 Z" fill="currentColor"/>

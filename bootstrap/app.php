@@ -14,7 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->trustProxies(at: '*');
 
-        $middleware->web(append: [\App\Http\Middleware\KeepLinksInPrototype::class]);
+        $middleware->web(append: [\App\Http\Middleware\CmsOnSite::class, \App\Http\Middleware\KeepLinksInPrototype::class]);
 
         $middleware->alias([
             'cms' => \App\Http\Middleware\RequireCmsAuth::class,

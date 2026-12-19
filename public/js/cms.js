@@ -8,12 +8,17 @@
     var stateEl = document.querySelector('[data-state]');
     var problemEl = document.querySelector('[data-problem]');
     var saveBtn = document.querySelector('[data-save]');
+    var discardBtn = document.querySelector('[data-discard]');
+    var tabsEl = document.querySelector('[data-tabs]');
     var csrf = document.querySelector('meta[name="csrf-token"]').content;
     var data = cms.data;
     var dirty = false;
     var ids = 0;
     var opened = {}; // list items left open, by path, so they stay open after a redraw
     var errors = {};
+    var drag = null; // the list row being dragged
+    var sections = cms.sections || [];
+    var tab = sections.length ? sections[0].id : null;
 
     function el(tag, attrs, children) {
         var node = document.createElement(tag);
@@ -30,6 +35,8 @@
         dirty = true;
         stateEl.className = 'bar__state';
         stateEl.textContent = 'Not saved yet';
+        discardBtn.hidden = false;
+        drawPreview();
     }
 
     function headers() {
@@ -250,7 +257,20 @@
             var img = itemImage(row);
             var body = el('div', { class: 'item__body', hidden: !opened[at] });
             var filled = false;
-            var fill = function () { if (!filled) { filled = true; fieldsInto(body, f.fields, row, at); } };
+            var fill = function () {
+                if (filled) return;
+                filled = true;
+                fieldsInto(body, f.fields, row, at);
+                if (! f.max || rows.length < f.max) body.appendChild(el('button', { type: 'button', class: 'link item__copy', text: 'Make a copy of this ' + f.one.charAt(0).toLowerCase() + f.one.slice(1), onclick: function () {
+                    rows.splice(i + 1, 0, JSON.parse(JSON.stringify(row)));
+                    for (var n = rows.length; n > i + 1; n--) opened[p + '.' + n] = opened[p + '.' + (n - 1)];
+                    opened[at] = false;
+                    opened[p + '.' + (i + 1)] = true;
+                    clearErrors(p);
+                    changed();
+                    again(p + '.' + (i + 1));
+                } }));
+            };
             if (opened[at]) fill();
             var open = el('button', { type: 'button', class: 'item__open', 'aria-expanded': opened[at] ? 'true' : 'false', onclick: function () {
                 opened[at] = !opened[at];
@@ -261,6 +281,7 @@
             } }, [img ? el('img', { src: img, alt: '', loading: 'lazy' }) : null, el('span', { text: name })]);
             var item = el('li', { class: 'item' + (opened[at] ? ' is-open' : '') + (bad ? ' is-bad' : ''), 'data-item': at }, [
                 el('div', { class: 'item__head' }, [
+                    rows.length > 1 ? el('span', { class: 'item__grip', title: 'Drag to move', 'aria-hidden': 'true', text: '⠿', onmousedown: function () { item.draggable = true; }, onmouseup: function () { item.draggable = false; } }) : null,
                     open,
                     button('↑', 'Move ' + name + ' up', function () { move(i, i - 1); }, i === 0),
                     button('↓', 'Move ' + name + ' down', function () { move(i, i + 1); }, i === rows.length - 1),
@@ -275,6 +296,34 @@
                 ]),
                 body,
             ]);
+            item.addEventListener('dragstart', function (ev) {
+                if (ev.target !== item) return;
+                ev.stopPropagation();
+                drag = { path: p, from: i };
+                ev.dataTransfer.effectAllowed = 'move';
+                ev.dataTransfer.setData('text/plain', name);
+                item.classList.add('is-drag');
+            });
+            item.addEventListener('dragend', function () { drag = null; item.draggable = false; item.classList.remove('is-drag'); });
+            item.addEventListener('dragover', function (ev) {
+                if (! drag || drag.path !== p) return;
+                ev.preventDefault();
+                ev.stopPropagation();
+                var r = item.getBoundingClientRect(), after = ev.clientY > r.top + r.height / 2;
+                item.classList.toggle('drop-after', after);
+                item.classList.toggle('drop-before', ! after);
+            });
+            item.addEventListener('dragleave', function () { item.classList.remove('drop-before', 'drop-after'); });
+            item.addEventListener('drop', function (ev) {
+                if (! drag || drag.path !== p) return;
+                ev.preventDefault();
+                ev.stopPropagation();
+                var to = i + (item.classList.contains('drop-after') ? 1 : 0), from = drag.from;
+                item.classList.remove('drop-before', 'drop-after');
+                drag = null;
+                if (from < to) to--;
+                if (to !== from) move(from, to);
+            });
             item._title = function () { open.querySelector('span').textContent = itemTitle(f, row) || f.one + ' ' + (i + 1); };
             return item;
         })));
@@ -461,8 +510,206 @@
 
     function redraw() {
         root.textContent = '';
-        fieldsInto(root, cms.fields, data, '');
+        if (! sections.length) return fieldsInto(root, cms.fields, data, '');
+        sections.forEach(function (s) {
+            var pick = {};
+            s.fields.forEach(function (k) { pick[k] = cms.fields[k]; });
+            var panel = el('div', { role: 'tabpanel', id: 'part-' + s.id, 'aria-labelledby': 'tab-' + s.id });
+            fieldsInto(panel, pick, data, '');
+            root.appendChild(panel);
+        });
+        drawTabs();
     }
+
+    function drawTabs() {
+        if (sections.length < 2) return;
+        tabsEl.hidden = false;
+        tabsEl.textContent = '';
+        sections.forEach(function (s, i) {
+            var bad = Object.keys(errors).filter(function (e) { return s.fields.indexOf(e.split('.')[0]) >= 0; }).length;
+            tabsEl.appendChild(el('button', {
+                type: 'button', role: 'tab', id: 'tab-' + s.id, 'aria-controls': 'part-' + s.id, 'aria-selected': s.id === tab ? 'true' : 'false', tabindex: s.id === tab ? 0 : -1,
+                onclick: function () { go(s.id); window.scrollTo(0, 0); },
+                onkeydown: function (e) {
+                    var by = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+                    if (! by) return;
+                    e.preventDefault();
+                    go(sections[(i + by + sections.length) % sections.length].id);
+                    tabsEl.querySelector('[aria-selected=true]').focus();
+                },
+            }, [el('span', { text: s.label }), bad ? el('b', { text: bad, 'aria-label': bad + ' to fix' }) : null]));
+            document.getElementById('part-' + s.id).hidden = s.id !== tab;
+        });
+    }
+
+    function go(id) {
+        tab = id;
+        history.replaceState(null, '', '#' + id);
+        drawTabs();
+        var now = tabsEl.querySelector('[aria-selected=true]');
+        if (now) tabsEl.scrollLeft = now.offsetLeft - 40;
+    }
+
+    function fromHash() {
+        var id = location.hash.slice(1);
+        if (sections.some(function (s) { return s.id === id; })) { tab = id; drawTabs(); window.scrollTo(0, 0); }
+    }
+
+    /** Opens the right tab and rows, then puts the cursor in the field */
+    function reveal(path) {
+        var parts = path.split('.'), s = sections.filter(function (x) { return x.fields.indexOf(parts[0]) >= 0; })[0];
+        if (s) tab = s.id;
+        for (var i = 1; i < parts.length; i++) if (/^\d+$/.test(parts[i])) opened[parts.slice(0, i + 1).join('.')] = true;
+        redraw();
+        if (s) history.replaceState(null, '', '#' + s.id);
+        var box = root.querySelector('[data-path="' + path + '"]') || root.querySelector('[data-item="' + path + '"]');
+        if (! box) return false;
+        box.scrollIntoView({ block: 'center' });
+        box.classList.add('is-found');
+        setTimeout(function () { box.classList.remove('is-found'); }, 1800);
+        var field = box.querySelector('input:not([hidden]), textarea:not([hidden]), select, [contenteditable]') || box.querySelector('button');
+        if (field) field.focus({ preventScroll: true });
+        return true;
+    }
+
+    /* ---------- preview ---------- */
+
+    var pane = document.querySelector('[data-pane]'), stage = document.querySelector('[data-stage]'), tip = document.querySelector('[data-preview-tip]');
+    var previewBtn = document.querySelector('[data-preview-toggle]');
+    var size = recall('cms-size') === 'desktop' ? 'desktop' : 'phone';
+    var frame = null, waiting = null, turn = 0, previewUrl = cms.preview;
+
+    function recall(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function remember(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private window: just not remembered */ } }
+
+    function showPreview(on) {
+        pane.hidden = ! on;
+        document.body.classList.toggle('has-preview', on);
+        document.body.classList.toggle('is-desktop', size === 'desktop');
+        previewBtn.setAttribute('aria-expanded', on);
+        if (on) drawPreview(0);
+    }
+
+    function fit() {
+        var w = size === 'phone' ? 390 : 1280, box = stage.getBoundingClientRect(), by = Math.min(1, box.width / w);
+        stage.querySelectorAll('iframe').forEach(function (f) {
+            f.style.width = w + 'px';
+            f.style.height = box.height / by + 'px';
+            f.style.transform = 'translateX(-50%) scale(' + by + ')';
+        });
+    }
+
+    function drawPreview(after) {
+        if (pane.hidden) return;
+        clearTimeout(waiting);
+        waiting = setTimeout(function () {
+            var mine = ++turn;
+            fetch(cms.draft, { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, headers()), body: JSON.stringify({ data: data }) }).then(function (r) {
+                if (! r.ok) throw 0;
+                if (mine !== turn) return;
+                // Load the new version behind the old one, then swap, so it does not flash or lose its place
+                var next = el('iframe', { title: 'Preview', class: 'is-loading' });
+                next.addEventListener('load', function () {
+                    if (mine !== turn) return next.remove();
+                    var w = next.contentWindow;
+                    if (frame) { try { w.scrollTo({ top: frame.contentWindow.scrollY, behavior: 'instant' }); } catch (e) { /* first load */ } }
+                    stage.querySelectorAll('iframe').forEach(function (f) { if (f !== next) f.remove(); });
+                    frame = next;
+                    next.classList.remove('is-loading');
+                    next.contentDocument.addEventListener('click', clicked, true);
+                    next.contentDocument.addEventListener('submit', function (e) { e.preventDefault(); }, true);
+                });
+                next.src = previewUrl + (previewUrl.indexOf('?') < 0 ? '?' : '&') + 'cms_preview=' + mine;
+                stage.appendChild(next);
+                fit();
+            }).catch(function () { say('The preview could not be updated. Your changes are still here.'); });
+        }, after === 0 ? 0 : 600);
+    }
+
+    function say(text, link, label) {
+        tip.textContent = text + ' ';
+        if (link) tip.appendChild(el('a', { href: link, text: label }));
+        tip.classList.add('is-new');
+        setTimeout(function () { tip.classList.remove('is-new'); }, 1200);
+    }
+
+    function plain(v) { return v.replace(/\s+/g, ' ').trim().toLowerCase(); }
+
+    /** Every piece of text and picture in the content, with its path */
+    function pieces(value, path, out) {
+        if (typeof value === 'string' && value) out.push({ path: path, value: value });
+        else if (value && typeof value === 'object') Object.keys(value).forEach(function (k) { pieces(value[k], path ? path + '.' + k : k, out); });
+        return out;
+    }
+
+    function fieldAt(path) {
+        return path.split('.').reduce(function (f, k) { return ! f ? null : f.type === 'list' ? (/^\d+$/.test(k) ? { type: 'group', fields: f.fields } : null) : f.type === 'group' ? f.fields[k] : f; }, { type: 'group', fields: cms.fields });
+    }
+
+    function findPiece(target, doc) {
+        var all = pieces(data, '', []).map(function (x) { var f = fieldAt(x.path); x.type = f ? f.type : ''; return x; });
+        for (var node = target, up = 0; node && node !== doc.body && up < 7; node = node.parentElement, up++) {
+            var img = node.tagName === 'IMG' ? node : up < 3 ? node.querySelector(':scope > img') : null;
+            if (img) {
+                var src = decodeURI(new URL(img.currentSrc || img.src, doc.baseURI).pathname);
+                var pic = all.filter(function (x) { return x.type === 'image' && x.value.split('?')[0].slice(-src.length) === src; })[0];
+                if (pic) return pic.path;
+            }
+            var text = plain(node.innerText || '');
+            if (! text || text.length > 3000) continue;
+            var words = all.filter(function (x) { return ['text', 'area', 'lines', 'html'].indexOf(x.type) >= 0; });
+            // The words directly in this element, for a heading that also holds its smaller line
+            var own = plain(Array.prototype.filter.call(node.childNodes, function (n) { return n.nodeType === 3; }).map(function (n) { return n.textContent; }).join(' '));
+            var same = words.filter(function (x) { var v = plain(x.value); return v === text || (own && v === own); })[0];
+            if (! same && text.length > 14) same = words.filter(function (x) {
+                var v = plain(x.type === 'html' ? new DOMParser().parseFromString(x.value, 'text/html').body.textContent : x.value);
+                return v.indexOf(text) >= 0;
+            })[0];
+            if (same) return same.path;
+        }
+        return null;
+    }
+
+    function clicked(e) {
+        var doc = e.currentTarget, t = e.target.nodeType === 1 ? e.target : e.target.parentElement;
+        var link = t.closest('a[href]');
+        if (link) e.preventDefault();
+        var path = findPiece(t, doc);
+        if (path) {
+            e.preventDefault();
+            e.stopPropagation();
+            path = path.replace(/^((?:.*\.)?[a-z_]+)\.\d+$/, function (all, list) { var f = fieldAt(list); return f && f.type !== 'list' ? list : all; });
+            if (window.innerWidth < 1200) showPreview(false);
+            return reveal(path);
+        }
+        // Not part of this page: say where it is edited
+        var go = function (key, name) { if (key === cms.key) return; e.preventDefault(); say('That is in ' + name + '.', cms.editBase + '/' + key, 'Edit it there'); };
+        var product = link && /\/products\/([A-Za-z0-9]+)/.exec(link.pathname);
+        if (t.closest('.yh__nav, .demo-mobile-nav')) return go('menu', 'the menu bar');
+        if (t.closest('.yh')) return go('header', 'the header');
+        if (t.closest('#site-footer')) return go('footer', 'the footer');
+        if (product) return go('product/' + product[1], 'the product');
+        if (link) say('That part fills itself in, so there is nothing to change here.');
+    }
+
+    previewBtn.addEventListener('click', function () { var on = pane.hidden; remember('cms-preview', on ? '1' : '0'); showPreview(on); });
+    document.querySelector('[data-preview-close]').addEventListener('click', function () { remember('cms-preview', '0'); showPreview(false); previewBtn.focus(); });
+    document.querySelectorAll('[data-size]').forEach(function (b) {
+        b.setAttribute('aria-pressed', b.dataset.size === size);
+        b.addEventListener('click', function () {
+            size = b.dataset.size;
+            remember('cms-size', size);
+            document.querySelectorAll('[data-size]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+            document.body.classList.toggle('is-desktop', size === 'desktop');
+            fit();
+        });
+    });
+    window.addEventListener('resize', fit);
+    discardBtn.addEventListener('click', function () {
+        if (! confirm('Throw away the changes you have not saved?')) return;
+        dirty = false;
+        location.reload();
+    });
 
     function save() {
         if (saveBtn.disabled) return;
@@ -477,7 +724,7 @@
                     var typedSince = JSON.stringify({ data: data, rev: cms.rev }) !== sent;
                     cms.rev = j.rev;
                     errors = {};
-                    document.querySelector('[data-preview]').href = j.preview;
+                    document.querySelector('[data-preview]').href = previewUrl = j.preview;
                     document.querySelector('[data-doc-title]').textContent = j.title;
                     var undo = document.querySelector('[data-undo]'), reset = document.querySelector('[data-reset]');
                     if (undo) undo.hidden = !j.undo;
@@ -485,6 +732,7 @@
                     if (typedSince) return changed();
                     data = j.data;
                     dirty = false;
+                    discardBtn.hidden = true;
                     redraw();
                     stateEl.className = 'bar__state is-ok';
                     stateEl.textContent = j.message;
@@ -494,8 +742,10 @@
                 changed();
                 problemEl.textContent = r.status === 419 ? 'This page has been open too long. Copy anything you need, then reload it.' : (j.message || 'This could not be saved. Please try again.');
                 problemEl.hidden = false;
+                var firstBad = sections.filter(function (s) { return Object.keys(errors).some(function (e) { return s.fields.indexOf(e.split('.')[0]) >= 0; }); })[0];
+                if (firstBad) tab = firstBad.id;
                 redraw();
-                var first = root.querySelector('.f__error');
+                var first = root.querySelector('[role=tabpanel]:not([hidden]) .f__error') || root.querySelector('.f__error');
                 (first ? first.closest('[data-path]') : problemEl).scrollIntoView({ block: 'center' });
             });
         }).catch(function () {
@@ -510,5 +760,12 @@
     document.addEventListener('keydown', function (e) { if ((e.metaKey || e.ctrlKey) && e.key === 's') { e.preventDefault(); save(); } });
     window.addEventListener('beforeunload', function (e) { if (dirty) e.preventDefault(); });
     document.querySelectorAll('.foot form').forEach(function (f) { f.addEventListener('submit', function (e) { if (!e.defaultPrevented) dirty = false; }); });
+    var bar = document.querySelector('.bar');
+    var place = function () { document.body.style.setProperty('--bar-end', 56 + bar.offsetHeight + 'px'); };
+    if (window.ResizeObserver) new ResizeObserver(place).observe(bar);
+    place();
     redraw();
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+    showPreview(window.innerWidth >= 1200 && recall('cms-preview') !== '0');
 })();

@@ -73,7 +73,7 @@ class Pages
             }
 
             $contact = '<p>Email <a href="mailto:cs@yougarden.com">cs@yougarden.com</a> or call <a href="tel:08446569569">0844 6 569 569</a>. If it is about an order, please have your order number ready.</p>';
-            $approved = '<p><strong>To do:</strong> paste the approved wording from the live site here, in the CMS under Pages.</p>';
+            $approved = '<p><strong>To do:</strong> paste the approved wording from the live site here, in the CMS under Information and blog.</p>';
             $add('customer-services', 'Customer services', '<h2>Your order</h2><ul><li><a href="/account/orders">Track an order</a></li><li><a href="/standard-delivery">Delivery information</a></li><li><a href="/lifetime-guarantee">Our double guarantee</a></li></ul><h2>Get in touch</h2>'.$contact, 'Help with orders, delivery and looking after your plants.');
             $add('contact-us', 'Contact us', $contact.'<h2>By post</h2><p>YouGarden, Eventus House, Sunderland Road, Market Deeping, Peterborough, PE6 8FD.</p>', 'We are happy to help with your order or your garden.');
             $add('catalogue-request', 'Request a catalogue', '<p>Our catalogue is free and full of seasonal plants, bulbs and offers.</p><p>To have one posted to you, email your name and address to <a href="mailto:cs@yougarden.com">cs@yougarden.com</a> or call <a href="tel:08446569569">0844 6 569 569</a>.</p>', 'Browse the range at home, then order online, by phone or by post.', ['image' => '/images/home-preview/mobile-shop/catalogue-christmas-winter.jpg']);

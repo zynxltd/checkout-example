@@ -49,7 +49,7 @@
 
     <div class="product-top-wrapper">
         <div class="centralWrapper">
-            <div class="images-wrapper">
+            <div class="images-wrapper{{ count($product['gallery']) < 2 ? ' is-single' : '' }}">
                 <div class="main-image-wrapper" id="main-image-wrapper">
                     @if (! empty($product['popular_views']))
                         <div class="demo-live-popular" aria-label="Popular product">
@@ -157,7 +157,7 @@
                 </div>
 
                 <div class="buy-wrapper">
-                    <div class="options-wrapper" id="style-options" data-live-options>
+                    <div class="options-wrapper" id="style-options" data-live-options @if (count($product['variants']) < 2) hidden @endif>
                         <button type="button" class="style-options-head" id="style-options-head" data-live-options-toggle>
                             <span data-live-options-label>{{ $defaultVariant['label'] }} - SKU {{ $defaultVariant['display_sku'] ?? $defaultVariant['sku'] }}</span>
                             <div class="icon" aria-hidden="true">▾</div>
@@ -282,6 +282,7 @@
                     </div>
                 </div>
 
+                @if ($product['features'])
                 <h2 class="icons-heading">Key Features</h2>
                 <div class="icons-wrapper">
                     <div class="product-features-carousel" id="product-features-carousel" data-live-features>
@@ -299,6 +300,7 @@
                         <button type="button" class="next-button" data-live-features-next aria-label="Next features">›</button>
                     </div>
                 </div>
+                @endif
 
                 @if (! empty($product['bullet_points']))
                     <div class="points">

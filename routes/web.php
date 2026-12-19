@@ -117,5 +117,8 @@ Route::prefix('cms')->name('cms.')->group(function () {
         Route::post('pictures', [CmsController::class, 'upload'])->name('upload');
         Route::delete('pictures/{file}', [CmsController::class, 'removePicture'])->where('file', '[A-Za-z0-9._-]+')->name('pictures.delete');
         Route::get('choices', [CmsController::class, 'choices'])->name('choices');
+        Route::get('find', [CmsController::class, 'find'])->name('find');
+        Route::post('draft/{key}', [CmsController::class, 'draft'])->where('key', '.+')->name('draft');
+        Route::post('quick/{sku}', [CmsController::class, 'quick'])->where('sku', '[A-Za-z0-9]+')->name('quick');
     });
 });

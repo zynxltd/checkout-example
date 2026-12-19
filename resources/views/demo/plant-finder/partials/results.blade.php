@@ -15,9 +15,9 @@
                 $imageUrl = str_starts_with((string) $plant->image, 'http')
                     ? $plant->image
                     : asset($plant->image);
-                $shopUrl = str_starts_with((string) $plant->shop_url, 'http')
-                    ? $plant->shop_url
-                    : url($plant->shop_url ?? route('demo.pdp'));
+// Its own page when we sell it, otherwise the search results for that plant
+                $match = collect(\App\Cms\Products::live())->first(fn ($p) => mb_strtolower($p['name']) === mb_strtolower((string) $plant->name));
+                $shopUrl = $match ? \App\Cms\Products::url($match) : route('demo.search', ['q' => \Illuminate\Support\Str::of($plant->name)->before(" '")->explode(' ')->take(1)->implode(' ')]);
                 $discount = (int) ($plant->discount ?? 0);
                 $rating = (float) ($plant->rating ?? 4.5);
                 $reviews = (int) ($plant->reviews ?? 0);

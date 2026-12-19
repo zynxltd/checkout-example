@@ -574,7 +574,7 @@
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 @media (max-width: 760px) {
-  .cl-refine { flex-wrap: nowrap; overflow-x: auto; margin: 0 -14px 12px; padding: 2px 14px 4px; scrollbar-width: none; }
+  .cl-refine { position: relative; flex-wrap: nowrap; overflow-x: auto; margin: 0 -14px 12px; padding: 2px 14px 4px; scrollbar-width: none; }
   .cl-refine::-webkit-scrollbar { display: none; }
   .cl-refine__field select { font-size: 16px; height: 42px; }
   .cl-refine__label { display: none; }

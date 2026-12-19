@@ -396,3 +396,6 @@ a.tv-club:hover .tv-club__cta { background: var(--tv-pink); }
   .tv-dot { animation: none; }
   .tv-card, .tv-card__media img, .tv-card__qv { transition: none; }
 }
+
+.tv-card__name a { color: inherit; text-decoration: none; }
+.tv-card__name a:hover { text-decoration: underline; text-underline-offset: 3px; }

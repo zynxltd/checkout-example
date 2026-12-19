@@ -164,6 +164,17 @@ class Products
             $p['vimeo_id'] ? ['id' => 'video', 'title' => 'Videos', 'html' => '<p>Watch product and growing advice videos for '.e($p['name']).'.</p>'] : null,
         ], static fn (?array $s): bool => $s !== null && trim(strip_tags($s['html'])) !== ''));
 
+        // No words of its own yet: facts that are true of every order, never made-up plant details
+        if ($p['description'] === '') {
+            array_unshift($sections, ['id' => 'description', 'title' => 'Description', 'open' => true, 'html' => '<p>'.e($p['name']).($main['label'] ? ', supplied as '.e($main['label']) : '').', delivered to your door by YouGarden.</p>']);
+        }
+        $points = $p['bullet_points'] ?: array_values(array_filter([
+            $main['label'] ? 'Supplied as '.$main['label'] : null,
+            'Not happy with your order? Return it within 30 days and we will replace or refund it in full',
+            'Dispatched within 3-5 working days, with an email to track your parcel',
+            'Discount Club members save 15% on plants and accessories',
+        ]));
+
         $calendar = null;
         if ($p['planting_months'] || $p['flowering_months']) {
             $season = static fn (string $id, array $months): array => ['id' => $id, 'ranges' => array_map(static function (string $m): array {
@@ -181,7 +192,7 @@ class Products
         return [
             'sku' => $p['sku'], 'title' => $p['name'], 'page_title' => $p['seo_title'] ?: $p['name'], 'seo_description' => $p['seo_description'] ?: $p['tagline'],
             'tagline' => $p['tagline'], 'rating' => $p['rating'], 'reviews' => $p['reviews'], 'popular_views' => $p['popular_views'], 'vimeo_id' => $p['vimeo_id'] ?: null,
-            'variants' => $variants, 'gallery' => $gallery, 'breadcrumb' => $crumb, 'bullet_points' => $p['bullet_points'],
+            'variants' => $variants, 'gallery' => $gallery, 'breadcrumb' => $crumb, 'bullet_points' => $points,
             'features' => array_map(static fn (array $f): array => ['label' => $f['label'], 'img' => $f['image'] ? asset($f['image']) : '', 'html' => e($f['label'])], $p['features']),
             'plant_calendar' => $calendar, 'content_sections' => $sections,
             'also_bought' => array_map(static function (array $r): array {

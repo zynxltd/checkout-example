@@ -18,6 +18,11 @@
 <header class="top">
     <button type="button" class="top__menu" data-side-toggle aria-expanded="false" aria-controls="side">Menu</button>
     <a class="top__name" href="{{ route('cms.home') }}">YouGarden <span>CMS</span></a>
+    <div class="find-all" data-find-all="{{ route('cms.find') }}">
+        <input type="search" role="combobox" aria-expanded="false" aria-controls="find-all-list" aria-autocomplete="list" autocomplete="off" aria-label="Find anything to edit" placeholder="Find a page, product or setting">
+        <kbd aria-hidden="true">/</kbd>
+        <ul id="find-all-list" role="listbox" hidden></ul>
+    </div>
     <a class="top__site" href="{{ route('demo.home') }}" target="_blank">View site</a>
     @if (\App\Http\Controllers\CmsAuth::signedIn())
         <form method="post" action="{{ route('cms.logout') }}">@csrf<button type="submit">Sign out</button></form>
@@ -25,21 +30,23 @@
 </header>
 <div class="shell">
     <nav class="side" id="side" aria-label="CMS">
-        <p>Shop</p>
-        @foreach (['products' => 'Products', 'categories' => 'Categories'] as $type => $label)
-            <a href="{{ route('cms.list', $type) }}" @if ($listType === $type) aria-current="page" @endif>{{ $label }}</a>
-        @endforeach
-        @foreach ($cmsGroups as $group => $items)
+        <a href="{{ route('cms.home') }}" @if (request()->routeIs('cms.home')) aria-current="page" @endif>Start</a>
+        @foreach (['Pages', 'Shop', 'On every page'] as $group)
             <p>{{ $group }}</p>
-            @foreach ($items as $i)
+            @if ($group === 'Shop')
+                @foreach (['products' => 'Products', 'categories' => 'Categories'] as $type => $label)
+                    <a href="{{ route('cms.list', $type) }}" @if ($listType === $type) aria-current="page" @endif>{{ $label }}</a>
+                @endforeach
+            @endif
+            @foreach ($cmsGroups[$group] as $i)
                 <a href="{{ route('cms.edit', $i['key']) }}" @if ($here === $i['key']) aria-current="page" @endif>{{ $i['label'] }}</a>
             @endforeach
             @if ($group === 'Pages')
                 <a href="{{ route('cms.list', 'pages') }}" @if ($listType === 'pages') aria-current="page" @endif>Information and blog</a>
-            @else
-                <a href="{{ route('cms.pictures') }}" @if (request()->routeIs('cms.pictures')) aria-current="page" @endif>Pictures</a>
             @endif
         @endforeach
+        <p>Files</p>
+        <a href="{{ route('cms.pictures') }}" @if (request()->routeIs('cms.pictures')) aria-current="page" @endif>Pictures</a>
     </nav>
     <main class="main">
         @if (session('done'))<p class="note note--ok" role="status">{{ session('done') }}</p>@endif
@@ -47,15 +54,7 @@
         @yield('main')
     </main>
 </div>
-<script>
-document.querySelector('[data-side-toggle]').addEventListener('click', function () {
-    var open = document.body.classList.toggle('side-open');
-    this.setAttribute('aria-expanded', open);
-});
-document.querySelectorAll('form[data-confirm]').forEach(function (f) {
-    f.addEventListener('submit', function (e) { if (! confirm(f.dataset.confirm)) e.preventDefault(); });
-});
-</script>
+<script src="{{ $v('js/cms-nav.js') }}"></script>
 @stack('scripts')
 </body>
 </html>
