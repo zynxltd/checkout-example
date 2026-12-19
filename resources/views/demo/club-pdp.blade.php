@@ -49,7 +49,7 @@
                 <p class="demo-club-pdp__lede">Become a YouGarden club member today and gain access to <strong>15% off</strong> every order you make, now and for the lifetime of your membership! Plus, never miss a deal with our ever-popular Auto Renewal Yearly Subscription service!</p>
                 <p class="demo-club-pdp__live-note">
                     Mockup of
-                    <a href="{{ $live_url }}" target="_blank" rel="noopener">the live club page</a>
+                    <a data-live-link href="{{ $live_url }}" target="_blank" rel="noopener">the live club page</a>
                     — add to basket works in this demo.
                 </p>
             </div>

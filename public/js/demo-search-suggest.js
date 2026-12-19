@@ -26,50 +26,50 @@
     };
 
     var SUGGESTIONS = [
-        { label: 'Hanging baskets', meta: 'Category', image: IMG.hanging, url: 'https://www.yougarden.com/outdoor-living/hanging-baskets' },
-        { label: 'Pre-planted hanging baskets', meta: 'Category', image: IMG.hanging, url: 'https://www.yougarden.com/garden-plants/bedding-plants/pre-planted-hanging-baskets' },
-        { label: 'Plants for hanging baskets', meta: 'Category', image: IMG.petunia, url: 'https://www.yougarden.com/garden-plants/popular-garden-plants/plants-for-hanging-baskets' },
-        { label: 'Summer hanging baskets', meta: 'Category', image: IMG.calibra, url: 'https://www.yougarden.com/garden-plants/bedding-plants/pre-planted-hanging-baskets/summer-pre-planted-hanging-baskets-and-pots' },
-        { label: 'Winter hanging baskets', meta: 'Category', image: IMG.bacopa, url: 'https://www.yougarden.com/garden-plants/bedding-plants/pre-planted-hanging-baskets/winter-pre-planted-hanging-baskets-and-pots' },
-        { label: "Pre-Planted 'Summer Sensation' Hanging Baskets", meta: 'Product', image: IMG.hanging, url: 'https://www.yougarden.com/' },
-        { label: 'Roses', meta: 'Category', image: IMG.roses, url: 'https://www.yougarden.com/garden-plants/roses' },
-        { label: 'Patio roses', meta: 'Category', image: IMG.roses, url: 'https://www.yougarden.com/garden-plants/roses' },
-        { label: 'Lavender', meta: 'Category', image: IMG.perennials, url: 'https://www.yougarden.com/garden-plants/herbs/lavender' },
-        { label: "English Lavender 'Hidcote'", meta: 'Product', image: IMG.perennials, url: 'https://www.yougarden.com/' },
-        { label: 'Clematis', meta: 'Category', image: IMG.climbing, url: 'https://www.yougarden.com/garden-plants/climbers/clematis' },
-        { label: "Petunia 'Easy Wave' Ultimate Mix", meta: 'Product', image: IMG.petunia, url: 'https://www.yougarden.com/' },
-        { label: 'Sicilian Lemon Tree', meta: 'Product', image: IMG.fruit, url: 'https://www.yougarden.com/' },
-        { label: 'Fruit trees', meta: 'Category', image: IMG.fruit, url: 'https://www.yougarden.com/fruits-and-veg/fruit-trees' },
-        { label: "Apple 'Braeburn' Tree", meta: 'Product', image: IMG.fruit, url: 'https://www.yougarden.com/' },
-        { label: "Hydrangea paniculata 'Limelight'", meta: 'Product', image: IMG.trees, url: 'https://www.yougarden.com/' },
-        { label: 'Garden plants', meta: 'Category', image: IMG.garden, url: 'https://www.yougarden.com/garden-plants' },
-        { label: 'Bedding plants', meta: 'Category', image: IMG.bedding, url: 'https://www.yougarden.com/garden-plants/bedding-plants' },
-        { label: 'Perennials', meta: 'Category', image: IMG.perennials, url: 'https://www.yougarden.com/garden-plants/perennials' },
-        { label: 'Trees and shrubs', meta: 'Category', image: IMG.trees, url: 'https://www.yougarden.com/trees-and-shrubs' },
-        { label: 'Houseplants', meta: 'Category', image: IMG.house, url: 'https://www.yougarden.com/houseplants' },
-        { label: 'Compost', meta: 'Product', image: IMG.compost, url: 'https://www.yougarden.com/' },
-        { label: 'Plant food', meta: 'Product', image: IMG.compost, url: 'https://www.yougarden.com/' },
+        { label: 'Hanging baskets', meta: 'Category', image: IMG.hanging, url: '/perennial-plants-and-flowers' },
+        { label: 'Pre-planted hanging baskets', meta: 'Category', image: IMG.hanging, url: '/perennial-plants-and-flowers' },
+        { label: 'Plants for hanging baskets', meta: 'Category', image: IMG.petunia, url: '/perennial-plants-and-flowers' },
+        { label: 'Summer hanging baskets', meta: 'Category', image: IMG.calibra, url: '/perennial-plants-and-flowers' },
+        { label: 'Winter hanging baskets', meta: 'Category', image: IMG.bacopa, url: '/perennial-plants-and-flowers' },
+        { label: "Pre-Planted 'Summer Sensation' Hanging Baskets", meta: 'Product', image: IMG.hanging, url: '/pdp' },
+        { label: 'Roses', meta: 'Category', image: IMG.roses, url: '/new?type=roses' },
+        { label: 'Patio roses', meta: 'Category', image: IMG.roses, url: '/new?type=roses' },
+        { label: 'Lavender', meta: 'Category', image: IMG.perennials, url: '/new?type=trees' },
+        { label: "English Lavender 'Hidcote'", meta: 'Product', image: IMG.perennials, url: '/pdp' },
+        { label: 'Clematis', meta: 'Category', image: IMG.climbing, url: '/perennial-plants-and-flowers' },
+        { label: "Petunia 'Easy Wave' Ultimate Mix", meta: 'Product', image: IMG.petunia, url: '/pdp' },
+        { label: 'Sicilian Lemon Tree', meta: 'Product', image: IMG.fruit, url: '/pdp' },
+        { label: 'Fruit trees', meta: 'Category', image: IMG.fruit, url: '/shop-by-price?max=20&type=fruit-trees' },
+        { label: "Apple 'Braeburn' Tree", meta: 'Product', image: IMG.fruit, url: '/pdp' },
+        { label: "Hydrangea paniculata 'Limelight'", meta: 'Product', image: IMG.trees, url: '/pdp' },
+        { label: 'Garden plants', meta: 'Category', image: IMG.garden, url: '/garden-plants' },
+        { label: 'Bedding plants', meta: 'Category', image: IMG.bedding, url: '/perennial-plants-and-flowers' },
+        { label: 'Perennials', meta: 'Category', image: IMG.perennials, url: '/perennial-plants-and-flowers' },
+        { label: 'Trees and shrubs', meta: 'Category', image: IMG.trees, url: '/new?type=trees' },
+        { label: 'Houseplants', meta: 'Category', image: IMG.house, url: '/perennial-plants-and-flowers' },
+        { label: 'Compost', meta: 'Product', image: IMG.compost, url: '/pdp' },
+        { label: 'Plant food', meta: 'Product', image: IMG.compost, url: '/pdp' },
         { label: 'Sale', meta: 'Category', image: IMG.sale, url: '/sale' },
         { label: 'New arrivals', meta: 'Category', image: IMG.news, url: '/new' },
         { label: 'Christmas', meta: 'Category', image: IMG.gifts, url: '/christmas' },
-        { label: 'Wallflowers', meta: 'Category', image: IMG.bedding, url: 'https://www.yougarden.com/' },
-        { label: 'Fuchsias', meta: 'Category', image: IMG.hanging, url: 'https://www.yougarden.com/' },
-        { label: 'Buddleia', meta: 'Category', image: IMG.trees, url: 'https://www.yougarden.com/' },
-        { label: 'Geraniums', meta: 'Category', image: IMG.geranium, url: 'https://www.yougarden.com/' },
-        { label: 'Olive trees', meta: 'Category', image: IMG.trees, url: 'https://www.yougarden.com/' },
-        { label: 'Fruits and veg', meta: 'Category', image: IMG.veg, url: 'https://www.yougarden.com/fruits-and-veg' },
-        { label: 'Outdoor living', meta: 'Category', image: IMG.outdoor, url: 'https://www.yougarden.com/outdoor-living' },
+        { label: 'Wallflowers', meta: 'Category', image: IMG.bedding, url: '/perennial-plants-and-flowers' },
+        { label: 'Fuchsias', meta: 'Category', image: IMG.hanging, url: '/perennial-plants-and-flowers' },
+        { label: 'Buddleia', meta: 'Category', image: IMG.trees, url: '/new?type=trees' },
+        { label: 'Geraniums', meta: 'Category', image: IMG.geranium, url: '/perennial-plants-and-flowers?type=geraniums' },
+        { label: 'Olive trees', meta: 'Category', image: IMG.trees, url: '/new?type=trees' },
+        { label: 'Fruits and veg', meta: 'Category', image: IMG.veg, url: '/shop-by-price?max=20&type=fruit-trees' },
+        { label: 'Outdoor living', meta: 'Category', image: IMG.outdoor, url: '/new?type=pots' },
     ];
 
     /* Shown when the box is tapped, before typing. Top searches on yougarden.com, GA4, 20 Nov - 17 Dec 2026, spellings added together */
-    var CATS = '/images/home-preview/cats/', YG = 'https://www.yougarden.com';
+    var CATS = '/images/home-preview/cats/';
     var POPULAR = [
-        { label: 'Bulbs', image: CATS + 'bulbs.jpg', url: YG + '/garden-plants/garden-bulbs' },
-        { label: 'Roses', image: '/images/home-preview/live/80-1.jpg', url: YG + '/garden-plants/roses' },
-        { label: 'Tulips', image: '/images/home-preview/cat-sale.jpg', url: YG + '/garden-plants/garden-bulbs/spring-flowering-bulbs/tulip-bulbs' },
-        { label: 'Compost', image: IMG.compost, url: YG + '/outdoor-living/compost' },
-        { label: 'Hellebores', image: 'https://s3.amazonaws.com/YouGarden/Web/500x500/561309_1.jpg', url: YG + '/garden-plants/perennial-plants-and-flowers/hellebore-plants' },
-        { label: 'Lemon trees', image: CATS + 'mediterranean.jpg', url: YG + '/trees-and-shrubs/mediterranean-plants-for-uk-gardens/citrus-trees-and-plants/lemon-trees' },
+        { label: 'Bulbs', image: CATS + 'bulbs.jpg', url: '/shop-by-price?max=20&type=bulbs' },
+        { label: 'Roses', image: '/images/home-preview/live/80-1.jpg', url: '/new?type=roses' },
+        { label: 'Tulips', image: '/images/home-preview/cat-sale.jpg', url: '/shop-by-price?max=20&type=bulbs' },
+        { label: 'Compost', image: IMG.compost, url: '/new?type=pots' },
+        { label: 'Hellebores', image: 'https://s3.amazonaws.com/YouGarden/Web/500x500/561309_1.jpg', url: '/perennial-plants-and-flowers?type=hellebores' },
+        { label: 'Lemon trees', image: CATS + 'mediterranean.jpg', url: '/new?type=trees' },
     ];
 
     function escapeHtml(value) {
@@ -141,7 +141,7 @@
                         '" aria-selected="false">' +
                         '<a class="yg-search-suggest__link" href="' +
                         escapeHtml(item.url) +
-                        '" target="_blank" rel="noopener">' +
+                        '">' +
                         '<img class="yg-search-suggest__thumb" src="' +
                         escapeHtml(item.image) +
                         '" alt="" width="48" height="48" loading="lazy">' +
@@ -180,17 +180,15 @@
 
         function goToActiveOrQuery() {
             if (activeIndex >= 0 && currentItems[activeIndex]) {
-                window.open(currentItems[activeIndex].url, '_blank', 'noopener');
+                window.location.href = currentItems[activeIndex].url;
                 setOpen(false);
                 return;
             }
             var q = input.value.trim();
             if (!q) return;
-            window.open(
-                'https://www.yougarden.com/search?q=' + encodeURIComponent(q),
-                '_blank',
-                'noopener'
-            );
+            // No search results page in the prototype: the best matching suggestion, or all garden plants
+            var best = filterSuggestions(q)[0] || POPULAR.filter(function (p) { return p.label.toLowerCase().indexOf(q.toLowerCase()) !== -1; })[0];
+            window.location.href = best ? best.url : '/garden-plants';
             setOpen(false);
         }
 
