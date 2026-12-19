@@ -35,6 +35,7 @@
 @endphp
 
 @section('content')
+@php $texts = \App\Cms\Documents::data('texts'); @endphp
 @include('demo.partials.site-chrome', [
     'cart' => $cart,
     'active' => null,
@@ -42,7 +43,7 @@
 
 <main class="centralWrapper text" id="main">
     <div class="h1Wrapper">
-        <h1>Your Shopping Basket</h1>
+        <h1>{{ $texts['basket_title'] }}</h1>
 
         <div class="mobile-top-total mobile-only">
             <div class="head">Basket Total:</div>
@@ -63,7 +64,7 @@
 
     @if($isEmpty)
         <div class="demo-basket-empty">
-            <p>Your shopping basket is empty.</p>
+            <p>{{ $texts['basket_empty'] }}</p>
             <p><a href="{{ $homeUrl }}">Continue shopping</a></p>
         </div>
     @else
@@ -418,7 +419,7 @@
     @endif
 </main>
 
-@include('demo.partials.site-footer')
+@include('demo.partials.live-footer')
 
 <div id="yg-drawer-mount">
     @include('demo.partials.drawer', ['cart' => $cart])

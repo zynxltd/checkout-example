@@ -247,3 +247,22 @@ html.yg601 body.demo-pdp--yg-live .yg601-feature, html.yg601 body.demo-pdp--yg-l
 html.yg601 body.demo-pdp--yg-live .yg601-feature { font-size: 14px; }
 html.yg601 body.demo-pdp--yg-live .demo-pdp-below-wrap { margin-block: 0 !important; padding-block: 0 !important; }
 @media (max-width: 599px) { html.yg601 body.demo-pdp--yg-live .yg601-features > .yg601-feature { flex-basis: calc((100% - 20px) / 3) !important; } }
+
+/* Page numbers */
+.cl-card[hidden] { display: none; }
+.cl-pages { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 44px; }
+.cl-pages[hidden] { display: none; }
+.cl-pages__item { display: grid; place-items: center; min-width: 46px; height: 46px; padding: 0 6px; box-sizing: border-box; border: 1px solid var(--sp-line); border-radius: 10px; background: #fff; color: var(--sp-forest); font-size: 17px; font-weight: 700; text-decoration: none; }
+a.cl-pages__item:hover { border-color: var(--sp-forest); }
+.cl-pages__item.is-current { border-color: var(--sp-forest); background: var(--sp-forest); color: #fff; }
+.cl-pages__item.is-off { border-color: transparent; background: none; color: var(--sp-muted); opacity: .6; }
+.cl-note { margin: 0 0 24px; padding: 14px 18px; border-radius: 12px; background: var(--sp-soft); color: var(--sp-ink); font-size: 16px; }
+
+/* ==================== Product page: no gap beside the photo ==================== */
+/* The photo fills its column (it stopped at 600px), and the page lines up with the header */
+@media (min-width: 900px) {
+    html.yg601 .demo-pdp--yg-live .product-top-wrapper .centralWrapper,
+    html.yg601 .demo-pdp--yg-live .breadcrumb-wrapper .centralWrapper { max-width: 1440px !important; }
+    html.yg601 .demo-pdp--yg-live .images-wrapper { grid-template-columns: clamp(60px, 6vw, 80px) minmax(0, 1fr) !important; }
+    html.yg601 .demo-pdp--yg-live #main-image-wrapper { max-width: none !important; }
+}

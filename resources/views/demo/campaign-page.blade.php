@@ -1,6 +1,9 @@
 {{-- Shared shell for the campaign landings (/new, /christmas, /sale). Pages extend this and set the title. --}}
 @extends('demo.layout')
 
+@section('title', str_replace('{price}', '', $landing['page_title']))
+@section('description', $landing['seo_description'])
+
 @section('body_class', 'demo-listing demo-campaign demo-campaign--'.$landing['key'])
 
 @push('head')
@@ -33,8 +36,6 @@
     @include('demo.partials.drawer', ['cart' => $cart])
 </div>
 
-@include('demo.partials.listing-quick-view')
-
 <div class="demo-prototype-stack" id="demo-listing-prototype-stack">
     <button type="button" class="demo-prototype-stack__dock" data-prototype-dock aria-expanded="false" aria-controls="demo-listing-prototype-stack-body">Prototype tools</button>
     <div class="demo-prototype-stack__body" id="demo-listing-prototype-stack-body">
@@ -51,6 +52,5 @@
 
 @push('scripts')
     <script src="{{ asset('js/demo-prototype-stack.js') }}?v={{ \App\Support\AssetVersion::of('js/demo-prototype-stack.js') }}" defer></script>
-    <script src="{{ asset('js/demo-listing-quick-view.js') }}?v={{ \App\Support\AssetVersion::of('js/demo-listing-quick-view.js') }}" defer></script>
     <script src="{{ asset('js/campaign-landing.js') }}?v={{ \App\Support\AssetVersion::of('js/campaign-landing.js') }}" defer></script>
 @endpush

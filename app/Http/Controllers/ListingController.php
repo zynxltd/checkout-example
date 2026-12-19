@@ -2,56 +2,49 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\DemoArgosNav;
+use App\Cms\Documents;
+use App\Cms\Listings;
+use App\Cms\Search;
 use App\Services\DemoCart;
-use App\Support\CampaignLanding;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class ListingController extends Controller
 {
-    /**
-     * Category page — same layout as /new, /christmas and /sale (App\Support\CampaignLanding).
-     */
     public function perennials(): View
     {
-        DemoCart::seed();
-        $yg = 'https://www.yougarden.com';
-
-        return view('demo.listing', [
-            'cart' => DemoCart::state(),
-            'shop_menu' => DemoArgosNav::shopMenu($yg),
-            'trending_links' => DemoArgosNav::trendingLinks($yg),
-            'search_placeholder' => 'Search perennial plants',
-            'landing' => CampaignLanding::perennials(),
-        ]);
+        return DemoController::listing(Listings::landing('perennials'));
     }
 
-    /**
-     * Shop by price — /shop-by-price?max=5, 10 or 20: every product under that price, not only sale items.
-     */
+    /** /shop-by-price?max=5, 10 or 20: every product under that price, not only sale items. */
     public function shopByPrice(Request $request): View
     {
-        DemoCart::seed();
-        $yg = 'https://www.yougarden.com';
         $max = $request->integer('max');
 
-        return view('demo.price', [
-            'cart' => DemoCart::state(),
-            'shop_menu' => DemoArgosNav::shopMenu($yg),
-            'trending_links' => DemoArgosNav::trendingLinks($yg),
-            'search_placeholder' => 'Search plants, trees or outdoor living',
-            'landing' => CampaignLanding::shopByPrice(in_array($max, [5, 10, 20], true) ? $max : 20),
-        ]);
+        return DemoController::listing(Listings::price(in_array($max, [5, 10, 20], true) ? $max : 20));
+    }
+
+    public function search(Request $request): View
+    {
+        return DemoController::listing(Listings::search(mb_substr(trim($request->string('q')->toString()), 0, 80)));
+    }
+
+    public function suggest(Request $request): JsonResponse
+    {
+        $q = mb_substr(trim($request->string('q')->toString()), 0, 80);
+
+        return response()->json($q === '' ? Search::popular() : Search::suggest($q));
     }
 
     public function gardenPlants(): View
     {
         DemoCart::seed();
+        $hub = Documents::data('hub');
 
         return view('demo.garden-plants', [
             'cart' => DemoCart::state(),
-            'hub' => DemoCart::gardenPlantsHub(),
+            'hub' => $hub + ['breadcrumb' => [['label' => 'Home', 'url' => route('demo.home'), 'icon' => 'home'], ['label' => $hub['title'], 'url' => null]]],
         ]);
     }
 }

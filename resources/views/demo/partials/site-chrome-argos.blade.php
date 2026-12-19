@@ -26,7 +26,8 @@
         'arrow' => '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     ];
     $yhWheelbarrow = asset('images/icons/icon-wheelbarrow.png').'?v='.\App\Support\AssetVersion::of('images/icons/icon-wheelbarrow.png');
-    $yhLogo = asset('images/yougarden-logo.png');
+    $yhDoc = \App\Cms\Documents::data('header');
+    $yhLogo = asset($yhDoc['logo']);
 
     // Category bar: same order and labels as the live site; panels come from the shop menu data
     $yhDepts = collect($shop_menu ?? [])->keyBy('title');
@@ -67,12 +68,11 @@
 </script>
 <div class="yh-spacer" aria-hidden="true"></div>
 <header class="yh" id="yh" role="banner" data-yh>
-    {{-- The four promises, as in the bar below ($show_trust), which only shows with ?menu=current. Styles: css/yg-header-float.css --}}
+    {{-- The promises: CMS, Header. Styles: css/yg-header-float.css --}}
     <div class="yh__promises" aria-label="Store promises">
-        <p><img src="{{ asset('images/usp_bar/icon_4_YG.png') }}?v={{ \App\Support\AssetVersion::of('images/usp_bar/icon_4_YG.png') }}" alt="feefo" width="72" height="24">Rated {{ \App\Support\FeefoScore::RATING }}/5 From {{ \App\Support\FeefoScore::roundedReviews() }} Reviews</p>
-        <p><img src="{{ asset('images/usp_bar/icon_3_YG.png') }}?v={{ \App\Support\AssetVersion::of('images/usp_bar/icon_3_YG.png') }}" alt="" width="26" height="24">Double Guarantee On Hardy Plants</p>
-        <p><span class="yh__club-star">{!! $yhIcons['star'] !!}</span>Join The Club To SAVE 15% Today</p>
-        <p><img src="{{ asset('images/usp_bar/icon_1_YG.png') }}?v={{ \App\Support\AssetVersion::of('images/usp_bar/icon_1_YG.png') }}" alt="" width="26" height="24">Trusted By Over 800k Gardeners</p>
+        @foreach ($yhDoc['promises'] as $promise)
+            <p>@if ($promise['image'])<img src="{{ asset($promise['image']) }}" alt="" width="72" height="24">@else<span class="yh__club-star">{!! $yhIcons['star'] !!}</span>@endif{{ $promise['text'] }}</p>
+        @endforeach
     </div>
     <div class="yh__main">
         <div class="yh__main-inner">
@@ -89,20 +89,22 @@
                 <img src="{{ $yhLogo }}" alt="YouGarden — gardening for everyone" width="300" height="96">
             </a>
 
-            <div class="yh__search demo-header__search" role="search" data-search-suggest>
+            <form class="yh__search demo-header__search" role="search" data-search-suggest action="{{ route('demo.search') }}" method="get">
                 <input
                     type="search"
                     class="demo-header__search-input"
-                    placeholder="{{ $search_placeholder ?? 'Search plants, bulbs, trees & more' }}"
+                    placeholder="{{ $yhDoc['search_placeholder'] }}"
+                    name="q"
+                    value="{{ request()->routeIs('demo.search') ? request('q') : '' }}"
                     aria-label="Search"
                     autocomplete="off"
                 >
-                <button type="button" class="demo-header__search-btn" aria-label="Search"><span class="yh__ico" aria-hidden="true">{!! $yhIcons['search'] !!}</span></button>
+                <button type="submit" class="demo-header__search-btn" aria-label="Search"><span class="yh__ico" aria-hidden="true">{!! $yhIcons['search'] !!}</span></button>
                 <div class="yg-search-suggest" id="yg-search-suggest" data-search-suggest-panel hidden>
                     <p class="yg-search-suggest__label">Recommended searches</p>
                     <ul class="yg-search-suggest__list" data-search-suggest-list role="listbox" aria-label="Recommended searches"></ul>
                 </div>
-            </div>
+            </form>
 
             <div class="yh__utils">
                 <a class="yh__util yh__util--tv" href="{{ route('demo.tv-live') }}" aria-label="YouGarden TV, watch live">

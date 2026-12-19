@@ -3,6 +3,7 @@
 namespace Tests;
 
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
+use Illuminate\Support\Facades\Storage;
 
 abstract class TestCase extends BaseTestCase
 {
@@ -10,6 +11,8 @@ abstract class TestCase extends BaseTestCase
     {
         parent::setUp();
 
-        config(['demo-preview.auth_enabled' => false]);
+        // Tests never read or change content saved in the CMS
+        Storage::fake('cms');
+        config(['demo-preview.auth_enabled' => false, 'cms.disk' => 'cms']);
     }
 }

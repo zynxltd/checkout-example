@@ -2,16 +2,18 @@
 
 namespace App\Support;
 
+use App\Cms\Documents;
+use App\Cms\Products;
+use Illuminate\Support\Str;
+
 /**
  * Shopify-style home page, phone to desktop (the default at /). The previous home page is at /home-old.
  * View: resources/views/demo/partials/home-mobile-shop.blade.php · Styles: public/css/home-mobile-shop.css
  */
 class HomeMobileShop
 {
-    private const YG = 'https://www.yougarden.com';
-
     /** Hero only: sku => [name, price, RRP, image code, path, variant]. The tabs' products are in HomeProducts. */
-    private const PRODUCTS = [
+    public const PRODUCTS = [
         '530199' => ['Patio standard roses, set of four', 29.96, 79.96, '530199', '/item-p-530199/premium-patio-standard-roses-collection', '4 x bare roots'],
     ];
 
@@ -33,82 +35,59 @@ class HomeMobileShop
         };
     }
 
-    /** @return array<string, mixed> */
+    /** The home page as edited in the CMS (document "home", App\Cms\Home), ready for the template. @return array<string, mixed> */
     public static function viewData(): array
     {
-        $pick = fn (array $skus): array => array_map(fn (int|string $sku): array => self::product((string) $sku), $skus);
-        $cat = fn (string $label, string $path, string $image): array => ['label' => $label, 'url' => self::YG.$path, 'image' => 'images/home-preview/'.$image];
-
+        $doc = Documents::data('home');
         $christmas = self::isChristmas();
+        $now = static fn (array $row): bool => $row['season'] === 'always' || $row['season'] === ($christmas ? 'christmas' : 'after');
+        $cards = static fn (array $skus): array => array_values(array_filter(array_map(self::product(...), $skus)));
+
+        $offers = [];
+        foreach (array_filter($doc['offers'], $now) as $i => $o) {
+            if ($product = self::product($o['product'])) {
+                $o = array_filter($o, static fn (string $v): bool => $v !== '');
+                $o['photo'] ??= $product['image'];
+                $offers[] = ['id' => 'offer-'.$i, 'product' => $product] + $o + ['line' => '', 'alt' => ''];
+            }
+        }
+        if (! $offers && ($p = Products::live()) && ($first = self::product((string) array_key_first($p)))) {
+            $offers[] = ['id' => 'offer-0', 'title' => $first['name'], 'line' => '', 'short' => $first['name'], 'cta' => 'Shop now', 'alt' => '', 'photo' => $first['image'], 'tile' => $first['image'], 'product' => $first];
+        }
+        $tabs = [];
+        foreach (array_filter($doc['tabs'], $now) as $t) {
+            if ($products = $cards($t['products'])) {
+                $id = Str::slug($t['label']) ?: 'tab';
+                $tabs[] = ['id' => in_array($id, array_column($tabs, 'id'), true) ? $id.'-'.count($tabs) : ($id === 'new-in' ? 'new' : $id), 'products' => $products] + $t;
+            }
+        }
+        $shown = array_merge([], ...array_map(static fn (array $t): array => array_column($t['products'], 'sku'), $tabs));
 
         return ['mobile_shop' => [
             'christmas' => $christmas,
+            'offers' => $offers,
+            'tabs' => $tabs,
             // Recently viewed tab (returning visitors): cards for products that are not in one of the other tabs
-            'spare' => $pick(array_keys(array_diff_key(self::products(), ...array_map(fn (string $tab): array => HomeProducts::TABS[$tab], [...($christmas ? ['christmas'] : []), 'new', 'perennials', 'fruit-trees', 'bulbs'])))),
+            'spare' => $cards(array_diff(array_map(strval(...), array_keys(Products::live())), $shown)),
             // Prototype only: shown when Returning visitor is picked and nothing has been viewed yet
             'viewed_examples' => ['680020', '530211', '561309', '630050', '300004', '560739'],
-            // Hero: the first is open, the others are tiles. They move on every 6 seconds; on desktop the arrows open them too. All in stock on yougarden.com, 17 Dec 2026.
-            // wide = ready-made banner artwork (curve and Save badge included); photo = one product photo, curve and badge added in CSS
-            'offers' => array_values(array_filter([
-                ['id' => 'roses', 'title' => 'Four patio roses', 'line' => 'Red, yellow, pink and white.', 'short' => 'Patio roses, set of 4', 'cta' => 'Shop patio roses', 'alt' => 'Four standard roses in terracotta pots', 'wide' => asset('images/home-preview/mobile-shop/hero-patio-roses-wide.webp'), 'tile' => self::image('530199_1'), 'product' => self::product('530199')],
-                $christmas ? ['id' => 'holly', 'title' => 'Pair of holly trees', 'line' => 'Dress your door for Christmas.', 'short' => 'Pair of holly trees', 'cta' => 'Shop holly trees', 'alt' => 'Front door with a wreath and two standard holly trees', 'wide' => asset('images/home-preview/mobile-shop/hero-holly-door-wide.webp'), 'tile' => self::image('511603'), 'product' => self::product('511603')] : null,
-                $christmas ? ['id' => 'cactus', 'title' => 'Christmas cactus', 'line' => 'A gift that comes back every year.', 'short' => 'Christmas cactus', 'cta' => 'Shop cactus', 'alt' => "Christmas cactus 'Quartet' in a pot", 'photo' => self::image('800362'), 'tile' => self::image('800362'), 'product' => self::product('800362')] : null,
-                $christmas ? null : ['id' => 'lemon', 'title' => 'Sicilian lemon trees', 'line' => 'Fresh lemons from your own patio.', 'short' => 'Sicilian lemon trees', 'cta' => 'Shop lemon trees', 'alt' => 'Lemon tree in a pot on a patio', 'photo' => self::image('PA680020'), 'tile' => self::image('PA680020'), 'product' => self::product('680020')],
-                $christmas ? null : ['id' => 'orchard', 'title' => 'Mini orchard', 'line' => 'Three bare root fruit trees to plant this winter.', 'short' => 'Mini orchard, 3 trees', 'cta' => 'Shop the orchard', 'alt' => 'Fruit trees trained along a garden fence', 'photo' => self::image('300004_1'), 'tile' => self::image('300004_2'), 'product' => self::product('300004')],
-            ])),
-            // Phones show the first five, after Sale. Shrubs: 7,949 opens from the homepage in 12 months (GA4), more than Pots or Houseplants
-            'cats' => [
-                $cat('Perennials', '/garden-plants/perennial-plants-and-flowers', 'live/79-3.jpg'),
-                $cat('Fruit trees', '/grow-your-own-fruit-and-veg/fruit-trees', 'cats/plum-trees.jpg'),
-                $cat('Bulbs', '/garden-plants/garden-bulbs', 'cats/bulbs.jpg'),
-                $cat('Roses', '/garden-plants/roses', 'live/80-1.jpg'),
-                $cat('Shrubs', '/trees-and-shrubs/garden-shrubs', 'cats/shrubs.jpg'),
-                $cat('Houseplants', '/houseplants', 'cats/houseplants.jpg'),
-                $cat('Pots', '/outdoor-living/pots-and-planters', 'live/80-4.jpg'),
-                $cat('Fruit & veg', '/grow-your-own-fruit-and-veg', 'cats/fruit-veg.jpg'),
-                $cat('Plant feeds', '/outdoor-living/feeds-and-fertilisers', 'cats/feeds-fertilisers.jpg'),
-                $cat('Climbers', '/garden-plants/climbing-plants', 'cats/climbing.jpg'),
-                $cat('Seed potatoes', '/grow-your-own-fruit-and-veg/seed-potatoes', 'cats/seed-potatoes.jpg'),
-                $cat('Acers', '/trees-and-shrubs/garden-trees/japanese-acer-trees', 'live/80-2.jpg'),
-            ],
-            // Shop by price: photo of a product that really is under each price. No product name, as the card opens the whole list
-            'prices' => [
-                ['max' => 5, 'image' => self::product('600137')['image']],
-                ['max' => 10, 'image' => self::product('560739')['image']],
-                ['max' => 20, 'image' => self::product('530211')['image']],
-            ],
-            // Top four categories this week (GA4 views, 10-16 Dec 2026), plus New in. Sale has its own tile in Shop by category
-            'tabs' => array_values(array_filter([
-                $christmas ? ['id' => 'christmas', 'label' => 'Christmas', 'more' => 'View all Christmas', 'url' => route('demo.christmas'), 'products' => $pick(array_keys(HomeProducts::TABS['christmas']))] : null,
-                ['id' => 'new', 'label' => 'New in', 'more' => 'View all new', 'url' => route('demo.new'), 'products' => $pick(array_keys(HomeProducts::TABS['new']))],
-                ['id' => 'perennials', 'label' => 'Perennials', 'more' => 'View all perennials', 'url' => self::YG.'/garden-plants/perennial-plants-and-flowers', 'products' => $pick(array_keys(HomeProducts::TABS['perennials']))],
-                ['id' => 'fruit-trees', 'label' => 'Fruit trees', 'more' => 'View all fruit trees', 'url' => self::YG.'/grow-your-own-fruit-and-veg/fruit-trees', 'products' => $pick(array_keys(HomeProducts::TABS['fruit-trees']))],
-                ['id' => 'bulbs', 'label' => 'Bulbs', 'more' => 'View all bulbs', 'url' => self::YG.'/garden-plants/garden-bulbs', 'products' => $pick(array_keys(HomeProducts::TABS['bulbs']))],
-            ])),
-        ]];
+        ] + $doc];
     }
 
-    /** @return array<string, mixed> */
-    private static function product(string $sku): array
+    /** @return array<string, mixed>|null */
+    private static function product(string $sku): ?array
     {
-        [$name, $price, $was, $image, $path] = self::products()[$sku];
-        [$from, $label, $off, $rating, $reviews] = HomeProducts::CARDS[$sku] ?? [$price, 'Just', null, 0, 0];
+        $p = Products::find($sku);
+        if (! $p || $p['status'] !== 'live') {
+            return null;
+        }
+        $pack = Products::mainPack($p);
 
         return [
-            'sku' => $sku,
-            'name' => $name,
-            'price' => $price,
-            'was' => $was,
-            'card' => ['price' => $from, 'label' => $label, 'off' => $off, 'rating' => $rating, 'reviews' => $reviews, 'was' => self::cardWas($price, $was, $from, $off)],
-            'image' => self::image($image),
-            'url' => $path ? self::YG.$path : route('demo.christmas'),
+            'sku' => $p['sku'], 'name' => $p['name'], 'price' => (float) $pack['price'], 'was' => (float) $pack['was_price'],
+            'card' => Products::cardPrice($p) + ['rating' => $p['rating'], 'reviews' => $p['reviews']],
+            'image' => asset($p['image']), 'url' => Products::url($p),
         ];
-    }
-
-    /** RRP for the card, only when it matches the saving shown on the photo */
-    private static function cardWas(float $price, ?float $was, float $from, ?int $off): ?float
-    {
-        return $off && $was && $from === $price && abs(($was - $price) / $was * 100 - $off) <= 1 ? $was : null;
     }
 
     private static function image(string $image): string

@@ -1,6 +1,7 @@
 @extends('demo.layout')
 
-@section('title', 'YouGarden TV Live | Live garden shows every Thursday & Sunday')
+@section('title', $copy['page_title'])
+@section('description', $copy['seo_description'])
 
 @section('body_class', 'demo-tv-live')
 
@@ -68,8 +69,15 @@
                     <span class="tv-kicker__logo" aria-hidden="true">TV</span>
                     YouGarden TV
                 </p>
-                <h1 class="tv-title" id="tv-title">Live from the Potting Shed</h1>
-                <p class="tv-lede">Every <strong>Thursday 2pm</strong> &amp; <strong>Sunday 11am</strong>. Our hosts share expert advice, show-only offers and free gifts for live viewers.</p>
+                <h1 class="tv-title" id="tv-title">{{ $copy['title'] }}</h1>
+                <p class="tv-lede">{{ $copy['heading'] }}. {{ $copy['intro'] }}</p>
+                @if ($copy['perks'])
+                    <ul class="tv-perks">
+                        @foreach ($copy['perks'] as $perk)
+                            <li>{{ $perk }}</li>
+                        @endforeach
+                    </ul>
+                @endif
 
                 <div class="tv-next" data-tv-schedule data-countdown-target="{{ $schedule['next_iso'] }}" data-status="{{ $schedule['status'] }}">
                     <p class="tv-next__label">
@@ -105,10 +113,6 @@
                     @endforeach
                 </ul>
 
-                <a class="tv-yt" href="{{ $youtubeChannelUrl }}" target="_blank" rel="noopener noreferrer">
-                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
-                    Watch on YouTube
-                </a>
             </div>
 
         </section>
@@ -153,33 +157,13 @@
 
             <div class="tv-grid" id="tv-live-grid">
                 @foreach ($lineup as $item)
-                    @php
-                        $qvPayload = \App\Services\DemoCart::quickViewPayload([
-                            'sku' => $item['sku'],
-                            'name' => $item['name'],
-                            'image' => $item['image'],
-                            'price' => $item['price'],
-                            'club_price' => $item['club_price'],
-                            'price_label' => 'Just',
-                            'was_price' => null,
-                            'variant' => $item['variant'],
-                            'url' => route('demo.pdp'),
-                            'rating' => 4.6,
-                            'reviews' => 120,
-                            'discount' => 0,
-                            'blurb' => ! empty($item['deal']) ? ('As seen on YouGarden TV · '.$item['deal']) : 'As seen on YouGarden TV.',
-                            'description' => $item['name'].' — featured on YouGarden TV. Order while you watch and our hosts will show you how to get the best from it.',
-                            'features' => [['label' => $item['category_label']], ['label' => 'As seen on TV']],
-                        ]);
-                    @endphp
+                    @php $itemPage = \App\Cms\Products::find($item['sku']); @endphp
                     <article
                         class="tv-card{{ $item['on_air'] ? ' is-on-air' : '' }}"
                         data-tv-card
-                        data-qv-card
                         data-category="{{ $item['category'] }}"
                         data-on-air="{{ $item['on_air'] ? '1' : '0' }}"
                         data-search="{{ strtolower($item['name'].' '.$item['category_label'].' '.($item['deal'] ?? '')) }}"
-                        data-qv-json="{{ json_encode($qvPayload, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) }}"
                     >
                         <div class="tv-card__media">
                             <img src="{{ $item['image'] }}" alt="{{ $item['name'] }}" width="500" height="500" loading="lazy" decoding="async">
@@ -188,11 +172,10 @@
                             @elseif ($item['deal'])
                                 <span class="tv-card__flag">{{ $item['deal'] }}</span>
                             @endif
-                            <button type="button" class="tv-card__qv" data-qv-open aria-haspopup="dialog" aria-controls="listing-quick-view">Quick view</button>
                         </div>
                         <div class="tv-card__body">
                             <p class="tv-card__cat">{{ $item['category_label'] }}</p>
-                            <h3 class="tv-card__name">{{ $item['name'] }}</h3>
+                            <h3 class="tv-card__name">@if ($itemPage)<a href="{{ \App\Cms\Products::url($itemPage) }}">{{ $item['name'] }}</a>@else{{ $item['name'] }}@endif</h3>
                             <p class="tv-card__variant">{{ $item['variant'] }}</p>
                             <div class="tv-card__price">
                                 @if (! empty($club_member))
@@ -246,11 +229,9 @@
     @include('demo.partials.drawer', ['cart' => $cart])
 </div>
 
-@include('demo.partials.listing-quick-view')
 @endsection
 
 @push('scripts')
     <script>window.__YG_CART_DRAWER_ENABLED = true;</script>
     <script src="{{ asset('js/tv-live.js') }}?v={{ \App\Support\AssetVersion::of('js/tv-live.js') }}" defer></script>
-    <script src="{{ asset('js/demo-listing-quick-view.js') }}?v={{ \App\Support\AssetVersion::of('js/demo-listing-quick-view.js') }}" defer></script>
 @endpush

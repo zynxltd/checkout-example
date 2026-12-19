@@ -2,9 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Cms\Categories;
+use App\Cms\Documents;
+use App\Cms\Listings;
+use App\Cms\Pages;
+use App\Cms\Products;
 use App\Services\DemoArgosNav;
 use App\Services\DemoCart;
-use App\Support\CampaignLanding;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -24,6 +29,7 @@ class DemoController extends Controller
         DemoCart::seed();
 
         return view('demo.standard-delivery', [
+            'page' => self::cmsPage('standard-delivery'),
             'cart' => DemoCart::state(),
             'feefo' => self::siteFeefo(),
         ]);
@@ -34,6 +40,7 @@ class DemoController extends Controller
         DemoCart::seed();
 
         return view('demo.lifetime-guarantee', [
+            'page' => self::cmsPage('lifetime-guarantee'),
             'cart' => DemoCart::state(),
             'feefo' => self::siteFeefo(),
         ]);
@@ -560,10 +567,9 @@ class DemoController extends Controller
      * CRO-optimised /sale landing page.
      * Above-the-fold: category image strip + PLP filters, then sale product grid.
      */
-    public function sale(): View
+    /** Sale products as listed on yougarden.com. @return list<array<string, mixed>> */
+    public static function saleDeals(): array
     {
-        DemoCart::seed();
-
         $yg = 'https://www.yougarden.com';
         $img = fn (string $file) => 'images/home-preview/sale/'.$file;
 
@@ -801,7 +807,7 @@ class DemoController extends Controller
         $allDeals = array_merge($topDeals, $moreDeals, $underFive);
         $demoSkus = ['401842', '402156', '403891', '404220', '510317', '404221', '501004'];
 
-        $allDeals = array_map(static function (array $deal, int $index) use ($demoSkus): array {
+        return array_map(static function (array $deal, int $index) use ($demoSkus): array {
             $priceText = (string) ($deal['price'] ?? '');
             preg_match('/(\d+(?:\.\d+)?)/', $priceText, $priceMatch);
             $priceValue = isset($priceMatch[1]) ? (float) $priceMatch[1] : 9.99;
@@ -835,122 +841,143 @@ class DemoController extends Controller
 
             return $deal;
         }, $allDeals, array_keys($allDeals));
+    }
 
-        // "Shop by price" links on the mobile homepage: /sale?max=5, 10, 20 or 30
-        $maxPrice = (int) request()->query('max', 0);
-        if (in_array($maxPrice, [5, 10, 20, 30], true)) {
-            $allDeals = array_values(array_filter($allDeals, static fn (array $deal): bool => $deal['price_value'] < $maxPrice));
-        }
-        $landing = CampaignLanding::sale($allDeals);
-        if ($maxPrice > 0 && in_array($maxPrice, [5, 10, 20, 30], true)) {
-            $landing['grid_title'] = 'Sale offers under £'.$maxPrice;
-        }
+    public function sale(): View
+    {
+        // "Shop by price" links: /sale?max=5, 10, 20 or 30
+        $max = (int) request()->query('max', 0);
 
-        return view('demo.sale', [
+        return self::listing(Listings::landing('sale', in_array($max, [5, 10, 20, 30], true) ? $max : 0));
+    }
+
+    public function arrivals(): View
+    {
+        return self::listing(Listings::landing('new'));
+    }
+
+    public function christmas(): View
+    {
+        return self::listing(Listings::landing('christmas'));
+    }
+
+    /** @param array<string, mixed> $landing */
+    public static function listing(array $landing): View
+    {
+        DemoCart::seed();
+
+        return view('demo.campaign-page', [
             'cart' => DemoCart::state(),
-            'shop_menu' => DemoArgosNav::shopMenu($yg),
-            'trending_links' => DemoArgosNav::trendingLinks($yg),
-            'search_placeholder' => 'Search sale plants, roses or fruit',
+            'shop_menu' => DemoArgosNav::shopMenu(),
+            'trending_links' => DemoArgosNav::trendingLinks(),
             'landing' => $landing,
         ]);
     }
 
-    /**
-     * /new — campaign landing built from the live "New" range (App\Support\CampaignLanding).
-     */
-    public function arrivals(): View
+    /** /shop/{path}: any category in the menu or made in the CMS. */
+    public function category(string $path): View|RedirectResponse
     {
-        DemoCart::seed();
-        $yg = 'https://www.yougarden.com';
+        $c = Categories::find($path);
+        abort_if(! $c || ($c['status'] !== 'live' && ! CmsAuth::signedIn()), 404);
+        if ($c['path'] !== $path || Categories::pageRoute($c['path'])) {
+            return redirect()->to(Categories::url($c['path']), 301);
+        }
 
-        return view('demo.new', [
-            'cart' => DemoCart::state(),
-            'shop_menu' => DemoArgosNav::shopMenu($yg),
-            'trending_links' => DemoArgosNav::trendingLinks($yg),
-            'search_placeholder' => 'Search new plants',
-            'landing' => CampaignLanding::newArrivals(),
-        ]);
+        return self::listing(Listings::category($c));
     }
 
-    /**
-     * /christmas — campaign landing built from the live Christmas Shop (App\Support\CampaignLanding).
-     */
-    public function christmas(): View
+    public function product(string $sku, ?string $slug = null): View|RedirectResponse
+    {
+        $p = Products::find($sku);
+        abort_if(! $p || ($p['status'] !== 'live' && ! CmsAuth::signedIn()), 404);
+        if ('/'.ltrim(request()->path(), '/') !== Products::url($p)) {
+            return redirect()->to(Products::url($p), 301);
+        }
+
+        return self::productPage($p);
+    }
+
+    /** @param array<string, mixed> $p */
+    private static function productPage(array $p): View
     {
         DemoCart::seed();
-        $yg = 'https://www.yougarden.com';
 
-        return view('demo.christmas', [
-            'cart' => DemoCart::state(),
-            'shop_menu' => DemoArgosNav::shopMenu($yg),
-            'trending_links' => DemoArgosNav::trendingLinks($yg),
-            'search_placeholder' => 'Search Christmas trees, wreaths or gifts',
-            'landing' => CampaignLanding::christmas(),
-        ]);
+        return view('demo.pdp', ['cart' => DemoCart::state(), 'product' => Products::page($p) + ['feefo' => $p['sku'] === 'PA021' ? DemoCart::pdpProduct()['feefo'] : null]]);
+    }
+
+    /** /pages/{slug} and /blog/{slug} */
+    public function page(string $slug): View|RedirectResponse
+    {
+        $page = self::cmsPage($slug);
+        if ('/'.ltrim(request()->path(), '/') !== Pages::url($page)) {
+            return redirect()->to(Pages::url($page), 301);
+        }
+        DemoCart::seed();
+
+        return view('demo.page', ['cart' => DemoCart::state(), 'page' => $page]);
+    }
+
+    public function blog(): View
+    {
+        DemoCart::seed();
+
+        return view('demo.blog', ['cart' => DemoCart::state(), 'texts' => Documents::data('texts'), 'posts' => Pages::posts()]);
+    }
+
+    /** Fast order form: product codes straight into the basket. */
+    public function fastOrder(Request $request): RedirectResponse
+    {
+        $request->validate(['codes' => 'array|max:20', 'codes.*' => 'nullable|string|max:20', 'qty' => 'array|max:20', 'qty.*' => 'nullable|integer|min:1|max:99']);
+        DemoCart::seed();
+        $missing = [];
+        $added = 0;
+        foreach ($request->input('codes', []) as $i => $code) {
+            $code = strtoupper(trim((string) $code));
+            if ($code === '') {
+                continue;
+            }
+            $p = Products::find($code);
+            $pack = $p ? (collect($p['variants'])->firstWhere('sku', $code) ?? Products::mainPack($p)) : null;
+            if (! $p || $p['status'] !== 'live' || ! $p['in_stock'] || ! empty($pack['out_of_stock'])) {
+                $missing[] = $code;
+
+                continue;
+            }
+            DemoCart::addItem((string) $pack['sku'], (int) ($request->input('qty.'.$i) ?: 1));
+            $added++;
+        }
+        if ($missing || ! $added) {
+            return back()->withInput($request->only('codes', 'qty'))->with('fast_order', ($added ? $added.' added to your basket. ' : '').($missing ? 'We could not find, or are out of stock of: '.implode(', ', $missing).'.' : 'Please enter at least one product code.'));
+        }
+
+        return redirect()->route('demo.basket');
+    }
+
+    /** @return array<string, mixed> */
+    private static function cmsPage(string $slug): array
+    {
+        $page = Pages::find($slug);
+        abort_if(! $page || ($page['status'] !== 'live' && ! CmsAuth::signedIn()), 404);
+
+        return $page;
     }
 
     public function aboutUs(): View
     {
         DemoCart::seed();
 
-        return view('demo.about-us', [
-            'cart' => DemoCart::state(),
-            'collections' => [
-                [
-                    'title' => 'Garden Plants',
-                    'url' => route('demo.listing.garden-plants'),
-                    'image' => 'images/products/401842.jpg',
-                ],
-                [
-                    'title' => 'Perennial Plants & Flowers',
-                    'url' => route('demo.listing.perennials'),
-                    'image' => 'images/products/402156.jpg',
-                ],
-                [
-                    'title' => 'Roses',
-                    'url' => route('demo.pdp'),
-                    'image' => 'images/products/403891.jpg',
-                ],
-                [
-                    'title' => 'Climbing Plants',
-                    'url' => route('demo.pdp'),
-                    'image' => 'images/products/404220.jpg',
-                ],
-                [
-                    'title' => 'Garden Trees',
-                    'url' => route('demo.pdp'),
-                    'image' => 'images/products/510317.png',
-                ],
-                [
-                    'title' => 'Houseplants',
-                    'url' => route('demo.pdp'),
-                    'image' => 'images/products/402156.jpg',
-                ],
-                [
-                    'title' => 'Garden Bulbs',
-                    'url' => route('demo.pdp'),
-                    'image' => 'images/products/403891.jpg',
-                ],
-                [
-                    'title' => 'Fruits and Veg',
-                    'url' => route('demo.pdp'),
-                    'image' => 'images/products/401842.jpg',
-                ],
-            ],
-        ]);
+        return view('demo.about-us', ['cart' => DemoCart::state(), 'page' => self::cmsPage('about-us')]);
     }
 
     public function clubPdp(): View
     {
         DemoCart::seed();
 
-        $yg = 'https://www.yougarden.com';
-
         return view('demo.club-pdp', [
             'cart' => DemoCart::state(),
-            'shop_menu' => DemoArgosNav::shopMenu($yg),
-            'trending_links' => DemoArgosNav::trendingLinks($yg),
-            'live_url' => 'https://www.yougarden.com/item-p-820001/yg-discount-club-annual-membership',
+            'club' => Documents::data('club'),
+            'shop_menu' => DemoArgosNav::shopMenu(),
+            'trending_links' => DemoArgosNav::trendingLinks(),
         ]);
     }
 
@@ -982,9 +1009,9 @@ class DemoController extends Controller
             session(['demo_wide_drawer' => $request->boolean('wide')]);
         }
 
-        return view('demo.pdp', [
-            'cart' => DemoCart::state(),
-            'product' => DemoCart::pdpProduct(),
-        ]);
+        $p = Products::find('PA021');
+        abort_if(! $p, 404);
+
+        return self::productPage($p);
     }
 }

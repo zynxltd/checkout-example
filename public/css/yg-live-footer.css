@@ -26,7 +26,6 @@
 .yf__cards .is-paypal { background-position: 0 -41px; }
 .yf__cards .is-amazon { background-position: -64px -41px; }
 .yf__cards .is-apple { width: 66px; background-position: -207px -41px; }
-.yf__amo { display: block; width: 159px; height: 46px; margin-top: 10px; background: url(../images/basket/common_sprite.png) 0 -83px no-repeat; }
 .yf__social { display: flex; justify-content: center; gap: clamp(14px, 7vw, 28px); margin-top: 34px; color: #fff; }
 .yf__social a { display: grid; place-items: center; min-width: 44px; min-height: 44px; }
 .yf__social svg { width: auto; height: 36px; fill: currentColor; }

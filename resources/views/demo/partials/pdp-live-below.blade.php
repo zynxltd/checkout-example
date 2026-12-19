@@ -85,6 +85,8 @@
             data-live-tab-panel="{{ $section['id'] }}"
             @unless ($isOpen) hidden @endunless
         >
+            {!! $section['html'] ?? '' !!}
+
             @foreach ($section['paragraphs'] ?? [] as $paragraph)
                 <p>{{ $paragraph }}</p>
             @endforeach

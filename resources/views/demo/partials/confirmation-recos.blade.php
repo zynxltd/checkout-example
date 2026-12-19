@@ -22,7 +22,7 @@
                         >
                     </div>
                     <div class="cr-reco-card__body">
-                        <a href="#" class="cr-reco-card__name" data-prototype-link>{{ $product['name'] }}</a>
+                        <a href="{{ ($recoPage = \App\Cms\Products::find((string) $product['sku'])) ? \App\Cms\Products::url($recoPage) : route('demo.home') }}" class="cr-reco-card__name">{{ $product['name'] }}</a>
                         @if(!empty($product['variant']))
                         <p class="cr-reco-card__variant">{{ $product['variant'] }}</p>
                         @endif

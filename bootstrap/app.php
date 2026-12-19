@@ -17,12 +17,13 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [\App\Http\Middleware\KeepLinksInPrototype::class]);
 
         $middleware->alias([
+            'cms' => \App\Http\Middleware\RequireCmsAuth::class,
             'demo.preview' => \App\Http\Middleware\RequirePreviewAuth::class,
             'demo.drawer-variant' => \App\Http\Middleware\ApplyDemoDrawerVariant::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
-            fn (Request $request) => $request->is('api/*'),
+            fn (Request $request) => $request->is('api/*') || ($request->is('cms/*') && $request->expectsJson()),
         );
     })->create();

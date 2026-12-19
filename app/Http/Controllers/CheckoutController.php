@@ -191,6 +191,7 @@ class CheckoutController extends Controller
 
         return view('demo.confirmation', [
             'order' => $order,
+            'cart' => DemoCart::state(),
             'recommendations' => DemoCart::recommendationsForPostPurchase($order['items'] ?? []),
         ]);
     }

@@ -9,6 +9,7 @@
     $hero = $l['hero'];
     $products = $l['products'];
     $count = count($products);
+    $perPage = \App\Cms\Documents::data('settings')['per_page'];
     $img = fn (string $src) => str_starts_with($src, 'http') ? $src : asset($src);
 @endphp
 <div class="cl cl--{{ $key }}" data-cl>
@@ -46,6 +47,7 @@
     </section>
 
     {{-- ---------- shop by (filters) ---------- --}}
+    @if ($l['cats'])
     <section class="cl-cats" aria-label="{{ $l['cats_label'] }}">
         <h2 class="cl-cats__title">{{ $l['cats_label'] }}</h2>
         <div class="cl-cats__track" role="group" aria-label="{{ $l['cats_label'] }}">
@@ -57,6 +59,7 @@
             @endforeach
         </div>
     </section>
+    @endif
 
     {{-- ---------- grid ---------- --}}
     <section class="cl-results" id="cl-grid" aria-labelledby="cl-grid-title">
@@ -100,18 +103,20 @@
             </div>
         </div>
 
-        <div class="cl-grid" data-cl-grid>
+        @if (! empty($l['note']))
+            <p class="cl-note">{{ $l['note'] }}</p>
+        @endif
+
+        <div class="cl-grid" data-cl-grid data-per-page="{{ $perPage }}">
             @foreach ($products as $p)
                 @php
                     $oos = $p['out_of_stock'];
-                    $qv = \App\Services\DemoCart::quickViewPayload(array_merge($p, ['oos' => $oos]));
-                    $external = str_starts_with($p['url'], 'http');
                 @endphp
                 <article
                     class="cl-card{{ $oos ? ' is-oos' : '' }}"
                     data-cl-card
+                    @if ($loop->iteration > $perPage) hidden @endif
                     data-sku="{{ $p['sku'] }}"
-                    data-qv-card
                     data-tags="{{ implode(' ', $p['tags']) }}"
                     data-price="{{ $p['price'] }}"
                     data-discount="{{ $p['discount'] }}"
@@ -120,9 +125,8 @@
                     data-name="{{ strtolower($p['name']) }}"
                     @foreach (($p['attrs'] ?? []) as $ak => $av) data-attr-{{ $ak }}="{{ implode(' ', (array) $av) }}" @endforeach
                     data-oos="{{ $oos ? '1' : '0' }}"
-                    data-qv-json="{{ json_encode($qv, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) }}"
                 >
-                    <a class="cl-card__link" href="{{ $p['url'] }}" @if ($external) target="_blank" rel="noopener" @endif>
+                    <a class="cl-card__link" href="{{ $p['url'] }}">
                         <span class="cl-card__media">
                             <img src="{{ $img($p['image']) }}" alt="{{ $p['name'] }}" width="500" height="500" loading="{{ $loop->index < 4 ? 'eager' : 'lazy' }}" decoding="async">
                             @if (! empty($p['flag']))
@@ -156,10 +160,12 @@
                         </span>
                         <span class="cl-card__cta">{{ $oos ? 'Email when available' : 'View details' }}</span>
                     </a>
-                    <button type="button" class="cl-card__qv" data-qv-open aria-haspopup="dialog" aria-controls="listing-quick-view" aria-label="Quick view: {{ $p['name'] }}">Quick view</button>
                 </article>
             @endforeach
         </div>
+
+        {{-- Page numbers: campaign-landing.js fills them in, and keeps them right as filters change --}}
+        <nav class="cl-pages" data-cl-pages aria-label="Product pages" hidden></nav>
 
         <div class="cl-empty" data-cl-empty hidden>
             <p>Nothing matches those filters right now.</p>

@@ -30,6 +30,13 @@ return [
 
     'disks' => [
 
+        // CMS edits and uploaded pictures (config/cms.php)
+        'cms' => [
+            'driver' => 'local',
+            'root' => storage_path('app/cms'),
+            'throw' => false,
+        ],
+
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),

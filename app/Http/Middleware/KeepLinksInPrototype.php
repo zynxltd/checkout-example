@@ -7,7 +7,7 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-/** Product and category links to yougarden.com open the prototype's own pages instead. */
+/** Links to yougarden.com, or anywhere else, open this site's own pages instead. */
 class KeepLinksInPrototype
 {
     public function handle(Request $request, Closure $next): Response
@@ -15,7 +15,7 @@ class KeepLinksInPrototype
         $response = $next($request);
         $content = $response->getContent();
 
-        if (is_string($content) && str_contains($content, 'yougarden.com')) {
+        if (is_string($content) && ! $request->is('cms', 'cms/*') && (str_contains($content, 'yougarden.com') || str_contains($content, '<a '))) {
             $response->setContent(PrototypeLinks::rewrite($content));
         }
 

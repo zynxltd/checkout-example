@@ -10,6 +10,8 @@ use App\Http\Controllers\ListingController;
 use App\Http\Controllers\PreviewLoginController;
 use App\Http\Controllers\StripeController;
 use App\Http\Controllers\TvLiveController;
+use App\Http\Controllers\CmsAuth;
+use App\Http\Controllers\CmsController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/login', [PreviewLoginController::class, 'show'])->name('demo.login');
@@ -64,6 +66,15 @@ Route::middleware(['demo.preview', 'demo.drawer-variant'])->group(function () {
     Route::post('/account/delivery/delete', [AccountController::class, 'deliveryDelete'])->name('demo.account.delivery.delete');
     Route::get('/account/club-membership', [AccountController::class, 'club'])->name('demo.account.club');
 
+    Route::get('/products/{sku}/{slug?}', [DemoController::class, 'product'])->where('sku', '[A-Za-z0-9-]+')->name('demo.product');
+    Route::get('/shop/{path}', [DemoController::class, 'category'])->where('path', '[A-Za-z0-9/_-]+')->name('demo.category');
+    Route::get('/search', [ListingController::class, 'search'])->name('demo.search');
+    Route::get('/search/suggest', [ListingController::class, 'suggest'])->name('demo.search.suggest');
+    Route::get('/pages/{slug}', [DemoController::class, 'page'])->where('slug', '[a-z0-9-]+')->name('demo.page');
+    Route::get('/blog', [DemoController::class, 'blog'])->name('demo.blog');
+    Route::get('/blog/{slug}', [DemoController::class, 'page'])->where('slug', '[a-z0-9-]+')->name('demo.blog.post');
+    Route::post('/fast-order', [DemoController::class, 'fastOrder'])->name('demo.fast-order');
+
     Route::get('/basket', [DemoController::class, 'basket'])->name('demo.basket');
     Route::get('/checkout', [CheckoutController::class, 'show'])->name('demo.checkout');
     Route::post('/checkout/complete', [CheckoutController::class, 'complete'])->name('demo.checkout.complete');
@@ -83,5 +94,28 @@ Route::middleware(['demo.preview', 'demo.drawer-variant'])->group(function () {
         Route::post('club', [CartController::class, 'addClub']);
         Route::post('toggle-drawer', [CartController::class, 'toggleDrawer']);
         Route::post('toggle-option', [CartController::class, 'toggleOption']);
+    });
+});
+
+// Pictures uploaded in the CMS
+Route::get('/media/{file}', [CmsController::class, 'media'])->where('file', '[A-Za-z0-9._-]+')->name('cms.media');
+
+Route::prefix('cms')->name('cms.')->group(function () {
+    Route::get('login', [CmsAuth::class, 'show'])->name('login');
+    Route::post('login', [CmsAuth::class, 'login'])->middleware('throttle:10,1')->name('login.submit');
+
+    Route::middleware('cms')->group(function () {
+        Route::post('logout', [CmsAuth::class, 'logout'])->name('logout');
+        Route::get('/', [CmsController::class, 'dashboard'])->name('home');
+        Route::get('list/{type}', [CmsController::class, 'index'])->whereIn('type', ['products', 'pages', 'categories'])->name('list');
+        Route::post('list/{type}', [CmsController::class, 'create'])->whereIn('type', ['products', 'pages', 'categories'])->name('create');
+        Route::get('edit/{key}', [CmsController::class, 'edit'])->where('key', '.+')->name('edit');
+        Route::put('edit/{key}', [CmsController::class, 'save'])->where('key', '.+')->name('save');
+        Route::post('undo/{key}', [CmsController::class, 'undo'])->where('key', '.+')->name('undo');
+        Route::delete('edit/{key}', [CmsController::class, 'reset'])->where('key', '.+')->name('reset');
+        Route::get('pictures', [CmsController::class, 'pictures'])->name('pictures');
+        Route::post('pictures', [CmsController::class, 'upload'])->name('upload');
+        Route::delete('pictures/{file}', [CmsController::class, 'removePicture'])->where('file', '[A-Za-z0-9._-]+')->name('pictures.delete');
+        Route::get('choices', [CmsController::class, 'choices'])->name('choices');
     });
 });

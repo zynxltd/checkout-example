@@ -6,51 +6,13 @@ body.demo-account--secured {
     scrollbar-gutter: stable;
 }
 
-.demo-site--account-secure {
+.demo-site--account {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
     min-height: 100dvh;
     padding-bottom: 0; /* override .demo-site padding that left grey under the footer */
     background: #eceae6;
-}
-
-.demo-account-secure-header {
-    background: #fff;
-    border-bottom: 1px solid var(--yg-border);
-}
-
-.demo-account-secure-header__brand {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 18px 16px 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-}
-
-@media (min-width: 900px) {
-    .demo-account-secure-header__brand {
-        padding: 22px 24px 14px;
-    }
-}
-
-.demo-account-secure-header__logo {
-    display: inline-block;
-    line-height: 0;
-}
-
-.demo-account-secure-header__logo img {
-    display: block;
-    width: auto;
-    height: 52px;
-}
-
-@media (min-width: 768px) {
-    .demo-account-secure-header__logo img {
-        height: 64px;
-    }
 }
 
 .demo-account-nav-toggle {
@@ -109,149 +71,6 @@ body.demo-account--secured {
 
 .demo-account-nav__drawer-head {
     display: none;
-}
-
-.demo-account-secure-header__club {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 11px 16px;
-    background: var(--yg-forest);
-    color: #fff;
-    text-align: center;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
-}
-
-.demo-account-secure-header__club span {
-    font-family: var(--yg-body);
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-}
-
-.demo-account-secure-footer {
-    margin-top: auto;
-}
-
-.demo-account-secure-footer__top {
-    background: linear-gradient(180deg, var(--yg-forest) 0%, color-mix(in srgb, var(--yg-forest) 88%, #000) 100%);
-    color: #fff;
-    border-top: 1px solid var(--yg-moss);
-}
-
-.demo-account-secure-footer__inner {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0;
-}
-
-@media (min-width: 640px) {
-    .demo-account-secure-footer__inner {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
-
-.demo-account-secure-footer__item {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px 12px;
-    font-family: var(--yg-body);
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    text-align: center;
-}
-
-@media (min-width: 640px) {
-    .demo-account-secure-footer__item:not(:last-child) {
-        border-right: 1px solid color-mix(in srgb, var(--yg-moss) 45%, transparent);
-    }
-}
-
-.demo-account-secure-footer__item a {
-    color: var(--yg-moss);
-    text-decoration: none;
-    transition: color 0.15s ease;
-}
-
-.demo-account-secure-footer__item a:hover {
-    color: #fff;
-    text-decoration: underline;
-}
-
-.demo-account-secure-footer__bottom {
-    background: linear-gradient(180deg, var(--yg-forest) 0%, color-mix(in srgb, var(--yg-forest) 88%, #000) 100%);
-    color: #fff;
-}
-
-.demo-account-secure-footer__payments {
-    padding: 18px 16px 0;
-    border-top: 1px solid var(--yg-moss);
-}
-
-.demo-account-secure-footer__pay-cards {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 12px 18px;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    max-width: 1200px;
-    margin-inline: auto;
-}
-
-.demo-account-secure-footer__pay-cards img {
-    display: block;
-    width: auto;
-    height: 36px;
-    max-width: 68px;
-    object-fit: contain;
-}
-
-.demo-account-secure-footer__pay-amo {
-    font-family: var(--yg-body);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.72);
-    white-space: nowrap;
-}
-
-.demo-account-secure-footer__legal {
-    color: #fff;
-}
-
-.demo-account-secure-footer__legal-inner {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 14px 16px 26px;
-    text-align: center;
-}
-
-.demo-account-secure-footer__legal p {
-    margin: 0 0 10px;
-    font-family: var(--yg-body);
-    font-size: 13px;
-    line-height: 1.6;
-    color: #fff;
-}
-
-.demo-account-secure-footer__legal p:last-child {
-    margin-bottom: 0;
-}
-
-.demo-account-secure-footer__source {
-    margin-top: 4px !important;
-    font-size: 12px !important;
-    color: rgba(255, 255, 255, 0.72) !important;
 }
 
 /* Footer wave band above pebble footer — white on account (not stone) */
@@ -2722,7 +2541,7 @@ body.demo-account--page-loading {
 
 /* —— Mobile optimisation —— */
 @media (max-width: 767px) {
-    .demo-site--account-secure {
+    .demo-site--account {
         overflow-x: clip;
     }
 
@@ -3146,19 +2965,6 @@ body.demo-account--page-loading {
 
     .demo-account-nav__label {
         font-size: 13px;
-    }
-
-    .demo-account-secure-header__brand {
-        padding: 14px 12px 10px;
-    }
-
-    .demo-account-secure-header__club {
-        padding: 10px 12px;
-    }
-
-    .demo-account-secure-header__club span {
-        font-size: 13px;
-        letter-spacing: 0.14em;
     }
 
     .demo-account-edit-form__actions {
@@ -3647,37 +3453,6 @@ body.demo-account--secured {
     }
 }
 
-/* Account footer: plain forest like the rest of the site — no light-green (moss) rules (09/12/2026) */
-.demo-account-secure-footer__top,
-.demo-account-secure-footer__bottom {
-    background: #264f1c;
-}
-
-.demo-account-secure-footer__top {
-    border-top: none;
-}
-
-.demo-account-secure-footer__payments {
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-@media (min-width: 640px) {
-    .demo-account-secure-footer__item:not(:last-child) {
-        border-right: 1px solid rgba(255, 255, 255, 0.14);
-    }
-}
-
-.demo-account-secure-footer__item a {
-    color: #fff;
-    text-decoration: underline;
-    text-decoration-color: rgba(255, 255, 255, 0.4);
-    text-underline-offset: 4px;
-}
-
-.demo-account-secure-footer__item a:hover {
-    text-decoration-color: #fff;
-}
-
 /* =====================================================================
    Sign in / Create account / Forgotten password — match the account portal
    (09/12/2026): white panel on the stone page, cream inner cards, Gelica
@@ -3863,4 +3638,15 @@ body.demo-account--secured {
         position: sticky;
         top: 24px;
     }
+}
+
+/* The phone menu button sits above the page heading and says what it opens */
+.demo-account-nav-toggle.yg-account-menu {
+    width: auto;
+    min-height: 44px;
+    padding: 0 16px;
+    margin: 0 0 16px;
+    border-color: var(--yg-forest);
+    font: 700 15px/1 var(--yg-body);
+    color: var(--yg-forest);
 }

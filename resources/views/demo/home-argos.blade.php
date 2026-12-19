@@ -1,6 +1,7 @@
 @extends('demo.layout')
 
-@section('title', 'YouGarden Home - Mock up')
+@section('title', $mobile_shop['page_title'] ?? 'YouGarden Home - Mock up')
+@section('description', $mobile_shop['seo_description'] ?? '')
 
 @section('body_class', 'demo-home-argos'.(empty($mobile_shop) ? '' : ' has-mobile-shop'))
 
@@ -10,7 +11,7 @@ data-favourites-width="full" data-favourites-bg="stone" data-favourites-waves="o
 
 @push('head')
     @php
-        $heroPreload = empty($mobile_shop) ? ($hero_slides[0]['image'] ?? $hero_slides[0]['poster'] ?? null) : 'images/home-preview/mobile-shop/hero-patio-roses-wide.webp';
+        $heroPreload = empty($mobile_shop) ? ($hero_slides[0]['image'] ?? $hero_slides[0]['poster'] ?? null) : ($mobile_shop['offers'][0]['wide'] ?? null);
     @endphp
     @if ($heroPreload)
         <link rel="preload" as="image" href="{{ asset($heroPreload) }}?v={{ \App\Support\AssetVersion::of($heroPreload) }}" fetchpriority="high">
@@ -29,10 +30,11 @@ data-favourites-width="full" data-favourites-bg="stone" data-favourites-waves="o
 {!! file_get_contents(resource_path('views/demo/partials/newyear-banner.html')) !!}
 @endif
 <div class="demo-site demo-site--argos-home">
-    @if (empty($mobile_shop) ? $show_xmas_bar : $mobile_shop['christmas'])
-        <p class="yg-home-xmas-bar"><strong>Christmas delivery:</strong> order by midnight Sun 20 Dec</p>
+    @php $bar = $mobile_shop['delivery_bar'] ?? 'Christmas delivery: order by midnight Sun 20 Dec'; @endphp
+    @if ($bar !== '' && (empty($mobile_shop) ? $show_xmas_bar : $mobile_shop['christmas']))
+        <p class="yg-home-xmas-bar">@if (str_contains($bar, ':'))<strong>{{ \Illuminate\Support\Str::before($bar, ':') }}:</strong>{{ \Illuminate\Support\Str::after($bar, ':') }}@else{{ $bar }}@endif</p>
     @endif
-    <h1 class="yg-home-h1">Buy plants online at YouGarden</h1>
+    <h1 class="yg-home-h1">{{ $mobile_shop['heading'] ?? 'Buy plants online at YouGarden' }}</h1>
     @include('demo.partials.site-chrome-argos', [
         'cart' => $cart,
         'show_trust' => true,

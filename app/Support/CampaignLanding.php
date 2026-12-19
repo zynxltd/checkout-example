@@ -53,6 +53,7 @@ class CampaignLanding
             'tags' => array_values($p['tags'] ?? []),
             'attrs' => $p['attrs'] ?? [],
             'order' => $index,
+            'live_path' => (string) $ratingSource,
             'sku' => (string) ($p['sku'] ?? self::DEMO_SKUS[$index % count(self::DEMO_SKUS)]),
             'variant' => (string) ($p['variant'] ?? '1 × item'),
             'blurb' => (string) ($p['blurb'] ?? ''),

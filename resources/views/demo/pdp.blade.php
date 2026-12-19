@@ -1,6 +1,7 @@
 @extends('demo.layout')
 
 @section('title', $product['page_title'] . ' — YouGarden')
+@section('description', $product['seo_description'])
 
 @section('body_class', 'demo-pdp demo-pdp--yg-live')
 
@@ -34,12 +35,11 @@
     <div class="breadcrumb-wrapper">
         <div class="centralWrapper">
             <div id="breadCrumbWrapper" aria-label="Breadcrumb">
-                <div>
-                    <a class="breadcrumbs__item__link" href="{{ route('demo.home') }}"><span class="bcText">Home</span></a>
-                </div>
-                <div>
-                    <a class="breadcrumbs__item__link" href="{{ route('demo.listing.perennials') }}"><span class="bcText">Garden Plants</span></a>
-                </div>
+                @foreach ($product['breadcrumb'] as $crumb)
+                    <div>
+                        <a class="breadcrumbs__item__link" href="{{ $crumb['url'] }}"><span class="bcText">{{ $crumb['label'] }}</span></a>
+                    </div>
+                @endforeach
                 <div class="breadcrumbs__item__active">
                     <span class="bcText"><strong>{{ $product['title'] }}</strong></span>
                 </div>
@@ -137,9 +137,10 @@
             <div class="product-right-wrapper">
                 <div class="product-heading-wrapper">
                     <h1>{{ $product['title'] }}</h1>
-                    <div class="sub-head">{{ $product['tagline'] }}</div>
+                    @if ($product['tagline'])<div class="sub-head">{{ $product['tagline'] }}</div>@endif
                 </div>
 
+                @if ($product['reviews'])
                 <div class="feefo-rating" id="feefo-rating">
                     @include('demo.partials.feefo-stars', [
                         'rating' => $product['rating'],
@@ -147,6 +148,7 @@
                     ])
                     <div class="read" data-scroll-to-reviews>Read reviews</div>
                 </div>
+                @endif
 
                 <div class="price-wrapper" id="main-from-price" data-live-from-price hidden>
                     <div class="left">
@@ -244,12 +246,12 @@
                         <div class="qtyWrapper">
                             <button type="button" class="qtyMinus" data-live-qty-delta="-1" aria-label="Decrease quantity">−</button>
                             <div class="qtyBox">
-                                <label for="Qty-PA021" class="hide">Quantity</label>
+                                <label for="Qty-{{ $product['sku'] }}" class="hide">Quantity</label>
                                 <input
                                     aria-label="Qty"
                                     type="text"
                                     class="updateQty-input"
-                                    id="Qty-PA021"
+                                    id="Qty-{{ $product['sku'] }}"
                                     name="Qty"
                                     value="1"
                                     data-live-qty-input
@@ -265,9 +267,10 @@
                             type="button"
                             class="buy-button"
                             id="demo-add-to-basket"
+                            @disabled(! empty($defaultVariant['out_of_stock']))
                             data-pdp-sku="{{ $defaultVariant['sku'] }}"
                             data-pdp-variant="{{ $defaultVariant['label'] }}"
-                        >Add to basket</button>
+                        >{{ empty($defaultVariant['out_of_stock']) ? 'Add to basket' : 'Out of stock' }}</button>
                     </div>
                 </div>
 
@@ -275,7 +278,6 @@
                     <div class="inner">
                         <p class="demo-pdp-pay-later-live">
                             Pay in 30 days with <strong>PayPal</strong>. Credit subject to status.
-                            <a href="#" data-prototype-link>Learn more</a>
                         </p>
                     </div>
                 </div>
@@ -389,11 +391,4 @@
     <script src="{{ asset('js/yg-live-pdp.js') }}?v={{ \App\Support\AssetVersion::of('js/yg-live-pdp.js') }}" defer></script>
     <script src="{{ asset('js/yg-pdp-601.js') }}?v={{ \App\Support\AssetVersion::of('js/yg-pdp-601.js') }}" defer></script>
     <script src="{{ asset('js/demo-prototype-stack.js') }}?v={{ \App\Support\AssetVersion::of('js/demo-prototype-stack.js') }}" defer></script>
-    <script>
-        document.querySelectorAll('[data-prototype-link]').forEach((el) => {
-            el.addEventListener('click', (e) => {
-                e.preventDefault();
-            });
-        });
-    </script>
 @endpush

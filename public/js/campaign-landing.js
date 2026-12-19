@@ -48,8 +48,68 @@
         name: function (a, b) { return (a.getAttribute('data-name') || '').localeCompare(b.getAttribute('data-name') || ''); }
     };
 
+    var perPage = parseInt(grid.getAttribute('data-per-page'), 10) || 24;
+    var pager = root.querySelector('[data-cl-pages]');
+    var page = Math.max(1, parseInt(new URLSearchParams(window.location.search).get('page'), 10) || 1);
+
+    function pageUrl(n) {
+        var url = new URL(window.location.href);
+        if (n > 1) url.searchParams.set('page', n); else url.searchParams.delete('page');
+        return url.pathname + url.search;
+    }
+
+    function drawPager(pages) {
+        if (!pager) return;
+        pager.hidden = pages < 2;
+        pager.textContent = '';
+        if (pages < 2) return;
+        var add = function (label, n, name, current) {
+            var a = document.createElement(n ? 'a' : 'span');
+            a.className = 'cl-pages__item' + (current ? ' is-current' : '') + (n ? '' : ' is-off');
+            a.textContent = label;
+            if (n) { a.href = pageUrl(n); a.dataset.page = n; a.setAttribute('aria-label', name); } else { a.setAttribute('aria-hidden', 'true'); }
+            if (current) a.setAttribute('aria-current', 'page');
+            pager.appendChild(a);
+        };
+        add('‹', page > 1 ? page - 1 : 0, 'Previous page');
+        var last = 0;
+        for (var n = 1; n <= pages; n++) {
+            if (n === 1 || n === pages || Math.abs(n - page) <= 1) {
+                if (n - last > 1) add('…', 0);
+                add(String(n), n, 'Page ' + n, n === page);
+                last = n;
+            }
+        }
+        add('›', page < pages ? page + 1 : 0, 'Next page');
+    }
+
+    if (pager) {
+        pager.addEventListener('click', function (e) {
+            var link = e.target.closest('a[data-page]');
+            if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return;
+            e.preventDefault();
+            page = parseInt(link.dataset.page, 10);
+            history.pushState({}, '', pageUrl(page));
+            apply();
+            results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
+        });
+        window.addEventListener('popstate', function () {
+            page = Math.max(1, parseInt(new URLSearchParams(window.location.search).get('page'), 10) || 1);
+            apply();
+        });
+    }
+
+    /** A new filter or sort starts again from page 1 */
+    function restart() {
+        page = 1;
+        if (new URLSearchParams(window.location.search).has('page')) history.replaceState({}, '', pageUrl(1));
+        apply();
+    }
+
     function apply() {
         var shown = 0;
+        var matching = [];
         // out-of-stock lines always sit at the end, whatever the sort
         var sorted = cards.slice().sort(function (a, b) {
             var oos = num(a, 'oos') - num(b, 'oos');
@@ -65,9 +125,13 @@
                     var vals = (card.getAttribute('data-attr-' + sel.getAttribute('data-cl-refine')) || '').split(/\s+/);
                     return vals.indexOf(sel.value) !== -1;
                 });
-            card.hidden = !on;
-            if (on) shown += 1;
+            card.hidden = true;
+            if (on) { shown += 1; matching.push(card); }
         });
+        var pages = Math.ceil(shown / perPage);
+        page = Math.min(page, Math.max(1, pages));
+        matching.slice((page - 1) * perPage, page * perPage).forEach(function (card) { card.hidden = false; });
+        drawPager(pages);
 
         if (countEl) countEl.textContent = String(shown);
         if (nounEl) nounEl.textContent = shown === 1 ? 'product' : 'products';
@@ -92,7 +156,7 @@
     filters.forEach(function (btn) {
         btn.addEventListener('click', function () {
             state.filter = btn.getAttribute('data-cl-filter') || 'all';
-            apply();
+            restart();
             if (results && results.getBoundingClientRect().top > window.innerHeight * 0.6) {
                 results.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
@@ -102,18 +166,18 @@
     if (sortSel) {
         sortSel.addEventListener('change', function () {
             state.sort = sortSel.value;
-            apply();
+            restart();
         });
     }
 
     if (inStock) {
         inStock.addEventListener('change', function () {
             state.inStock = inStock.checked;
-            apply();
+            restart();
         });
     }
 
-    refines.forEach(function (sel) { sel.addEventListener('change', apply); });
+    refines.forEach(function (sel) { sel.addEventListener('change', restart); });
 
     resets.forEach(function (reset) {
         reset.addEventListener('click', function () {
@@ -121,7 +185,7 @@
             state.inStock = false;
             if (inStock) inStock.checked = false;
             refines.forEach(function (sel) { sel.value = ''; });
-            apply();
+            restart();
         });
     });
 

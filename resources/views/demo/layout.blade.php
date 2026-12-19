@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'YouGarden — Cart Drawer V2 Prototype')</title>
+    @hasSection('description')
+    <meta name="description" content="@yield('description')">
+    @endif
     @if ($kit = config('demo.adobe_fonts_kit'))
     <link rel="preconnect" href="https://use.typekit.net" crossorigin>
     <link rel="stylesheet" href="https://use.typekit.net/{{ $kit }}.css">
@@ -30,6 +33,8 @@
             checkoutVoucher: @json(route('demo.checkout.voucher')),
             checkoutVoucherRemove: @json(route('demo.checkout.voucher.remove')),
             checkoutConfirmation: @json(route('demo.checkout.confirmation')),
+            search: @json(route('demo.search')),
+            suggest: @json(route('demo.search.suggest')),
             fragment: @json(url('/cart/fragment')),
             add: @json(url('/cart/add')),
             qty: @json(url('/cart/qty')),

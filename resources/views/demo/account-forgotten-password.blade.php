@@ -11,8 +11,8 @@
 @endpush
 
 @section('content')
-<div class="demo-site demo-site--account-secure">
-    @include('demo.partials.account-secure-header', ['club_member' => false])
+<div class="demo-site demo-site--account">
+    @include('demo.partials.site-chrome', ['cart' => $cart, 'show_trust' => true])
 
     <main class="demo-account-main demo-account-main--wide demo-account-main--ready" id="account-main">
         <div class="demo-account-main__content">
@@ -78,7 +78,7 @@
         </div>
     </main>
 
-    @include('demo.partials.account-secure-footer')
+    @include('demo.partials.live-footer')
 </div>
 
 <div class="demo-account-page-spinner" id="demo-account-page-spinner" hidden>

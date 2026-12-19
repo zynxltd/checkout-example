@@ -11,8 +11,8 @@
 @endpush
 
 @section('content')
-<div class="demo-site demo-site--account-secure">
-    @include('demo.partials.account-secure-header', ['club_member' => false])
+<div class="demo-site demo-site--account">
+    @include('demo.partials.site-chrome', ['cart' => $cart, 'show_trust' => true])
 
     <main class="demo-account-main demo-account-main--wide demo-account-main--ready" id="account-main">
         <div class="demo-account-main__content">
@@ -131,7 +131,7 @@
 
                     <label class="demo-account-check">
                         <input type="checkbox" name="terms" value="1" @checked(old('terms', true)) required>
-                        <span>I agree to the <a href="#">Terms &amp; Conditions</a> and <a href="#">Privacy Policy</a>.</span>
+                        <span>I agree to the <a href="{{ route('demo.page', 'terms-and-conditions') }}">Terms &amp; Conditions</a> and <a href="{{ route('demo.page', 'privacy-policy') }}">Privacy Policy</a>.</span>
                     </label>
 
                     @if ($errors->any())
@@ -159,7 +159,7 @@
         </div>
     </main>
 
-    @include('demo.partials.account-secure-footer')
+    @include('demo.partials.live-footer')
 </div>
 
 <div class="demo-account-page-spinner" id="demo-account-page-spinner" hidden>

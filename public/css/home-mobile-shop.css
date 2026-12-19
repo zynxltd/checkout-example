@@ -61,7 +61,7 @@
 .ms-tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgb(0 0 0 / .82)); }
 .is-open > .ms-tile > *, .is-open > .ms-tile::after { opacity: 0; }
 .ms .ms-tile img { position: absolute; z-index: 0; inset: 0; width: 100%; max-width: none; height: 100%; object-fit: cover; }
-.ms-panel--roses .ms-tile img { object-position: 78% 50%; }
+.ms-panel[data-sku="530199"] .ms-tile img { object-position: 78% 50%; }
 .ms .ms-tile:focus-visible { outline-color: #fff; outline-offset: -6px; }
 .ms-tile strong { font-family: var(--yg-heading); font-size: clamp(15.5px, 4.6cqw, 24px); }
 .ms-tile span { display: flex; align-items: center; gap: 6px; margin-top: 3px; font-size: 20px; font-weight: 700; }

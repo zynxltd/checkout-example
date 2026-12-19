@@ -1,0 +1,32 @@
+/* Information pages and the blog, in the home page's style */
+.cp { max-width: 860px; margin: 0 auto; padding: 18px clamp(16px, 2.8vw, 40px) 64px; box-sizing: border-box; color: #23301f; font-family: var(--yg-body); font-size: 17px; line-height: 1.6; }
+.cp--wide { max-width: 1440px; }
+.cp__crumb { margin-bottom: 22px; color: #55614f; font-size: 15px; }
+.cp a { color: #264f1c; text-underline-offset: 3px; }
+.cp__head h1 { margin: 0 0 8px; color: #16330f; font-family: var(--yg-heading, Georgia, serif); font-size: clamp(30px, 4vw, 42px); font-weight: 700; line-height: 1.12; letter-spacing: -.015em; text-wrap: balance; }
+.cp__head p { margin: 0 0 10px; font-size: 19px; line-height: 1.45; }
+.cp__head .cp__date { color: #55614f; font-size: 15px; }
+.cp__image { display: block; width: 100%; height: auto; margin: 22px 0; border-radius: 14px; }
+.cp__body { margin-top: 26px; }
+.cp__body h2 { margin: 32px 0 8px; color: #16330f; font-family: var(--yg-heading, Georgia, serif); font-size: 25px; line-height: 1.2; }
+.cp__body h3 { margin: 24px 0 6px; font-size: 19px; }
+.cp__body :is(p, ul, ol) { margin: 0 0 16px; }
+.cp__body :is(ul, ol) { padding-left: 22px; }
+.cp__body ul { list-style: disc; }
+.cp__body ol { list-style: decimal; }
+.cp__body li { margin-bottom: 7px; }
+.cp__body blockquote { margin: 18px 0; padding: 18px 22px; border-radius: 14px; background: #f6f1e9; }
+.cp__body blockquote p:last-child { margin: 0; color: #55614f; font-size: 15px; }
+.cp__body img { max-width: 100%; height: auto; border-radius: 10px; }
+.cp-fast { max-width: 520px; margin-top: 26px; padding: 22px; border-radius: 16px; background: #f6f1e9; }
+.cp-fast__row { display: grid; grid-template-columns: minmax(0, 1fr) 110px; gap: 12px; margin-bottom: 10px; }
+.cp-fast__row--head { font-size: 15px; font-weight: 700; }
+.cp-fast input { width: 100%; height: 48px; padding: 0 14px; box-sizing: border-box; border: 1px solid #cfd6c8; border-radius: 10px; background: #fff; font: inherit; }
+.cp-fast button { width: 100%; min-height: 50px; margin-top: 6px; border: 0; border-radius: 10px; background: #264f1c; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.cp-fast button:hover { background: #22471a; }
+.cp-fast__note { margin: 0 0 14px; color: #a1262d; font-weight: 700; }
+.cp-posts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 30px 22px; margin-top: 28px; }
+.cp-post { display: flex; flex-direction: column; gap: 6px; text-decoration: none; }
+.cp-post img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; }
+.cp-post strong { margin-top: 6px; color: #16330f; font-size: 20px; line-height: 1.25; }
+.cp-post:hover strong { text-decoration: underline; }

@@ -9,10 +9,8 @@
 @endpush
 
 @section('content')
-<div class="demo-site demo-site--account-secure">
-    @include('demo.partials.account-secure-header', [
-        'club_member' => $club_member ?? (! empty($user['club'])),
-    ])
+<div class="demo-site demo-site--account">
+    @include('demo.partials.site-chrome', ['cart' => $cart, 'show_trust' => true])
 
     <div class="demo-account-dash" id="account-dash-root">
         <div class="demo-account-dash__content">
@@ -23,13 +21,14 @@
             ])
 
             <main class="demo-account-dash__main" id="account-dashboard-main">
+                <button type="button" class="demo-account-nav-toggle yg-account-menu" id="account-nav-toggle" aria-controls="account-nav" aria-expanded="false">Account menu</button>
                 <h1 class="demo-account-page-title">@yield('account_banner', 'Your account')</h1>
                 @yield('account_content')
             </main>
         </div>
     </div>
 
-    @include('demo.partials.account-secure-footer')
+    @include('demo.partials.live-footer')
 </div>
 
 @include('demo.partials.account-prototype-tools', [

@@ -11,6 +11,7 @@
 
 @section('content')
 @php
+    $siteHeader = \App\Cms\Documents::data('settings')['site_header_on_checkout'];
     $addr = $order['shipping_address'];
     $v40 = \App\Support\DemoDrawerVariant::isV40Active();
     $placedAt = $order['placed_at'] instanceof \DateTimeInterface
@@ -19,6 +20,9 @@
 @endphp
 
 <div class="cr">
+    @if ($siteHeader)
+        @include('demo.partials.site-chrome', ['cart' => $cart, 'show_trust' => true])
+    @else
     <header class="co-header">
         <a href="{{ route('demo.home') }}" class="co-header__logo" aria-label="YouGarden home">
             <img src="{{ asset('images/yougarden-logo.png') }}" alt="YouGarden" width="180" height="48">
@@ -27,6 +31,7 @@
             @include('demo.partials.icon', ['name' => 'cart', 'width' => 24, 'height' => 24])
         </a>
     </header>
+    @endif
 
     <div class="cr-layout">
         <main class="cr-main">
@@ -87,8 +92,8 @@
                         <strong>{{ $order['number'] }}</strong>.
                     </p>
                     <div class="cr-mini-actions">
-                        <a href="#" class="cr-mini-actions__link" data-prototype-link>Contact support</a>
-                        <a href="#" class="cr-mini-actions__link" data-prototype-link>Print receipt</a>
+                        <a href="{{ route('demo.page', 'contact-us') }}" class="cr-mini-actions__link">Contact support</a>
+                        <a href="#" class="cr-mini-actions__link" onclick="window.print(); return false;">Print receipt</a>
                     </div>
                 </div>
             </section>
@@ -182,7 +187,7 @@
             <div class="cr-actions">
                 <a href="{{ route('demo.home') }}" class="cr-btn cr-btn--primary">Continue shopping</a>
                 @unless($v40)
-                <a href="#" class="cr-btn cr-btn--secondary" data-prototype-link>View order status</a>
+                <a href="{{ route('demo.account.orders') }}" class="cr-btn cr-btn--secondary">View order status</a>
                 @endunless
             </div>
 
@@ -274,7 +279,17 @@
             @endif
         </aside>
     </div>
+
+    @if ($siteHeader)
+        @include('demo.partials.live-footer')
+    @endif
 </div>
+
+@if ($siteHeader)
+<div id="yg-drawer-mount">
+    @include('demo.partials.drawer', ['cart' => $cart])
+</div>
+@endif
 @endsection
 
 @push('scripts')

@@ -28,5 +28,5 @@
         <p class="co-optout__account" data-optout-account @if(!$checkoutAccount) hidden @endif>To change your permissions and update your account settings please check your account information.</p>
     </div>
 
-    <p class="co-optout__privacy">To see how we store and use your data please see our <a href="#" data-prototype-link>privacy policy</a></p>
+    <p class="co-optout__privacy">To see how we store and use your data please see our <a href="{{ route('demo.page', 'privacy-policy') }}">privacy policy</a></p>
 </div>

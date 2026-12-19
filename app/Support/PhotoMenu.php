@@ -17,8 +17,48 @@ class PhotoMenu
 
     private const FV = '/grow-your-own-fruit-and-veg/';
 
-    /** @return array<int, array<string, mixed>> */
+    /** The menu as edited in the CMS (document "menu"). @return array<int, array<string, mixed>> */
     public static function items(): array
+    {
+        return \App\Cms\Cms::make()->remember('menu:items', static function (): array {
+            return array_map(static fn (array $item): array => [
+                'id' => 'photo-'.(\Illuminate\Support\Str::slug($item['label']) ?: 'menu'),
+                'columns' => array_map(static fn (array $c): array => $c['groups'], $item['columns']),
+                'phone_image' => asset($item['phone_image'] ?: ($item['photos'][0]['image'] ?? '')),
+                'photos' => array_map(static fn (array $p): array => ['image' => asset($p['image'])] + $p, $item['photos']),
+                'offer' => ['image' => asset($item['offer']['image'])] + $item['offer'],
+            ] + $item, self::doc()['items']);
+        });
+    }
+
+    /** @return array<string, mixed> */
+    public static function doc(): array
+    {
+        return \App\Cms\Cms::make()->doc('menu', self::defaults(...));
+    }
+
+    /** The starting menu: yougarden.com's, with every link opening the page on this site. @return array<string, mixed> */
+    public static function defaults(): array
+    {
+        $link = static fn (?string $url): string => $url ? (string) \App\Cms\Links::internal($url) : '';
+        $image = \App\Cms\Links::image(...);
+
+        return [
+            'items' => array_map(static fn (array $i): array => [
+                'label' => $i['label'], 'url' => $link($i['url']), 'phone_image' => $i['label'] === 'Bulbs' ? $image($i['photos'][2]['image']) : '',
+                'photos' => array_map(static fn (array $p): array => ['label' => $p['label'], 'url' => $link($p['url']), 'image' => $image($p['image'])], $i['photos']),
+                'offer' => ['title' => $i['offer']['title'], 'image' => $image($i['offer']['image']), 'url' => $link($i['offer']['url'])],
+                'columns' => array_map(static fn (array $groups): array => ['groups' => array_map(static fn (array $g): array => [
+                    'title' => $g['title'], 'url' => $link($g['url']),
+                    'links' => array_map(static fn (array $l): array => ['label' => $l['label'], 'url' => $link($l['url'])], $g['links']),
+                ], $groups)], $i['columns']),
+            ], self::live()),
+            'buttons' => [['label' => 'New', 'url' => route('demo.new', [], false), 'colour' => 'purple'], ['label' => 'Sale', 'url' => route('demo.sale', [], false), 'colour' => 'red']],
+        ];
+    }
+
+    /** yougarden.com's own menu, 18 Dec 2026, with its live addresses. @return array<int, array<string, mixed>> */
+    public static function live(): array
     {
         $spring = self::GP.'garden-bulbs/spring-flowering-bulbs/';
         $summer = self::GP.'garden-bulbs/summer-flowering-bulbs/';

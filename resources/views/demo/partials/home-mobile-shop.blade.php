@@ -16,7 +16,7 @@
         <div class="ms-stage" data-ms-stage>
         <div class="ms-panels" data-ms-panels data-open="{{ $ms['offers'][0]['id'] }}">
             @foreach ($ms['offers'] as $offer)
-                @php($save = round($offer['product']['was'] - $offer['product']['price']))
+                @php($save = max(0, round($offer['product']['was'] - $offer['product']['price'])))
                 <article class="ms-panel ms-panel--{{ $offer['id'] }}{{ $loop->first ? ' is-open' : '' }}" data-ms-panel="{{ $offer['id'] }}" data-sku="{{ $offer['product']['sku'] }}">
                     <div class="ms-big">
                         <div class="ms-big__copy">
@@ -25,12 +25,12 @@
                             <a class="ms-btn ms-btn--rose" href="{{ $offer['product']['url'] }}" target="_blank" rel="noopener">{{ $offer['cta'] }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
                         </div>
                         @isset($offer['wide'])
-                            <div class="ms-big__art"><img src="{{ $offer['wide'] }}{{ $loop->first ? '?v='.\App\Support\AssetVersion::of('images/home-preview/mobile-shop/hero-patio-roses-wide.webp') : '' }}" alt="{{ $offer['alt'] }}" width="1142" height="600" @if ($loop->first) fetchpriority="high" @else loading="lazy" @endif></div>
+                            <div class="ms-big__art"><img src="{{ asset($offer['wide']) }}" alt="{{ $offer['alt'] }}" width="1142" height="600" @if ($loop->first) fetchpriority="high" @else loading="lazy" @endif></div>
                         @else
-                            <div class="ms-big__art"><div class="ms-big__one"><img src="{{ $offer['photo'] }}" alt="{{ $offer['alt'] }}" width="500" height="500" loading="lazy"></div><p class="ms-roundel" aria-hidden="true">Save <b>£{{ $save }}</b></p></div>
+                            <div class="ms-big__art"><div class="ms-big__one"><img src="{{ asset($offer['photo']) }}" alt="{{ $offer['alt'] }}" width="500" height="500" loading="lazy"></div>@if ($save)<p class="ms-roundel" aria-hidden="true">Save <b>£{{ $save }}</b></p>@endif</div>
                         @endisset
                     </div>
-                    <a class="ms-tile" href="{{ $offer['product']['url'] }}" target="_blank" rel="noopener"><img src="{{ $offer['tile'] }}" alt="" width="500" height="500" loading="lazy"><strong>{{ $offer['short'] }}</strong><span>Shop now <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
+                    <a class="ms-tile" href="{{ $offer['product']['url'] }}" target="_blank" rel="noopener"><img src="{{ asset($offer['tile']) }}" alt="" width="500" height="500" loading="lazy"><strong>{{ $offer['short'] }}</strong><span>Shop now <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
                 </article>
             @endforeach
         </div>
@@ -50,7 +50,7 @@
 
     <section class="ms-section" aria-labelledby="ms-cats-title" data-ms-carousel>
         <div class="ms-cathead">
-            <h2 class="ms-title" id="ms-cats-title">Shop by category</h2>
+            <h2 class="ms-title" id="ms-cats-title">{{ $ms['cats_title'] }}</h2>
             {{-- Phones only: opens the mobile menu, which starts on its "Shop by category" list --}}
             <button type="button" class="ms-viewall" data-mobile-nav-trigger aria-haspopup="dialog" aria-controls="demo-mobile-nav">View all</button>
             <div class="ms-arrows">
@@ -60,9 +60,9 @@
         </div>
         <div class="ms-cats" id="ms-cats" data-ms-rail>
             {{-- Sale leads: the most opened page from the homepage in GA4 --}}
-            <a class="ms-cat ms-cat--sale" href="{{ route('demo.sale') }}" aria-label="Sale from 49p, Shop all sale">
-                <span class="ms-cat__big"><b>Sale</b> from 49p</span>
-                <span>Shop all sale</span>
+            <a class="ms-cat ms-cat--sale" href="{{ $ms['sale_tile']['url'] }}" aria-label="{{ $ms['sale_tile']['big'] }} {{ $ms['sale_tile']['rest'] }}, {{ $ms['sale_tile']['small'] }}">
+                <span class="ms-cat__big"><b>{{ $ms['sale_tile']['big'] }}</b> {{ $ms['sale_tile']['rest'] }}</span>
+                <span>{{ $ms['sale_tile']['small'] }}</span>
             </a>
             @foreach ($ms['cats'] as $cat)
                 <a class="ms-cat" href="{{ $cat['url'] }}" target="_blank" rel="noopener">
@@ -75,7 +75,7 @@
 
     {{-- Shop by price: each card opens everything under that price --}}
     <section class="ms-section ms-prices" aria-labelledby="ms-price-title">
-        <h2 class="ms-title" id="ms-price-title">Shop by price</h2>
+        <h2 class="ms-title" id="ms-price-title">{{ $ms['prices_title'] }}</h2>
         <div class="ms-prices__grid">
             @foreach ($ms['prices'] as $band)
                 <a class="ms-price" href="{{ route('demo.price', ['max' => $band['max']]) }}">
@@ -83,7 +83,7 @@
                         <strong><small>Under</small> £{{ $band['max'] }}</strong>
                         <span class="ms-price__btn">Shop now<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
                     </span>
-                    <span class="ms-price__art"><img src="{{ $band['image'] }}" alt="" width="500" height="500" loading="lazy"></span>
+                    <span class="ms-price__art"><img src="{{ asset($band['image']) }}" alt="" width="500" height="500" loading="lazy"></span>
                 </a>
             @endforeach
         </div>
@@ -123,18 +123,19 @@
         @endforeach
     </section>
 
-    {{-- Feefo service score and two real reviews: App\Support\FeefoScore --}}
+    {{-- Feefo service score and two real reviews --}}
+    @if ($ms['reviews']['show'])
     <section class="ms-section ms-reviews" aria-labelledby="ms-reviews-title">
         <div class="ms-reviews__box">
             <div class="ms-reviews__score">
-                <h2 class="ms-title" id="ms-reviews-title">Rated {{ \App\Support\FeefoScore::RATING }} out of 5</h2>
+                <h2 class="ms-title" id="ms-reviews-title">Rated {{ $ms['reviews']['rating'] }} out of 5</h2>
                 <div class="ms-stars">
-                    @include('demo.partials.feefo-stars-live', ['rating' => \App\Support\FeefoScore::RATING, 'reviews' => \App\Support\FeefoScore::REVIEWS, 'hideCount' => true])
+                    @include('demo.partials.feefo-stars-live', ['rating' => $ms['reviews']['rating'], 'reviews' => $ms['reviews']['count'], 'hideCount' => true])
                     <img src="{{ asset('images/usp_bar/icon_4_YG.png') }}" alt="Feefo" width="78" height="26" loading="lazy">
                 </div>
-                <p>{{ number_format(\App\Support\FeefoScore::REVIEWS) }} service reviews</p>
+                <p>{{ number_format($ms['reviews']['count']) }} service reviews</p>
             </div>
-            @foreach (\App\Support\FeefoScore::QUOTES as $quote)
+            @foreach ($ms['reviews']['quotes'] as $quote)
                 <figure>
                     <blockquote>&ldquo;{{ $quote['text'] }}&rdquo;</blockquote>
                     <figcaption>{{ $quote['stars'] }} stars, {{ $quote['date'] }}</figcaption>
@@ -142,26 +143,29 @@
             @endforeach
         </div>
     </section>
+    @endif
 
     {{-- Under the Feefo reviews for SEO. Hidden for returning visitors in CSS, so it is always in the page --}}
     <section class="ms-section ms-about">
-        <h2><img src="{{ asset('images/home-preview/philosophy-leaf-left.png') }}" alt="" width="153" height="59" loading="lazy"><span>Welcome to YouGarden <small>Where gardening is for everyone!</small></span><img src="{{ asset('images/home-preview/philosophy-leaf-right.png') }}" alt="" width="152" height="59" loading="lazy"></h2>
-        <p>Easy-to-grow plants for gardens, balconies and patios, picked to give great results with very little experience.</p>
+        <h2><img src="{{ asset('images/home-preview/philosophy-leaf-left.png') }}" alt="" width="153" height="59" loading="lazy"><span>{{ $ms['welcome']['title'] }} <small>{{ $ms['welcome']['subtitle'] }}</small></span><img src="{{ asset('images/home-preview/philosophy-leaf-right.png') }}" alt="" width="152" height="59" loading="lazy"></h2>
+        <p>{{ $ms['welcome']['text'] }}</p>
     </section>
 
     {{-- Club and catalogue, side by side on desktop --}}
     <div class="ms-banners">
     {{-- Same banner as yougarden.com; hidden for Club members and when Club is in the basket.
          With plants in the basket it shows the saving in pounds. yg-cart-drawer.js keeps [data-club-saving] up to date --}}
-    <a class="ms-club" href="{{ $club_banner['url'] }}" data-ms-club @if ($hideClub) hidden @endif>
-        <img class="ms-club__photo" src="{{ asset('images/home-preview/mobile-shop/club-photo.jpg') }}" alt="" width="813" height="510" loading="lazy">
-        <span class="ms-club__copy"><strong>Join the club!</strong><b class="{{ $clubSave ? 'is-saved' : '' }}" data-club-saving data-club-default="15% Off" data-club-saved="Save {save}">{{ $clubSave ? 'Save '.$money($clubSave) : '15% Off' }}</b><span data-club-saving data-club-default="Plants &amp; Accessories" data-club-saved="on this basket">{{ $clubSave ? 'on this basket' : 'Plants & Accessories' }}</span><em>Find Out More</em></span>
+    <a class="ms-club" href="{{ $ms['club']['url'] }}" data-ms-club @if ($hideClub) hidden @endif>
+        <img class="ms-club__photo" src="{{ asset($ms['club']['image']) }}" alt="" width="813" height="510" loading="lazy">
+        <span class="ms-club__copy"><strong>{{ $ms['club']['title'] }}</strong><b class="{{ $clubSave ? 'is-saved' : '' }}" data-club-saving data-club-default="{{ $ms['club']['offer'] }}" data-club-saved="Save {save}">{{ $clubSave ? 'Save '.$money($clubSave) : $ms['club']['offer'] }}</b><span data-club-saving data-club-default="{{ $ms['club']['line'] }}" data-club-saved="on this basket">{{ $clubSave ? 'on this basket' : $ms['club']['line'] }}</span><em>{{ $ms['club']['button'] }}</em></span>
     </a>
 
     {{-- Catalogue banner from yougarden.com: swap the image and link with each new catalogue --}}
-    <a class="ms-catalogue" href="https://content.yudu.com/web/433ma/0A44t64/YouGardenWinter2026/index.html" target="_blank" rel="noopener">
-        <img src="{{ asset('images/home-preview/mobile-shop/catalogue-christmas-winter.jpg') }}" alt="Christmas and Winter catalogue out now. Browse the catalogue" width="1300" height="415" loading="lazy">
+    @if ($ms['catalogue']['image'])
+    <a class="ms-catalogue" href="{{ $ms['catalogue']['url'] }}">
+        <img src="{{ asset($ms['catalogue']['image']) }}" alt="{{ $ms['catalogue']['alt'] }}" width="1300" height="415" loading="lazy">
     </a>
+    @endif
     </div>
 
     {{-- Same artwork as yougarden.com (16:9 images, words included): one large card and four small. Swap the images and links each month.
@@ -169,7 +173,7 @@
     <section class="ms-section ms-month" aria-labelledby="ms-month-title" data-ms-carousel>
         <div class="ms-month__head">
             <div class="ms-month__copy">
-                <h2 class="ms-title" id="ms-month-title">Garden tips and inspiration</h2>
+                <h2 class="ms-title" id="ms-month-title">{{ $ms['tips_title'] }}</h2>
             </div>
             <div class="ms-arrows" aria-label="Garden inspiration controls">
                 <button type="button" data-ms-prev aria-label="Previous cards" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -177,11 +181,13 @@
             </div>
         </div>
         <div class="ms-tips" data-ms-rail role="region" aria-label="Garden tips and inspiration" tabindex="0">
-            <a class="ms-tips__lead" href="https://www.yougarden.com/blog/gardening-jobs-for-december-3/" target="_blank" rel="noopener"><img src="{{ asset('images/home-preview/mobile-shop/jobs-december.jpg') }}" alt="Gardening jobs for December" width="853" height="480" loading="lazy"></a>
-            <a href="https://www.yougarden.com/blog/plant-of-the-month-december-2026/" target="_blank" rel="noopener"><img src="{{ asset('images/home-preview/mobile-shop/plant-of-the-month-december.jpg') }}" alt="Plant of the month: standard holly tree" width="853" height="480" loading="lazy"></a>
-            <a class="ms-promo ms-promo--green" href="https://www.yougarden.com/blog/category/plant-care-guides/" target="_blank" rel="noopener"><span><strong>Plant Care Guides</strong>Simple advice to help your plants thrive<b>Read More<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></b></span><img src="{{ asset('images/home-preview/mobile-shop/plant-care.jpg') }}" alt="" width="500" height="500" loading="lazy"></a>
-            <a class="ms-promo" href="{{ route('demo.plant-finder') }}"><span><strong>Plant Finder</strong>Find the right plants for your garden<b>Get Started<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></b></span><img src="{{ asset('images/home-preview/live/79-4.jpg') }}" alt="" width="500" height="500" loading="lazy"></a>
-            <a href="{{ route('demo.tv-live') }}"><img src="{{ asset('images/home-preview/live/78-1.jpg') }}" alt="YouGarden TV: every Thursday from 2pm" width="640" height="360" loading="lazy"></a>
+            @foreach ($ms['tips'] as $tip)
+                @if ($tip['title'] === '')
+                    <a @if ($loop->first) class="ms-tips__lead" @endif href="{{ $tip['url'] }}"><img src="{{ asset($tip['image']) }}" alt="{{ $tip['text'] }}" width="853" height="480" loading="lazy"></a>
+                @else
+                    <a class="ms-promo{{ $tip['green'] ? ' ms-promo--green' : '' }}{{ $loop->first ? ' ms-tips__lead' : '' }}" href="{{ $tip['url'] }}"><span><strong>{{ $tip['title'] }}</strong>{{ $tip['text'] }}@if ($tip['button'])<b>{{ $tip['button'] }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></b>@endif</span><img src="{{ asset($tip['image']) }}" alt="" width="500" height="500" loading="lazy"></a>
+                @endif
+            @endforeach
         </div>
     </section>
 

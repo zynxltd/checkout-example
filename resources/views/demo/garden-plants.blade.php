@@ -1,6 +1,7 @@
 @extends('demo.layout')
 
-@section('title', $hub['title'] . ' | Outdoor Plants for Sale UK — YouGarden')
+@section('title', $hub['page_title'])
+@section('description', $hub['seo_description'])
 
 @section('body_class', 'demo-listing demo-garden-plants')
 
@@ -64,7 +65,6 @@
                 <a
                     class="demo-garden-plants__tile"
                     href="{{ $tile['url'] }}"
-                    @if (str_starts_with($tile['url'], 'http')) target="_blank" rel="noopener noreferrer" @endif
                 >
                     <img
                         src="{{ asset($tile['image']) }}"

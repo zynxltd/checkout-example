@@ -19,13 +19,12 @@ class TvLiveController extends Controller
 
         return view('demo.tv-live', [
             'cart' => DemoCart::state(),
-            'copy' => TvLiveShow::pageCopy(),
+            'copy' => \App\Cms\Documents::data('tv'),
             'schedule' => $schedule,
             'upcoming' => TvLiveShow::upcoming(),
             'lineup' => TvLiveShow::lineup(),
             'categories' => TvLiveShow::filterCategories(),
             'youtubeEmbed' => TvLiveShow::youtubeEmbedSrc($schedule['is_live']),
-            'youtubeChannelUrl' => TvLiveShow::YOUTUBE_CHANNEL_URL,
             'youtubePoster' => TvLiveShow::youtubePosterUrl(),
             'club_member' => $clubMember,
         ]);

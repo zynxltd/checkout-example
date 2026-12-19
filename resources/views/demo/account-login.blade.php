@@ -11,8 +11,9 @@
 @endpush
 
 @section('content')
-<div class="demo-site demo-site--account-secure">
-    @include('demo.partials.account-secure-header', ['club_member' => false])
+@php $texts = \App\Cms\Documents::data('texts'); @endphp
+<div class="demo-site demo-site--account">
+    @include('demo.partials.site-chrome', ['cart' => $cart, 'show_trust' => true])
 
     <main class="demo-account-main demo-account-main--wide demo-account-main--ready" id="account-main">
         <div class="demo-account-main__content">
@@ -23,8 +24,8 @@
             </nav>
 
             <div class="demo-account-card__body">
-                <h1 class="demo-account-card__title">Welcome back</h1>
-                <p class="demo-account-card__lead">Sign in to track orders, manage delivery details, and access Club offers.</p>
+                <h1 class="demo-account-card__title">{{ $texts['login_title'] }}</h1>
+                <p class="demo-account-card__lead">{{ $texts['login_intro'] }}</p>
 
                 <div class="demo-account-demo-login">
                     <p class="demo-account-demo-login__title">Demo logins</p>
@@ -102,7 +103,7 @@
         </div>
     </main>
 
-    @include('demo.partials.account-secure-footer')
+    @include('demo.partials.live-footer')
 </div>
 
 <div class="demo-account-page-spinner" id="demo-account-page-spinner" hidden>

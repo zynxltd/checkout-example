@@ -20,6 +20,7 @@ data-co-line-count="{{ count($cart['items']) }}"
 
 @section('content')
 @php
+    $siteHeader = \App\Cms\Documents::data('settings')['site_header_on_checkout'];
     $v40 = !empty($cart['feedback_v40']);
     $hasVoucher = !empty($cart['voucher_code']);
     $hasOffer = !empty($cart['offer_code']);
@@ -58,6 +59,9 @@ data-co-line-count="{{ count($cart['items']) }}"
             }, 2500);
         })();
     </script>
+    @if ($siteHeader)
+        @include('demo.partials.site-chrome', ['cart' => $cart, 'show_trust' => true])
+    @else
     <header class="co-header">
         <a href="{{ route('demo.home') }}" class="co-header__logo" aria-label="YouGarden home">
             <img src="{{ asset('images/yougarden-logo.png') }}" alt="YouGarden" width="180" height="48">
@@ -67,6 +71,7 @@ data-co-line-count="{{ count($cart['items']) }}"
             @include('demo.partials.icon', ['name' => 'cart', 'width' => 24, 'height' => 24])
         </a>
     </header>
+    @endif
 
     <div class="co-layout">
         <main class="co-main">
@@ -547,17 +552,17 @@ data-co-line-count="{{ count($cart['items']) }}"
                 </button>
 
                 <p class="co-legal">
-                    <a href="#" data-prototype-link>Privacy policy</a>
+                    <a href="{{ route('demo.page', 'privacy-policy') }}">Privacy policy</a>
                     <span aria-hidden="true">·</span>
-                    <a href="#" data-prototype-link>Terms of service</a>
+                    <a href="{{ route('demo.page', 'terms-and-conditions') }}">Terms of service</a>
                 </p>
 
                 @unless($v40)
                 <div class="co-marketing-notice">
                     <p>We would like to tell you about our exclusive offers and new products via email, post and SMS.</p>
                     <p>
-                        To opt out and see further details, <a href="#" data-prototype-link>click here</a>.
-                        To see how we store and use your data please see our <a href="#" data-prototype-link>privacy policy</a>.
+                        To opt out and see further details, <a href="{{ route('demo.page', 'privacy-policy') }}">click here</a>.
+                        To see how we store and use your data please see our <a href="{{ route('demo.page', 'privacy-policy') }}">privacy policy</a>.
                     </p>
                 </div>
                 @endunless
@@ -670,10 +675,14 @@ data-co-line-count="{{ count($cart['items']) }}"
         </aside>
     </div>
 
+    @if ($siteHeader)
+        @include('demo.partials.live-footer')
+    @else
     <footer class="co-footer">
         <a href="{{ route('demo.home') }}">← Return to shop</a>
         <span class="co-footer__badge">Prototype checkout</span>
     </footer>
+    @endif
 
     @include('demo.partials.checkout-prototype-tools', ['cart' => $cart])
 </div>

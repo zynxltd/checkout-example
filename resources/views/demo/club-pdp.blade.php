@@ -1,6 +1,7 @@
 @extends('demo.layout')
 
-@section('title', 'YG Discount Club Annual Membership — YouGarden')
+@section('title', $club['page_title'])
+@section('description', $club['seo_description'])
 
 @section('body_class', 'demo-club-pdp')
 
@@ -43,22 +44,16 @@
             </div>
             <div class="demo-club-pdp__hero-copy">
                 <p class="demo-club-pdp__sku">Item code: 820001</p>
-                <h1 class="demo-club-pdp__title">YG Discount Club Annual Membership</h1>
-                <p class="demo-club-pdp__eyebrow">Now With More Exclusive Benefits!</p>
-                <p class="demo-club-pdp__lede">Join the thousands of happy YouGarden Discount Club Members&hellip; Start saving today &amp; for the lifetime of your membership!</p>
-                <p class="demo-club-pdp__lede">Become a YouGarden club member today and gain access to <strong>15% off</strong> every order you make, now and for the lifetime of your membership! Plus, never miss a deal with our ever-popular Auto Renewal Yearly Subscription service!</p>
-                <p class="demo-club-pdp__live-note">
-                    Mockup of
-                    <a data-live-link href="{{ $live_url }}" target="_blank" rel="noopener">the live club page</a>
-                    — add to basket works in this demo.
-                </p>
+                <h1 class="demo-club-pdp__title">{{ $club['title'] }}</h1>
+                <p class="demo-club-pdp__eyebrow">{{ $club['eyebrow'] }}</p>
+                <div class="demo-club-pdp__lede">{!! $club['intro'] !!}</div>
             </div>
         </header>
 
         <section class="demo-club-pdp__offers" aria-label="Membership options">
             <article class="demo-club-pdp__offer demo-club-pdp__offer--auto">
-                <h2 class="demo-club-pdp__offer-title">Auto Renewal Yearly Subscription</h2>
-                <p class="demo-club-pdp__offer-desc">12-month club membership. Renewed automatically to ensure you get continued access to leading offers &amp; savings. Plus, the membership price you pay will never go up!</p>
+                <h2 class="demo-club-pdp__offer-title">{{ $club['auto_title'] }}</h2>
+                <p class="demo-club-pdp__offer-desc">{{ $club['auto_text'] }}</p>
                 <p class="demo-club-pdp__offer-price">
                     <span class="demo-club-pdp__was">WAS £{{ number_format($was, 0) }}</span>
                     <span class="demo-club-pdp__now">Now £{{ number_format($auto, 0) }} Per Year</span>
@@ -72,8 +67,8 @@
             </article>
 
             <article class="demo-club-pdp__offer demo-club-pdp__offer--manual">
-                <h2 class="demo-club-pdp__offer-title">One Year Membership</h2>
-                <p class="demo-club-pdp__offer-desc">12-month club membership. Renew your membership manually each year to continue getting great garden benefits.</p>
+                <h2 class="demo-club-pdp__offer-title">{{ $club['manual_title'] }}</h2>
+                <p class="demo-club-pdp__offer-desc">{{ $club['manual_text'] }}</p>
                 <p class="demo-club-pdp__offer-price demo-club-pdp__offer-price--single">
                     <span class="demo-club-pdp__now demo-club-pdp__now--purple">£{{ number_format($manual, 0) }} Per Year</span>
                 </p>
@@ -87,30 +82,17 @@
         </section>
 
         <section class="demo-club-pdp__benefits" aria-labelledby="demo-club-benefits-title">
-            <h2 class="demo-club-pdp__benefits-title" id="demo-club-benefits-title">Club Benefits &amp; Features</h2>
-            <p class="demo-club-pdp__benefits-intro">YouGarden&rsquo;s leading gardener loyalty scheme just got better with bigger discounts all year round, more vouchers to spend and fantastic content &amp; advice, helping you get the most out of your garden!</p>
+            <h2 class="demo-club-pdp__benefits-title" id="demo-club-benefits-title">{{ $club['benefits_title'] }}</h2>
+            <p class="demo-club-pdp__benefits-intro">{{ $club['benefits_intro'] }}</p>
 
             <ul class="demo-club-pdp__benefit-grid">
-                <li class="demo-club-pdp__benefit">
-                    <img class="demo-club-pdp__benefit-icon" src="{{ asset('images/club/benefit-plants.png') }}" alt="" width="72" height="72" loading="lazy">
-                    <h3 class="demo-club-pdp__benefit-title">15% off all Plants &amp; Accessories</h3>
-                    <p class="demo-club-pdp__benefit-text">We&rsquo;ve upped the always on discount rate for club members, so we&rsquo;ll automatically take an additional <strong>15% off</strong> every plant and accessory order you make, whilst logged into your account, to ensure you always get the very lowest prices — for the entire lifetime of your membership!</p>
-                </li>
-                <li class="demo-club-pdp__benefit">
-                    <img class="demo-club-pdp__benefit-icon" src="{{ asset('images/club/benefit-machinery.png') }}" alt="" width="72" height="72" loading="lazy">
-                    <h3 class="demo-club-pdp__benefit-title">7.5% off Outdoor Living &amp; Machinery</h3>
-                    <p class="demo-club-pdp__benefit-text">You&rsquo;ll also get <strong>7.5% off</strong> every garden machinery order you make, helping you save on <strong>EVERY</strong> single product you buy from YouGarden.com!</p>
-                </li>
-                <li class="demo-club-pdp__benefit">
-                    <img class="demo-club-pdp__benefit-icon" src="{{ asset('images/club/benefit-vouchers.png') }}" alt="" width="72" height="72" loading="lazy">
-                    <h3 class="demo-club-pdp__benefit-title">£20 in Product Vouchers + 2 x Free P&amp;P Vouchers Worth £6.99 each</h3>
-                    <p class="demo-club-pdp__benefit-text">We&rsquo;ll send you a Club Pack which contains details of everything you need to know — including <strong>4 x £5.00 vouchers</strong> + <strong>2 x Free P&amp;P Vouchers</strong> (worth £6.99 each) to spend at YouGarden.com on anything you like, across the season. That&rsquo;s an amazing <strong>£33.98 of value!</strong></p>
-                </li>
-                <li class="demo-club-pdp__benefit">
-                    <img class="demo-club-pdp__benefit-icon" src="{{ asset('images/club/benefit-offers.png') }}" alt="" width="72" height="72" loading="lazy">
-                    <h3 class="demo-club-pdp__benefit-title">Exclusive Offers and Expert Gardening Knowledge</h3>
-                    <p class="demo-club-pdp__benefit-text">Priority access to brand-new exclusive products at our very best prices, plus insider knowledge and gardening inspiration by email.</p>
-                </li>
+                @foreach ($club['benefits'] as $benefit)
+                    <li class="demo-club-pdp__benefit">
+                        <img class="demo-club-pdp__benefit-icon" src="{{ asset($benefit['image']) }}" alt="" width="72" height="72" loading="lazy">
+                        <h3 class="demo-club-pdp__benefit-title">{{ $benefit['title'] }}</h3>
+                        <div class="demo-club-pdp__benefit-text">{!! $benefit['text'] !!}</div>
+                    </li>
+                @endforeach
             </ul>
         </section>
 

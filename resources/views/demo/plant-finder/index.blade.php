@@ -12,6 +12,7 @@
 @endpush
 
 @section('content')
+@php $texts = \App\Cms\Documents::data('texts'); @endphp
 <div class="demo-site demo-site--plant-finder">
     @include('demo.partials.site-chrome-argos', [
         'cart' => $cart,
@@ -27,10 +28,8 @@
                     <span class="yg-pf-hero__crumb-sep">/</span>
                     <span aria-current="page">Plant Finder</span>
                 </nav>
-                <h1 class="yg-pf-hero__title">Plant Finder</h1>
-                <p class="yg-pf-hero__intro">
-                    Use the filters to find plants that suit your garden — by planting, flowering or fruiting time, category and characteristics.
-                </p>
+                <h1 class="yg-pf-hero__title">{{ $texts['finder_title'] }}</h1>
+                <p class="yg-pf-hero__intro">{{ $texts['finder_intro'] }}</p>
             </div>
         </header>
 
@@ -86,6 +85,12 @@
             </div>
         </aside>
     </div>
+
+    @include('demo.partials.live-footer')
+</div>
+
+<div id="yg-drawer-mount">
+    @include('demo.partials.drawer', ['cart' => $cart])
 </div>
 
 <script src="{{ asset('js/demo-plant-finder.js') }}?v={{ \App\Support\AssetVersion::of('js/demo-plant-finder.js') }}" defer></script>

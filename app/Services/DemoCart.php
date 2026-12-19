@@ -195,7 +195,7 @@ class DemoCart
     /** @return array<string, mixed> PDP product shown on the demo product page */
     public static function pdpProduct(): array
     {
-        $p = self::catalogue()[self::PDP_SKU];
+        $p = self::baseCatalogue()[self::PDP_SKU];
         $s3 = 'https://s3.amazonaws.com/YouGarden/Web';
         $icons = $s3.'/Icons/test';
 
@@ -784,81 +784,6 @@ class DemoCart
         }, $products, array_keys($products));
     }
 
-    /**
-     * Normalise a listing/sale/finder product into Quick View JSON payload.
-     *
-     * @param  array<string, mixed>  $product
-     * @return array<string, mixed>
-     */
-    public static function quickViewPayload(array $product): array
-    {
-        $isOutOfStock = ! empty($product['out_of_stock']) || ! empty($product['oos']);
-        $price = (float) ($product['price'] ?? $product['price_value'] ?? 0);
-        $wasPrice = $product['was_price'] ?? $product['was'] ?? null;
-        $image = (string) ($product['image'] ?? 'images/products/401842.jpg');
-        $name = (string) ($product['name'] ?? 'Product');
-        $sku = (string) ($product['sku'] ?? '401842');
-
-        $gallery = $product['gallery'] ?? null;
-        if (! is_array($gallery) || $gallery === []) {
-            $pool = [
-                $image,
-                'images/products/401842.jpg',
-                'images/products/402156.jpg',
-                'images/products/403891.jpg',
-                'images/products/404220.jpg',
-            ];
-            $gallery = array_map(static function (string $src, int $i) use ($name): array {
-                return [
-                    'image' => $src,
-                    'alt' => $name.($i === 0 ? '' : ' — view '.($i + 1)),
-                ];
-            }, $pool, array_keys($pool));
-        }
-
-        $features = $product['features'] ?? [
-            ['label' => 'Easy To Grow'],
-            ['label' => 'Perfect In Pots'],
-            ['label' => 'Plant In Sunshine'],
-        ];
-
-        return [
-            'sku' => $sku,
-            'name' => $name,
-            'image' => str_starts_with($image, 'http') ? $image : asset($image),
-            'price' => $price,
-            'price_label' => (string) ($product['price_label'] ?? ''),
-            'was' => $wasPrice !== null ? (float) $wasPrice : null,
-            'save' => (float) ($product['save'] ?? (($wasPrice && $price < $wasPrice) ? ((float) $wasPrice - $price) : 0)),
-            'club_price' => (float) ($product['club_price'] ?? round($price * 0.85, 2)),
-            'discount' => (int) ($product['discount'] ?? 0),
-            'rating' => (float) ($product['rating'] ?? 4.5),
-            'reviews' => (int) ($product['reviews'] ?? 0),
-            'variant' => (string) ($product['variant'] ?? '1 × collection'),
-            'blurb' => (string) ($product['blurb'] ?? 'Selected for the YouGarden show / sale — easy to grow and great value.'),
-            'description' => (string) ($product['description'] ?? ('Enjoy '.$name.' with reliable UK garden performance. Supplied ready to plant with clear care guidance.')),
-            'url' => (string) ($product['url'] ?? route('demo.pdp')),
-            'oos' => $isOutOfStock,
-            'popular_views' => (int) ($product['popular_views'] ?? 0),
-            'low_stock' => ! empty($product['low_stock']),
-            'features' => $features,
-            'trust' => $product['trust'] ?? [
-                'Free 30-day refund & replacement',
-                'Double guarantee on hardy plants',
-                'Standard delivery from £'.number_format(self::DELIVERY, 2),
-            ],
-            'gallery' => array_map(static function (array $g): array {
-                $src = (string) ($g['image'] ?? '');
-
-                return [
-                    'image' => str_starts_with($src, 'http') ? $src : asset($src),
-                    'alt' => (string) ($g['alt'] ?? ''),
-                ];
-            }, $gallery),
-            'variants' => $product['variants'] ?? [],
-        ];
-    }
-
     /** @return array<string, array<string, mixed>> */
     public static function listingCatalogueEntries(): array
     {
@@ -1419,7 +1344,14 @@ class DemoCart
         ];
     }
 
+    /** What the basket can sell: the CMS products, plus Club membership. */
     public static function catalogue(): array
+    {
+        return \App\Cms\Products::basketEntries() + self::baseCatalogue();
+    }
+
+    /** The mock-up's own basket data, before the CMS. @return array<array-key, array<string, mixed>> */
+    public static function baseCatalogue(): array
     {
         // Use + (not array_merge): numeric SKU keys must stay string keys.
         return [
