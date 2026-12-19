@@ -11,7 +11,6 @@
 
 @section('content')
 @php
-    $siteHeader = \App\Cms\Documents::data('settings')['site_header_on_checkout'];
     $addr = $order['shipping_address'];
     $v40 = \App\Support\DemoDrawerVariant::isV40Active();
     $placedAt = $order['placed_at'] instanceof \DateTimeInterface
@@ -20,9 +19,6 @@
 @endphp
 
 <div class="cr">
-    @if ($siteHeader)
-        @include('demo.partials.site-chrome', ['cart' => $cart, 'show_trust' => true])
-    @else
     <header class="co-header">
         <a href="{{ route('demo.home') }}" class="co-header__logo" aria-label="YouGarden home">
             <img src="{{ asset('images/yougarden-logo.png') }}" alt="YouGarden" width="180" height="48">
@@ -31,7 +27,6 @@
             @include('demo.partials.icon', ['name' => 'cart', 'width' => 24, 'height' => 24])
         </a>
     </header>
-    @endif
 
     <div class="cr-layout">
         <main class="cr-main">
@@ -280,16 +275,8 @@
         </aside>
     </div>
 
-    @if ($siteHeader)
-        @include('demo.partials.live-footer')
-    @endif
 </div>
 
-@if ($siteHeader)
-<div id="yg-drawer-mount">
-    @include('demo.partials.drawer', ['cart' => $cart])
-</div>
-@endif
 @endsection
 
 @push('scripts')

@@ -196,7 +196,7 @@ class Documents
                 'social' => array_map(static fn (string $n): array => ['network' => $n, 'url' => $r('demo.page', ['follow-us']).'#'.$n], ['youtube', 'facebook', 'instagram', 'pinterest']),
                 'legal' => ['Registered Company Name: YouGarden. Registered Company Address: Eventus House, Sunderland Road, Market Deeping, Peterborough, PE6 8FD.', 'Registered Company Number: 07864712. Registered in England & Wales.', 'YouGarden is a Shopping @ Home Limited Company.'],
             ],
-            'settings' => ['per_page' => 24, 'site_header_on_checkout' => false],
+            'settings' => ['per_page' => 24],
             'home' => Home::defaults(),
             'hub' => self::hub(),
             'tv' => ['page_title' => 'YouGarden TV | Watch live from the Potting Shed', 'seo_description' => ''] + TvLiveShow::pageCopy() + ['title' => 'Live from the Potting Shed'],
@@ -264,7 +264,6 @@ class Documents
             ],
             'settings' => [
                 'per_page' => S::field('number', 'Products on each page of a category', ['min' => 4, 'max' => 100, 'whole' => true, 'help' => 'Page numbers show when a category has more than this.']),
-                'site_header_on_checkout' => S::field('bool', 'Show the full header and footer on the checkout', ['help' => 'Off shows the simple checkout header and footer, with no menu to click away on.']),
             ],
             'home' => Home::fields($seo),
             'club' => Club::fields($seo),

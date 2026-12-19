@@ -2993,6 +2993,3 @@ body.co-club-modal-open {
     padding-bottom: 18px;
     row-gap: 26px;
 }
-
-/* The full site header scrolls away at checkout so it never covers the form or the order summary */
-body.demo-checkout-page .yh { position: relative; top: 0; }
