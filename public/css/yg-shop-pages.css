@@ -247,3 +247,10 @@ html.yg601 body.demo-pdp--yg-live .yg601-feature, html.yg601 body.demo-pdp--yg-l
 html.yg601 body.demo-pdp--yg-live .yg601-feature { font-size: 14px; }
 html.yg601 body.demo-pdp--yg-live .demo-pdp-below-wrap { margin-block: 0 !important; padding-block: 0 !important; }
 @media (max-width: 599px) { html.yg601 body.demo-pdp--yg-live .yg601-features > .yg601-feature { flex-basis: calc((100% - 20px) / 3) !important; } }
+
+/* ==================== Product page: no gap beside the photo ==================== */
+/* The photo fills its column (it stopped at 600px) */
+@media (min-width: 900px) {
+    html.yg601 .demo-pdp--yg-live .images-wrapper { grid-template-columns: clamp(60px, 6vw, 80px) minmax(0, 1fr) !important; }
+    html.yg601 .demo-pdp--yg-live #main-image-wrapper { max-width: none !important; }
+}
