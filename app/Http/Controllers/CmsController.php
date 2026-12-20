@@ -36,15 +36,22 @@ class CmsController extends Controller
             }
         }
         $hidden = static fn (array $all): int => count(array_filter($all, static fn (array $x): bool => $x['status'] === 'hidden'));
+        $out = count(array_filter(Products::all(), static fn (array $p): bool => ! Products::inStock($p)));
+        $overview = [
+            ['Products', count(Products::all()), route('cms.list', 'products')],
+            ['Out of stock', $out, route('cms.list', ['products', 'show' => 'out'])],
+            ['Categories', count(Categories::all()), route('cms.list', 'categories')],
+            ['Pages & blog', count(Pages::all()), route('cms.list', 'pages')],
+        ];
         $todo = array_filter([
             [count(array_filter(Pages::all(), self::needsWording(...))), 'page needs its final wording', 'pages need their final wording', route('cms.list', ['pages', 'show' => 'todo'])],
-            [count(array_filter(Products::all(), static fn (array $p): bool => ! Products::inStock($p))), 'product is out of stock', 'products are out of stock', route('cms.list', ['products', 'show' => 'out'])],
+            [$out, 'product is out of stock', 'products are out of stock', route('cms.list', ['products', 'show' => 'out'])],
             [$hidden(Products::all()), 'product is hidden', 'products are hidden', route('cms.list', ['products', 'show' => 'hidden'])],
             [$hidden(Pages::all()), 'page is hidden', 'pages are hidden', route('cms.list', ['pages', 'show' => 'hidden'])],
             [$hidden(Categories::all()), 'category is hidden', 'categories are hidden', route('cms.list', ['categories', 'show' => 'hidden'])],
         ], static fn (array $t): bool => $t[0] > 0);
 
-        return view('cms.dashboard', ['recent' => $recent, 'todo' => $todo]);
+        return view('cms.dashboard', compact('recent', 'todo', 'overview'));
     }
 
     public function index(Request $request, string $type): View
@@ -210,18 +217,18 @@ class CmsController extends Controller
         return response()->json(['ok' => true]);
     }
 
-    /** One price, stock or status change from the product list. */
+    /** One stock or status change from the product list. */
     public function quick(Request $request, string $sku): JsonResponse
     {
         $doc = Documents::find('product/'.$sku);
         abort_if(! $doc, 404);
         $name = $request->string('field')->toString();
-        if (! in_array($name, ['price', 'in_stock', 'status'], true) || ($name !== 'status' && $doc['data']['variants'])) {
+        if (! in_array($name, ['in_stock', 'status'], true) || ($name !== 'status' && $doc['data']['variants'])) {
             return response()->json(['message' => 'Open the product to change this.'], 422);
         }
         $errors = [];
         $value = $request->input('value');
-        $clean = Schema::clean([$name => $doc['fields'][$name] + ($name === 'price' ? ['required' => true] : [])], [$name => $value], $errors);
+        $clean = Schema::clean([$name => $doc['fields'][$name]], [$name => $value], $errors);
         if ($errors) {
             return response()->json(['message' => reset($errors)], 422);
         }
@@ -237,14 +244,19 @@ class CmsController extends Controller
         $done = LiveContent::all();
         $skus = array_values(array_filter(array_map(strval(...), array_keys(Products::all())), static fn (string $sku): bool => LiveContent::url($sku) !== null));
 
-        return view('cms.import', ['skus' => $skus, 'missing' => array_values(array_filter($skus, static fn (string $sku): bool => ! isset($done[$sku])))]);
+        $missing = array_values(array_filter($skus, static fn (string $sku): bool => ! isset($done[$sku]['description'])));
+        $media = array_values(array_filter($skus, static fn (string $sku): bool =>
+            ! isset($done[$sku]) && count(Products::find($sku)['gallery']) < 2
+        ));
+
+        return view('cms.import', compact('skus', 'missing', 'media'));
     }
 
-    public function importOne(string $sku): JsonResponse
+    public function importOne(Request $request, string $sku): JsonResponse
     {
         abort_unless(app()->environment('local') && Products::find($sku), 404);
         try {
-            return response()->json(['found' => LiveContent::import(strtoupper($sku)) !== null]);
+            return response()->json(['found' => LiveContent::import(strtoupper($sku), $request->boolean('media')) !== null]);
         } catch (Throwable $e) {
             report($e);
 

@@ -277,7 +277,41 @@
     if (!optImgs.length) {
       optImgs = toArray(document.querySelectorAll('#opt-image-carousel [data-live-thumb] img, #opt-image-carousel .live-pdp-thumb-track img'));
     }
-    if (!wrap || slides.length < 2) return;
+    if (!wrap || !slides.length) return;
+    if (slides.length === 1) {
+      const image = slides[0].querySelector('img');
+      if (!image) return;
+      const tools = el('div', 'yg601-thumbcol yg601-photo-tools');
+      const original = el('button', 'yg601-thumb is-active');
+      original.type = 'button';
+      original.setAttribute('aria-label', 'Show full image');
+      original.appendChild(image.cloneNode(false));
+      const zoom = el('button', 'yg601-thumb yg601-zoom');
+      zoom.type = 'button';
+      zoom.setAttribute('aria-label', 'Zoom product image');
+      zoom.innerHTML = '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M6 10h8M10 6v8"/></svg>';
+      function magnify(on) {
+        image.classList.toggle('is-magnified', on);
+        original.classList.toggle('is-active', !on);
+        zoom.classList.toggle('is-active', on);
+        zoom.setAttribute('aria-pressed', String(on));
+        image.style.transformOrigin = 'center';
+      }
+      original.addEventListener('click', () => magnify(false));
+      zoom.addEventListener('click', () => magnify(!image.classList.contains('is-magnified')));
+      slides[0].addEventListener('pointermove', event => {
+        if (!image.classList.contains('is-magnified')) return;
+        const rect = slides[0].getBoundingClientRect();
+        image.style.transformOrigin = ((event.clientX - rect.left) / rect.width * 100) + '% ' +
+          ((event.clientY - rect.top) / rect.height * 100) + '%';
+      });
+      const desktop = window.matchMedia('(min-width: 900px)');
+      desktop.addEventListener('change', () => magnify(false));
+      magnify(false);
+      tools.append(original, zoom);
+      wrap.prepend(tools);
+      return;
+    }
 
     var col = el('div', 'yg601-thumbcol');
     var strip = el('div', 'yg601-thumbs');
@@ -381,7 +415,7 @@
     // Thumb column = main image height. Arrow only when the thumbs don't all fit.
     var MORE_SPACE = 42; // arrow (32px) + gap (10px)
     function sizeStrip() {
-      var main = document.querySelector('#main-image-carousel .slick-list') ||
+      var main = document.querySelector('[data-live-main-track]') || document.querySelector('#main-image-carousel .slick-list') ||
         document.querySelector('#main-image-carousel') ||
         document.querySelector('#main-image-wrapper');
       if (main && main.offsetHeight > 100 && window.matchMedia('(min-width: 768px)').matches) {
@@ -451,29 +485,8 @@
       stars.addEventListener('click', function () { openSection('reviews', true); });
     }
 
-    // Payment methods (replaces the PayPal Pay Later message, hidden in CSS).
-    // Clones the footer's own card logos so they stay in step with the live site.
-    var pay = el('div', 'yg601-pay');
-    pay.innerHTML = '<span class="yg601-pay__label">' + ICON.lock + 'Secure checkout</span>';
-    var cards = document.querySelector('.footerCards');
-    var list = el('div', 'footerCards yg601-pay__cards');
-    var name = { visa: 'Visa', amex: 'American Express', mastercard: 'Mastercard', paypal: 'PayPal', amz: 'Amazon Pay', apple: 'Apple Pay' };
-    var kinds = cards
-      ? toArray(cards.querySelectorAll('.cards')).map(function (c) {
-          return (c.className.match(/\b(visa|amex|mastercard|paypal|amz|apple)\b/) || [])[1];
-        }).filter(Boolean)
-      : ['visa', 'amex', 'mastercard', 'paypal', 'amz', 'apple'];
-    kinds.forEach(function (k) {
-      var logo = el('div', 'cards footer-sprite ' + k);
-      logo.setAttribute('role', 'img');
-      logo.setAttribute('aria-label', name[k] || 'Payment method');
-      list.appendChild(logo);
-    });
-    pay.appendChild(list);
-
     var pp = right.querySelector('.pp-wrapper');
     var anchor = pp ? pp.nextSibling : null;
-    right.insertBefore(pay, anchor);
 
     // The product's key bullet points sit under the payment row
     var points = right.querySelector(':scope > .points');
@@ -506,12 +519,12 @@
 
     // Quick facts card: delivery + guarantee, then the plant's size
     var facts = [
-      [ICON.truck, 'Fast Delivery', ['Direct to your door']],
-      [ICON.shield, 'Double Guarantee', ['30-day refund or replace']]
+      [ICON.truck, 'Delivery', ['Direct to your door'], 'delivery'],
+      [ICON.shield, '30-day guarantee', ['Refund or replacement']]
     ];
     if (data.height) facts.push([ICON.height, 'Height', ['Up to ' + data.height]]);
     if (data.spread) facts.push([ICON.spread, 'Spread', ['Up to ' + data.spread]]);
-    if (SHOW_FACTS && facts.length) {
+    if ((SHOW_FACTS || !data.features.length) && facts.length) {
       var fc = el('section', 'yg601-card yg601-facts');
       fc.style.setProperty('--n', Math.min(facts.length, 5));
       fc.setAttribute('aria-label', 'Quick facts');

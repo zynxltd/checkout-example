@@ -20,7 +20,7 @@
     $defaultVariant = collect($product['variants'])->first(fn ($v) => ! empty($v['default']) && empty($v['out_of_stock']))
         ?? collect($product['variants'])->first(fn ($v) => empty($v['out_of_stock']))
         ?? $product['variants'][0];
-    $clubLogo = asset('images/club/discount-club-logo.png');
+    $clubLogo = asset('ce/basket-club/assets/yg-club-logo-pill.png');
     $vimeoId = $product['vimeo_id'] ?? null;
     $alsoBought = $product['also_bought'] ?? [];
 @endphp
@@ -57,6 +57,7 @@
                             <span class="demo-live-popular__count">{{ number_format($product['popular_views']) }} Recently viewed</span>
                         </div>
                     @endif
+                    @include('demo.partials.wish-button', ['sku' => $product['sku'], 'name' => $product['title']])
                     <div class="carousel-video-wrapper" id="carousel-video-wrapper"></div>
                     <div class="main-image-carousel slick-initialized" id="main-image-carousel" data-live-main-carousel>
                         <div class="live-pdp-main-track" data-live-main-track>
@@ -97,10 +98,10 @@
                         <button type="button" class="next-button" data-live-main-next aria-label="Next image">
                             <span>›</span>
                         </button>
-                        <ul class="slick-dots" data-live-main-dots role="tablist">
+                        <ul class="slick-dots" data-live-main-dots aria-label="Product gallery">
                             @foreach ($product['gallery'] as $i => $slide)
                                 <li class="{{ $i === 0 ? 'slick-active' : '' }}">
-                                    <button type="button" data-live-main-dot="{{ $i }}">{{ $i + 1 }}</button>
+                                    <button type="button" data-live-main-dot="{{ $i }}" aria-pressed="{{ $i === 0 ? 'true' : 'false' }}" aria-label="Gallery slide {{ $i + 1 }}">{{ $i + 1 }}</button>
                                 </li>
                             @endforeach
                         </ul>
@@ -146,7 +147,7 @@
                         'rating' => $product['rating'],
                         'reviews' => $product['reviews'],
                     ])
-                    <div class="read" data-scroll-to-reviews>Read reviews</div>
+                    <button type="button" class="read" data-scroll-to-reviews>Read reviews</button>
                 </div>
                 @endif
 
@@ -202,7 +203,7 @@
                                                 Just: <span>£{{ number_format($variant['price'], 2) }}</span>
                                                 &nbsp;&nbsp;<span class="rrp">RRP £{{ number_format($variant['was_price'], 2) }}</span>
                                                 &nbsp;&nbsp;
-                                                <span class="saving">You Save - <span>£{{ number_format($variant['was_price'] - $variant['price'], 2) }}</span></span>
+                                                <span class="saving">You Save <span>£{{ number_format($variant['was_price'] - $variant['price'], 2) }}</span></span>
                                             @else
                                                 ONLY: <span>£{{ number_format($variant['price'], 2) }}</span>
                                             @endif
@@ -237,9 +238,9 @@
                         aria-label="Club member price"
                     >
                         <div class="club-price">
-                            Club Member Price: <span data-live-club-amount>£{{ number_format($defaultVariant['club_price'] ?? round($defaultVariant['price'] * 0.85, 2), 2) }}</span>
+                            Club <span class="member-text">Member </span>Price: <span data-live-club-amount>£{{ number_format($defaultVariant['club_price'] ?? round($defaultVariant['price'] * 0.85, 2), 2) }}</span>
                         </div>
-                        <img src="{{ $clubLogo }}" alt="YouGarden Discount Club" width="240" height="48">
+                        <img src="{{ $clubLogo }}" alt="YouGarden Discount Club" width="258" height="71">
                     </div>
 
                     <div class="qtyBlock">
@@ -274,7 +275,7 @@
                     </div>
                 </div>
 
-                @include('demo.partials.wish-button', ['sku' => $product['sku'], 'name' => $product['title'], 'text' => true])
+
 
                 <div class="pp-wrapper">
                     <div class="inner">

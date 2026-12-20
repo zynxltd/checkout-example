@@ -868,8 +868,5 @@ html.yh-menu-open .yh-backdrop { opacity: 1; visibility: visible; transition-del
   .yh .yh__basket .yh__util--basket .yh__util-sub::before { content: none; }
 }
 
-/* USP bar: no 2px nudge on the icons, it cut the base off the plant pot.
-   Purple club star like the one in the header */
+/* USP bar: no 2px nudge on the icons, it cut the base off the plant pot. */
 body.yg-header-argos[class] .usp-icon { transform: none; }
-.usp-icon--club { display: inline-flex; align-items: center; justify-content: center; color: #812881; }
-.usp-icon--club svg { width: 26px; height: 26px; }

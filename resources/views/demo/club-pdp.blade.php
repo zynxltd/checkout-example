@@ -12,6 +12,7 @@
 
 @section('content')
 @php
+    $classic = request('design') === 'live';
     $was = \App\Services\DemoCart::CLUB_WAS_PRICE;
     $auto = \App\Services\DemoCart::CLUB_PRICE;
     $manual = \App\Services\DemoCart::CLUB_MANUAL_PRICE;
@@ -25,30 +26,43 @@
         'trending_links' => $trending_links,
     ])
 
-    <main class="demo-club-pdp__main">
+    <main class="demo-club-pdp__main {{ $classic ? 'club-classic' : 'club-new' }}">
+        @unless($classic)
         <nav class="demo-club-pdp__crumb" aria-label="Breadcrumb">
             <a href="{{ route('demo.home') }}">Home</a>
             <span class="demo-club-pdp__crumb-sep" aria-hidden="true">›</span>
             <span aria-current="page">YG Discount Club Annual Membership</span>
         </nav>
 
-        <header class="demo-club-pdp__hero">
-            <div class="demo-club-pdp__hero-media">
-                <img
-                    class="demo-club-pdp__logo"
-                    src="{{ asset('images/club/discount-club-logo.png') }}"
-                    alt="YouGarden Discount Club"
-                    width="420"
-                    height="168"
-                >
+        @endunless
+        <header class="club-intro">
+            <div class="club-heading">
+                <img src="{{ asset('images/club/discount-club-logo.png') }}" width="205" height="153" alt="YouGarden Discount Club">
+                <div>
+                    <h1>{{ $classic ? ($club['eyebrow'] ?: $club['title']) : $club['title'] }}</h1>
+                    @if($classic)
+                        <div class="club-opening">{!! $club['intro'] !!}</div>
+                    @else
+                        <p>{{ $club['eyebrow'] }}</p>
+                    @endif
+                </div>
             </div>
-            <div class="demo-club-pdp__hero-copy">
-                <p class="demo-club-pdp__sku">Item code: 820001</p>
-                <h1 class="demo-club-pdp__title">{{ $club['title'] }}</h1>
-                <p class="demo-club-pdp__eyebrow">{{ $club['eyebrow'] }}</p>
-                <div class="demo-club-pdp__lede">{!! $club['intro'] !!}</div>
-            </div>
+            @unless($classic)
+                <div class="club-pitch">
+                    <h2>{{ $club['offer_heading'] }}</h2>
+                    <p>{{ $club['offer_summary'] }}</p>
+                    <a href="#plans">Compare memberships</a>
+                    <a href="#savings">Check your savings</a>
+                </div>
+            @endunless
+            <iframe title="How the YouGarden Discount Club works" src="https://player.vimeo.com/video/1042959854?dnt=1" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+            @if($classic)
+                <div class="club-caption">{!! $club['intro'] !!}</div>
+            @endif
         </header>
+        @unless($classic)
+            <h2 class="club-section" id="plans">Choose your membership</h2>
+        @endunless
 
         <section class="demo-club-pdp__offers" aria-label="Membership options">
             <article class="demo-club-pdp__offer demo-club-pdp__offer--auto">
@@ -63,7 +77,7 @@
                     class="demo-club-pdp__btn demo-club-pdp__btn--pink"
                     data-club-pdp-add
                     data-club-sku="{{ \App\Services\DemoCart::CLUB_SKU_AUTO }}"
-                >Add to Basket</button>
+                    aria-label="Add {{ $club['auto_title'] }} to basket">Add to Basket</button>
             </article>
 
             <article class="demo-club-pdp__offer demo-club-pdp__offer--manual">
@@ -77,10 +91,26 @@
                     class="demo-club-pdp__btn demo-club-pdp__btn--purple"
                     data-club-pdp-add
                     data-club-sku="{{ \App\Services\DemoCart::CLUB_SKU_MANUAL }}"
-                >Add to Basket</button>
+                    aria-label="Add {{ $club['manual_title'] }} to basket">Add to Basket</button>
             </article>
         </section>
 
+        <p class="demo-club-pdp__status" data-club-pdp-status hidden role="status"></p>
+        @unless($classic)
+            <section id="savings" class="club-calc" aria-labelledby="calc-title">
+                <div>
+                    <h2 id="calc-title">How much could you save?</h2>
+                    <label for="annual-spend">Yearly spend on plants and accessories</label>
+                    <input id="annual-spend" type="range" min="0" max="1000" step="10" value="150">
+                    <output for="annual-spend" id="spend-value"></output>
+                </div>
+                <div aria-live="polite">
+                    <strong id="net-saving"></strong>
+                    <p id="saving-detail"></p>
+                    <small>Estimate for auto-renewal. Excludes vouchers, delivery and other discounts.</small>
+                </div>
+            </section>
+        @endunless
         <section class="demo-club-pdp__benefits" aria-labelledby="demo-club-benefits-title">
             <h2 class="demo-club-pdp__benefits-title" id="demo-club-benefits-title">{{ $club['benefits_title'] }}</h2>
             <p class="demo-club-pdp__benefits-intro">{{ $club['benefits_intro'] }}</p>
@@ -96,7 +126,10 @@
             </ul>
         </section>
 
-        <p class="demo-club-pdp__status" data-club-pdp-status hidden role="status"></p>
+        @unless($classic)
+            <details class="club-more"><summary>About the Discount Club</summary>{!! $club['intro'] !!}</details>
+            <a class="club-return" href="#plans">Back to membership options ↑</a>
+        @endunless
     </main>
 
     @include('demo.partials.site-shell-footer')
@@ -109,6 +142,23 @@
 @push('scripts')
 <script>
 (function () {
+    const spend = document.getElementById('annual-spend');
+    if (spend) {
+        const fee = @json($auto);
+        const money = new Intl.NumberFormat('en-GB', {style: 'currency', currency: 'GBP'});
+        function estimate() {
+            const discount = Number(spend.value) * 0.15;
+            const net = discount - fee;
+            spend.setAttribute('aria-valuetext', '£' + spend.value);
+            document.getElementById('spend-value').value = '£' + spend.value;
+            document.getElementById('net-saving').textContent = net >= 0
+                ? 'Save ' + money.format(net) + ' a year after the fee'
+                : money.format(-net) + ' short of covering the fee';
+            document.getElementById('saving-detail').textContent = money.format(discount) + ' discount less the ' + money.format(fee) + ' annual fee.';
+        }
+        spend.addEventListener('input', estimate);
+        estimate();
+    }
     var buttons = document.querySelectorAll('[data-club-pdp-add]');
     var status = document.querySelector('[data-club-pdp-status]');
     if (!buttons.length || !window.YG_DEMO_ROUTES || !window.YG_DEMO_ROUTES.club) return;

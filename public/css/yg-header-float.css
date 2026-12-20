@@ -8,7 +8,7 @@
 .nav-photo .yh.is-scrolled { box-shadow: none; }
 .nav-photo .yh.is-scrolled::before { opacity: 1; }
 
-/* The four promises: green on the header's stone, with fine dividers */
+/* The promises: green on the header's stone, with fine dividers */
 .nav-photo .yh__promises { position: relative; display: flex; align-items: center; justify-content: space-between; height: var(--yh-strip); padding: 0 max(var(--yh-side), calc((100% - 1440px) / 2 + var(--yh-side))); background: var(--yh-stone); color: var(--yh-green); }
 .yh__promises p { display: flex; align-items: center; justify-content: center; gap: 9px; margin: 0; font-size: 14.5px; font-weight: 700; line-height: 1; white-space: nowrap; }
 .yh__promises img { width: auto; height: 23px; }
@@ -86,10 +86,15 @@
 /* Phones and tablets: one promise at a time. With reduced motion, the first one stays */
 @media (max-width: 1000px) {
     .nav-photo .yh__promises p { position: absolute; inset: 0; font-size: clamp(13px, 3.9vw, 15px); opacity: 0; visibility: hidden; animation: yh-promise 16s infinite; }
+    .nav-photo .yh__promises p:only-child { animation: none; opacity: 1; visibility: visible; }
+    .nav-photo .yh__promises:has(> p:nth-child(2):last-child) p { animation-name: yh-promise-two; animation-duration: 8s; }
+    .nav-photo .yh__promises:has(> p:nth-child(3):last-child) p { animation-name: yh-promise-three; animation-duration: 12s; }
     .nav-photo .yh__promises p:nth-child(2) { animation-delay: 4s; }
     .nav-photo .yh__promises p:nth-child(3) { animation-delay: 8s; }
     .nav-photo .yh__promises p:nth-child(4) { animation-delay: 12s; }
 }
+@keyframes yh-promise-two { 0%, 50% { opacity: 1; visibility: visible; } 54%, 96% { opacity: 0; visibility: hidden; } 100% { opacity: 1; visibility: visible; } }
+@keyframes yh-promise-three { 0%, 33.33% { opacity: 1; visibility: visible; } 36%, 97.33% { opacity: 0; visibility: hidden; } 100% { opacity: 1; visibility: visible; } }
 @keyframes yh-promise { 0%, 25% { opacity: 1; visibility: visible; } 27%, 98% { opacity: 0; visibility: hidden; } 100% { opacity: 1; visibility: visible; } }
 @media (max-width: 1000px) and (prefers-reduced-motion: reduce) {
     .nav-photo .yh__promises p { animation: none; }

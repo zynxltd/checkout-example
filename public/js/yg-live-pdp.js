@@ -33,6 +33,7 @@
         dots.forEach(function (dot) {
             var li = dot.closest('li');
             var active = Number(dot.getAttribute('data-live-main-dot')) === current;
+            dot.setAttribute('aria-pressed', String(active));
             if (li) {
                 li.classList.toggle('slick-active', active);
             }
@@ -42,6 +43,20 @@
         if (activeThumb && activeThumb.scrollIntoView) {
             activeThumb.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
         }
+    }
+
+    if (mainTrack && slides.length > 1) {
+        let start;
+        mainTrack.addEventListener('touchstart', event => {
+            start = event.touches.length === 1 ? event.touches[0] : null;
+        }, {passive: true});
+        mainTrack.addEventListener('touchend', event => {
+            if (!start || event.touches.length) return;
+            const dx = event.changedTouches[0].clientX - start.clientX;
+            const dy = event.changedTouches[0].clientY - start.clientY;
+            start = null;
+            if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) goTo(current + (dx < 0 ? 1 : -1));
+        }, {passive: true});
     }
 
     document.querySelector('[data-live-main-prev]')?.addEventListener('click', function () {
@@ -130,7 +145,9 @@
             selectedWrap.classList.remove('hide');
         }
         if (selectedTitle) {
-            selectedTitle.textContent = label + ' | SKU: ' + displaySku;
+            var productCode = document.createElement('small');
+            productCode.textContent = 'SKU: ' + displaySku;
+            selectedTitle.replaceChildren(label + '  |  ', productCode);
         }
         if (selectedAmount) {
             selectedAmount.innerHTML = 'Just <span class="price-text">' + money(price) + '</span>';
@@ -140,7 +157,7 @@
         }
         if (selectedSaving) {
             selectedSaving.innerHTML = was > price
-                ? ('You Save - <span>' + money(was - price) + '</span>')
+                ? ('You Save <span>' + money(was - price) + '</span>')
                 : '';
         }
         if (clubAmount && !Number.isNaN(club)) {

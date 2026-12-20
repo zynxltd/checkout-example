@@ -31,6 +31,17 @@ class LiveContent
     /** The live page for one of our SKUs, or null for the mock-up's own made-up codes. */
     public static function url(string $sku): ?string
     {
+        // Several demo codes refer to unrelated items in the live catalogue.
+        $path = match ($sku) {
+            '780034' => '/item-p-530211/the-best-ever-hybrid-tea-rose-bush-collection',
+            '510317' => '/item-s-pa680020/sicilian-lemon-4-season-trees',
+            '403891' => '/item-s-pa185/imperata-red-baron-blood-grass',
+            default => Products::default($sku)['live_path'] ?? '',
+        };
+        if (str_starts_with($path, '/item-') && Products::code($path)) {
+            return 'https://www.yougarden.com'.$path;
+        }
+
         return match (true) {
             ctype_digit($sku) => 'https://www.yougarden.com/item-p-'.$sku.'/x',
             str_starts_with($sku, 'PA') => 'https://www.yougarden.com/item-s-'.strtolower($sku).'/x',
@@ -39,7 +50,7 @@ class LiveContent
     }
 
     /** Fetch one product and store it. @return array<string, mixed>|null  null when yougarden.com has no such page */
-    public static function import(string $sku): ?array
+    public static function import(string $sku, bool $mediaOnly = false): ?array
     {
         $url = self::url($sku);
         if ($url === null) {
@@ -50,6 +61,15 @@ class LiveContent
             return null;
         }
         $found = self::parse($response->throw()->body());
+        if ($found !== null && $mediaOnly) {
+            $found = array_intersect_key($found, array_flip([
+                'gallery', 'vimeo_id', 'video_poster', 'features', 'planting_months', 'flowering_months', 'fruiting_months',
+            ]));
+            if (! array_filter($found)) {
+                return null;
+            }
+            $found = (self::all()[$sku] ?? []) + $found;
+        }
         if ($found !== null) {
             self::store($sku, $found);
         }
@@ -163,6 +183,7 @@ class LiveContent
             'name' => $name, 'tagline' => $text($one('//*['.$has('product-heading-wrapper').']//*['.$has('sub-head').']')),
             'variant' => trim(explode('|', $text($one('//*['.$has('pno-wrapper').']')))[0]),
             'gallery' => array_values($gallery), 'vimeo_id' => $vimeo, 'features' => array_values($features),
+            'video_poster' => $video ? ($one('.//img', $video)?->getAttribute('src') ?? '') : '',
             'bullet_points' => array_values(array_filter(array_map($text, $all('//*['.$has('points').']//li')))),
             'description' => $tab('description'), 'care' => $tab('care'), 'tips' => $tab('tips', 'top-tips'), 'delivery' => $tab('delivery'),
             'planting_months' => array_values($months['plant']), 'flowering_months' => array_values($months['flower']), 'fruiting_months' => array_values($months['fruit']),

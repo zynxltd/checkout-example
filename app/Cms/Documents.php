@@ -32,7 +32,7 @@ class Documents
         'menu' => ['Menu buttons' => ['items'], 'New and Sale buttons' => ['buttons']],
         'footer' => ['Links' => ['columns'], 'Guarantee' => ['guarantee_title', 'guarantee_points', 'guarantee_link', 'guarantee_url', 'guarantee_image'], 'Social and company' => ['social', 'payments_title', 'legal']],
         'hub' => ['Top of the page' => ['title', 'subtitle', 'seo_intro'], 'Category tiles' => ['tiles'], 'Questions' => ['faqs'], 'Google' => ['page_title', 'seo_description']],
-        'club' => ['Top of the page' => ['title', 'eyebrow', 'intro'], 'Memberships' => ['auto_title', 'auto_text', 'manual_title', 'manual_text'], 'Benefits' => ['benefits_title', 'benefits_intro', 'benefits'], 'Google' => ['page_title', 'seo_description']],
+        'club' => ['Top of the page' => ['title', 'eyebrow', 'offer_heading', 'offer_summary', 'intro'], 'Memberships' => ['auto_title', 'auto_text', 'manual_title', 'manual_text'], 'Benefits' => ['benefits_title', 'benefits_intro', 'benefits'], 'Google' => ['page_title', 'seo_description']],
         'tv' => ['Content' => ['title', 'heading', 'intro', 'perks'], 'Google' => ['page_title', 'seo_description']],
         'texts' => ['Basket' => ['basket_title', 'basket_empty'], 'Plant Finder' => ['finder_title', 'finder_intro'], 'Sign in' => ['login_title', 'login_intro'], 'Blog' => ['blog_title', 'blog_intro']],
     ];
@@ -117,7 +117,10 @@ class Documents
     /** A document's content: the saved version or the default. @return array<string, mixed> */
     public static function data(string $key): array
     {
-        return Cms::make()->doc($key, static fn (): array => self::default($key));
+        $data = Cms::make()->doc($key, static fn (): array => self::default($key));
+
+        // Older Club documents predate the editable savings headline and summary.
+        return $key === 'club' ? $data + Club::defaults() : $data;
     }
 
     /**
@@ -178,7 +181,6 @@ class Documents
                 'promises' => [
                     ['image' => '/images/usp_bar/icon_4_YG.png', 'text' => 'Rated '.FeefoScore::RATING.'/5 From '.FeefoScore::roundedReviews().' Reviews'],
                     ['image' => '/images/usp_bar/icon_3_YG.png', 'text' => 'Double Guarantee On Hardy Plants'],
-                    ['image' => '', 'text' => 'Join The Club To SAVE 15% Today'],
                     ['image' => '/images/usp_bar/icon_1_YG.png', 'text' => 'Trusted By Over 800k Gardeners'],
                 ],
                 'logo' => '/images/yougarden-logo.png', 'search_placeholder' => 'Search plants, trees or outdoor living',

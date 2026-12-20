@@ -14,6 +14,8 @@ class Club
             'page_title' => 'YG Discount Club Annual Membership — YouGarden', 'seo_description' => 'Join the YouGarden Discount Club for 15% off plants and accessories on every order.',
             'title' => 'YG Discount Club Annual Membership',
             'eyebrow' => 'Now With More Exclusive Benefits!',
+            'offer_heading' => 'Save 15% on plants and accessories',
+            'offer_summary' => 'Plus 7.5% off outdoor living and machinery, £20 in product vouchers and two free delivery vouchers.',
             'intro' => '<p>Join the thousands of happy YouGarden Discount Club Members&hellip; Start saving today &amp; for the lifetime of your membership!</p><p>Become a YouGarden club member today and gain access to <strong>15% off</strong> every order you make, now and for the lifetime of your membership! Plus, never miss a deal with our ever-popular Auto Renewal Yearly Subscription service!</p>',
             'auto_title' => 'Auto Renewal Yearly Subscription',
             'auto_text' => '12-month club membership. Renewed automatically to ensure you get continued access to leading offers & savings. Plus, the membership price you pay will never go up!',
@@ -35,6 +37,8 @@ class Club
     {
         return $seo + [
             'title' => S::field('text', 'Heading', ['required' => true]), 'eyebrow' => S::field('text', 'Line under the heading'), 'intro' => S::field('html', 'Introduction'),
+            'offer_heading' => S::field('text', 'Savings headline', ['required' => true, 'help' => 'The calculator uses 15% off plants and accessories. Changing this text does not change the discount.']),
+            'offer_summary' => S::field('area', 'Benefits summary'),
             'auto_title' => S::field('text', 'Yearly subscription: name', ['required' => true]), 'auto_text' => S::field('area', 'Yearly subscription: text'),
             'manual_title' => S::field('text', 'One year: name', ['required' => true]), 'manual_text' => S::field('area', 'One year: text'),
             'benefits_title' => S::field('text', 'Benefits: heading'), 'benefits_intro' => S::field('area', 'Benefits: introduction'),

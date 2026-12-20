@@ -12,7 +12,7 @@
         if (w <= 700) return 1;
         if (w <= 1100) return 2;
         if (w <= 1400) return 3;
-        return 4;
+        return Math.min(4, slides.length);
     }
 
     var index = 0;
@@ -72,7 +72,7 @@
     function start() {
         stop();
         layout();
-        // Autoplay like live (even when all 4 fit — no-ops via next())
+        if (slides.length <= visible) return;
         timer = setInterval(next, 4000);
     }
 

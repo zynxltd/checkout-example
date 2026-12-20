@@ -1,5 +1,4 @@
 @php
-    $cmsGroups = collect(\App\Cms\Documents::SINGLE)->map(fn ($d, $key) => ['key' => $key, 'label' => $d[0], 'group' => $d[1]])->groupBy('group');
     $here = request()->route('key');
     $listType = request()->route('type') ?? ['product' => 'products', 'page' => 'pages', 'category' => 'categories'][strtok((string) $here, '/')] ?? null;
     $v = fn (string $f) => asset($f).'?v='.\App\Support\AssetVersion::of($f);
@@ -15,7 +14,13 @@
     <link rel="stylesheet" href="{{ $v('css/cms.css') }}">
 </head>
 <body>
+<a class="skip-main" href="#workspace">Skip to content</a>
 <header class="top">
+    <button type="button" class="side-switch" aria-controls="side" aria-expanded="true" aria-label="Toggle sidebar" title="Toggle sidebar">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="3"/><path d="M9 4v16M5 9h1M5 12h1"/>
+        </svg>
+    </button>
     <button type="button" class="top__menu" data-side-toggle aria-expanded="false" aria-controls="side">Menu</button>
     <a class="top__name" href="{{ route('cms.home') }}">YouGarden <span>CMS</span></a>
     <div class="find-all" data-find-all="{{ route('cms.find') }}">
@@ -29,26 +34,8 @@
     @endif
 </header>
 <div class="shell">
-    <nav class="side" id="side" aria-label="CMS">
-        <a href="{{ route('cms.home') }}" @if (request()->routeIs('cms.home')) aria-current="page" @endif>Start</a>
-        @foreach (['Pages', 'Shop', 'On every page'] as $group)
-            <p>{{ $group }}</p>
-            @if ($group === 'Shop')
-                @foreach (['products' => 'Products', 'categories' => 'Categories'] as $type => $label)
-                    <a href="{{ route('cms.list', $type) }}" @if ($listType === $type) aria-current="page" @endif>{{ $label }}</a>
-                @endforeach
-            @endif
-            @foreach ($cmsGroups[$group] as $i)
-                <a href="{{ route('cms.edit', $i['key']) }}" @if ($here === $i['key']) aria-current="page" @endif>{{ $i['label'] }}</a>
-            @endforeach
-            @if ($group === 'Pages')
-                <a href="{{ route('cms.list', 'pages') }}" @if ($listType === 'pages') aria-current="page" @endif>Information and blog</a>
-            @endif
-        @endforeach
-        <p>Files</p>
-        <a href="{{ route('cms.pictures') }}" @if (request()->routeIs('cms.pictures')) aria-current="page" @endif>Pictures</a>
-    </nav>
-    <main class="main">
+    @include('cms.sidebar')
+    <main class="main" id="workspace" tabindex="-1">
         @if (session('done'))<p class="note note--ok" role="status">{{ session('done') }}</p>@endif
         @if (session('problem') || $errors->any())<p class="note note--bad" role="alert">{{ session('problem') ?: $errors->first() }}</p>@endif
         @yield('main')

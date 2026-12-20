@@ -51,7 +51,7 @@
     <p class="help">Open a category to see what is inside it.</p>
     <ul class="rows tree">@include('cms.tree', ['items' => $tree[''], 'tree' => $tree])</ul>
 @else
-    <p class="help">{{ $rows->total() }} {{ $rows->total() === 1 ? $one : ['product' => 'products', 'page' => 'pages', 'category' => 'categories'][$one] }}@if ($type === 'products'). Prices, stock and status save as soon as you change them.@endif</p>
+    <p class="help">{{ $rows->total() }} {{ $rows->total() === 1 ? $one : ['product' => 'products', 'page' => 'pages', 'category' => 'categories'][$one] }}@if ($type === 'products'). Prices are read-only here. Stock and visibility changes save automatically.@endif</p>
     <ul class="rows">
         @foreach ($rows as $row)
             <li>
@@ -61,10 +61,10 @@
                 @if (! empty($row['todo']))<span class="tag tag--red">Needs wording</span>@endif
                 @if ($type === 'products')
                     <span class="quick" data-quick="{{ route('cms.quick', $row['sku']) }}">
+                        <span class="quick__price">£{{ number_format($row['price'], 2) }}</span>
                         @if ($row['packs'])
-                            <a class="quick__packs" href="{{ route('cms.edit', $row['key']) }}">£{{ number_format($row['price'], 2) }}, {{ $row['packs'] }} {{ $row['packs'] === 1 ? 'pack' : 'packs' }}</a>
+                            <a class="quick__packs" href="{{ route('cms.edit', $row['key']) }}">{{ $row['packs'] }} {{ $row['packs'] === 1 ? 'pack' : 'packs' }}</a>
                         @else
-                            <label class="quick__price">£<input type="number" step="0.01" min="0" inputmode="decimal" name="price" value="{{ number_format($row['price'], 2, '.', '') }}" aria-label="Price of {{ $row['title'] }}"></label>
                             <select name="in_stock" aria-label="Stock of {{ $row['title'] }}"><option value="1">In stock</option><option value="0" @selected($row['out'])>Out of stock</option></select>
                         @endif
                         <select name="status" aria-label="Status of {{ $row['title'] }}"><option value="live">Live</option><option value="hidden" @selected($row['status'] === 'hidden')>Hidden</option></select>
@@ -107,7 +107,7 @@
         clearTimeout(timer);
         timer = setTimeout(function () { toast.hidden = true; }, bad ? 6000 : 2500);
     };
-    document.querySelectorAll('[data-quick] :is(input, select)').forEach(function (field) {
+    document.querySelectorAll('[data-quick] select').forEach(function (field) {
         var last = field.value;
         field.addEventListener('change', function () {
             var value = field.value;
@@ -123,7 +123,6 @@
                 say('Not saved. ' + (e.message || 'Check your connection and try again.'), true);
             }).finally(function () { field.disabled = false; });
         });
-        if (field.type === 'number') field.addEventListener('wheel', function () { field.blur(); }); // scrolling must not change a price
     });
 })();
 </script>

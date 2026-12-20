@@ -14,6 +14,14 @@
 @if ($doc['help'])<p class="help">{{ $doc['help'] }}</p>@endif
 <p class="note note--bad" data-problem role="alert" hidden></p>
 <div class="tabs" role="tablist" aria-label="Parts of this page" data-tabs hidden></div>
+<div class="editor-tools">
+    <label for="jump-field">Jump to field</label>
+    <select id="jump-field"><option value="">Choose a field…</option></select>
+    <a href="{{ $doc['preview'] }}" target="_blank" rel="noopener">View saved page ↗</a>
+    @if($doc['key'] === 'club')
+        <a href="{{ route('demo.club', ['design' => 'live']) }}" target="_blank" rel="noopener">Compare live layout ↗</a>
+    @endif
+</div>
 <form data-editor novalidate><noscript>The editor needs JavaScript.</noscript></form>
 <div class="foot">
     {{-- cms.js shows these as soon as there is something to undo or reset --}}

@@ -20,6 +20,20 @@ class CmsTest extends TestCase
         config(['cms.username' => 'tom', 'cms.password' => 'a-long-password']);
     }
 
+    public function test_club_layouts_and_editor_shortcuts(): void
+    {
+        $this->signIn();
+        $this->get('/cms')->assertOk()->assertSee('Header and USPs')->assertSee('Discount Club');
+        $this->get('/cms/edit/club')->assertOk()->assertSee('Jump to field')->assertSee('Compare live layout');
+        foreach (['new', 'live'] as $layout) {
+            $page = $this->get(route('demo.club', $layout === 'live' ? ['design' => 'live'] : []));
+            $page->assertOk()->assertSee('player.vimeo.com/video/1042959854')
+                ->assertSee('Now £10 Per Year')->assertSee('£20 Per Year');
+            $this->assertSame(2, substr_count($page->getContent(), 'data-club-sku="'));
+            $this->assertSame($layout === 'new', str_contains($page->getContent(), 'id="annual-spend"'));
+        }
+    }
+
     private function signIn(): void
     {
         $this->post('/cms/login', ['username' => 'tom', 'password' => 'a-long-password'])->assertRedirect('/cms');
@@ -230,9 +244,13 @@ class CmsTest extends TestCase
     public function test_quick_changes_from_the_product_list(): void
     {
         $this->signIn();
-        $this->postJson('/cms/quick/511603', ['field' => 'price', 'value' => '31.25'])->assertOk();
+        $original = Products::all()['511603']['price'];
+        $this->get('/cms/list/products?q=511603')->assertOk()
+            ->assertSee('£'.number_format($original, 2))->assertDontSee('name="price"', false)
+            ->assertSee('name="in_stock"', false);
+        $this->postJson('/cms/quick/511603', ['field' => 'price', 'value' => '31.25'])->assertStatus(422);
         $this->postJson('/cms/quick/511603', ['field' => 'in_stock', 'value' => '0'])->assertOk();
-        $this->assertSame(31.25, Products::all()['511603']['price']);
+        $this->assertSame($original, Products::all()['511603']['price']);
         $this->assertFalse(Products::all()['511603']['in_stock']);
         foreach ([['price', ''], ['price', '-4'], ['name', 'x']] as [$field, $value]) {
             $this->postJson('/cms/quick/511603', ['field' => $field, 'value' => $value])->assertStatus(422);

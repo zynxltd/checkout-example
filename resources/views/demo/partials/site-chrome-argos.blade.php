@@ -6,7 +6,6 @@
     $accountClubMember = $accountLoggedIn && DemoAccount::isClubMember();
     $accountFirstName = $accountLoggedIn ? (DemoAccount::user()['first_name'] ?? '') : '';
     $yg = 'https://www.yougarden.com';
-    $clubSave = ! empty($cart['club_member']) || ! empty($cart['club_in_cart']) ? 0 : (float) ($cart['club_savings'] ?? 0);
 @endphp
 {{--
     Header v2 — mirrors the Crazy Egg variant (ab-tests/crazyegg-header-nav-v2.*).
@@ -264,13 +263,6 @@
                     <div class="usp-text">
                         <img src="{{ asset('images/usp_bar/icon_3_YG.png') }}?v={{ \App\Support\AssetVersion::of('images/usp_bar/icon_3_YG.png') }}" class="usp-icon" height="26" width="26" alt="">
                         Double Guarantee On Hardy Plants
-                    </div>
-                </div>
-                <div class="usp-box">
-                    <div class="usp-text">
-                        <span class="usp-icon usp-icon--club" aria-hidden="true">{!! $yhIcons['star'] !!}</span>
-                        {{-- Shows the saving in pounds once there are plants in the basket; yg-cart-drawer.js keeps it up to date --}}
-                        <span data-club-saving data-club-default="Join The Club To SAVE 15% Today" data-club-saved="Join The Club To SAVE {save} Today">Join The Club To SAVE {{ $clubSave ? '£'.number_format($clubSave, 2) : '15%' }} Today</span>
                     </div>
                 </div>
                 <div class="usp-box usp-box--right">

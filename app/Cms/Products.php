@@ -153,7 +153,9 @@ class Products
             'image' => asset($g['image']), 'thumb' => asset(str_replace('/500x500/', '/100x100/', $g['image'])), 'alt' => $g['alt'] ?: $p['name'],
         ], $gallery);
         if ($p['vimeo_id']) {
-            array_splice($gallery, 1, 0, [['image' => $gallery[0]['image'], 'thumb' => $gallery[0]['thumb'], 'alt' => $p['name'].' video', 'type' => 'video', 'vimeo_id' => $p['vimeo_id']]]);
+            $source = LiveContent::all()[$p['sku']] ?? [];
+            $poster = ($source['vimeo_id'] ?? null) === $p['vimeo_id'] ? ($source['video_poster'] ?? null) : null;
+            array_splice($gallery, 1, 0, [['image' => $poster ?: $gallery[0]['image'], 'thumb' => $poster ?: $gallery[0]['thumb'], 'alt' => $p['name'].' video', 'type' => 'video', 'vimeo_id' => $p['vimeo_id']]]);
         }
 
         $sections = array_values(array_filter([
@@ -168,12 +170,7 @@ class Products
         if ($p['description'] === '') {
             array_unshift($sections, ['id' => 'description', 'title' => 'Description', 'open' => true, 'html' => '<p>'.e($p['name']).($main['label'] ? ', supplied as '.e($main['label']) : '').', delivered to your door by YouGarden.</p>']);
         }
-        $points = $p['bullet_points'] ?: array_values(array_filter([
-            $main['label'] ? 'Supplied as '.$main['label'] : null,
-            'Not happy with your order? Return it within 30 days and we will replace or refund it in full',
-            'Dispatched within 3-5 working days, with an email to track your parcel',
-            'Discount Club members save 15% on plants and accessories',
-        ]));
+        $points = $p['bullet_points'] ?: self::productHighlights($p, $main['label']);
 
         $calendar = null;
         if ($p['planting_months'] || $p['flowering_months'] || $p['fruiting_months']) {
@@ -273,7 +270,7 @@ class Products
                     [$from, $label, $off, $rating, $reviews] = HomeProducts::CARDS[$sku] ?? [$price, 'Just', null, null, null];
                     $other = (float) $from !== (float) $price;
                     $add((string) $sku, [self::code($path), str_starts_with($image, 'images/') ? '' : $image], [
-                        'name' => $name, 'price' => (float) $price, 'was_price' => $was, 'variant' => $variant, 'image' => self::photo($image),
+                        'live_path' => $path, 'name' => $name, 'price' => (float) $price, 'was_price' => $was, 'variant' => $variant, 'image' => self::photo($image),
                         'card_price' => $other ? (float) $from : null, 'card_label' => $label, 'card_discount' => $other || ! $was ? ($off ?: null) : null,
                         'rating' => $reviews ? (float) $rating : null, 'reviews' => $reviews ?: null,
                     ], (string) $tab);
@@ -284,7 +281,7 @@ class Products
                 foreach ($landing['products'] as $c) {
                     $code = self::code($c['live_path']);
                     $add($code, [], [
-                        'name' => $c['name'], 'price' => $c['price'], 'was_price' => $c['was_price'], 'variant' => '', 'image' => self::photo($c['image']),
+                        'live_path' => $c['live_path'], 'name' => $c['name'], 'price' => $c['price'], 'was_price' => $c['was_price'], 'variant' => '', 'image' => self::photo($c['image']),
                         'card_label' => $c['price_label'], 'card_discount' => $c['was_price'] ? null : ($c['discount'] ?: null),
                         'rating' => $c['rating'], 'reviews' => $c['reviews'], 'in_stock' => ! $c['out_of_stock'],
                     ], $category);
@@ -352,6 +349,36 @@ class Products
     private static function photo(string $image): string
     {
         return str_contains($image, '/') ? Links::image($image) : CampaignLanding::s3($image);
+    }
+
+    /** Derive highlights only from this product's own data when no copy has been supplied. */
+    private static function productHighlights(array $p, string $pack): array
+    {
+        $points = $pack !== '' ? ['Supplied as '.$pack] : [];
+        $labels = array_column($p['features'], 'label');
+        $positions = array_intersect_key([
+            'Plant In Sunshine' => 'full sun', 'Plant Part Shade' => 'partial shade', 'Plant In Shade' => 'shade',
+        ], array_flip($labels));
+        if ($positions) {
+            $points[] = 'Position: '.implode(' or ', $positions);
+        }
+        foreach (['flowering_months' => 'Flowering', 'fruiting_months' => 'Fruiting'] as $field => $label) {
+            if ($p[$field]) {
+                $points[] = $label.': '.implode(', ', $p[$field]);
+            }
+        }
+        foreach (['Perfect In Pots' => 'Suitable for growing in pots', 'RHS Perfect Pollinators' => 'Attracts pollinators',
+            'Cut Flower' => 'Suitable for cut flowers', 'Winter Hardy' => 'Winter hardy', 'Protect From Frost' => 'Protect from frost'] as $key => $copy) {
+            if (in_array($key, $labels, true)) {
+                $points[] = $copy;
+            }
+        }
+        if (count($points) < 3) {
+            $points[] = 'Return within 30 days for a replacement or refund';
+            $points[] = 'Track your parcel using the link in your dispatch email';
+        }
+
+        return array_slice($points, 0, 5);
     }
 
     /** The one product the mock-up has full details for. @return array<string, mixed> */

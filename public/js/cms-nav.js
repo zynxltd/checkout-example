@@ -2,8 +2,120 @@
 (function () {
     'use strict';
 
-    document.querySelector('[data-side-toggle]').addEventListener('click', function () {
-        this.setAttribute('aria-expanded', document.body.classList.toggle('side-open'));
+    const menu = document.querySelector('[data-side-toggle]');
+    const side = document.getElementById('side');
+    const sidebarSwitch = document.querySelector('.side-switch');
+    const navigation = side.querySelector('[data-navigation]');
+    const filter = side.querySelector('input[type=search]');
+    const matches = side.querySelector('[data-matches]');
+    const shortcuts = side.querySelector('[data-pinned]');
+    const rows = new Map(Array.from(navigation.querySelectorAll('[data-key]'), row => [row.dataset.key, row]));
+
+    function readPreference(key, fallback) {
+        try { return JSON.parse(localStorage.getItem('cms.sidebar.' + key)) ?? fallback; }
+        catch { return fallback; }
+    }
+    function remember(key, value) {
+        try { localStorage.setItem('cms.sidebar.' + key, JSON.stringify(value)); }
+        catch { /* The current page still works without storage. */ }
+    }
+    function setCompact(compact) {
+        document.body.classList.toggle('compact-nav', compact);
+        sidebarSwitch.setAttribute('aria-expanded', String(!compact));
+        sidebarSwitch.title = compact ? 'Show sidebar' : 'Hide sidebar';
+    }
+    setCompact(readPreference('compact', false));
+    sidebarSwitch.addEventListener('click', function () {
+        const compact = !document.body.classList.contains('compact-nav');
+        setCompact(compact);
+        remember('compact', compact);
+    });
+
+    const stored = readPreference('pins', []);
+    const pins = new Set(Array.isArray(stored) ? stored.filter(key => rows.has(key) && key !== 'dashboard') : []);
+    function drawPins() {
+        const target = shortcuts.querySelector('div');
+        target.replaceChildren();
+        shortcuts.hidden = !pins.size;
+        for (const key of pins) target.append(rows.get(key).cloneNode(true));
+        side.querySelectorAll('.side-pin').forEach(button => {
+            const active = pins.has(button.closest('[data-key]').dataset.key);
+            button.setAttribute('aria-pressed', String(active));
+            button.title = active ? 'Remove from pinned' : 'Pin to shortcuts';
+        });
+    }
+    drawPins();
+    side.addEventListener('click', function (event) {
+        const button = event.target.closest('.side-pin');
+        if (!button) return;
+        const key = button.closest('[data-key]').dataset.key;
+        const fromShortcuts = shortcuts.contains(button);
+        if (!pins.delete(key)) {
+            pins.add(key);
+            shortcuts.open = true;
+        }
+        remember('pins', [...pins]);
+        drawPins();
+        if (fromShortcuts) (shortcuts.querySelector('button') || filter).focus();
+    });
+
+    function filterMenu() {
+        const query = filter.value.trim().toLowerCase();
+        matches.replaceChildren();
+        navigation.hidden = !!query;
+        matches.hidden = !query;
+        side.scrollTop = 0;
+        if (!query) return;
+        for (const row of rows.values()) {
+            const group = row.closest('details')?.dataset.group || '';
+            const text = (group + ' ' + row.textContent + ' ' + row.dataset.key).toLowerCase();
+            if (query.split(/\s+/).every(word => text.includes(word))) matches.append(row.cloneNode(true));
+        }
+        if (!matches.children.length) matches.textContent = 'No matching menu items';
+    }
+    filter.addEventListener('input', filterMenu);
+    filter.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && filter.value) {
+            event.preventDefault();
+            event.stopPropagation();
+            filter.value = '';
+            filterMenu();
+        }
+        if (!matches.hidden && event.key === 'Enter') matches.querySelector('a')?.click();
+        if (event.key === 'ArrowDown') {
+            event.preventDefault();
+            (matches.hidden ? navigation : matches).querySelector('a')?.focus();
+        }
+    });
+
+    side.querySelectorAll('details[data-group]').forEach(function (group) {
+        const key = 'cms.section.' + group.dataset.group;
+        try {
+            const saved = localStorage.getItem(key);
+            if (saved !== null && !group.querySelector('[aria-current]')) group.open = saved === 'open';
+        } catch { /* Keep the default layout when storage is unavailable. */ }
+        group.addEventListener('toggle', function () {
+            try { localStorage.setItem(key, group.open ? 'open' : 'closed'); } catch {}
+        });
+    });
+    menu.addEventListener('click', function () {
+        const open = document.body.classList.toggle('side-open');
+        menu.setAttribute('aria-expanded', open);
+        if (open && filter.value) return filter.focus();
+        if (open) {
+            const active = side.querySelector('[aria-current]');
+            if (active?.closest('details')) active.closest('details').open = true;
+            (active || side.querySelector('a')).focus();
+        }
+    });
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && document.body.classList.contains('side-open')) {
+            menu.click();
+            menu.focus();
+        }
+    });
+    side.addEventListener('click', function (event) {
+        if (event.target.closest('a') && document.body.classList.contains('side-open')) menu.click();
     });
     document.querySelectorAll('form[data-confirm]').forEach(function (f) {
         f.addEventListener('submit', function (e) { if (! confirm(f.dataset.confirm)) e.preventDefault(); });

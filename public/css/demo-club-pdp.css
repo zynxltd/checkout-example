@@ -31,70 +31,6 @@
     opacity: 0.55;
 }
 
-.demo-club-pdp__hero {
-    display: grid;
-    grid-template-columns: minmax(220px, 0.9fr) minmax(0, 1.2fr);
-    gap: 28px 40px;
-    align-items: center;
-    margin-bottom: 28px;
-    padding: 28px 28px 32px;
-    background: linear-gradient(160deg, #f7f1e8 0%, #fff 48%, #f3e9dc 100%);
-    border-radius: 18px;
-}
-
-.demo-club-pdp__hero-media {
-    display: flex;
-    justify-content: center;
-}
-
-.demo-club-pdp__logo {
-    display: block;
-    width: min(100%, 380px);
-    height: auto;
-}
-
-.demo-club-pdp__sku {
-    margin: 0 0 6px;
-    font-size: 0.8rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: #7a736c;
-}
-
-.demo-club-pdp__title {
-    margin: 0 0 10px;
-    font-family: var(--yg-heading, Georgia, "Times New Roman", Times, serif);
-    font-size: clamp(1.55rem, 2.4vw, 2.1rem);
-    font-weight: 700;
-    line-height: 1.15;
-    color: var(--yg-pebble, #483f3a);
-}
-
-.demo-club-pdp__eyebrow {
-    margin: 0 0 12px;
-    font-family: var(--yg-heading, Georgia, "Times New Roman", Times, serif);
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--yg-forest, #264f1c);
-}
-
-.demo-club-pdp__lede {
-    margin: 0 0 12px;
-    font-size: 1rem;
-    line-height: 1.55;
-    color: #483f3a;
-}
-
-.demo-club-pdp__live-note {
-    margin: 16px 0 0;
-    font-size: 0.85rem;
-    color: #6b6560;
-}
-
-.demo-club-pdp__live-note a {
-    color: var(--yg-forest, #264f1c);
-}
-
 .demo-club-pdp__offers {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -277,15 +213,12 @@
 }
 
 @media (max-width: 900px) {
-    .demo-club-pdp__hero,
     .demo-club-pdp__offers,
     .demo-club-pdp__benefit-grid {
         grid-template-columns: 1fr;
     }
 
-    .demo-club-pdp__hero {
-        padding: 22px 18px;
-    }
+
 }
 
 @media (max-width: 520px) {
@@ -300,5 +233,81 @@
     .demo-club-pdp__benefit-icon {
         width: 56px;
         height: 56px;
+    }
+}
+
+.club-intro iframe { display:block; width:100%; aspect-ratio:16/9; border:0; background:#381736 }
+.club-heading { display:flex; align-items:center; gap:24px }
+.club-heading img { height:auto; flex:none }
+.club-heading h1, .club-heading p { margin:0 }
+.club-new .club-intro {
+    display:grid; grid-template-columns:1fr 1.12fr; align-items:center; gap:18px 4%;
+    padding:clamp(22px,3vw,48px); border-radius:22px; background:linear-gradient(115deg,#faf2e7,#f6eafa); color:#402040;
+}
+.club-new .club-heading img { width:90px }
+.club-new .club-heading h1 { font-size:18px; line-height:1.25 }
+.club-new .club-heading p { margin-top:5px; font-size:14px }
+.club-new iframe { grid-area:1/2/3/3; border-radius:14px; box-shadow:0 12px 32px #39163424 }
+.club-pitch h2, .club-section, .club-calc h2 {
+    margin:0; font:700 clamp(30px,3.3vw,52px)/1.08 var(--yg-heading,Georgia,serif); color:#68236b;
+}
+.club-pitch p { line-height:1.55; margin:16px 0 }
+.club-pitch a, .club-return { display:inline-block; padding:14px 0; font-weight:700; color:#68236b }
+.club-pitch a:first-of-type { background:#772875; border-radius:8px; padding-inline:20px; margin-right:16px; text-decoration:none; color:white }
+.club-section, .club-calc { scroll-margin-top:180px }
+.club-section { margin:36px 0 22px; text-align:center; font-size:32px }
+.club-new .demo-club-pdp__offer { padding:clamp(20px,2.2vw,34px) }
+.club-new .demo-club-pdp__offer--auto { border:2px solid #812881; background:#fffaff }
+.club-new .demo-club-pdp__offer-title { color:#612462; font-size:23px }
+.club-new .demo-club-pdp__now { font-size:26px }
+.club-new .demo-club-pdp__btn--pink { background:#c51152 }
+.club-calc { margin:24px 0 36px; display:grid; grid-template-columns:1fr 1fr; gap:6%; background:#f2f6eb; color:#24441c; padding:32px; border-radius:16px; align-items:center }
+.club-calc h2,.club-calc strong { display:block; font-size:24px; color:inherit; margin:0 0 10px }
+.club-calc label { display:block }
+.club-calc input { width:calc(100% - 90px); margin:12px 14px 0 0; vertical-align:middle; accent-color:#35642a }
+.club-calc output { font-size:20px; font-weight:bold; vertical-align:bottom }
+.club-more { margin:24px 0 0; border-block:1px solid #ddd; line-height:1.6 }
+.club-more summary { padding:18px 0; font-weight:bold; cursor:pointer }
+
+.club-classic { max-width:none; padding-inline:0; text-align:center; color:#333; font-family:Arial,sans-serif }
+.club-classic .club-intro { position:relative; isolation:isolate; padding:12px 16px 30px }
+.club-classic .club-intro::before {
+    content:""; position:absolute; inset:0; z-index:-1;
+    background:url(../images/club/left-hand-branch.png) left 30px / min(14%,220px) auto no-repeat,
+        radial-gradient(ellipse 85% 57% at 50% -4%,transparent 99.8%,#762e78 100%);
+}
+.club-classic .club-heading { justify-content:center; gap:7vw; margin-bottom:30px }
+.club-classic h1,.club-classic .demo-club-pdp__offer-title,.club-classic .demo-club-pdp__benefits-title { font:700 32px/1.2 Arial,sans-serif; color:#762e78 }
+.club-opening { max-width:520px; margin:20px auto 0; font-size:17px }
+.club-opening > :not(:first-child), .club-caption > :first-child { display:none }
+.club-classic iframe { max-width:862px; margin:auto }
+.club-caption { max-width:780px; margin:18px auto 0; color:white; font-size:19px; line-height:1.35 }
+.club-caption p { margin:0 }
+.club-classic .demo-club-pdp__offers { max-width:1050px; margin:110px auto 64px; gap:40px; padding-inline:12px }
+.club-classic .demo-club-pdp__offer { padding:30px 38px 60px; border:4px solid #762e78; gap:20px; box-shadow:none }
+.club-classic .demo-club-pdp__offer-title { min-height:2.4em }
+.club-classic .demo-club-pdp__offer-desc { font-size:17px; color:#333 }
+.club-classic .demo-club-pdp__offer-price { justify-content:center }
+.club-classic .demo-club-pdp__now { color:#cb3460; font:700 30px Arial,sans-serif }
+.club-classic .demo-club-pdp__was { font:24px Arial,sans-serif; color:#666; text-decoration:none }
+.club-classic .demo-club-pdp__btn { align-self:center; width:200px; min-height:54px; background:#762e78; border-radius:4px; text-transform:uppercase; font:700 14px Arial,sans-serif }
+.club-classic .demo-club-pdp__benefits { max-width:1100px; margin:auto; padding:16px }
+@media(max-width:900px) {
+    .club-new .club-intro,.club-calc { grid-template-columns:1fr; gap:20px; padding:20px }
+    .club-new iframe { grid-area:auto }
+    .club-heading { gap:12px }
+    .club-new .club-heading img { width:68px }
+    .club-classic .club-heading { flex-direction:column; gap:16px }
+    .club-classic .club-heading img { width:140px }
+    .club-classic h1,.club-classic .demo-club-pdp__offer-title { font-size:25px; min-height:0 }
+    .club-classic .demo-club-pdp__offers { margin:34px auto; gap:18px }
+    .club-classic .demo-club-pdp__offer { padding:24px 16px }
+    .club-classic .club-intro::before { background:linear-gradient(white 60%,#762e78 60%) }
+}
+.club-classic .club-caption { background:#762e78 }
+@media (min-width:1100px) {
+    .club-classic .club-intro::after {
+        content:""; position:absolute; inset:30px 0 auto auto; z-index:-1; width:min(14%,220px);
+        aspect-ratio:1; transform:scaleX(-1); background:url(../images/club/left-hand-branch.png) center / contain no-repeat;
     }
 }

@@ -572,6 +572,30 @@
         return true;
     }
 
+    // Use the same paths as validation so jumps also switch tabs and expand groups.
+    const jump = document.getElementById('jump-field');
+    const groups = sections.length ? sections : [{label: 'Fields', fields: Object.keys(cms.fields)}];
+    groups.forEach(function (section) {
+        const group = document.createElement('optgroup');
+        group.label = section.label;
+        function addField(field, path, prefix) {
+            if (!field) return;
+            if (field.type === 'group') {
+                Object.entries(field.fields).forEach(function ([key, child]) {
+                    addField(child, path + '.' + key, prefix + field.label + ' / ');
+                });
+            } else {
+                group.appendChild(new Option(prefix + field.label, path));
+            }
+        }
+        section.fields.forEach(key => addField(cms.fields[key], key, ''));
+        jump.appendChild(group);
+    });
+    jump.addEventListener('change', function () {
+        if (jump.value) reveal(jump.value);
+        jump.value = '';
+    });
+
     /* ---------- preview ---------- */
 
     var pane = document.querySelector('[data-pane]'), stage = document.querySelector('[data-stage]'), tip = document.querySelector('[data-preview-tip]');
