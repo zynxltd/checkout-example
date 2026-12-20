@@ -14,6 +14,14 @@ class WishlistTest extends TestCase
             ->assertSeeInOrder(['Pair of holly trees', 'Purple Sensation'])->assertDontSee('NOPE')->assertDontSee('<b>', false);
     }
 
+    public function test_header_renders_saved_count_before_javascript_runs(): void
+    {
+        $this->get('/')->assertOk()->assertSee('data-wish-link hidden', false);
+        $this->withUnencryptedCookie('yg_wishlist', '511603.PA021..invalid!')
+            ->get('/')->assertOk()->assertDontSee('data-wish-link hidden', false)
+            ->assertSee('data-wish-count>2</span>', false);
+    }
+
     public function test_hearts_replace_quick_view_everywhere(): void
     {
         foreach (['/', '/sale', '/perennial-plants-and-flowers', '/search?q=rose', '/shop/garden-plants/roses', '/products/511603/pair-of-holly-trees-with-pinecone-planters'] as $url) {
