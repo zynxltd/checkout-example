@@ -161,6 +161,11 @@
 
 /* Club and catalogue */
 .ms-banners { --shape: 2.1; --w: 100cqw; container-type: inline-size; display: grid; gap: 14px; margin-top: 38px; }
+.ms .ms-about p + p { margin-top: 1em; }
+.ms-banners:has(.ms-club-banner) { --shape: 2.54902; }
+.ms-club-banner { text-align: center; color: #822880; font-weight: 700; text-decoration: none; }
+.ms .ms-club-banner img { display: block; width: 100%; height: auto; border-radius: 0 0 14px 14px; }
+.ms-club-banner span:not(:empty) { display: block; margin-top: 8px; }
 .ms-club, .ms-catalogue { display: block; overflow: hidden; height: calc(var(--w) / var(--shape)); border-radius: 0 0 14px 14px; }
 .ms .ms-catalogue img { width: 100%; height: 100%; object-fit: cover; object-position: 54% 50%; }
 /* Club: same artwork and words as yougarden.com, with live text so it stays sharp. --ch = banner height.
@@ -304,7 +309,7 @@
     .ms .ms-about p { max-width: 68em; font-size: 18px; text-wrap: balance; }
 
     .ms-banners { --w: calc((100cqw - 18px) / 2); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 56px; }
-    .ms-club[hidden] + .ms-catalogue { grid-column: 1 / -1; height: auto; aspect-ratio: 1300 / 415; }
+    :is(.ms-club, .ms-club-banner)[hidden] + .ms-catalogue { grid-column: 1 / -1; height: auto; aspect-ratio: 1300 / 415; }
     .ms-club, .ms-catalogue { border-radius: 0 0 16px 16px; }
 
     .ms-month { padding-bottom: 64px; }

@@ -33,15 +33,22 @@
         if (!isCurrys || !getView(id)) return;
         navStack.push(id);
         showView(id);
+        var next = getView(id);
+        next.querySelector('.demo-mobile-nav__scroll').scrollTop = 0;
+        next.querySelector('[data-nav-back]').focus({ preventScroll: true });
     }
 
     function navBack() {
         if (!isCurrys || navStack.length <= 1) return;
-        navStack.pop();
+        var previous = navStack.pop();
         showView(navStack[navStack.length - 1]);
+        var opener = root.querySelector('[data-nav-open="' + previous + '"]');
+        if (opener) opener.focus({ preventScroll: true });
     }
 
     function openMenu() {
+        resetNavStack();
+        if (isCurrys) getView('root').querySelector('.demo-mobile-nav__scroll').scrollTop = 0;
         root.hidden = false;
         void root.offsetWidth;
         root.classList.add('is-open');
@@ -89,6 +96,7 @@
 
     root.addEventListener('click', function (event) {
         if (isCurrys) {
+            if (event.target.closest('[data-nav-close]')) return closeMenu();
             var openTrigger = event.target.closest('[data-nav-open]');
             if (openTrigger) {
                 event.preventDefault();
@@ -103,7 +111,7 @@
                 return;
             }
 
-            var link = event.target.closest('a.demo-mobile-nav__row--link, a.demo-mobile-nav__view-all, a.demo-mobile-nav__footer-link');
+            var link = event.target.closest('a[href]');
             if (link) closeMenu();
             return;
         }
@@ -115,6 +123,15 @@
     document.addEventListener('keydown', function (event) {
         if (!root.classList.contains('is-open')) return;
 
+        if (event.key === 'Tab' && isCurrys) {
+            var controls = Array.from(root.querySelectorAll('.is-active :is(button, a[href], summary)'))
+                .filter(function (el) { return el.getClientRects().length && !el.disabled; });
+            var first = controls[0], last = controls[controls.length - 1];
+            if (first && document.activeElement === (event.shiftKey ? first : last)) {
+                event.preventDefault();
+                (event.shiftKey ? last : first).focus();
+            }
+        }
         if (event.key === 'Escape') {
             if (isCurrys && navStack.length > 1) {
                 navBack();
