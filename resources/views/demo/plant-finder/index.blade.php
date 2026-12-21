@@ -8,6 +8,8 @@
     <link rel="stylesheet" href="{{ asset('css/yg-drawer-theme.css') }}?v={{ \App\Support\AssetVersion::of('css/yg-drawer-theme.css') }}">
     <link rel="stylesheet" href="{{ asset('css/demo-listing.css') }}?v={{ \App\Support\AssetVersion::of('css/demo-listing.css') }}">
     <link rel="stylesheet" href="{{ asset('css/demo-pdp-reviews-footer.css') }}?v={{ \App\Support\AssetVersion::of('css/demo-pdp-reviews-footer.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/campaign-landing.css') }}?v={{ \App\Support\AssetVersion::of('css/campaign-landing.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/yg-shop-pages.css') }}?v={{ \App\Support\AssetVersion::of('css/yg-shop-pages.css') }}">
     <link rel="stylesheet" href="{{ asset('css/demo-plant-finder.css') }}?v={{ \App\Support\AssetVersion::of('css/demo-plant-finder.css') }}">
 @endpush
 
@@ -28,43 +30,39 @@
                     <span class="yg-pf-hero__crumb-sep">/</span>
                     <span aria-current="page">Plant Finder</span>
                 </nav>
-                <h1 class="yg-pf-hero__title">{{ $texts['finder_title'] }}</h1>
-                <p class="yg-pf-hero__intro">{{ $texts['finder_intro'] }}</p>
+                <div class="pf-cover">
+                    <div>
+                        <h1 class="yg-pf-hero__title">{{ $texts['finder_title'] }}</h1>
+                        <p class="yg-pf-hero__intro">{{ $texts['finder_intro'] }}</p>
+                    </div>
+                    <img src="{{ asset('images/home-preview/garden-plants/tile-1.jpg') }}" width="900" height="900" alt="" fetchpriority="high">
+                </div>
             </div>
         </header>
 
         <div class="yg-pf-page">
+            <div class="pf-inline">
+                @include('demo.plant-finder.partials.drawer-form')
+            </div>
+            <div class="pf-shortcuts" aria-label="Quick filters" role="group">
+                @foreach (['plant_in_sunshine' => 'Sunny spots', 'plant_in_shade' => 'Shade', 'pots' => 'Pots', 'easy_grow' => 'Easy to grow'] as $key => $label)
+                    <button type="button" data-quick="{{ $key }}" aria-pressed="{{ in_array($key, $filters['features'], true) ? 'true' : 'false' }}">
+                        <img src="{{ asset('images/finder/'.\App\Support\PlantFinderCatalog::featureIcons()[$key]) }}" width="34" height="34" alt="">
+                        {{ $label }}
+                    </button>
+                @endforeach
+            </div>
             <div data-finder-chips class="yg-pf-chips-wrap">
                 @include('demo.plant-finder.partials.chips')
             </div>
 
-            <main class="plant-finder-results" data-finder-results>
+            <div class="visually-hidden" role="status" data-finder-status></div>
+            <main tabindex="-1" class="plant-finder-results" data-finder-results>
                 @include('demo.plant-finder.partials.results')
             </main>
         </div>
 
-        <button
-            type="button"
-            class="finder-customise-tab"
-            data-filter-open
-            aria-controls="filter-drawer"
-            aria-expanded="false"
-            aria-label="Filter plants"
-        >
-            <span aria-hidden="true">☰</span>
-        </button>
-
-        <div class="finder-drawer-overlay" data-filter-overlay aria-hidden="true"></div>
-
-        <aside
-            id="filter-drawer"
-            class="finder-drawer"
-            data-filter-drawer
-            aria-hidden="true"
-            aria-labelledby="filter-drawer-title"
-            role="dialog"
-            aria-modal="true"
-        >
+        <dialog id="filter-drawer" class="finder-drawer" data-filter-drawer aria-labelledby="filter-drawer-title">
             <div class="finder-drawer-header">
                 <div>
                     <span class="finder-label">Refine your search</span>
@@ -76,14 +74,12 @@
                 </button>
             </div>
 
-            <div class="finder-drawer-body">
-                @include('demo.plant-finder.partials.drawer-form')
-            </div>
+            <div class="finder-drawer-body"></div>
 
             <div class="finder-drawer-footer" data-finder-drawer-footer>
                 @include('demo.plant-finder.partials.drawer-footer')
             </div>
-        </aside>
+        </dialog>
     </div>
 
     @include('demo.partials.live-footer')

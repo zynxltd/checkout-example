@@ -64,6 +64,7 @@
     });
 
     // Cards can be added later, and the Back button can show an old copy of the page
+    document.addEventListener('yg-plant-finder:updated', show);
     window.addEventListener('pageshow', show);
     show();
 })();

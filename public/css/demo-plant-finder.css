@@ -10,7 +10,7 @@ body.demo-plant-finder {
 }
 
 .yg-plant-finder {
-    --yg-pf-max: 1440px;
+    --yg-pf-max: var(--sp-max, 1440px);
     --yg-pf-line: #e0d6cb;
     font-family: var(--yg-font-body, 'proxima-nova', sans-serif);
     color: var(--yg-pebble, #483f3a);
@@ -910,55 +910,123 @@ body.demo-plant-finder {
     transform: scale(1);
 }
 
-.yg-plant-finder .finder-page-list {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 6px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+/* Plant Finder header and compact search controls */
+.yg-pf-hero { border: 0; }
+.yg-pf-hero__inner { padding-block: 18px 0; }
+.pf-cover {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    background: var(--yg-stone, #f2e7d8);
+    border-radius: 20px;
+    overflow: hidden;
 }
-
-.yg-plant-finder .finder-page-list a,
-.yg-plant-finder .finder-page-list span {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 36px;
-    min-height: 36px;
-    padding: 0 10px;
-    border: 1px solid var(--yg-pf-line);
-    border-radius: 6px;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--yg-forest, #264f1c);
-    text-decoration: none;
+.pf-cover > div { padding: clamp(22px, 2.4vw, 36px); align-self: center; }
+.pf-cover img {
+    width: 100%; height: 100%; min-height: 0; max-height: 200px; object-fit: cover;
+    border-radius: 26% 0 0 75% / 90% 0 0 100%;
+    box-shadow: -12px 0 #ccea81, -22px 0 #264f1c;
 }
-
-.yg-plant-finder .finder-page-list .active span {
-    background: var(--yg-forest, #264f1c);
-    border-color: var(--yg-forest, #264f1c);
-    color: #fff;
+.pf-cover .yg-pf-hero__title { font-size: clamp(32px, 3.6vw, 52px); color: #16330f; }
+.pf-cover .yg-pf-hero__intro { font: 500 17px/1.4 var(--yg-body); }
+.pf-inline { padding: 22px; background: #f5f8f1; border: 1px solid #dee7d8; border-radius: 18px; margin-bottom: 20px; }
+.pf-inline:empty, .pf-shortcuts, .yg-pf-results-bar__filter { display: none; }
+@media (scripting: enabled) {
+    .pf-inline { display: none; }
 }
-
-.yg-plant-finder .finder-customise-tab {
-    display: none;
+.yg-plant-finder .drawer-filter-section { margin-bottom: 18px; }
+.yg-plant-finder .drawer-filter-section--characteristics { margin-bottom: 0; padding-top: 18px; }
+.yg-plant-finder .drawer-section-title { font-size: 21px; color: #16330f; }
+.yg-plant-finder .yg-pf-filter-label { font-size: 15px; color: #264f1c; }
+.yg-plant-finder .yg-pf-filter-select-wrap select { font-size: 16px; border-radius: 10px; }
+.yg-plant-finder .yg-pf-filter-select-wrap select:has(option:checked:not([value=""])) { border-color: #264f1c; color: #16330f; font-weight: 700; }
+.yg-plant-finder .characteristic:focus-within { outline: 2px solid #264f1c; outline-offset: 2px; }
+.yg-plant-finder .characteristic-name { font-size: 14px; line-height: 1.2; }
+.yg-plant-finder .characteristic.is-selected { box-shadow: inset 0 0 0 1px #264f1c; }
+.yg-plant-finder .characteristic-icon { margin-bottom: 4px; }
+.yg-plant-finder .pf-inline .yg-pf-filter-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.yg-plant-finder .pf-inline .yg-pf-characteristics { grid-template-columns: repeat(10,minmax(0,1fr)); gap: 9px; }
+.yg-plant-finder .yg-pf-match-summary, .yg-plant-finder .yg-pf-results-bar__clear { font-size: 16px; }
+.yg-plant-finder .yg-pf-match-summary strong { font-size: 24px; }
+.yg-pf-chips-wrap:not(:has(ul)) { margin: 0; }
+.yg-pf-chips a { background: #edf4e9; border-color: #cfddc8; min-height: 38px; font-size: 15px; }
+.plant-finder-results { scroll-margin-top: 150px; }
+.yg-plant-finder.is-loading .yg-pf-grid { opacity: .55; }
+.yg-plant-finder dialog.finder-drawer:not([open]) { display: none; }
+.yg-plant-finder dialog.finder-drawer[open] {
+    inset: 0 0 0 auto; margin: 0; border: 0; padding: 0; max-width: 100%;
+    visibility: visible; transform: none; color: inherit;
 }
-
-@media (max-width: 767px) {
-    .yg-plant-finder .finder-customise-tab {
-        display: flex;
-        position: fixed;
-        right: 16px;
-        bottom: 16px;
-        z-index: 300;
-        width: 52px;
-        height: 52px;
-        border: 0;
-        border-radius: 50%;
-        background: var(--yg-forest, #264f1c);
-        color: #fff;
-        cursor: pointer;
+.finder-drawer::backdrop { background: #10210bc2; }
+body:has(.finder-drawer[open]) { overflow: hidden; }
+.yg-plant-finder .finder-drawer-header { background: #f2e7d8; }
+.yg-plant-finder .finder-drawer-body { overscroll-behavior: contain; }
+@media (max-width: 1150px) {
+    .yg-plant-finder .pf-inline .yg-pf-characteristics { grid-template-columns: repeat(5,minmax(0,1fr)); }
+}
+@media (max-width: 899px) {
+    .pf-ready .pf-shortcuts { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px; margin-bottom: 16px; }
+    .pf-shortcuts button {
+        display: grid; justify-items: center; align-content: start; gap: 5px; padding: 10px 4px;
+        background: #f4f8ef; color: #16330f; border: 1px solid #dce7d7;
+        border-radius: 13px; font: 700 14px/1.15 var(--yg-body); cursor: pointer;
     }
+
+    .pf-shortcuts button[aria-pressed=true] { background: #264f1c; color: #fff; }
+    .yg-plant-finder .yg-pf-filter-grid, .yg-plant-finder .pf-inline .yg-pf-filter-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .yg-plant-finder .pf-inline .yg-pf-characteristics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .yg-plant-finder .yg-pf-results-bar__sort select { min-width: 0; min-height: 46px; font-size: 16px; }
+    .yg-plant-finder .yg-pf-results-bar__actions { min-width: 0; }
+    .yg-plant-finder .finder-drawer-body { padding: 16px; }
+    .pf-cover { grid-template-columns: 1fr 27%; }
+    .pf-cover > div { padding: 18px 24px 18px 16px; }
+    .pf-cover .yg-pf-hero__intro { font-size: 15px; }
+    .pf-cover img { max-height: none; }
 }
+
+.pf-field-head { display: flex; align-items: center; justify-content: space-between; min-height: 26px; flex-wrap: wrap; }
+.pf-field-head button {
+    padding: 4px; border: 0; background: transparent; color: #264f1c;
+    font: 700 14px/1.25 var(--yg-body); text-decoration: underline; cursor: pointer;
+}
+@media (max-width: 370px) {
+    .yg-plant-finder .yg-pf-filter-grid { grid-template-columns: 1fr; }
+    .yg-plant-finder .yg-pf-results-bar__actions { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 6px; }
+    .yg-plant-finder .yg-pf-results-bar__filter { padding-inline: 10px; }
+}
+
+.pf-ready .yg-pf-results-bar__filter {
+    display: inline-flex;
+    gap: 8px;
+    min-height: 46px;
+    font-size: 16px;
+    color: white;
+    background: #264f1c;
+}
+.pf-ready .yg-pf-results-bar__filter:hover { background: #16330f; }
+.pf-ready .yg-pf-results-bar__sort select { min-height: 46px; }
+@media (min-width: 900px) {
+    .pf-ready .pf-shortcuts { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .pf-shortcuts button {
+        display: flex; align-items: center; gap: 9px; padding: 6px 18px 6px 8px;
+        background: #fff; border: 1px solid #cddbc6; border-radius: 32px;
+        font: 700 16px var(--yg-body); color: #264f1c; cursor: pointer;
+    }
+    .pf-shortcuts button:hover { background: #edf4e9; }
+    .pf-shortcuts button[aria-pressed=true] { background: #264f1c; color: white; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .yg-plant-finder dialog.finder-drawer[open] { animation: pf-slide-in 220ms ease-out; }
+    @keyframes pf-slide-in { from { transform: translateX(100%); } to { transform: none; } }
+}
+.yg-pf-hero__inner, .yg-pf-page { padding-inline: var(--sp-side); }
+.yg-plant-finder .yg-pf-products { padding: 0; }
+.yg-pf-pagination {
+    display: flex; align-items: center; justify-content: center; gap: clamp(8px, 2vw, 24px);
+    color: #16330f; font: 600 15px var(--yg-body);
+}
+.yg-pf-pagination :is(a, [aria-disabled]) {
+    display: grid; place-items: center; min-height: 44px; min-width: clamp(80px, 22vw, 114px);
+    border-radius: 24px; background: #edf4e9; color: #264f1c; text-decoration: none;
+}
+.yg-pf-pagination [aria-disabled] { background: #f4f4f2; color: #747871; }
+.yg-pf-pagination a[rel=next], .yg-pf-pagination a:hover { color: white; background: #264f1c; }

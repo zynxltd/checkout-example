@@ -61,7 +61,7 @@ class PlantFinder
             return false;
         }
 
-        if (filled($filters['category']) && ($plant->category ?? '') !== $filters['category']) {
+        if (filled($filters['category']) && ! in_array($filters['category'], $plant->categories, true)) {
             return false;
         }
 

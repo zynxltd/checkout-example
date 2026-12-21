@@ -98,7 +98,12 @@ class FilterPlantsRequest extends FormRequest
         foreach (['planting_time', 'flowering_time', 'fruiting_time', 'category'] as $field) {
             if (filled($filters[$field])) {
                 $chips[] = [
-                    'label' => PlantFinderCatalog::optionLabel($field, $filters[$field]),
+                    'label' => match ($field) {
+                        'planting_time' => 'Plant in ',
+                        'flowering_time' => 'Flowers in ',
+                        'fruiting_time' => 'Fruits in ',
+                        default => '',
+                    }.PlantFinderCatalog::optionLabel($field, $filters[$field]),
                     'url' => $this->urlWithout($field),
                 ];
             }

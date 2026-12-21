@@ -1,6 +1,6 @@
 <form method="GET" action="{{ url()->current() }}" data-finder-form class="finder-form">
     <section class="drawer-filter-section">
-        <h3 class="drawer-section-title">You can filter by</h3>
+        <h3 class="drawer-section-title">When and what to grow</h3>
 
         <div class="yg-pf-filter-grid">
             @foreach ([
@@ -9,26 +9,29 @@
                 ['name' => 'fruiting_time', 'label' => 'Fruiting time', 'options' => $fruiting_times],
                 ['name' => 'category', 'label' => 'Category', 'options' => $categories],
             ] as $field)
-                <label class="yg-pf-filter-field">
-                    <span class="yg-pf-filter-label">{{ $field['label'] }}</span>
+                <div class="yg-pf-filter-field">
+                    <div class="pf-field-head">
+                        <label class="yg-pf-filter-label" for="pf-{{ $field['name'] }}">{{ $field['label'] }}</label>
+                        <button type="button" data-clear-field="{{ $field['name'] }}" aria-label="Clear {{ $field['label'] }}" @if (empty($filters[$field['name']])) hidden @endif>Clear</button>
+                    </div>
                     <span class="yg-pf-filter-select-wrap">
-                        <select name="{{ $field['name'] }}" aria-label="{{ $field['label'] }}">
-                            <option value="">Please select</option>
+                        <select id="pf-{{ $field['name'] }}" name="{{ $field['name'] }}" aria-label="{{ $field['label'] }}">
+                            <option value="">{{ $field['name'] === 'category' ? 'All categories' : 'Any month' }}</option>
                             @foreach ($field['options'] as $value => $label)
                                 <option value="{{ $value }}" @selected(($filters[$field['name']] ?? '') === $value)>{{ $label }}</option>
                             @endforeach
                         </select>
                         <span class="select-chevron" aria-hidden="true">▾</span>
                     </span>
-                </label>
+                </div>
             @endforeach
         </div>
     </section>
 
     <section class="drawer-filter-section drawer-filter-section--characteristics">
-        <h3 class="drawer-section-title">Select plant characteristics</h3>
+        <h3 class="drawer-section-title">What matters to you?</h3>
         <p class="drawer-description">
-            Choose as many as apply — we'll show plants that match every characteristic you pick.
+            Choose any combination. Each plant will match everything you select.
         </p>
 
         @foreach ($groups as $group)
@@ -51,4 +54,5 @@
             </div>
         @endforeach
     </section>
+    <noscript><button type="submit">Show matching plants</button></noscript>
 </form>
