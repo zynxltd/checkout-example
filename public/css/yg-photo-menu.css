@@ -13,7 +13,8 @@
 .pm .pm__new, .pm .pm__sale { align-self: center; }
 .pm .pm__new + .pm__sale { margin-left: -10px; }
 .nav-photo .yh .pm .pm__new .yh__top, .nav-photo .yh .pm .pm__sale .yh__top { height: 34px; padding: 0 clamp(12px, 1.2vw, 18px); border-radius: 99px; }
-.nav-photo .yh .pm .pm__new .yh__top { background: #812881; }
+.nav-photo .yh .pm .pm__new .yh__top,
+.pmm__top .pmm__new { background: #812881; }
 .nav-photo .yh .pm .pm__sale .yh__top { background: #d9144f; }
 .nav-photo .yh .pm .pm__new:hover .yh__top { background: #6b1f6b; }
 .nav-photo .yh .pm .pm__sale:hover .yh__top { background: #b80f42; }
@@ -73,3 +74,59 @@
 .pmm__group[open] .pmm__plus::after { transform: none; }
 .pmm__group ul { margin: 0; padding: 4px 0 10px; list-style: none; background: #f9f4ec; }
 .pmm__group li a { display: flex; align-items: center; min-height: 46px; padding: 0 20px; color: #16330f; font-size: 17px; text-decoration: none; }
+
+/* Mobile drawer */
+.nav-photo .pmm-legacy-season { display: none; }
+.nav-photo #demo-mobile-nav .demo-mobile-nav__head { background: #f2e7d8; padding: 10px 16px; }
+.nav-photo #demo-mobile-nav .demo-mobile-nav__title { font: 700 23px/1.2 var(--yg-heading); color: #16330f; }
+.nav-photo #demo-mobile-nav .demo-mobile-nav__close { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; margin: 0; background: white; border-radius: 50%; }
+.nav-photo #demo-mobile-nav .demo-mobile-nav__head--sub:has([data-nav-close]) { flex-direction: row; align-items: center; justify-content: space-between; }
+.nav-photo #demo-mobile-nav .demo-mobile-nav__scroll { overscroll-behavior: contain; padding-bottom: calc(44px + env(safe-area-inset-bottom)); }
+.pmm__quick, .pmm__personal { display: flex; margin: 0 16px; align-items: center; }
+.pmm__quick { border-bottom: 1px solid #e0e6dc; }
+.pmm__quick a, .pmm__personal a { display: flex; flex: 1 auto; align-items: center; justify-content: center; min-height: 46px; font: 700 15px/1.2 var(--yg-body); color: #264f1c; text-decoration: none; }
+.pmm__quick a + a { position: relative; }
+.pmm__quick a + a::before { content: ''; position: absolute; left: 0; height: 16px; border-left: 1px solid #dce2d8; }
+.pmm__personal { gap: 8px; margin-block: 12px; flex-wrap: wrap; }
+.pmm__personal a { padding: 0 6px; gap: 5px; border-radius: 12px; background: #edf4e9; }
+.pmm__personal .pmm__club { background: #822880; color: white; }
+.pmm__season { margin: 0 16px 6px; border-radius: 12px; overflow: hidden; }
+#demo-mobile-nav .pmm__season summary { min-height: 46px; color: #fff; background: #a90b02; font: 700 24px/1.1 var(--yg-heading); }
+.nav-photo #demo-mobile-nav .pmm__row { min-height: 56px; padding-block: 6px; border-bottom: 1px solid #edf0e9; }
+.nav-photo #demo-mobile-nav .pmm__row img { width: 44px; height: 44px; }
+.nav-photo #demo-mobile-nav .pmm__row .demo-mobile-nav__label { color: #16330f; font-size: 17px; }
+.nav-photo #demo-mobile-nav .pmm__group summary { justify-content: space-between; }
+.pmm__symbol {
+    display: grid;
+    place-items: center;
+    flex: 0 0 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #edf4e9;
+    color: #264f1c;
+}
+.demo-mobile-nav__list--footer .pmm__symbol { background: var(--yg-stone, #f2e7d8); }
+.nav-photo #demo-mobile-nav .demo-mobile-nav__list--footer { padding: 0; }
+.nav-photo #demo-mobile-nav .demo-mobile-nav__list--plain + .demo-mobile-nav__divider { display: none; }
+
+.nav-photo #demo-mobile-nav .demo-mobile-nav__back { min-height: 44px; }
+.nav-photo #demo-mobile-nav .demo-mobile-nav__close:focus:not(:focus-visible) { outline: none; }
+.nav-photo #demo-mobile-nav .pmm__row .pmm__tv-logo { padding: 0; background: transparent; border: 0; object-fit: contain; }
+
+.nav-photo #demo-mobile-nav .demo-mobile-nav__close img { display: block; width: 22px; height: 22px; margin: 0; }
+.pmm__personal .pmm__wish { background: var(--yg-stone, #f2e7d8); color: #16330f; gap: 7px; }
+.pmm__personal .pmm__wish svg { fill: #d9144f; flex: none; }
+.pmm__wish [data-wish-count]:not(:empty) {
+    min-width: 22px;
+    padding-inline: 5px;
+    box-sizing: border-box;
+    background: #264f1c;
+    color: white;
+    border-radius: 99px;
+    font-size: 13px;
+    line-height: 22px;
+    text-align: center;
+}
+.pmm__wish [data-wish-count]:empty { display: none; }
+.pmm__symbol--finder { background: #e5f2d9; }
+.pmm__symbol--tips { background: #fff1d6; }

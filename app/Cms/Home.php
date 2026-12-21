@@ -49,8 +49,8 @@ class Home
                 $tab('always', 'Fruit trees', 'View all fruit trees', Categories::url('grow-your-own-fruit-and-veg/fruit-trees'), 'fruit-trees'), $tab('always', 'Bulbs', 'View all bulbs', Categories::url('garden-plants/garden-bulbs'), 'bulbs'),
             ],
             'reviews' => ['show' => true, 'rating' => FeefoScore::RATING, 'count' => FeefoScore::REVIEWS, 'quotes' => array_map(static fn (array $q): array => ['text' => $q['text'], 'stars' => $q['stars'], 'date' => $q['date']], FeefoScore::QUOTES)],
-            'welcome' => ['title' => 'Welcome to YouGarden', 'subtitle' => 'Where gardening is for everyone!', 'text' => 'Easy-to-grow plants for gardens, balconies and patios, picked to give great results with very little experience.'],
-            'club' => ['title' => 'Join the club!', 'offer' => '15% Off', 'line' => 'Plants & Accessories', 'button' => 'Find Out More', 'image' => $big.'club-photo.jpg', 'url' => $r('demo.club')],
+            'welcome' => ['title' => 'Welcome to YouGarden', 'subtitle' => 'Where gardening is for everyone!', 'text' => "That's right; you do not even need a garden to get growing. Many of our plants can be grown on balconies, small patios and decking, so you can catch the growing bug, and even grow your own freshest fruit and vegetables too.\n\nWe have only chosen plants that are easy to grow and will give successful results with a minimum of experience. From the thousands of plants available, we have picked those that really work and perform. We have done the sifting and choosing for you, to bring you the best."],
+            'club' => ['title' => 'Join the club!', 'offer' => '15% Off', 'line' => 'Plants & Accessories', 'button' => 'Find Out More', 'image' => $big.'club-banner.webp', 'url' => $r('demo.club')],
             'catalogue' => ['image' => $big.'catalogue-christmas-winter.jpg', 'alt' => 'Christmas and Winter catalogue out now. Browse the catalogue', 'url' => $r('demo.page', ['catalogue-request'])],
             'tips_title' => 'Garden tips and inspiration',
             'tips' => [

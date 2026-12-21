@@ -19,6 +19,16 @@
                 </header>
 
                 <div class="demo-mobile-nav__scroll">
+                    @php
+                        $mobileDepartments = \App\Support\PhotoMenu::items();
+                        foreach ($mobileDepartments as $index => $department) {
+                            $mobileDepartments[$index]['label'] = match ($department['label']) {
+                                'All plants' => 'Garden Plants',
+                                'Pots & garden' => 'Outdoor Living',
+                                default => $department['label'],
+                            };
+                        }
+                    @endphp
                     @include('demo.partials.photo-menu-mobile')
                     <ul class="demo-mobile-nav__list" role="list">
                         @foreach ($shop_menu as $deptIndex => $dept)
@@ -56,27 +66,44 @@
                                 <span class="demo-mobile-nav__chev" aria-hidden="true"></span>
                             </a>
                         </li>
-                        <li>
+                        <li class="pmm-legacy-season">
                             <a href="{{ route('demo.christmas') }}" class="demo-mobile-nav__row demo-mobile-nav__row--link">
                                 <span class="demo-mobile-nav__label">Christmas</span>
                                 <span class="demo-mobile-nav__chev" aria-hidden="true"></span>
                             </a>
                         </li>
                         <li>
-                            <button type="button" class="demo-mobile-nav__row" data-nav-open="trending" aria-label="Browse trending">
-                                <span class="demo-mobile-nav__label">Trending</span>
-                                <span class="demo-mobile-nav__chev" aria-hidden="true"></span>
-                            </button>
-                        </li>
-                        <li>
-                            <a href="{{ route('demo.tv-live') }}" class="demo-mobile-nav__row demo-mobile-nav__row--link">
+                            <a href="{{ route('demo.tv-live') }}" class="pmm__row demo-mobile-nav__row demo-mobile-nav__row--link">
+                                <img class="pmm__tv-logo" src="{{ asset('images/icons/icon-yg-tv.png') }}" alt="" width="44" height="44">
                                 <span class="demo-mobile-nav__label">YouGarden TV</span>
                                 <span class="demo-mobile-nav__chev" aria-hidden="true"></span>
                             </a>
                         </li>
                         <li>
-                            <a href="{{ route('demo.plant-finder') }}" class="demo-mobile-nav__row demo-mobile-nav__row--link">
+                            <a href="{{ route('demo.plant-finder') }}" class="pmm__row demo-mobile-nav__row demo-mobile-nav__row--link">
+                                <span class="pmm__symbol pmm__symbol--finder" aria-hidden="true">
+                                    <svg width="30" height="30" viewBox="0 0 32 32">
+                                        <circle cx="13" cy="13" r="10" fill="white" stroke="currentColor" stroke-width="2"/>
+                                        <path d="M20 20l8 8" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+                                        <path d="M8 17Q4 9 19 7Q19 21 8 17" fill="#69a638"/>
+                                        <path d="M7 19l8-8" stroke="#264f1c" stroke-width="1.6" stroke-linecap="round"/>
+                                    </svg>
+                                </span>
                                 <span class="demo-mobile-nav__label">Plant finder</span>
+                                <span class="demo-mobile-nav__chev" aria-hidden="true"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('demo.blog') }}" class="pmm__row demo-mobile-nav__row demo-mobile-nav__row--link">
+                                <span class="pmm__symbol pmm__symbol--tips" aria-hidden="true">
+                                    <svg width="30" height="30" viewBox="0 0 32 32">
+                                        <path d="M16 27Q10 23 2 25V10Q10 8 16 12Q22 8 30 10V25Q22 23 16 27Z" fill="#fff" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                                        <path d="M16 26V12M6 15l6 1M6 19l6 1M20 16l6-1M20 20l6-1" stroke="#639040" stroke-width="1.6" stroke-linecap="round"/>
+                                        <path d="M16 11Q9 11 8 4Q15 4 16 11" fill="#599336"/>
+                                        <path d="M16 11Q16 2 25 2Q24 10 16 11" fill="#89b747"/>
+                                    </svg>
+                                </span>
+                                <span class="demo-mobile-nav__label">Gardening tips</span>
                                 <span class="demo-mobile-nav__chev" aria-hidden="true"></span>
                             </a>
                         </li>
@@ -86,48 +113,19 @@
 
                     <ul class="demo-mobile-nav__list demo-mobile-nav__list--footer" role="list">
                         <li>
-                            <a href="{{ $yg }}/contact-us" class="demo-mobile-nav__footer-link" target="_blank" rel="noopener">Help &amp; Support</a>
-                        </li>
-                        <li>
-                            <a href="{{ route('demo.standard-delivery') }}" class="demo-mobile-nav__footer-link">Delivery</a>
-                        </li>
-                        <li>
-                            <a href="{{ route('demo.lifetime-guarantee') }}" class="demo-mobile-nav__footer-link">Lifetime guarantee</a>
+                            <a href="https://support.yougarden.com/support/home" class="pmm__row demo-mobile-nav__row demo-mobile-nav__row--link" target="_blank" rel="noopener">
+                                <span class="pmm__symbol" aria-hidden="true">
+                                    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-3a9 9 0 0 1 18 0v5q0 5-7 5h-2M3 11h4v6H5q-2 0-2-2ZM21 11h-4v6h4"/></svg>
+                                </span>
+                                <span class="demo-mobile-nav__label">Contact us &amp; support</span>
+                                <span class="demo-mobile-nav__chev" aria-hidden="true"></span>
+                            </a>
                         </li>
                     </ul>
                 </div>
             </div>
 
             @include('demo.partials.photo-menu-mobile-views')
-
-            {{-- Trending sub-panel --}}
-            <div class="demo-mobile-nav__view" data-nav-view="trending" hidden>
-                <header class="demo-mobile-nav__head demo-mobile-nav__head--sub">
-                    <button type="button" class="demo-mobile-nav__back" data-nav-back aria-label="Back to categories">
-                        <span class="demo-mobile-nav__back-icon" aria-hidden="true"></span>
-                        Back
-                    </button>
-                    <h2 class="demo-mobile-nav__subtitle">Trending</h2>
-                </header>
-                <div class="demo-mobile-nav__scroll">
-                    <ul class="demo-mobile-nav__list demo-mobile-nav__list--plain" role="list">
-                        <li>
-                            <a href="{{ $yg }}/garden-plants/popular-garden-plants" class="demo-mobile-nav__row demo-mobile-nav__row--link" target="_blank" rel="noopener">
-                                <span class="demo-mobile-nav__label">Popular garden plants</span>
-                                <span class="demo-mobile-nav__chev" aria-hidden="true"></span>
-                            </a>
-                        </li>
-                        @foreach ($trending_links ?? [] as $link)
-                            <li>
-                                <a href="{{ $link['url'] }}" class="demo-mobile-nav__row demo-mobile-nav__row--link">
-                                    <span class="demo-mobile-nav__label">{{ $link['label'] }}</span>
-                                    <span class="demo-mobile-nav__chev" aria-hidden="true"></span>
-                                </a>
-                            </li>
-                        @endforeach
-                    </ul>
-                </div>
-            </div>
 
             {{-- Department + category drill-down panels --}}
             @foreach ($shop_menu as $deptIndex => $dept)

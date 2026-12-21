@@ -148,17 +148,26 @@
     {{-- Under the Feefo reviews for SEO. Hidden for returning visitors in CSS, so it is always in the page --}}
     <section class="ms-section ms-about">
         <h2><img src="{{ asset('images/home-preview/philosophy-leaf-left.png') }}" alt="" width="153" height="59" loading="lazy"><span>{{ $ms['welcome']['title'] }} <small>{{ $ms['welcome']['subtitle'] }}</small></span><img src="{{ asset('images/home-preview/philosophy-leaf-right.png') }}" alt="" width="152" height="59" loading="lazy"></h2>
-        <p>{{ $ms['welcome']['text'] }}</p>
+        @foreach (preg_split('/\R\s*\R/', $ms['welcome']['text'], -1, PREG_SPLIT_NO_EMPTY) as $paragraph)
+            <p>{{ $paragraph }}</p>
+        @endforeach
     </section>
 
     {{-- Club and catalogue, side by side on desktop --}}
     <div class="ms-banners">
     {{-- Same banner as yougarden.com; hidden for Club members and when Club is in the basket.
          With plants in the basket it shows the saving in pounds. yg-cart-drawer.js keeps [data-club-saving] up to date --}}
-    <a class="ms-club" href="{{ $ms['club']['url'] }}" data-ms-club @if ($hideClub) hidden @endif>
-        <img class="ms-club__photo" src="{{ asset($ms['club']['image']) }}" alt="" width="813" height="510" loading="lazy">
-        <span class="ms-club__copy"><strong>{{ $ms['club']['title'] }}</strong><b class="{{ $clubSave ? 'is-saved' : '' }}" data-club-saving data-club-default="{{ $ms['club']['offer'] }}" data-club-saved="Save {save}">{{ $clubSave ? 'Save '.$money($clubSave) : $ms['club']['offer'] }}</b><span data-club-saving data-club-default="{{ $ms['club']['line'] }}" data-club-saved="on this basket">{{ $clubSave ? 'on this basket' : $ms['club']['line'] }}</span><em>{{ $ms['club']['button'] }}</em></span>
-    </a>
+    @if ($ms['club']['image'] === '/images/home-preview/mobile-shop/club-banner.webp')
+        <a class="ms-club-banner" href="{{ $ms['club']['url'] }}" data-ms-club @if ($hideClub) hidden @endif>
+            <img src="{{ asset($ms['club']['image']) }}" alt="{{ $ms['club']['title'] }} {{ $ms['club']['offer'] }} {{ $ms['club']['line'] }}. {{ $ms['club']['button'] }}" width="1300" height="510" loading="lazy">
+            <span data-club-saving data-club-default="" data-club-saved="Save {save} on this basket">{{ $clubSave ? 'Save '.$money($clubSave).' on this basket' : '' }}</span>
+        </a>
+    @else
+        <a class="ms-club" href="{{ $ms['club']['url'] }}" data-ms-club @if ($hideClub) hidden @endif>
+            <img class="ms-club__photo" src="{{ asset($ms['club']['image']) }}" alt="" width="813" height="510" loading="lazy">
+            <span class="ms-club__copy"><strong>{{ $ms['club']['title'] }}</strong><b class="{{ $clubSave ? 'is-saved' : '' }}" data-club-saving data-club-default="{{ $ms['club']['offer'] }}" data-club-saved="Save {save}">{{ $clubSave ? 'Save '.$money($clubSave) : $ms['club']['offer'] }}</b><span data-club-saving data-club-default="{{ $ms['club']['line'] }}" data-club-saved="on this basket">{{ $clubSave ? 'on this basket' : $ms['club']['line'] }}</span><em>{{ $ms['club']['button'] }}</em></span>
+        </a>
+    @endif
 
     {{-- Catalogue banner from yougarden.com: swap the image and link with each new catalogue --}}
     @if ($ms['catalogue']['image'])
