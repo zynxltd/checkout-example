@@ -28,7 +28,7 @@
 @media (min-width: 1001px) {
     /* The stone ends half way down the menu bar, on every page */
     .nav-photo .yh { margin-bottom: 8px; padding-bottom: 0; background: linear-gradient(var(--yh-stone) calc(100% - 26px), transparent 0); }
-    .nav-photo .yh__main-inner { height: 98px; padding: 8px var(--yh-side) 0; gap: 32px; }
+    .nav-photo .yh__main-inner { height: 98px; padding: 0 var(--yh-side) 8px; gap: 32px; }
     .nav-photo .yh .yh__search { max-width: none; margin: 0; }
     .nav-photo .yh .yh__search .demo-header__search-input { height: 52px; padding-right: 60px; font-size: 17px; }
     .nav-photo .yh__utils { align-items: center; gap: 16px; }
