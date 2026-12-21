@@ -19,13 +19,15 @@
     <a class="cl-card__link" href="{{ $p['url'] }}">
         <span class="cl-card__media">
             <img src="{{ str_starts_with($p['image'], 'http') ? $p['image'] : asset($p['image']) }}" alt="{{ $p['name'] }}" width="500" height="500" loading="{{ ! empty($early) ? 'eager' : 'lazy' }}" decoding="async">
-            @if (! empty($p['flag']))
-                <span class="cl-flag cl-flag--{{ $p['flag']['tone'] }}">{{ $p['flag']['label'] }}</span>
-            @endif
-            @if ($oos)
-                <span class="cl-roundel cl-roundel--oos">Out of<br>stock</span>
-            @elseif ($p['discount'] > 0)
-                <span class="cl-roundel"><strong>{{ $p['discount'] }}%</strong>off</span>
+            @if (empty($hideBadges))
+                @if (! empty($p['flag']))
+                    <span class="cl-flag cl-flag--{{ $p['flag']['tone'] }}">{{ $p['flag']['label'] }}</span>
+                @endif
+                @if ($oos)
+                    <span class="cl-roundel cl-roundel--oos">Out of<br>stock</span>
+                @elseif ($p['discount'] > 0)
+                    <span class="cl-roundel"><strong>{{ $p['discount'] }}%</strong>off</span>
+                @endif
             @endif
         </span>
         <span class="cl-card__body">

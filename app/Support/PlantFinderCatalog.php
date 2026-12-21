@@ -56,7 +56,7 @@ class PlantFinderCatalog
     {
         return [
             'perennial' => 'Perennials',
-            'shrub' => 'Trees & Shrubs',
+            'shrub' => 'Shrubs',
             'tree' => 'Trees',
             'climbing' => 'Climbing Plants',
             'fruit_tree' => 'Fruit Trees',
@@ -64,6 +64,7 @@ class PlantFinderCatalog
             'citrus' => 'Mediterranean & Citrus',
             'bedding' => 'Bedding Plants',
             'bulb' => 'Bulbs',
+            'rose' => 'Roses',
         ];
     }
 
