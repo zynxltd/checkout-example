@@ -88,6 +88,22 @@
 .ms .ms-roundel { position: absolute; top: 50%; left: calc(var(--hh) * .005); display: flex; flex-direction: column; align-items: center; justify-content: center; width: calc(var(--hh) * .383); height: calc(var(--hh) * .383); border: 4px solid #fff; border-radius: 50%; background: #e5165c; color: #fff; font-family: var(--yg-heading); font-size: calc(var(--hh) * .083); font-weight: 500; line-height: 1; transform: translateY(-50%); }
 .ms-roundel b { font-size: 1.5em; font-weight: 700; }
 
+/* Current banner: line and prices in Gelica, like the title */
+.ms .ms-stage:not(.ms-stage--still) :is(.ms-big__line, .ms-big__price, .ms-tile em) { font-family: var(--yg-heading); }
+@media (min-width: 390px) {
+    .ms .ms-stage:not(.ms-stage--still) .ms-big__line { font-size: 15px; }
+    .ms .ms-stage:not(.ms-stage--still) .ms-big__price { font-size: 17px; }
+}
+@media (min-width: 768px) {
+    .ms .ms-stage:not(.ms-stage--still) :is(.ms-big__line, .ms-big__price) { font-size: 18px; }
+}
+@media (min-width: 1180px) {
+    .ms .ms-stage:not(.ms-stage--still) .ms-big__line { font-size: clamp(17px, 1.35vw, 23px); }
+    .ms .ms-stage:not(.ms-stage--still) .ms-big__price { font-size: clamp(20px, 1.5vw, 26px); }
+    .ms .ms-stage:not(.ms-stage--still) .ms-big__price s { font-size: clamp(15px, 1.05vw, 18px); }
+    .ms .ms-stage:not(.ms-stage--still) .ms-tile em { font-size: clamp(14px, calc(var(--small) * .076), 20px); }
+}
+
 /* Categories */
 .ms-cathead { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
 .ms-cathead .ms-title { margin-right: auto; }
@@ -364,6 +380,7 @@
     .ms-panels { --full: 28.8cqw; --least: 260px; --above: 360px; --cat: calc((100cqw - 96px) / 7 * var(--ms-cat-k, 1)); --hh: clamp(var(--least), calc(100svh - var(--above) - var(--cat)), var(--full)); --words: 106px; --photo: calc(var(--hh) - var(--words)); --small: 17.5cqw; --big: calc(100cqw - 2 * var(--small) - 2 * var(--gap)); --art: calc(var(--full) * 1.8); display: grid; overflow: visible; grid-template-columns: var(--big) var(--small) var(--small); position: relative; height: var(--hh); overflow: clip; }
     .ms .ms-panels--1 { --big: 100cqw; grid-template-columns: 1fr; }
     .ms .ms-panels--2 { --big: calc(100cqw - var(--small) - var(--gap)); grid-template-columns: var(--big) var(--small); }
+    .ms .ms-stage:not(.ms-stage--still) > .ms-panels { touch-action: pan-y pinch-zoom; -webkit-user-select: none; user-select: none; } /* swipe and drag */
     /* The open offer is always first; the script sets --o */
     .ms-panel { grid-column: auto; order: var(--o, 0); height: 100%; }
     .ms-panel.is-open { z-index: 1; }

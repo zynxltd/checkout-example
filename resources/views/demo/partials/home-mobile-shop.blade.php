@@ -9,7 +9,7 @@
 <main class="ms{{ request('hero') === 'boxed' ? '' : ' ms--hero-full' }}{{ request('visitor') === 'returning' ? ' ms--returning' : '' }}" data-ms>
     {{-- New visitor is the default. Returning visitor: add ?visitor=returning to the link. Live: a returning cookie or a signed-in customer --}}
     {{-- Three offers, moving on every 6 seconds (not on phones: swipe only); the button pauses them, and they hold still under the mouse, a finger or keyboard focus.
-         Phones and tablets: a slider, swipe or use the dots. Desktop (from 1180px): the arrows open the next one; the small cards link straight to their product. --}}
+         Phones and tablets: a slider, swipe or use the dots. Desktop (from 1180px): the arrows, a swipe or a drag open the next one; the small cards link straight to their product. --}}
     @if ($ms['offers'])
     <section class="ms-hero" aria-label="Featured offers">
         <div class="ms-stage" data-ms-stage>
@@ -297,6 +297,41 @@
     all('[data-ms-hero-step]').forEach(function (b) {
         b.addEventListener('click', function () { step(+b.dataset.msHeroStep); play(); });
     });
+    // Desktop: swipe on a touchscreen, two fingers sideways on a trackpad, or drag with the mouse. Phones and tablets scroll the slider itself
+    if (!stage.hasAttribute('data-ms-still')) {
+        var start = null, dragged = false, quiet, wheeled = 0, spent = false;
+        box.addEventListener('pointerdown', function (e) {
+            dragged = false;
+            start = flat.matches && e.button === 0 ? [e.clientX, e.clientY] : null;
+        });
+        window.addEventListener('pointermove', function (e) {
+            if (!start) return;
+            var x = e.clientX - start[0], y = e.clientY - start[1];
+            if (Math.abs(x) + Math.abs(y) > 10) dragged = true;
+            if (Math.abs(x) < 50 || Math.abs(x) < Math.abs(y)) return;
+            start = null;
+            step(x < 0 ? 1 : -1);
+            play();
+        });
+        ['pointerup', 'pointercancel'].forEach(function (t) {
+            window.addEventListener(t, function () { start = null; setTimeout(function () { dragged = false; }); });
+        });
+        // A drag is not a click on the card under it
+        box.addEventListener('click', function (e) { if (dragged) { e.preventDefault(); e.stopPropagation(); } }, true);
+        box.addEventListener('dragstart', function (e) { if (flat.matches) e.preventDefault(); });
+        // One offer per trackpad swipe, however long it runs on
+        box.addEventListener('wheel', function (e) {
+            if (!flat.matches || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+            e.preventDefault();
+            clearTimeout(quiet);
+            quiet = setTimeout(function () { wheeled = 0; spent = false; }, 160);
+            wheeled += e.deltaX;
+            if (spent || Math.abs(wheeled) < 40) return;
+            spent = true;
+            step(wheeled > 0 ? 1 : -1);
+            play();
+        }, { passive: false });
+    }
     // Restart the 6 seconds, or stop while something holds it
     var play = function () {
         clearTimeout(timer);
