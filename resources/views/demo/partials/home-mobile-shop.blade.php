@@ -15,13 +15,14 @@
         <div class="ms-stage" data-ms-stage>
         <div class="ms-panels ms-panels--{{ count($ms['offers']) }}" data-ms-panels data-open="{{ $ms['offers'][0]['id'] }}">
             @foreach ($ms['offers'] as $offer)
-                @php($save = max(0, round($offer['product']['was'] - $offer['product']['price'])))
+                @php([$save, $just] = [max(0, round($offer['product']['was'] - $offer['product']['price'])), $offer['product']['card']['label'] ?? 'Just'])
                 <article class="ms-panel ms-panel--{{ $offer['id'] }}{{ $loop->first ? ' is-open' : '' }}" data-ms-panel="{{ $offer['id'] }}" data-sku="{{ $offer['product']['sku'] }}">
                     <div class="ms-big">
                         <div class="ms-big__copy">
                             <h2>{{ $offer['title'] }}</h2>
                             <p class="ms-big__line">{{ $offer['line'] }}</p>
-                            <a class="ms-btn ms-btn--rose" href="{{ $offer['product']['url'] }}" target="_blank" rel="noopener">{{ $offer['cta'] }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+                            <p class="ms-big__price">{{ $just }} <strong>{{ $money($offer['product']['price']) }}</strong>@if ($save) <s>RRP {{ $money($offer['product']['was']) }}</s>@endif</p>
+                            <a class="ms-btn ms-btn--rose" href="{{ $offer['product']['url'] }}">{{ $offer['cta'] }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
                         </div>
                         @isset($offer['wide'])
                             <div class="ms-big__art"><img src="{{ asset($offer['wide']) }}" alt="{{ $offer['alt'] }}" width="1142" height="600" @if ($loop->first) fetchpriority="high" @else loading="lazy" @endif></div>
@@ -29,7 +30,7 @@
                             <div class="ms-big__art"><div class="ms-big__one"><img src="{{ asset($offer['photo']) }}" alt="{{ $offer['alt'] }}" width="500" height="500" @if ($loop->first) fetchpriority="high" @else loading="lazy" @endif></div>@if ($save)<p class="ms-roundel" aria-hidden="true">Save <b>£{{ $save }}</b></p>@endif</div>
                         @endisset
                     </div>
-                    <a class="ms-tile" href="{{ $offer['product']['url'] }}" target="_blank" rel="noopener"><img src="{{ asset($offer['tile']) }}" alt="" width="500" height="500" loading="lazy"><strong>{{ $offer['short'] }}</strong><span>Shop now <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
+                    <a class="ms-tile" href="{{ $offer['product']['url'] }}"><img src="{{ asset($offer['tile']) }}" alt="" width="500" height="500" loading="lazy"><strong>{{ $offer['short'] }}</strong><em>{{ $just }} {{ $money($offer['product']['price']) }}@if ($save)<b>Save £{{ $save }}</b>@endif</em><span>Shop now <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
                 </article>
             @endforeach
         </div>

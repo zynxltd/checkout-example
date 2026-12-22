@@ -69,10 +69,10 @@
 }
 /* Homepage: the bar sits half over the full-width hero */
 @media (min-width: 1280px) {
-    .nav-photo body.demo-home-argos:has(.ms--hero-full) .yh { margin-bottom: -26px; padding-bottom: 0; background: linear-gradient(var(--yh-stone) calc(100% - 25px), transparent 0); }
+    .nav-photo body.demo-home-argos:has(.ms--hero-full) .yh { margin-bottom: -4px; padding-bottom: 0; background: linear-gradient(var(--yh-stone) calc(100% - 3px), transparent 0); }
     .nav-photo body.demo-home-argos:has(.ms--hero-full) .yh.is-scrolled { background: none; }
-    .nav-photo body.demo-home-argos:has(.ms--hero-full) .yh.is-scrolled::before { bottom: 26px; }
-    .nav-photo .ms--hero-full .ms-big__copy { padding-top: 26px; } /* centred in the part of the hero below the bar */
+    .nav-photo body.demo-home-argos:has(.ms--hero-full) .yh.is-scrolled::before { bottom: 4px; }
+    .nav-photo .ms--hero-full .ms-big__copy { padding-top: 4px; } /* centred in the part of the hero below the bar */
 }
 
 /* Phones and tablets */
