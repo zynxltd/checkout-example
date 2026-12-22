@@ -74,7 +74,10 @@ class Home
             'heading' => $text('Main heading, for Google and screen readers', $need),
             'delivery_bar' => $text('Christmas delivery bar', ['help' => 'Shows until Christmas. Words before the colon are bold. Leave empty to hide it.']),
             'offers' => S::list('Banners', 'Banner', [
-                'title' => $text('Title', $need), 'season' => $season, 'line' => $text('Line under the title'), 'cta' => $text('Button words', $need), 'product' => S::field('products', 'Product', ['single' => true, 'required' => true]),
+                'title' => $text('Title', $need), 'season' => $season,
+                'start_date' => $text('Start date', ['date' => true, 'help' => 'Optional. Starts at midnight UK time. Dates override the seasonal setting.']),
+                'end_date' => $text('End date', ['date' => true, 'afterField' => 'start_date', 'help' => 'Includes the whole day. Leave blank for no end date.']),
+                'line' => $text('Line under the title'), 'cta' => $text('Button words', $need), 'product' => S::field('products', 'Product', ['single' => true, 'required' => true]),
                 'wide' => S::field('image', 'Wide banner picture', ['help' => 'Finished artwork with the curve and Save badge. Leave empty to use the product photo below instead.']), 'photo' => S::field('image', 'Product photo'), 'alt' => $text('Describe the picture'),
                 'short' => $text('Small card: name', $need), 'tile' => S::field('image', 'Small card: picture', $need),
             ], ['title' => 'title', 'min' => 1, 'max' => 8, 'help' => 'Three at a time look best on desktop.']),

@@ -45,6 +45,15 @@ class Schema
                 'group' => self::clean($f['fields'], $v, $errors, $at),
                 default => self::value($f, $v, $errors, $at),
             };
+            if (! empty($f['date']) && $out[$name] !== '') {
+                $date = $out[$name];
+                if (! preg_match('/^(\d{4})-(\d{2})-(\d{2})$/D', $date, $parts)
+                    || ! checkdate((int) $parts[2], (int) $parts[3], (int) $parts[1])) {
+                    $errors[$at] = 'Choose a valid date.';
+                } elseif (isset($f['afterField']) && $date < $out[$f['afterField']]) {
+                    $errors[$at] = 'End date must be on or after the start date.';
+                }
+            }
         }
 
         return $out;

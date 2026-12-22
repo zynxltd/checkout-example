@@ -353,6 +353,8 @@
     /* The banner gives up height on shorter windows, so the category names below it are in view without scrolling.
        --above = header and nav, the gaps and the category heading; --cat = one category card */
     .ms-panels { --full: 28.8cqw; --least: 260px; --above: 360px; --cat: calc((100cqw - 96px) / 7 * var(--ms-cat-k, 1)); --hh: clamp(var(--least), calc(100svh - var(--above) - var(--cat)), var(--full)); --photo: min(calc(var(--small) * 1.22), calc(var(--hh) * .86)); --small: 17.5cqw; --big: calc(100cqw - 2 * var(--small) - 2 * var(--gap)); --art: calc(var(--full) * 1.8); display: grid; overflow: visible; grid-template-columns: var(--big) var(--small) var(--small); position: relative; height: var(--hh); overflow: clip; }
+    .ms .ms-panels--1 { --big: 100cqw; grid-template-columns: 1fr; }
+    .ms .ms-panels--2 { --big: calc(100cqw - var(--small) - var(--gap)); grid-template-columns: var(--big) var(--small); }
     /* The open offer is always first; the script sets --o */
     .ms-panel { grid-column: auto; order: var(--o, 0); height: 100%; }
     .ms-panel.is-open { z-index: 1; }

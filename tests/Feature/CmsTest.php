@@ -101,6 +101,27 @@ class CmsTest extends TestCase
         $this->postJson('/cart/add', ['sku' => '511603'])->assertOk()->assertSee('41.50');
     }
 
+    public function test_home_hero_schedule_is_inclusive_in_london_and_overrides_season(): void
+    {
+        $this->signIn();
+        $offer = Documents::data('home')['offers'][0];
+        $offer['season'] = 'christmas';
+        $offer['start_date'] = '2027-06-02';
+        $offer['end_date'] = '2027-06-01';
+        $this->save('home', ['offers' => [$offer]])->assertJsonValidationErrors('offers.0.end_date');
+        $offer['end_date'] = '2027-06-02';
+        $this->save('home', ['offers' => [$offer]])->assertOk();
+        $this->travelTo(now()->parse('2027-06-01 22:59:59 UTC'));
+        $this->get('/')->assertOk()->assertDontSee('data-ms-panel=', false);
+        $this->travelTo(now()->parse('2027-06-01 23:00:00 UTC'));
+        $this->get('/')->assertOk()->assertSee('data-ms-panel=', false)->assertDontSee('data-ms-pause', false)
+            ->assertDontSee('hero-patio-roses-wide.webp?v=', false);
+        $this->travelTo(now()->parse('2027-06-02 22:59:59 UTC'));
+        $this->get('/')->assertSee('data-ms-panel=', false);
+        $this->travelTo(now()->parse('2027-06-02 23:00:00 UTC'));
+        $this->get('/')->assertDontSee('data-ms-panel=', false);
+    }
+
     public function test_menu_footer_and_home_edits_show_on_the_site(): void
     {
         $this->signIn();

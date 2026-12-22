@@ -38,7 +38,7 @@ html.yg601 .product-right-wrapper > .icons-wrapper { display: none !important; }
 html.yg601 .product-top-wrapper { background: #fff; padding: 24px 0 8px; overflow: visible !important; }
 html.yg601 .product-top-wrapper .centralWrapper,
 html.yg601 .yg601-lower__inner {
-  max-width: 1340px;
+  max-width: 1500px;
   margin: 0 auto;
   padding: 0 20px;
   box-sizing: border-box;
@@ -548,7 +548,7 @@ html.yg601 .yg601-recs > * { float: none !important; width: 100% !important; max
   html.yg601 .yg601-thumbs { flex-direction: column; overflow-y: auto; }  /* height set by JS = main image */
   html.yg601 .yg601-thumbs { width: 100%; }
   html.yg601 .yg601-thumb { width: 100%; height: auto; aspect-ratio: 92 / 86; }
-  html.yg601 .yg601-lower__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; }
+  html.yg601 .yg601-lower__inner { grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: 36px; }
   html.yg601 .yg601-recs > .yg601-picks {
     width: calc(100% - 40px) !important;
     max-width: 1300px !important;
@@ -559,6 +559,7 @@ html.yg601 .yg601-recs > * { float: none !important; width: 100% !important; max
 
 @media (min-width: 900px) and (max-width: 1023px) {
   html.yg601 .yg601-recs > .yg601-picks { width: calc(100% - 32px) !important; }
+  html.yg601 .yg601-lower__inner { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
 }
 
 /* Small laptops: tighten the top section */
