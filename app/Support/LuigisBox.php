@@ -23,20 +23,25 @@ class LuigisBox
     public static function suggest(string $q): array
     {
         $hits = self::hits($q);
-        $queries = $categories = $products = [];
+        $queries = $categories = $products = $loose = [];
+        $named = Search::products($q);
+        $rank = 0;
         foreach ($hits as $hit) {
             $title = html_entity_decode(strip_tags((string) ($hit['title'] ?? '')), ENT_QUOTES);
             if ($hit['type'] === 'query' && count($queries) < 3 && Search::products($title)) {
                 $queries[] = ['label' => $title, 'url' => route('demo.search', ['q' => $title])];
             } elseif ($hit['type'] === 'category' && count($categories) < 6 && ($c = Categories::find((string) $hit['url'])) && $c['status'] === 'live') {
                 $categories[$c['path']] = ['label' => $c['title'], 'url' => Categories::url($c['path'])];
-            } elseif ($hit['type'] === 'item' && ($p = Products::find((string) $hit['url'])) && $p['status'] === 'live') {
-                $products[$p['sku']] = $p;
+            } elseif ($hit['type'] === 'item') {
+                $rank++;
+                if (($p = Products::find((string) $hit['url'])) && isset($named[$p['sku']])) {
+                    $products[$p['sku']] = $p;
+                } elseif ($p && $p['status'] === 'live' && $rank <= 12) { // further down they have little to do with the words typed
+                    $loose[$p['sku']] = $p;
+                }
             }
         }
-        if (count($products) < 7) {
-            $products += Search::products($q);
-        }
+        $products += $named + $loose;
         if (! $categories) {
             $categories = array_slice(array_filter(Search::suggest($q), static fn (array $s): bool => $s['meta'] === 'Category'), 0, 6);
         }
