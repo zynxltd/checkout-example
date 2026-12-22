@@ -1,17 +1,18 @@
 /* New category menu (html.nav-photo). Off: none of this shows and the current menu is untouched */
 .pm.yh__list, .pmm { display: none; }
 .nav-photo .yh__list:not(.pm) { display: none; }
-.nav-photo .pm.yh__list { display: flex; justify-content: space-between; align-items: stretch; gap: 0; height: 52px; margin-left: calc(var(--pm-pad) * -1); }
-.nav-photo .yh__nav-inner { --pm-pad: clamp(6px, .8vw, 13px); max-width: 1440px; padding: 0 28px; }
+.nav-photo .pm.yh__list { display: flex; justify-content: center; align-items: stretch; gap: 0; height: 52px; margin-left: 0; } /* grouped in the middle with even gaps, like yougarden.com */
+.nav-photo .yh__nav-inner { --pm-pad: clamp(6px, .8vw, 13px); --pm-gap: clamp(13px, 1.2vw, 17px); /* either side of each name */ max-width: 1440px; padding: 0 28px; }
 .pm { --stone: #fff; /* the panel and its open tab: white since 22/12/2026 (was var(--yg-stone, #f2e7d8), with white rings round the photos) */ --deep: #16330f; }
 /* Long selectors: they have to beat the header's own ".yh .yh__list .yh__item .yh__top" */
-.nav-photo .yh .pm .yh__item .yh__top { height: 100%; margin: 0; padding: 0 var(--pm-pad); border-radius: 0; font: 400 clamp(15px, 1.2vw, 18px)/1 var(--yg-heading); letter-spacing: 0; text-transform: none; }
+.nav-photo .yh .pm .yh__item .yh__top { height: 100%; margin: 0; padding: 0 var(--pm-gap); border-radius: 0; font: 400 clamp(15px, 1.2vw, 18px)/1 var(--yg-heading); letter-spacing: 0; text-transform: none; }
 .nav-photo .yh .pm .yh__caret { display: block; }
 .nav-photo .yh .pm .yh__item.has-panel.is-open .yh__top { background: var(--stone); color: var(--deep) !important; }
 .pm .yh__top:focus-visible { outline: 3px solid #ccea81; outline-offset: -3px; }
 /* New and Sale: coloured pills, same size, centred in the bar */
 .pm .pm__new, .pm .pm__sale { align-self: center; }
-.pm .pm__new + .pm__sale { margin-left: -10px; }
+.pm .pm__new { margin-left: var(--pm-gap); }
+.pm .pm__new + .pm__sale { margin-left: 10px; }
 .nav-photo .yh .pm .pm__new .yh__top, .nav-photo .yh .pm .pm__sale .yh__top { height: 34px; padding: 0 clamp(12px, 1.2vw, 18px); border-radius: 99px; }
 .nav-photo .yh .pm .pm__new .yh__top,
 .pmm__top .pmm__new { background: #812881; }
@@ -52,7 +53,7 @@
 /* Small laptops: Houseplants is inside All plants */
 @media (min-width: 1001px) and (max-width: 1279.98px) {
     .pm__photo-houseplants { display: none; }
-    .nav-photo .yh__nav-inner { --pm-pad: 7px; }
+    .nav-photo .yh__nav-inner { --pm-pad: 7px; --pm-gap: clamp(7px, .8vw, 10px); }
     .nav-photo .yh .pm .yh__item .yh__top { gap: 4px; }
     .pm__photos a { font-size: 15px; }
     .pm__photos img { width: 88px; height: 88px; }
