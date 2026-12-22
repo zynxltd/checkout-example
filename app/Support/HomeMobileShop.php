@@ -72,7 +72,7 @@ class HomeMobileShop
             'tabs' => $tabs,
             // Recently viewed tab (returning visitors): cards for products that are not in one of the other tabs
             'spare' => $cards(array_diff(array_map(strval(...), array_keys(Products::live())), $shown)),
-            // Prototype only: shown when Returning visitor is picked and nothing has been viewed yet
+            // Prototype only: shown with ?visitor=returning when nothing has been viewed yet
             'viewed_examples' => ['680020', '530211', '561309', '630050', '300004', '560739'],
         ] + $doc];
     }

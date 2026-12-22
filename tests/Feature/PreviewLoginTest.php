@@ -77,7 +77,7 @@ class PreviewLoginTest extends TestCase
     {
         config(['demo-preview.auth_enabled' => false]);
 
-        $this->get('/')->assertOk()->assertDontSee(' ms--returning"', false)->assertSee('New visitor');
+        $this->get('/')->assertOk()->assertDontSee(' ms--returning"', false)->assertDontSee('name="home-visitor"', false)->assertDontSee('data-club-banner-style', false)->assertDontSee('data-drawer-width', false);
         $this->get('/?visitor=returning')->assertOk()->assertSee(' ms--returning"', false)->assertSee('id="ms-tab-viewed"', false);
         $this->get('/?season=after')->assertOk()->assertDontSee('id="ms-tab-christmas"', false)->assertSee('Mini orchard')->assertDontSee('order by midnight Sun 20 Dec');
     }

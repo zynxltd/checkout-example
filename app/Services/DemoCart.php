@@ -1658,18 +1658,9 @@ class DemoCart
         session(['demo_club_in_cart' => self::hasClubInCart()]);
     }
 
-    public static function clampDrawerWidth(int $width): int
-    {
-        $base = 495;
-        $steps = (int) round(($width - $base) / 25);
-        $width = $base + ($steps * 25);
-
-        return max(400, min(900, $width));
-    }
-
     public static function drawerWidth(): int
     {
-        return self::clampDrawerWidth((int) session('demo_drawer_width', 495));
+        return 495;
     }
 
     public static function recoVariant(): string
@@ -1690,10 +1681,6 @@ class DemoCart
 
         if (! session()->has('demo_basket_visual')) {
             session(['demo_basket_visual' => '2']);
-        }
-
-        if (! session()->has(DemoDrawerVariant::SESSION_CLUB_STYLE_KEY)) {
-            DemoDrawerVariant::setClubBannerStyle('1');
         }
 
         if (session()->has('demo_cart_items')) {
@@ -1737,10 +1724,6 @@ class DemoCart
 
         if (! session()->has(DemoDrawerVariant::SESSION_SHOW_OFFER_KEY)) {
             DemoDrawerVariant::setShowOfferCode(true);
-        }
-
-        if (! session()->has('demo_drawer_width')) {
-            session(['demo_drawer_width' => 495]);
         }
 
         if (! session()->has('demo_show_upsells')) {

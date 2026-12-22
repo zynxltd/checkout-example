@@ -7,9 +7,7 @@
 @endphp
 {{-- Full-width hero (desktop). ?hero=boxed in the link shows the boxed one --}}
 <main class="ms{{ request('hero') === 'boxed' ? '' : ' ms--hero-full' }}{{ request('visitor') === 'returning' ? ' ms--returning' : '' }}" data-ms>
-    {{-- New visitor is the default. Returning visitor: Prototype tools → Home page, or add ?visitor=returning to the link. Live: a returning cookie or a signed-in customer.
-         The choice is kept in this browser; the link wins over it --}}
-    <script>try { if (! /[?&]visitor=/.test(location.search) && localStorage.getItem('yg-home-visitor') === 'returning') document.currentScript.parentNode.classList.add('ms--returning'); } catch (e) {}</script>
+    {{-- New visitor is the default. Returning visitor: add ?visitor=returning to the link. Live: a returning cookie or a signed-in customer --}}
     {{-- Three offers, moving on every 6 seconds (not on phones: swipe only); the button pauses them, and they hold still under the mouse, a finger or keyboard focus.
          Phones and tablets: a slider, swipe or use the dots. Desktop (from 1180px): the arrows open the next one; the small cards link straight to their product. --}}
     @if ($ms['offers'])
@@ -448,24 +446,8 @@
     });
 
     // New or returning visitor. Returning: the product tabs start with Recently viewed, and open on it
-    var visitors = Array.prototype.slice.call(document.querySelectorAll('[name="home-visitor"]'));
-    var showVisitor = function (returning) {
-        root.classList.toggle('ms--returning', returning);
-        visitors.forEach(function (v) { v.checked = (v.value === 'returning') === returning; });
-        viewedTab.hidden = !returning || !viewedRail.children.length;
-        select(tabs.filter(function (t) { return !t.hidden; })[0]);
-    };
-    showVisitor(root.classList.contains('ms--returning'));
-    visitors.forEach(function (v) {
-        v.addEventListener('change', function () {
-            var returning = v.value === 'returning', url = new URL(location.href);
-            showVisitor(returning);
-            try { localStorage.setItem('yg-home-visitor', v.value); } catch (e) {}
-            if (returning) url.searchParams.set('visitor', 'returning'); else url.searchParams.delete('visitor');
-            history.replaceState(history.state, '', url);
-            window.scrollTo({ top: 0, behavior: calm ? 'instant' : 'smooth' });
-        });
-    });
+    viewedTab.hidden = !root.classList.contains('ms--returning') || !viewedRail.children.length;
+    select(tabs.filter(function (t) { return !t.hidden; })[0]);
 
     // Club banner goes once Club is in the basket
     document.addEventListener('yg:cart-updated', function (e) {

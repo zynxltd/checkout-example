@@ -1,7 +1,5 @@
 @php
-    $drawerWidth = \App\Services\DemoCart::drawerWidth();
     $showClub = \App\Support\DemoDrawerVariant::showClubBanner();
-    $clubStyle = \App\Support\DemoDrawerVariant::clubBannerStyle();
     $showSpf = \App\Support\DemoDrawerVariant::showRootBoost();
     $showOffer = \App\Support\DemoDrawerVariant::showOfferCode();
     $showReco = (bool) session('demo_show_upsells', false);
@@ -12,7 +10,7 @@
     $basketSpfMob = \App\Services\DemoCart::basketSpfMob();
     $onBasketPage = request()->routeIs('demo.basket');
 @endphp
-<aside class="demo-controls" data-drawer-width aria-label="Prototype controls">
+<aside class="demo-controls" aria-label="Prototype controls">
     @if($onBasketPage)
         <section class="demo-controls__section">
             <h3 class="demo-controls__heading">Basket</h3>
@@ -89,15 +87,6 @@
         <h3 class="demo-controls__heading">Drawer</h3>
 
         <div class="demo-controls__block">
-            <p class="demo-controls__label">Width</p>
-            <div class="demo-drawer-width">
-                <button type="button" class="demo-drawer-width__btn" data-drawer-width-step="-25" aria-label="Narrower drawer">−</button>
-                <span class="demo-drawer-width__value" data-drawer-width-value>{{ $drawerWidth }}px</span>
-                <button type="button" class="demo-drawer-width__btn" data-drawer-width-step="25" aria-label="Wider drawer">+</button>
-            </div>
-        </div>
-
-        <div class="demo-controls__block">
             <p class="demo-controls__label">Show</p>
             <div class="demo-controls__list">
                 <label class="demo-toggle">
@@ -136,24 +125,6 @@
                     >
                     <span>Recommendations</span>
                 </label>
-            </div>
-        </div>
-
-        <div class="demo-controls__block">
-            <p class="demo-controls__label">Club banner style</p>
-            <div class="demo-variant-toggle" role="group" aria-label="Club banner style">
-                <button
-                    type="button"
-                    class="demo-variant-toggle__btn{{ $clubStyle === '1' ? ' is-active' : '' }}"
-                    data-club-banner-style="1"
-                    aria-pressed="{{ $clubStyle === '1' ? 'true' : 'false' }}"
-                >V1</button>
-                <button
-                    type="button"
-                    class="demo-variant-toggle__btn{{ $clubStyle === '2' ? ' is-active' : '' }}"
-                    data-club-banner-style="2"
-                    aria-pressed="{{ $clubStyle === '2' ? 'true' : 'false' }}"
-                >V2</button>
             </div>
         </div>
     </section>

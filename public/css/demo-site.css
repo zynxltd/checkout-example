@@ -1406,38 +1406,6 @@ body.demo-mobile-nav-open {
     background: rgba(0, 0, 0, 0.18);
 }
 
-.demo-drawer-width {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin: 0;
-}
-
-.demo-drawer-width__btn {
-    width: 36px;
-    height: 32px;
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    border-radius: 6px;
-    background: #f4efe6;
-    color: #1b3a14;
-    font-size: 18px;
-    line-height: 1;
-    cursor: pointer;
-}
-
-.demo-drawer-width__btn:disabled {
-    opacity: 0.4;
-    cursor: default;
-}
-
-.demo-drawer-width__value {
-    min-width: 4.5rem;
-    text-align: center;
-    font-weight: 600;
-    color: #f4efe6;
-}
-
 .demo-reco-variant,
 .demo-variant-toggle {
     display: flex;
