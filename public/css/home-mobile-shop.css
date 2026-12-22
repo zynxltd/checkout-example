@@ -104,6 +104,16 @@
     .ms .ms-stage:not(.ms-stage--still) .ms-tile em { font-size: clamp(14px, calc(var(--small) * .076), 20px); }
 }
 
+/* Suggested banner (?hero=suggested): a sitewide offer leads and nothing moves by itself */
+.ms .ms-big__code { margin-top: 8px; color: var(--ms-deep); font-size: 14px; line-height: 1.2; }
+.ms-big__code b { font-weight: 400; }
+.ms-big__code strong { display: inline-block; padding: 2px 6px; border: 1.5px dashed var(--ms-rose); border-radius: 6px; background: #fff; color: var(--ms-rose); font-weight: 700; letter-spacing: .02em; }
+.ms-big__code span { display: block; margin-top: 6px; font-weight: 700; }
+.ms .ms-big__promise { display: none; } /* desktop */
+.ms-roundel--promo b { font-size: 1.75em; }
+.ms-tile__tag { display: none; }
+.ms-stage--still .ms-pause { display: none; }
+
 /* Categories */
 .ms-cathead { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
 .ms-cathead .ms-title { margin-right: auto; }
@@ -260,6 +270,9 @@
 }
 
 /* Small phones: keeps the words clear of the Save badge */
+@media (max-width: 389.98px) {
+    .ms-big__code b { display: none; }
+}
 @media (max-width: 429.98px) {
     .ms-big__copy { padding-block: 16px 18px; }
     .ms .ms-big__line { font-size: 14px; }
@@ -410,6 +423,11 @@
     .ms .ms-tile img { inset: 0 0 auto; height: var(--photo); clip-path: inset(0); }
     .ms-tile::after { content: none; }
     .ms-tile > *, .ms-tile::after { transition: opacity .3s; }
+    .ms .ms-big__code { margin-top: 12px; font-size: 16px; }
+    .ms .ms-big__promise { display: flex; align-items: center; gap: 6px; max-width: 190px; margin-top: 12px; color: var(--ms-deep); font-size: 14px; font-weight: 600; line-height: 1.2; }
+    .ms-big__promise svg { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--ms-forest); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .ms .ms-tile .ms-tile__tag { position: absolute; z-index: 1; top: calc(var(--photo) - 38px); left: 12px; display: block; padding: 5px 10px; border-radius: 6px; background: #fff; color: var(--ms-deep); font-size: 13px; font-style: normal; font-weight: 700; }
+    .ms-stage--still .ms-hero__arrow { display: none; }
     /* Small cards: the photo zooms a little and the name is underlined. Nothing changes size */
     .ms .ms-tile img { transform-origin: 50% 100%; transition: opacity .3s, transform .4s ease; }
     .ms .ms-panel:not(.is-open) > .ms-tile:hover img { transform: scale(1.05); }

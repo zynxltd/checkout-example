@@ -12,7 +12,8 @@
          Phones and tablets: a slider, swipe or use the dots. Desktop (from 1180px): the arrows, a swipe or a drag open the next one; the small cards link straight to their product. --}}
     @if ($ms['offers'])
     <section class="ms-hero" aria-label="Featured offers">
-        <div class="ms-stage" data-ms-stage>
+        @php($still = \App\Support\HomeMobileShop::isSuggestedHero()) {{-- the suggested banner does not move by itself --}}
+        <div class="ms-stage{{ $still ? ' ms-stage--still' : '' }}" data-ms-stage @if ($still) data-ms-still @endif>
         <div class="ms-panels ms-panels--{{ count($ms['offers']) }}" data-ms-panels data-open="{{ $ms['offers'][0]['id'] }}">
             @foreach ($ms['offers'] as $offer)
                 @php([$save, $just] = [max(0, round($offer['product']['was'] - $offer['product']['price'])), $offer['product']['card']['label'] ?? 'Just'])
@@ -21,16 +22,21 @@
                         <div class="ms-big__copy">
                             <h2>{{ $offer['title'] }}</h2>
                             <p class="ms-big__line">{{ $offer['line'] }}</p>
+                            @isset($offer['code'])
+                                <p class="ms-big__code"><b>Code </b><strong>{{ $offer['code'] }}</strong><span>{{ $offer['ends'] }}</span></p>
+                            @else
                             <p class="ms-big__price">{{ $just }} <strong>{{ $money($offer['product']['price']) }}</strong>@if ($save) <s>RRP {{ $money($offer['product']['was']) }}</s>@endif</p>
+                            @endisset
                             <a class="ms-btn ms-btn--rose" href="{{ $offer['product']['url'] }}">{{ $offer['cta'] }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+                            @isset($offer['promise'])<p class="ms-big__promise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{{ $offer['promise'] }}</p>@endisset
                         </div>
                         @isset($offer['wide'])
                             <div class="ms-big__art"><img src="{{ asset($offer['wide']) }}" alt="{{ $offer['alt'] }}" width="1142" height="600" @if ($loop->first) fetchpriority="high" @else loading="lazy" @endif></div>
                         @else
-                            <div class="ms-big__art"><div class="ms-big__one{{ $offer['close'] ? ' ms-big__one--pair' : '' }}">@if ($offer['close'])<img class="ms-big__close" src="{{ asset($offer['close']) }}" alt="" width="600" height="600" loading="lazy">@endif<img src="{{ asset($offer['photo']) }}" alt="{{ $offer['alt'] }}" width="600" height="600" @if ($loop->first) fetchpriority="high" @else loading="lazy" @endif></div>@if ($save)<p class="ms-roundel" aria-hidden="true">Save <b>£{{ $save }}</b></p>@endif</div>
+                            <div class="ms-big__art"><div class="ms-big__one{{ $offer['close'] ? ' ms-big__one--pair' : '' }}">@if ($offer['close'])<img class="ms-big__close" src="{{ asset($offer['close']) }}" alt="" width="600" height="600" loading="lazy">@endif<img src="{{ asset($offer['photo']) }}" alt="{{ $offer['alt'] }}" width="600" height="600" @if ($loop->first) fetchpriority="high" @else loading="lazy" @endif></div>@isset($offer['badge'])<p class="ms-roundel ms-roundel--promo" aria-hidden="true"><b>{{ $offer['badge'][0] }}</b> {{ $offer['badge'][1] }}</p>@elseif ($save)<p class="ms-roundel" aria-hidden="true">Save <b>£{{ $save }}</b></p>@endisset</div>
                         @endisset
                     </div>
-                    <a class="ms-tile" href="{{ $offer['product']['url'] }}"><img src="{{ asset($offer['tile']) }}" alt="" width="500" height="500" loading="lazy"><strong>{{ $offer['short'] }}</strong><em>{{ $just }} {{ $money($offer['product']['price']) }}@if ($save)<b>Save £{{ $save }}</b>@endif</em><span>Shop now <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
+                    <a class="ms-tile" href="{{ $offer['product']['url'] }}"><img src="{{ asset($offer['tile']) }}" alt="" width="500" height="500" loading="lazy">@isset($offer['tag'])<i class="ms-tile__tag">{{ $offer['tag'] }}</i>@endisset<strong>{{ $offer['short'] }}</strong><em>{{ isset($offer['code']) ? 'Code '.$offer['code'] : $just.' '.$money($offer['product']['price']) }}@if ($save)<b>Save £{{ $save }}</b>@endif</em><span>Shop now <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
                 </article>
             @endforeach
         </div>
@@ -231,7 +237,7 @@
     @if (count($ms['offers']) > 1)
     // Hero: moves on every 6 seconds. Mouse over, touch, keyboard focus or the button holds it; hovering a card does not open it
     var box = root.querySelector('[data-ms-panels]'), dots = all('[data-ms-dot]'), panels = all('[data-ms-panel]'), home = box.dataset.open;
-    var EVERY = 6000, timer, held = false, focused = false, stage = root.querySelector('[data-ms-stage]'), pauseBtn = stage.querySelector('[data-ms-pause]'), paused = calm, turns = 0;
+    var EVERY = 6000, timer, held = false, focused = false, stage = root.querySelector('[data-ms-stage]'), pauseBtn = stage.querySelector('[data-ms-pause]'), paused = calm || stage.hasAttribute('data-ms-still'), turns = 0;
     // Desktop: the open offer is always on the left, where its stone panel runs into the header. It fades over the last one, so the curve
     // and badge seem to stay put while the photo and words change; the small cards move along. --o is each card's place in the row
     var place = function (id) {

@@ -17,6 +17,35 @@ class HomeMobileShop
         '530199' => ['Patio standard roses, set of four', 29.96, 79.96, '530199', '/item-p-530199/premium-patio-standard-roses-collection', '4 x bare roots'],
     ];
 
+    /** Suggested home banner, for review: ?hero=suggested. The current banner stays the default */
+    public static function isSuggestedHero(): bool
+    {
+        return request()->query('hero') === 'suggested';
+    }
+
+    /**
+     * A sitewide offer leads, with two products beside it, and nothing moves by itself.
+     * New Year offer: 15% off sitewide, code YGSW15, ends 1 January.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function suggestedOffers(): array
+    {
+        $s3 = 'https://s3.amazonaws.com/YouGarden/Web/600x600/';
+
+        return [
+            ['id' => 'promo', 'title' => 'New Year, new garden', 'line' => '15% off everything.', 'code' => 'YGSW15', 'ends' => 'Ends 1 January', 'badge' => ['15%', 'off'], 'promise' => 'Double guarantee on hardy plants',
+                'cta' => 'Shop all plants', 'short' => 'New Year 15% off', 'alt' => 'A border full of colourful perennials', 'close' => $s3.'530022.jpg', 'photo' => $s3.'PA206.jpg', 'tile' => $s3.'PA206.jpg',
+                'product' => ['sku' => '', 'url' => route('demo.listing.garden-plants', [], false), 'price' => 0, 'was' => 0]],
+            ['id' => 'lemon', 'title' => 'Sicilian lemon trees', 'line' => 'Fresh lemons from your own patio.', 'tag' => 'Best seller',
+                'cta' => 'Shop lemon trees', 'short' => 'Sicilian lemon trees', 'alt' => 'Lemon tree in a pot on a patio', 'close' => $s3.'PA680020_2.jpg', 'photo' => $s3.'PA680020.jpg', 'tile' => $s3.'PA680020.jpg',
+                'product' => self::product('680020')],
+            ['id' => 'orchard', 'title' => 'Mini orchard', 'line' => 'Three bare root fruit trees to plant this winter.', 'tag' => 'Plant by March',
+                'cta' => 'Shop the orchard', 'short' => 'Mini orchard, 3 trees', 'alt' => 'Fruit trees trained along a garden fence', 'close' => $s3.'300004_2.jpg', 'photo' => $s3.'300004_1.jpg', 'tile' => $s3.'300004_2.jpg',
+                'product' => self::product('300004')],
+        ];
+    }
+
     /** Close-up beside the main photo in the home banner, for offers whose small-card photo is the main photo. SKU => picture */
     private const CLOSE_UPS = ['680020' => 'https://s3.amazonaws.com/YouGarden/Web/500x500/PA680020_2.jpg'];
 
@@ -63,6 +92,9 @@ class HomeMobileShop
                 $o['photo'] = str_replace('/Web/500x500/', '/Web/600x600/', $o['photo']);
                 $offers[] = ['id' => 'offer-'.$i, 'product' => $product] + $o + ['line' => '', 'alt' => ''];
             }
+        }
+        if (self::isSuggestedHero()) {
+            $offers = self::suggestedOffers();
         }
         $tabs = [];
         foreach (array_filter($doc['tabs'], $now) as $t) {
