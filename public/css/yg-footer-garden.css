@@ -1,0 +1,41 @@
+/* The flower border at the very bottom of the footer. Flowers: js/yg-footer-garden.js. Markup: demo/partials/live-footer.
+   Only transforms move, so it stays light on laptops and phones; everything rests while it is off screen */
+.yg-garden { isolation: isolate; --bed: clamp(220px, 23vw, 360px); --logo: clamp(180px, 16vw, 250px); position: relative; overflow: hidden; height: calc(var(--bed) + 24px); container-type: inline-size; margin-top: -1px; background: linear-gradient(var(--green, #264f1c), #224819 35%, #183710 75%, #10290b); cursor: pointer; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+/* The normal logo (dark on white), turned light: inverted, then "screen" drops what was its white background */
+.yf .yg-garden__logo { position: absolute; z-index: 1; top: clamp(8px, 1.2cqw, 18px); left: 50%; width: var(--logo); transform: translateX(-50%); mix-blend-mode: screen; }
+.yg-garden__logo img { display: block; width: 100%; height: auto; filter: grayscale(1) invert(1) brightness(1.2); }
+.yg-garden__beds { position: absolute; right: 0; bottom: 0; left: 0; height: var(--bed); }
+.yg-garden__soil { position: absolute; z-index: 950; right: 0; bottom: 0; left: 0; height: 26px; background: #0a1c06; border-radius: 50% 50% 0 0 / 14px 14px 0 0; }
+.yg-garden__grass { position: absolute; right: 0; bottom: 8px; left: 0; height: 74px; background: repeat-x 0 100% / 180px 74px; }
+
+/* One flower: place and lean > grow > sway */
+.yg-fl { position: absolute; bottom: 10px; width: 80px; margin-left: -40px; transform: rotate(var(--lean, 0deg)); transform-origin: 50% 100%; transition: transform .7s cubic-bezier(.2, .9, .3, 1.2); pointer-events: none; }
+.yg-fl > div { transform: scale(.3, 0); transform-origin: 50% 100%; transition: transform 1.1s cubic-bezier(.2, .9, .3, 1.08) var(--wait, 0s); }
+.yg-fl svg { display: block; overflow: visible; transform-origin: 50% 100%; animation: yg-sway var(--sway, 5s) ease-in-out var(--from, 0s) infinite alternate; animation-play-state: paused; }
+.yg-fl .yg-fl__head { transform: scale(0); transition: transform .7s cubic-bezier(.3, 1.6, .5, 1) calc(var(--wait, 0s) + .65s); }
+.yg-fl.is-up > div { transform: none; }
+.yg-fl.is-up .yg-fl__head { transform: none; }
+.yg-garden.is-in .yg-fl svg { animation-play-state: running; }
+@keyframes yg-sway { from { transform: rotate(-1.7deg); } to { transform: rotate(1.9deg); } }
+
+/* Two bees, once the border is up */
+.yg-bee { position: absolute; z-index: 960; top: 52%; left: 0; width: 26px; opacity: 0; pointer-events: none; animation: yg-bee 21s linear 2.5s infinite; animation-play-state: paused; }
+.yg-bee + .yg-bee { top: 40%; width: 21px; animation-duration: 29s; animation-delay: 9s; animation-direction: reverse; }
+.yg-bee svg { display: block; width: 100%; overflow: visible; animation: yg-bob 1.3s ease-in-out infinite alternate; animation-play-state: paused; }
+.yg-bee + .yg-bee svg { scale: -1 1; }
+.yg-garden.is-in :is(.yg-bee, .yg-bee svg) { animation-play-state: running; }
+@keyframes yg-bee {
+    0% { opacity: 1; transform: translate(-40px, 10px); }
+    20% { transform: translate(18cqw, -34px); }
+    38% { transform: translate(36cqw, 26px); }
+    55% { transform: translate(55cqw, -8px); }
+    76% { transform: translate(78cqw, 34px); }
+    100% { opacity: 1; transform: translate(calc(100cqw + 40px), -30px); }
+}
+@keyframes yg-bob { from { transform: translateY(-5px) rotate(-6deg); } to { transform: translateY(5px) rotate(7deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .yg-fl, .yg-fl > div, .yg-fl .yg-fl__head { transition: none; }
+    .yg-fl svg { animation: none; }
+    .yg-bee { display: none; }
+}

@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="{{ asset('css/yg-live-footer.css') }}?v={{ \App\Support\AssetVersion::of('css/yg-live-footer.css') }}">
 @if (! empty($footer_home))
 <link rel="stylesheet" href="{{ asset('css/home-footer.css') }}?v={{ \App\Support\AssetVersion::of('css/home-footer.css') }}">
+<link rel="stylesheet" href="{{ asset('css/yg-footer-garden.css') }}?v={{ \App\Support\AssetVersion::of('css/yg-footer-garden.css') }}">
 @endif
 <footer class="yf{{ empty($footer_home) ? '' : ' yf--home' }}" id="site-footer">
     @if (! empty($footer_home))
@@ -71,6 +72,20 @@
         <p>@foreach ($yf['legal'] as $line){{ $line }}@if (! $loop->last)<br>@endif @endforeach</p>
         <p>Copyright &copy; YouGarden {{ now()->year }}</p>
     </div>
+    @if (! empty($footer_home))
+    {{-- Flower border: grows when scrolled to, and a click plants another flower. js/yg-footer-garden.js --}}
+    <div class="yg-garden" data-yg-garden>
+        <a class="yg-garden__logo" href="{{ route('demo.home') }}"><img src="{{ asset(\App\Cms\Documents::data('header')['logo']) }}" alt="YouGarden home" width="300" height="96" loading="lazy"></a>
+        <div aria-hidden="true">
+            <div class="yg-garden__grass" data-yg-grass></div>
+            <div class="yg-garden__beds" data-yg-beds></div>
+            <div class="yg-garden__soil"></div>
+            <div class="yg-bee"><svg viewBox="0 0 30 22"><g fill="#fff" opacity=".8"><ellipse cx="13" cy="5" rx="4" ry="6.5" transform="rotate(-22 13 5)"/><ellipse cx="18" cy="5" rx="3.4" ry="5.6" transform="rotate(14 18 5)"/></g><ellipse cx="15" cy="13.5" rx="10.5" ry="7" fill="#ffc62e"/><path d="M11 7.3c-1.6 4-1.6 8.4 0 12.4M16.5 6.7c-1.3 4.3-1.3 9.3 0 13.6" stroke="#2b1d0a" stroke-width="2.8" fill="none"/><circle cx="24.5" cy="12.5" r="4" fill="#2b1d0a"/><circle cx="25.8" cy="11.6" r="1" fill="#fff"/></svg></div>
+            <div class="yg-bee"><svg viewBox="0 0 30 22"><g fill="#fff" opacity=".8"><ellipse cx="13" cy="5" rx="4" ry="6.5" transform="rotate(-22 13 5)"/><ellipse cx="18" cy="5" rx="3.4" ry="5.6" transform="rotate(14 18 5)"/></g><ellipse cx="15" cy="13.5" rx="10.5" ry="7" fill="#ffc62e"/><path d="M11 7.3c-1.6 4-1.6 8.4 0 12.4M16.5 6.7c-1.3 4.3-1.3 9.3 0 13.6" stroke="#2b1d0a" stroke-width="2.8" fill="none"/><circle cx="24.5" cy="12.5" r="4" fill="#2b1d0a"/><circle cx="25.8" cy="11.6" r="1" fill="#fff"/></svg></div>
+        </div>
+    </div>
+    <script src="{{ asset('js/yg-footer-garden.js') }}?v={{ \App\Support\AssetVersion::of('js/yg-footer-garden.js') }}" defer></script>
+    @endif
 </footer>
 <script>
 document.querySelectorAll('[data-yf-toggle]').forEach(function (b) {
