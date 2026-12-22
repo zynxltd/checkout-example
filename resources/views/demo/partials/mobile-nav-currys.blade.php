@@ -66,12 +66,6 @@
                                 <span class="demo-mobile-nav__chev" aria-hidden="true"></span>
                             </a>
                         </li>
-                        <li class="pmm-legacy-season">
-                            <a href="{{ route('demo.christmas') }}" class="demo-mobile-nav__row demo-mobile-nav__row--link">
-                                <span class="demo-mobile-nav__label">Christmas</span>
-                                <span class="demo-mobile-nav__chev" aria-hidden="true"></span>
-                            </a>
-                        </li>
                         <li>
                             <a href="{{ route('demo.tv-live') }}" class="pmm__row demo-mobile-nav__row demo-mobile-nav__row--link">
                                 <img class="pmm__tv-logo" src="{{ asset('images/icons/icon-yg-tv.png') }}" alt="" width="44" height="44">

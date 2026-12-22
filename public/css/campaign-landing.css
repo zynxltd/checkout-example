@@ -554,3 +554,30 @@
   .cl-refine__field select { font-size: 16px; height: 42px; }
   .cl-refine__label { display: none; }
 }
+
+/* Words from the live category pages: the first lines in the banner, the rest behind Read more, and a section under the products */
+.cl-hero__sub { margin: 0; max-width: 34ch; color: inherit; font: 700 20px/1.3 var(--yg-body); text-wrap: balance; }
+.cl-hero .cl-hero__intro--live > * + * { margin-top: 12px; }
+.cl-hero__intro--live p { font-size: 17px; line-height: 1.5; }
+.cl-hero__intro--live h3 { margin: 0; font: 700 18px/1.3 var(--yg-body); }
+.cl-hero__intro--live a, .cl-about__text a { color: #264f1c; text-decoration: underline; text-underline-offset: 3px; }
+.cl-hero__intro--live[data-collapsed="true"] > :not(:first-child) { display: none; }
+.cl-hero__intro--live[data-collapsed="true"] > :first-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.cl-about { box-sizing: border-box; margin: 56px 0 24px; padding: 40px 0 0; border-top: 1px solid #dfe4da; color: #23301f; }
+.cl-about__title { margin: 0 0 20px; color: #17330f; font: 700 28px/1.2 var(--yg-heading); }
+.cl-about__text { columns: 2; column-gap: 56px; font-size: 17px; line-height: 1.6; }
+.cl-about__text > :first-child { margin-top: 0; }
+.cl-about__text h3 { margin: 24px 0 8px; color: #17330f; font: 700 20px/1.3 var(--yg-body); break-after: avoid; }
+.cl-about__text p { margin: 0 0 12px; orphans: 3; widows: 3; }
+@media (min-width: 761px) { /* open: the words take the whole banner */
+  .cl-hero:has(.cl-hero__intro--live[data-collapsed="false"]) { grid-template-columns: minmax(0, 1fr); }
+  .cl-hero:has(.cl-hero__intro--live[data-collapsed="false"]) .cl-hero__media { display: none; }
+  .cl-hero .cl-hero__intro--live[data-collapsed="false"] { columns: 2; column-gap: 48px; max-width: none; }
+}
+@media (max-width: 760px) {
+  .cl-hero__sub { font-size: 18px; }
+  .cl-hero__intro--live p { font-size: 16px; }
+  .cl-about { margin-top: 36px; padding-top: 28px; }
+  .cl-about__title { font-size: 24px; }
+  .cl-about__text { columns: auto; font-size: 16px; }
+}

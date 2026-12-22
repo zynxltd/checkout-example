@@ -14,12 +14,9 @@ class WishlistTest extends TestCase
             ->assertSeeInOrder(['Pair of holly trees', 'Purple Sensation'])->assertDontSee('NOPE')->assertDontSee('<b>', false);
     }
 
-    public function test_header_renders_saved_count_before_javascript_runs(): void
+    public function test_the_wishlist_is_in_the_account_menu_not_the_header(): void
     {
-        $this->get('/')->assertOk()->assertSee('data-wish-link title', false);
-        $this->withUnencryptedCookie('yg_wishlist', '511603.PA021..invalid!')
-            ->get('/')->assertOk()
-            ->assertSee('data-wish-count>2</span>', false);
+        $this->get('/')->assertOk()->assertDontSee('yh__util--wish', false)->assertSee('My wishlist <span class="yh__wish-count" data-wish-count>', false);
     }
 
     public function test_hearts_replace_quick_view_everywhere(): void

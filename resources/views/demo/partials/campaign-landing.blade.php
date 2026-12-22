@@ -29,13 +29,18 @@
             @endif
             <h1 class="cl-hero__title" id="cl-title">{{ $hero['title'] }}</h1>
             {{-- intro + SEO copy in one block: the intro shows, the rest opens in place with Read more --}}
+            @if (! empty($l['seo']['html']))
+                @if ($l['seo']['heading'] !== '')<h2 class="cl-hero__sub">{{ $l['seo']['heading'] }}</h2>@endif
+                <div class="cl-hero__intro cl-hero__intro--live" id="cl-seo-body" data-collapsed="true">{!! $l['seo']['html'] !!}</div>
+            @else
             <div class="cl-hero__intro" id="cl-seo-body" data-collapsed="true">
                 <p class="cl-hero__lede">{{ $hero['lede'] }}</p>
                 @foreach ($l['seo']['body'] ?? [] as $para)
                     <p class="cl-hero__more">{{ $para }}</p>
                 @endforeach
             </div>
-            @if (! empty($l['seo']['body']))
+            @endif
+            @if (! empty($l['seo']['body']) || ! empty($l['seo']['html']))
                 <button type="button" class="cl-hero__toggle" data-cl-more aria-expanded="false" aria-controls="cl-seo-body">Read more</button>
             @endif
         </div>
@@ -132,4 +137,10 @@
         </div>
     </section>
 
+    @if (! empty($l['seo']['more']))
+        <section class="cl-about" aria-label="{{ $l['seo']['more_heading'] ?: 'More about '.$hero['title'] }}">
+            @if ($l['seo']['more_heading'] !== '')<h2 class="cl-about__title">{{ $l['seo']['more_heading'] }}</h2>@endif
+            <div class="cl-about__text">{!! $l['seo']['more'] !!}</div>
+        </section>
+    @endif
 </div>

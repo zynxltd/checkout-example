@@ -347,3 +347,5 @@ html.yg601 .demo-size-guide-open { clear: both; display: flex; align-items: cent
   .club-pop ul { gap: 11px; padding: 18px; }
   .club-pop__foot { padding: 0 18px 18px; }
 }
+/* Key features: the size may wrap on phones rather than be cut off */
+@media (max-width: 599px) { html.yg601 body.demo-pdp--yg-live .yg601-feature--size span { white-space: normal; } }

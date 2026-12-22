@@ -30,7 +30,7 @@ class Documents
         'home' => ['Banners' => ['offers', 'delivery_bar'], 'Categories' => ['cats_title', 'cats', 'sale_tile'], 'Products and prices' => ['tabs', 'prices_title', 'prices'], 'Club and catalogue' => ['club', 'catalogue'], 'Reviews and welcome' => ['reviews', 'welcome'], 'Garden tips' => ['tips_title', 'tips'], 'Google' => ['page_title', 'seo_description', 'heading']],
         'product' => ['Name and price' => ['name', 'status', 'price', 'was_price', 'variant', 'in_stock', 'variants', 'tagline'], 'Pictures' => ['image', 'gallery', 'vimeo_id'], 'Words' => ['bullet_points', 'description', 'features', 'care', 'tips', 'delivery', 'planting_months', 'flowering_months', 'fruiting_months'], 'Where it shows' => ['categories', 'card_label', 'card_price', 'card_discount', 'also_bought', 'handpicked'], 'Reviews' => ['rating', 'reviews', 'popular_views'], 'Google' => ['seo_title', 'seo_description']],
         'page' => ['Content' => ['title', 'status', 'type', 'date', 'intro', 'image', 'body'], 'Google' => ['seo_title', 'seo_description']],
-        'category' => ['Name and banner' => ['title', 'status', 'intro', 'image', 'read_more'], 'Products' => ['match', 'products'], 'Google' => ['seo_title', 'seo_description']],
+        'category' => ['Name and banner' => ['title', 'status', 'intro', 'image', 'read_more'], 'Words' => ['seo_heading', 'seo_intro', 'seo_more_heading', 'seo_more'], 'Products' => ['match', 'products'], 'Google' => ['seo_title', 'seo_description']],
         'listing' => ['Top of the page' => ['title', 'kicker', 'lede', 'read_more', 'banner_image'], 'Products' => ['grid_title', 'products'], 'Filter buttons' => ['filters_label', 'filters'], 'Google' => ['page_title', 'seo_description']],
         'menu' => ['Menu buttons' => ['items'], 'New and Sale buttons' => ['buttons']],
         'menu-v2' => ['Menu buttons' => ['items'], 'New and Sale buttons' => ['buttons']],
@@ -164,7 +164,7 @@ class Documents
         if ($type === 'category' && ($c = Categories::all()[$id] ?? null)) {
             $own = Categories::pageRoute($id);
 
-            return $make($c['title'], self::fields('category'), $c, Categories::default($id), Categories::url($id), $own ? 'This category has a designed page of its own, under Pages. Edit its words and products there.' : '', 'categories');
+            return $make($c['title'], self::fields('category'), Categories::withLive($c), ($default = Categories::default($id)) ? Categories::withLive($default) : null, Categories::url($id), $own ? 'This category has a designed page of its own, under Pages. Edit its words and products there.' : '', 'categories');
         }
 
         return null;
@@ -323,7 +323,9 @@ class Documents
                 'seo_title' => S::field('text', 'Browser and Google title'), 'seo_description' => S::field('area', 'Google description', ['max' => 400]),
             ],
             'category' => [
-                'title' => S::field('text', 'Name', ['required' => true, 'max' => 100]), 'status' => $status, 'intro' => S::field('area', 'Introduction'), 'image' => S::field('image', 'Banner picture', ['help' => 'Leave empty to use the first product.']),
+                'title' => S::field('text', 'Name', ['required' => true, 'max' => 100]), 'status' => $status, 'intro' => S::field('area', 'Short introduction', ['help' => 'Leave empty to show the introduction under Words.']), 'image' => S::field('image', 'Banner picture', ['help' => 'Leave empty to use the first product.']),
+                'seo_heading' => S::field('text', 'Banner: heading', ['max' => 200]), 'seo_intro' => S::field('html', 'Banner: introduction', ['help' => 'The start shows; the rest opens with Read more.']),
+                'seo_more_heading' => S::field('text', 'Under the products: heading', ['max' => 200]), 'seo_more' => S::field('html', 'Under the products: text', ['tall' => true]),
                 'match' => S::field('text', 'Find products with these words in the name', ['help' => 'Separate with commas. Sub-categories are always included.']),
                 'products' => S::field('products', 'Or pick the products', ['help' => 'When you pick any here, only these show.']),
                 'read_more' => S::field('lines', 'Read more text', ['help' => 'One paragraph per line.']),

@@ -12,15 +12,6 @@
             <a class="{{ $button['colour'] === 'red' ? 'pmm__sale' : 'pmm__new' }}" href="{{ $button['url'] }}">{{ $button['label'] }}</a>
         @endforeach
     </div>
-    <details class="pmm__group pmm__season">
-        <summary class="demo-mobile-nav__row">Christmas</summary>
-        <ul>
-            <li><a href="{{ route('demo.christmas') }}">Shop all Christmas</a></li>
-            @foreach (\App\Cms\Categories::children('outdoor-living/gifts/christmas') as $path)
-                <li><a href="{{ \App\Cms\Categories::url($path) }}">{{ str_ends_with($path, '/trees-wreaths-garlands-and-plants') ? 'Trees, wreaths, garlands & plants' : \App\Cms\Categories::find($path)['title'] }}</a></li>
-            @endforeach
-        </ul>
-    </details>
     <ul class="demo-mobile-nav__list" role="list">
         @foreach ($mobileDepartments as $item)
             <li>

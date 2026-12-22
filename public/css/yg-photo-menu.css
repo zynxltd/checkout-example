@@ -84,7 +84,6 @@
 .pmm__group li a { display: flex; align-items: center; min-height: 46px; padding: 0 20px; color: #16330f; font-size: 17px; text-decoration: none; }
 
 /* Mobile drawer */
-.nav-photo .pmm-legacy-season { display: none; }
 .nav-photo #demo-mobile-nav .demo-mobile-nav__head { background: #f2e7d8; padding: 10px 16px; }
 .nav-photo #demo-mobile-nav .demo-mobile-nav__title { font: 700 23px/1.2 var(--yg-heading); color: #16330f; }
 .nav-photo #demo-mobile-nav .demo-mobile-nav__close { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; margin: 0; background: white; border-radius: 50%; }
@@ -98,8 +97,6 @@
 .pmm__personal { gap: 8px; margin-block: 12px; flex-wrap: wrap; }
 .pmm__personal a { padding: 0 6px; gap: 5px; border-radius: 12px; background: #edf4e9; }
 .pmm__personal .pmm__club { background: #822880; color: white; }
-.pmm__season { margin: 0 16px 6px; border-radius: 12px; overflow: hidden; }
-#demo-mobile-nav .pmm__season summary { min-height: 46px; color: #fff; background: #a90b02; font: 700 24px/1.1 var(--yg-heading); }
 .nav-photo #demo-mobile-nav .pmm__row { min-height: 56px; padding-block: 6px; border-bottom: 1px solid #edf0e9; }
 .nav-photo #demo-mobile-nav .pmm__row img { width: 44px; height: 44px; }
 .nav-photo #demo-mobile-nav .pmm__row .demo-mobile-nav__label { color: #16330f; font-size: 17px; }

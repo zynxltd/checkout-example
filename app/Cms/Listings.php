@@ -91,7 +91,7 @@ class Listings
 
         return [
             'hero' => ['kicker' => $doc['kicker'], 'title' => $doc['title'], 'lede' => $doc['lede'], 'mosaic' => [$doc['banner_image']]] + $l['hero'],
-            'seo' => ['body' => $doc['read_more']], 'cats_label' => $doc['filters_label'], 'cats' => $doc['filters'],
+            'seo' => ['body' => $doc['read_more']] + self::below(['perennials' => 'garden-plants/perennial-plants-and-flowers', 'christmas' => 'outdoor-living/gifts/christmas', 'new' => 'new'][$key] ?? ''), 'cats_label' => $doc['filters_label'], 'cats' => $doc['filters'],
             'grid_title' => $max > 0 ? 'Sale offers under £'.$max : $doc['grid_title'], 'products' => array_values($products),
             'page_title' => $doc['page_title'], 'seo_description' => $doc['seo_description'],
         ] + $l;
@@ -121,6 +121,7 @@ class Listings
     /** Any other category. @param array<string, mixed> $c @return array<string, mixed> */
     public static function category(array $c): array
     {
+        $c = Categories::withLive($c);
         $path = $c['path'];
         $skus = Categories::skus($path);
         $note = '';
@@ -158,8 +159,9 @@ class Listings
             'key' => 'category', 'crumb' => $c['title'], 'crumbs' => Categories::crumbs($path),
             'doc' => ['kicker' => Categories::parent($path) ? Categories::all()[Categories::parent($path)]['title'] : 'Shop', 'title' => $c['title'],
                 'lede' => $c['intro'] ?: 'Easy-to-grow plants and garden favourites, picked by our growers and delivered to your door.', 'read_more' => $c['read_more'], 'filters_label' => 'Shop by type',
-                'page_title' => ($c['seo_title'] ?: $c['title'].' | YouGarden'), 'seo_description' => $c['seo_description'] ?: $c['intro']],
+                'page_title' => str_contains($c['seo_title'], 'YouGarden') ? $c['seo_title'] : ($c['seo_title'] ?: $c['title']).' | YouGarden', 'seo_description' => $c['seo_description'] ?: $c['intro']],
             'cats' => $cats ? [['label' => 'All', 'filter' => 'all', 'image' => $image], ...$cats] : [],
+            'seo' => ['heading' => $c['seo_heading'], 'html' => $c['intro'] === '' && ! $c['read_more'] ? $c['seo_intro'] : '', 'more_heading' => $c['seo_more_heading'], 'more' => $c['seo_more']],
             'products' => $products, 'grid_title' => $note === '' ? 'All '.lcfirst($c['title']) : 'You might also like', 'image' => $image, 'note' => $note, 'first_sort' => 'Recommended',
         ]);
     }
@@ -191,7 +193,7 @@ class Listings
         return [
             'crumb' => $hub['title'],
             'hero' => ['kicker' => '', 'title' => $hub['title'], 'lede' => $hub['subtitle'], 'mosaic' => [$hub['banner_image']]],
-            'seo' => ['body' => $hub['seo_intro']],
+            'seo' => ['body' => $hub['seo_intro']] + self::below('garden-plants'),
             'cats_label' => 'Shop by type', 'cats' => $hub['tiles'],
             'refine' => [
                 ['id' => 'type', 'label' => 'Type', 'options' => $types],
@@ -200,6 +202,14 @@ class Listings
             'grid_title' => 'All '.strtolower($hub['title']), 'products' => array_values($products), 'faqs' => $hub['faqs'],
             'page_title' => $hub['page_title'], 'seo_description' => $hub['seo_description'],
         ] + $l;
+    }
+
+    /** The words under the products on a designed page. @return array<string, string> */
+    private static function below(string $path): array
+    {
+        $c = $path === '' ? null : Categories::live($path);
+
+        return $c ? ['more_heading' => $c['more_heading'], 'more' => $c['more']] : [];
     }
 
     /** /search @return array<string, mixed> */
@@ -233,7 +243,7 @@ class Listings
         return [
             'key' => $x['key'], 'crumb' => $x['crumb'], 'crumbs' => $x['crumbs'] ?? [['label' => 'Home', 'url' => route('demo.home', [], false)]],
             'hero' => ['kicker' => $d['kicker'], 'title' => $d['title'], 'lede' => $d['lede'], 'mosaic' => array_filter([$x['image']])],
-            'seo' => ['body' => $d['read_more']], 'cats_label' => $d['filters_label'], 'cats' => $x['cats'], 'note' => $x['note'] ?? '',
+            'seo' => ['body' => $d['read_more']] + ($x['seo'] ?? []), 'cats_label' => $d['filters_label'], 'cats' => $x['cats'], 'note' => $x['note'] ?? '',
             'sort' => [['value' => 'order', 'label' => $x['first_sort']], ['value' => 'price-asc', 'label' => 'Price: low to high'], ['value' => 'price-desc', 'label' => 'Price: high to low'], ['value' => 'discount', 'label' => 'Biggest saving'], ['value' => 'rating', 'label' => 'Top rated'], ['value' => 'name', 'label' => 'Name A–Z']],
             'grid_title' => $x['grid_title'], 'products' => $x['products'], 'page_title' => $d['page_title'], 'seo_description' => $d['seo_description'],
         ];

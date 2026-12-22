@@ -81,12 +81,21 @@
     .nav-photo .yh__main-inner { padding: 12px var(--yh-side) 4px; row-gap: 12px; }
     .nav-photo .yh .yh__burger { width: 44px; height: 44px; border-radius: 50%; background: #fff; }
     .nav-photo .yh__burger-txt { display: none; }
-    .nav-photo .yh__utils { gap: 10px; }
+    .nav-photo .yh__utils { gap: 10px; margin-left: auto; }
+    /* The logo is centred on the screen, whatever is either side of it */
+    .nav-photo .yh__main-inner { position: relative; }
+    .nav-photo .yh__logo { --w: min(150px, 100vw - 236px); position: absolute; top: 12px; left: calc(50% - var(--w) / 2); display: flex; align-items: center; width: var(--w); height: 44px; } /* no transform: it would show the white behind the logo */
+    .nav-photo .yh__logo img { width: 100%; }
     .nav-photo .yh .yh__util { width: 44px; height: 44px; }
     .nav-photo .yh .yh__basket .yh__util--basket, .nav-photo .yh .yh__basket .yh__util--basket:hover { background: none; }
     .nav-photo .yh .yh__basket .yh__util--basket .yh__ico--basket { width: 44px !important; height: 44px !important; }
     .nav-photo .yh .yh__basket .yh__util--basket .yh__ico--basket img { width: 44px; }
     .nav-photo .yh .yh__search .demo-header__search-input { height: 50px; font-size: 16px; }
+}
+@media (max-width: 359.98px) {
+    .nav-photo .yh { --yh-side: 12px; }
+    .nav-photo .yh__utils { gap: 2px; }
+    .nav-photo .yh__logo { --w: calc(100vw - 210px); }
 }
 /* Phones and tablets: one promise at a time. With reduced motion, the first one stays */
 @media (max-width: 1000px) {

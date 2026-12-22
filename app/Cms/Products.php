@@ -195,7 +195,7 @@ class Products
             'tagline' => $p['tagline'], 'rating' => $p['rating'], 'reviews' => $p['reviews'], 'popular_views' => $p['popular_views'], 'vimeo_id' => $p['vimeo_id'] ?: null,
             'badge' => $live['badge'] ?? '', 'preorder' => $live['preorder'] ?? '', 'size_guide' => ! empty($live['size_guide']),
             'variants' => $variants, 'gallery' => $gallery, 'breadcrumb' => $crumb, 'bullet_points' => $points,
-            'features' => array_map(static fn (array $f): array => ['label' => $f['label'], 'img' => $f['image'] ? asset($f['image']) : '', 'html' => e($f['label'])], $p['features']),
+            'features' => array_map(static fn (array $f): array => ['label' => $f['label'], 'img' => $f['image'] ? asset($f['image']) : '', 'html' => preg_replace('~\s+(?=(?:Height|Width|Spread|Depth):)~', '<br>', e($f['label']))], $p['features']),
             'plant_calendar' => $calendar, 'content_sections' => $sections,
             'also_bought' => array_map(static function (array $r): array {
                 $v = self::mainPack($r);

@@ -48,7 +48,24 @@ class Categories
     /** @return array<string, mixed> */
     public static function blank(string $path, string $title): array
     {
-        return ['path' => $path, 'title' => $title, 'status' => 'live', 'intro' => '', 'image' => '', 'match' => self::words($title), 'products' => [], 'read_more' => [], 'seo_title' => '', 'seo_description' => ''];
+        return ['path' => $path, 'title' => $title, 'status' => 'live', 'intro' => '', 'image' => '', 'match' => self::words($title), 'products' => [], 'read_more' => [], 'seo_heading' => '', 'seo_intro' => '', 'seo_more_heading' => '', 'seo_more' => '', 'seo_title' => '', 'seo_description' => ''];
+    }
+
+    /** Words from the category's page on yougarden.com: heading, intro, more_heading, more, title, description. @return array<string, string>|null */
+    public static function live(string $path): ?array
+    {
+        return Cms::make()->remember('category-content', static fn (): array => json_decode((string) file_get_contents(base_path('data/category-content.json')), true) ?: [])[$path] ?? null;
+    }
+
+    /** Fills the words left empty with those from the live site. @param array<string, mixed> $c @return array<string, mixed> */
+    public static function withLive(array $c): array
+    {
+        $live = self::live($c['path']) ?? [];
+        foreach (['seo_heading' => 'heading', 'seo_intro' => 'intro', 'seo_more_heading' => 'more_heading', 'seo_more' => 'more', 'seo_title' => 'title', 'seo_description' => 'description'] as $field => $from) {
+            $c[$field] = ($c[$field] ?? '') ?: ($live[$from] ?? '');
+        }
+
+        return $c;
     }
 
     /** @return array<string, mixed>|null */
