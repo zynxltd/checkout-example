@@ -7,7 +7,7 @@ use App\Cms\Links;
 use App\Cms\Products;
 
 /**
- * Version 2 of the category menu, the default. ?menu=v1, or Prototype tools > Menu, shows version 1. Edited in the CMS as "menu-v2".
+ * Version 2 of the category menu, the default. ?menu=v1 on a link shows version 1. Edited in the CMS as "menu-v2".
  *
  * Built from GA4, 1 Jan - 21 Dec 2026. Page views include sub-pages. Sales are the share of the 1,000 best-selling products
  * (73% of all product sales), put into types by product name, so they are a guide:

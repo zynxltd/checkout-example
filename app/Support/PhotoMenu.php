@@ -9,9 +9,6 @@ namespace App\Support;
  */
 class PhotoMenu
 {
-    /** Which version this browser sees: "v1", or anything else for version 2 (the default). Set by ?menu= and Prototype tools > Menu */
-    public const COOKIE = 'yg_menu';
-
     private const YG = 'https://www.yougarden.com';
 
     private const GP = '/garden-plants/';
@@ -20,9 +17,10 @@ class PhotoMenu
 
     private const FV = '/grow-your-own-fruit-and-veg/';
 
+    /** Version 2 is the menu. ?menu=v1 on a link shows the earlier one, for that page only */
     public static function isV2(): bool
     {
-        return (request()->query('menu') ?? request()->cookie(self::COOKIE)) !== 'v1';
+        return request()->query('menu') !== 'v1';
     }
 
     /** The menu as edited in the CMS (document "menu", or "menu-v2"). @return array<int, array<string, mixed>> */

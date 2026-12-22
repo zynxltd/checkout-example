@@ -173,7 +173,7 @@ class Documents
     private const HELP = [
         'home' => 'Set dates on each banner or leave both blank to use its seasonal setting. If no banners are active, the homepage skips the hero.',
         'menu-v2' => 'The menu shoppers see, ordered by GA4 views and sales. Each row is one button on the green bar. Open one to change its photos, offer and columns of links.',
-        'menu' => 'Version 1, the earlier menu. See it with ?menu=v1 at the end of a link, or in Prototype tools > Menu. Each row is one button on the green bar. Open one to change its photos, offer and columns of links.',
+        'menu' => 'Version 1, the earlier menu. See it with ?menu=v1 at the end of a link. Each row is one button on the green bar. Open one to change its photos, offer and columns of links.',
         'listing/sale' => 'Words in "Filters" link a product to the round filter buttons, for example: garden clearance.',
         'listing/price' => 'Products are added by themselves, from their prices. Use {price} where the amount should go.',
         'settings' => 'These apply to the whole site.',

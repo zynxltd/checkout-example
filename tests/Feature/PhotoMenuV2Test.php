@@ -12,8 +12,7 @@ class PhotoMenuV2Test extends TestCase
     {
         $this->get('/garden-plants')->assertOk()->assertSee('pm--v2', false)->assertSee('Shop all bedding');
         $this->get('/garden-plants?menu=v1')->assertOk()->assertDontSee('pm--v2', false);
-        $this->withUnencryptedCookie('yg_menu', 'v1')->get('/garden-plants')->assertOk()->assertDontSee('pm--v2', false);
-        $this->withUnencryptedCookie('yg_menu', 'v1')->get('/garden-plants?menu=v2')->assertOk()->assertSee('pm--v2', false);
+        $this->withUnencryptedCookie('yg_menu', 'v1')->get('/garden-plants')->assertOk()->assertSee('pm--v2', false)->assertDontSee('V2 (GA4)');
     }
 
     public function test_every_link_goes_to_a_real_page_and_every_menu_is_complete(): void
