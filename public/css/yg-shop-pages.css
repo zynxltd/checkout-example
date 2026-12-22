@@ -84,8 +84,8 @@
     .cl-cat__label { font-size: 16px; }
 }
 @media (min-width: 1101px) { .cl-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1180px) { .cl-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } } /* laptops too, like the product rows on the homepage */
 @media (min-width: 1680px) {
-    .cl-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
     .cl-hero { --h: 350px; }
     .cl-hero__title { font-size: 46px; }
 }
