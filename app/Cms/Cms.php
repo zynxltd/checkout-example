@@ -151,7 +151,7 @@ class Cms
 
     private static function path(string $key, string $folder = 'content'): string
     {
-        if (! preg_match('~^[a-z]+(/[A-Za-z0-9][A-Za-z0-9/_-]*)?$~', $key)) {
+        if (! preg_match('~^[a-z][a-z0-9-]*(/[A-Za-z0-9][A-Za-z0-9/_-]*)?$~', $key)) {
             throw new RuntimeException('Invalid CMS key.');
         }
         [$type, $id] = array_pad(explode('/', $key, 2), 2, null);

@@ -1,10 +1,15 @@
 {{-- New category menu, desktop. Opening, keyboard and closing come from yg-header-v2.js (same .yh__item markup). Data: App\Support\PhotoMenu · Styles: css/yg-photo-menu.css --}}
-<ul class="yh__list pm">
+@php($v2 = \App\Support\PhotoMenu::isV2())
+<ul class="yh__list pm{{ $v2 ? ' pm--v2' : '' }}">
     @foreach (\App\Support\PhotoMenu::items() as $item)
         <li class="yh__item has-panel pm__{{ $item['id'] }}" data-yh-item>
             <a class="yh__top" href="{{ $item['url'] }}" aria-expanded="false" aria-controls="{{ $item['id'] }}">{{ $item['label'] }}<span class="yh__ico yh__caret" aria-hidden="true">{!! $yhIcons['chev'] !!}</span></a>
             <div class="yh__panel" id="{{ $item['id'] }}" role="region" aria-label="{{ $item['label'] }}">
                 <div class="pm__in">
+                    @if ($v2)
+                        {{-- Version 2: the whole range first. Most visits to a department stop at its main page --}}
+                        <div class="pm__head"><strong>{{ $item['label'] }}</strong><a class="pm__shop" href="{{ $item['url'] }}">Shop all {{ $item['label'] === 'More plants' ? 'garden plants' : lcfirst($item['label']) }}</a></div>
+                    @endif
                     <div class="pm__lead">
                         <ul class="pm__photos">
                             @foreach ($item['photos'] as $p)
@@ -30,7 +35,7 @@
                             </div>
                         @endforeach
                     </div>
-                    <a class="pm__all" href="{{ $item['url'] }}">Shop all{{ $item['label'] === 'All plants' ? ' plants' : ' '.lcfirst($item['label']) }}</a>
+                    @unless ($v2)<a class="pm__all" href="{{ $item['url'] }}">Shop all{{ $item['label'] === 'All plants' ? ' plants' : ' '.lcfirst($item['label']) }}</a>@endunless
                 </div>
             </div>
         </li>

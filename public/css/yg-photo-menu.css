@@ -41,6 +41,14 @@
 .pm__offer span { position: relative; display: flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 10px; background: #fff; color: #264f1c; font-size: 16px; font-weight: 700; }
 .pm__offer:hover span { background: #ccea81; }
 
+/* Version 2: "Shop all" first, and a shorter panel */
+.pm__head { display: flex; align-items: center; gap: 20px; margin-bottom: 18px; }
+.pm__head strong { font-family: var(--yg-heading); font-size: 26px; line-height: 1.1; }
+.pm .pm__head .pm__shop { padding: 6px 0; color: #264f1c !important; font-size: 16px; font-weight: 700; text-decoration: underline !important; text-underline-offset: 4px; }
+.pm .pm__head .pm__shop:hover { text-decoration-thickness: 2px !important; }
+.pm .pm__shop:focus-visible { outline: 3px solid #69a638; outline-offset: 2px; }
+.pm--v2 .pm__in { padding-top: 20px; }
+
 /* Small laptops: Houseplants is inside All plants */
 @media (min-width: 1001px) and (max-width: 1279.98px) {
     .pm__photo-houseplants { display: none; }

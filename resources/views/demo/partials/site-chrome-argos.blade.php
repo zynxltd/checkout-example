@@ -53,6 +53,9 @@
 <script>
 (function (html) {
     html.classList.toggle('nav-photo', ! /[?&]menu=current/.test(location.search));
+    // ?menu=v2 shows version 2 and ?menu=v1 goes back; the choice is kept in this browser (App\Support\PhotoMenu::isV2)
+    var menu = /[?&]menu=(v[12])\b/.exec(location.search);
+    if (menu) document.cookie = '{{ \App\Support\PhotoMenu::COOKIE }}=' + menu[1] + '; path=/; max-age=' + (menu[1] === 'v2' ? 31536000 : 0) + '; samesite=lax';
     // Menu photos load the first time a menu is opened
     var load = function (box) { box.querySelectorAll('img[data-src]').forEach(function (i) { i.src = i.dataset.src; i.removeAttribute('data-src'); }); };
     ['mouseover', 'focusin'].forEach(function (type) {
@@ -107,7 +110,7 @@
 
             <div class="yh__utils">
                 <a class="yh__util yh__util--tv" href="{{ route('demo.tv-live') }}" aria-label="YouGarden TV, watch live">
-                    <span class="yh__ico" aria-hidden="true">{!! $yhIcons['play'] !!}</span>
+                    <span class="yh__ico" aria-hidden="true"><img src="{{ asset('images/icons/icon-yg-tv.png') }}" alt="" width="34" height="34"></span>
                     <span class="yh__util-text"><span class="yh__util-label"><span class="yh__long">YouGarden </span>TV</span></span>
                 </a>
 
@@ -122,9 +125,15 @@
                     </span>
                 </a>
 
-                {{-- Shows once something is saved, so the header stays clean --}}
-                <a class="yh__util yh__util--wish" href="{{ route('demo.wishlist') }}" data-wish-link hidden title="Wishlist">
-                    <span class="yh__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 20.3S3.8 15.2 3.8 9.4A4.5 4.5 0 0 1 12 6.8a4.5 4.5 0 0 1 8.2 2.6c0 5.8-8.2 10.9-8.2 10.9z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span class="yh__badge" data-wish-count></span></span>
+                {{-- Match yg-wishlist.js before first paint so saved items never displace the search and account links. --}}
+                @php
+                    $savedSkus = request()->cookie(\App\Http\Controllers\WishlistController::COOKIE);
+                    $wishCount = is_string($savedSkus)
+                        ? count(preg_grep('/^[A-Za-z0-9]+$/D', explode('.', $savedSkus)))
+                        : 0;
+                @endphp
+                <a class="yh__util yh__util--wish" href="{{ route('demo.wishlist') }}" data-wish-link @if (!$wishCount)hidden @endif title="Wishlist">
+                    <span class="yh__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 20.3S3.8 15.2 3.8 9.4A4.5 4.5 0 0 1 12 6.8a4.5 4.5 0 0 1 8.2 2.6c0 5.8-8.2 10.9-8.2 10.9z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span class="yh__badge" data-wish-count>{{ $wishCount ?: '' }}</span></span>
                     <span class="yh__util-text"><span class="yh__util-label">Wishlist</span></span>
                 </a>
 

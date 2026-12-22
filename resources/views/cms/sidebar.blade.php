@@ -3,7 +3,7 @@
         'Content' => ['home', 'pages', 'hub', 'club', 'tv'],
         'Catalogue' => ['products', 'categories', 'import'],
         'Collections' => [],
-        'Site layout' => ['header', 'menu', 'footer', 'texts'],
+        'Site layout' => ['header', 'menu', 'menu-v2', 'footer', 'texts'],
         'Tools' => ['pictures', 'settings'],
     ];
     $links = [
@@ -14,7 +14,7 @@
     foreach (['products' => 'Products', 'categories' => 'Categories', 'pages' => 'Pages & blog'] as $type => $label) {
         $links[$type] = [$label, route('cms.list', $type), $listType === $type];
     }
-    $labels = ['header' => 'Header & USPs', 'menu' => 'Navigation menu', 'texts' => 'Basket, account & search', 'club' => 'Discount Club'];
+    $labels = ['header' => 'Header & USPs', 'menu' => 'Navigation menu', 'menu-v2' => 'Navigation menu v2', 'texts' => 'Basket, account & search', 'club' => 'Discount Club'];
     foreach (\App\Cms\Documents::SINGLE as $key => [$name, $group]) {
         $links[$key] = [$labels[$key] ?? $name, route('cms.edit', $key), $here === $key];
         if ($group === 'Shop') {
@@ -35,6 +35,7 @@
         'import' => 'M12 16V3M6 9l6-6 6 6M3 15v6h18v-6',
         'header' => 'M3 4h18v16H3zM3 10h18M7 7h3',
         'menu' => 'M4 6h16M4 12h16M4 18h16',
+        'menu-v2' => 'M4 6h16M4 12h16M4 18h16',
         'footer' => 'M3 4h18v16H3zM3 14h18M7 17h3',
         'texts' => 'M4 6V4h16v2M12 4v16M8 20h8',
         'pictures' => 'M3 4h18v16H3zM3 17l5-5 4 4 4-5 5 6M9 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0',
