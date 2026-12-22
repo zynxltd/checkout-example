@@ -2,7 +2,6 @@
 @php
     $ms = $mobile_shop;
     $money = fn (float $v): string => '£'.number_format($v, 2);
-    $hideClub = ! empty($cart['club_member']) || ! empty($cart['club_in_cart']);
 @endphp
 {{-- Full-width hero (desktop). ?hero=boxed in the link shows the boxed one --}}
 <main class="ms{{ request('hero') === 'boxed' ? '' : ' ms--hero-full' }}{{ request('visitor') === 'returning' ? ' ms--returning' : '' }}" data-ms>
@@ -148,13 +147,13 @@
 
     {{-- Club and catalogue, side by side on desktop --}}
     <div class="ms-banners">
-    {{-- Same banner as yougarden.com; hidden for Club members and when Club is in the basket --}}
+    {{-- Same banner as yougarden.com --}}
     @if ($ms['club']['image'] === '/images/home-preview/mobile-shop/club-banner.webp')
-        <a class="ms-club-banner" href="{{ $ms['club']['url'] }}" data-ms-club @if ($hideClub) hidden @endif>
+        <a class="ms-club-banner" href="{{ $ms['club']['url'] }}">
             <img src="{{ asset($ms['club']['image']) }}" alt="{{ $ms['club']['title'] }} {{ $ms['club']['offer'] }} {{ $ms['club']['line'] }}. {{ $ms['club']['button'] }}" width="1300" height="510" loading="lazy">
         </a>
     @else
-        <a class="ms-club" href="{{ $ms['club']['url'] }}" data-ms-club @if ($hideClub) hidden @endif>
+        <a class="ms-club" href="{{ $ms['club']['url'] }}">
             <img class="ms-club__photo" src="{{ asset($ms['club']['image']) }}" alt="" width="813" height="510" loading="lazy">
             <span class="ms-club__copy"><strong>{{ $ms['club']['title'] }}</strong><b>{{ $ms['club']['offer'] }}</b><span>{{ $ms['club']['line'] }}</span><em>{{ $ms['club']['button'] }}</em></span>
         </a>
@@ -467,12 +466,6 @@
     // New or returning visitor. Returning: the product tabs start with Recently viewed, and open on it
     viewedTab.hidden = !root.classList.contains('ms--returning') || !viewedRail.children.length;
     select(tabs.filter(function (t) { return !t.hidden; })[0]);
-
-    // Club banner goes once Club is in the basket
-    document.addEventListener('yg:cart-updated', function (e) {
-        var cart = e.detail || {}, box = root.querySelector('[data-ms-club]');
-        if (box && cart.subtotal != null) box.hidden = !!(cart.club_member || cart.club_in_cart);
-    });
 })();
 </script>
 @endpush

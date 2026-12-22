@@ -12,8 +12,8 @@
 .nav-photo .yh .yh__util--tv .yh__ico { box-shadow: inset 0 0 0 1.5px #cfd8c8; }
 .nav-photo .yh.is-scrolled::before { opacity: 1; }
 
-/* The promises: the same colour as the words beside the icons, on a stone strip */
-.nav-photo .yh__promises { position: relative; display: flex; align-items: center; justify-content: space-between; height: var(--yh-strip); padding: 0 max(var(--yh-side), calc((100% - 1440px) / 2 + var(--yh-side))); background: var(--yg-stone, #f2e7d8); color: #23301f; }
+/* The promises: the same colour as the words beside the icons, on the header's white */
+.nav-photo .yh__promises { position: relative; display: flex; align-items: center; justify-content: space-between; height: var(--yh-strip); padding: 0 max(var(--yh-side), calc((100% - 1440px) / 2 + var(--yh-side))); background: var(--yh-stone); color: #23301f; }
 .yh__promises p { display: flex; align-items: center; justify-content: center; gap: 9px; margin: 0; font-size: 14.5px; font-weight: 700; line-height: 1; white-space: nowrap; }
 .yh__promises img { width: auto; height: 23px; }
 .yh__club-star { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #812881; }
