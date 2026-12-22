@@ -24,7 +24,9 @@
     {{-- ---------- hero ---------- --}}
     <section class="cl-hero" aria-labelledby="cl-title">
         <div class="cl-hero__copy">
-            <p class="cl-hero__kicker">{{ $hero['kicker'] }}</p>
+            @if ($hero['kicker'] !== '')
+                <p class="cl-hero__kicker">{{ $hero['kicker'] }}</p>
+            @endif
             <h1 class="cl-hero__title" id="cl-title">{{ $hero['title'] }}</h1>
             {{-- intro + SEO copy in one block: the intro shows, the rest opens in place with Read more --}}
             <div class="cl-hero__intro" id="cl-seo-body" data-collapsed="true">
@@ -52,6 +54,14 @@
         <h2 class="cl-cats__title">{{ $l['cats_label'] }}</h2>
         <div class="cl-cats__track" role="group" aria-label="{{ $l['cats_label'] }}">
             @foreach ($l['cats'] as $cat)
+                {{-- With a link of its own (/garden-plants) a tile opens that category instead of filtering --}}
+                @if (! empty($cat['url']))
+                    <a class="cl-cat" href="{{ $cat['url'] }}">
+                        <span class="cl-cat__img"><img src="{{ $img($cat['image']) }}" alt="" width="300" height="300" decoding="async"></span>
+                        <span class="cl-cat__label">{{ $cat['label'] }}</span>
+                    </a>
+                    @continue
+                @endif
                 <button type="button" class="cl-cat{{ $loop->first ? ' is-on' : '' }}" data-cl-filter="{{ $cat['filter'] }}" aria-pressed="{{ $loop->first ? 'true' : 'false' }}">
                     <span class="cl-cat__img"><img src="{{ $img($cat['image']) }}" alt="" width="120" height="120" loading="lazy" decoding="async"></span>
                     <span class="cl-cat__label">{{ $cat['label'] }}</span>

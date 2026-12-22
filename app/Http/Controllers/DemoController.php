@@ -862,11 +862,11 @@ class DemoController extends Controller
     }
 
     /** @param array<string, mixed> $landing */
-    public static function listing(array $landing): View
+    public static function listing(array $landing, string $view = 'demo.campaign-page'): View
     {
         DemoCart::seed();
 
-        return view('demo.campaign-page', [
+        return view($view, [
             'cart' => DemoCart::state(),
             'shop_menu' => DemoArgosNav::shopMenu(),
             'trending_links' => DemoArgosNav::trendingLinks(),

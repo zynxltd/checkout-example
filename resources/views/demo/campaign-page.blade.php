@@ -25,6 +25,7 @@
 
     <main class="demo-campaign-main">
         @include('demo.partials.campaign-landing', ['landing' => $landing])
+        @yield('below_products')
     </main>
 
     @include('demo.partials.site-shell-footer')

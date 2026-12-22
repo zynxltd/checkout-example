@@ -21,9 +21,9 @@
 .nav-photo .yh .yh__search .demo-header__search-input { border: 0; background: #fff; font-family: var(--yg-body); }
 .nav-photo .yh .yh__util .yh__ico, .nav-photo .yh .yh__basket .yh__util--basket .yh__ico--basket { width: 44px !important; height: 44px !important; padding: 10px; border-radius: 50%; background: #fff; }
 .nav-photo .yh .yh__util--club .yh__ico { padding: 9px; background: #812881; }
-.nav-photo .yh .yh__basket .yh__util--basket .yh__ico--basket { padding: 0; }
-.nav-photo .yh .yh__basket .yh__util--basket .yh__ico--basket img { width: 31px; height: auto; }
-.nav-photo .yh .yh__basket .yh__badge--mobile:not([hidden]) { top: -4px; right: -5px; }
+.nav-photo .yh .yh__basket .yh__util--basket .yh__ico--basket { width: 54px !important; height: 48px !important; padding: 0; border-radius: 0; background: none; } /* no circle: the wheelbarrow is too detailed to read any smaller */
+.nav-photo .yh .yh__basket .yh__util--basket .yh__ico--basket img { width: 54px; height: auto; mix-blend-mode: multiply; } /* its soft shadow is on white */
+.nav-photo .yh .yh__basket .yh__badge--mobile:not([hidden]) { top: -5px; right: -6px; }
 
 @media (min-width: 1001px) {
     /* The stone ends half way down the menu bar, on every page */
@@ -81,6 +81,9 @@
     .nav-photo .yh__burger-txt { display: none; }
     .nav-photo .yh__utils { gap: 10px; }
     .nav-photo .yh .yh__util { width: 44px; height: 44px; }
+    .nav-photo .yh .yh__basket .yh__util--basket, .nav-photo .yh .yh__basket .yh__util--basket:hover { background: none; }
+    .nav-photo .yh .yh__basket .yh__util--basket .yh__ico--basket { width: 44px !important; height: 44px !important; }
+    .nav-photo .yh .yh__basket .yh__util--basket .yh__ico--basket img { width: 44px; }
     .nav-photo .yh .yh__search .demo-header__search-input { height: 50px; font-size: 16px; }
 }
 /* Phones and tablets: one promise at a time. With reduced motion, the first one stays */

@@ -22,6 +22,8 @@ class Documents
         'menu' => ['Menu bar', 'On every page'], 'header' => ['Header', 'On every page'], 'footer' => ['Footer', 'On every page'], 'settings' => ['Settings', 'On every page'],
     ];
 
+    private const HUB_BANNER = '/images/home-preview/live/hero-slide-garden-poster.jpg';
+
     /** The tabs of the editor: tab => its fields. Types without any show as one page. */
     private const SECTIONS = [
         'home' => ['Banners' => ['offers', 'delivery_bar'], 'Categories' => ['cats_title', 'cats', 'sale_tile'], 'Products and prices' => ['tabs', 'prices_title', 'prices'], 'Club and catalogue' => ['club', 'catalogue'], 'Reviews and welcome' => ['reviews', 'welcome'], 'Garden tips' => ['tips_title', 'tips'], 'Google' => ['page_title', 'seo_description', 'heading']],
@@ -31,7 +33,7 @@ class Documents
         'listing' => ['Top of the page' => ['title', 'kicker', 'lede', 'read_more', 'banner_image'], 'Products' => ['grid_title', 'products'], 'Filter buttons' => ['filters_label', 'filters'], 'Google' => ['page_title', 'seo_description']],
         'menu' => ['Menu buttons' => ['items'], 'New and Sale buttons' => ['buttons']],
         'footer' => ['Links' => ['columns'], 'Guarantee' => ['guarantee_title', 'guarantee_points', 'guarantee_link', 'guarantee_url', 'guarantee_image'], 'Social and company' => ['social', 'payments_title', 'legal']],
-        'hub' => ['Top of the page' => ['title', 'subtitle', 'seo_intro'], 'Category tiles' => ['tiles'], 'Questions' => ['faqs'], 'Google' => ['page_title', 'seo_description']],
+        'hub' => ['Top of the page' => ['title', 'subtitle', 'seo_intro', 'banner_image'], 'Category tiles' => ['tiles'], 'Questions' => ['faqs'], 'Google' => ['page_title', 'seo_description']],
         'club' => ['Top of the page' => ['title', 'eyebrow', 'offer_heading', 'offer_summary', 'intro'], 'Memberships' => ['auto_title', 'auto_text', 'manual_title', 'manual_text'], 'Benefits' => ['benefits_title', 'benefits_intro', 'benefits'], 'Google' => ['page_title', 'seo_description']],
         'tv' => ['Content' => ['title', 'heading', 'intro', 'perks'], 'Google' => ['page_title', 'seo_description']],
         'texts' => ['Basket' => ['basket_title', 'basket_empty'], 'Plant Finder' => ['finder_title', 'finder_intro'], 'Sign in' => ['login_title', 'login_intro'], 'Blog' => ['blog_title', 'blog_intro']],
@@ -120,7 +122,11 @@ class Documents
         $data = Cms::make()->doc($key, static fn (): array => self::default($key));
 
         // Older Club documents predate the editable savings headline and summary.
-        return $key === 'club' ? $data + Club::defaults() : $data;
+        return match ($key) {
+            'club' => $data + Club::defaults(),
+            'hub' => $data + ['banner_image' => self::HUB_BANNER], // and older Garden plants ones its banner
+            default => $data,
+        };
     }
 
     /**
@@ -219,7 +225,7 @@ class Documents
         $h = DemoCart::gardenPlantsHub();
 
         return [
-            'page_title' => $h['title'].' | Outdoor Plants for Sale UK — YouGarden', 'seo_description' => $h['subtitle'], 'title' => $h['title'], 'subtitle' => $h['subtitle'], 'seo_intro' => $h['seo_intro'],
+            'page_title' => $h['title'].' | Outdoor Plants for Sale UK — YouGarden', 'seo_description' => $h['subtitle'], 'title' => $h['title'], 'subtitle' => $h['subtitle'], 'seo_intro' => $h['seo_intro'], 'banner_image' => self::HUB_BANNER,
             'tiles' => array_map(static fn (array $t): array => ['label' => $t['label'], 'url' => (string) Links::internal($t['url']), 'image' => Links::image($t['image'])], $h['tiles']),
             'faqs' => $h['faqs'],
         ];
@@ -270,7 +276,8 @@ class Documents
             'home' => Home::fields($seo),
             'club' => Club::fields($seo),
             'hub' => $seo + [
-                'title' => S::field('text', 'Heading', ['required' => true]), 'subtitle' => S::field('text', 'Line under the heading'), 'seo_intro' => S::field('lines', 'Introduction', ['help' => 'One paragraph per line.']),
+                'title' => S::field('text', 'Heading', ['required' => true]), 'subtitle' => S::field('text', 'Line under the heading'), 'seo_intro' => S::field('lines', 'Introduction', ['help' => 'One paragraph per line. Opens with Read more.']),
+                'banner_image' => S::field('image', 'Banner picture', ['required' => true]),
                 'tiles' => S::list('Category tiles', 'Tile', ['label' => S::field('text', 'Name', ['required' => true]), 'image' => S::field('image', 'Picture', ['required' => true]), 'url' => S::field('url', 'Link', ['required' => true])], ['title' => 'label']),
                 'faqs' => S::list('Questions', 'Question', ['question' => S::field('text', 'Question', ['required' => true]), 'answer' => S::field('area', 'Answer', ['required' => true])], ['title' => 'question']),
             ],

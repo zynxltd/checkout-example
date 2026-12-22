@@ -2,10 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Cms\Documents;
 use App\Cms\Listings;
 use App\Cms\Search;
-use App\Services\DemoCart;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -39,12 +37,6 @@ class ListingController extends Controller
 
     public function gardenPlants(): View
     {
-        DemoCart::seed();
-        $hub = Documents::data('hub');
-
-        return view('demo.garden-plants', [
-            'cart' => DemoCart::state(),
-            'hub' => $hub + ['breadcrumb' => [['label' => 'Home', 'url' => route('demo.home'), 'icon' => 'home'], ['label' => $hub['title'], 'url' => null]]],
-        ]);
+        return DemoController::listing(Listings::gardenPlants(), 'demo.garden-plants');
     }
 }
