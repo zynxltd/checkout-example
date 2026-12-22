@@ -140,6 +140,16 @@
                     <h1>{{ $product['title'] }}</h1>
                     @if ($product['tagline'])<div class="sub-head">{{ $product['tagline'] }}</div>@endif
                 </div>
+                @if ($product['badge'])
+                    @php $badgeAlt = ['NEW' => 'New', 'BESTSELLER' => 'Best seller', 'FREEPP' => 'Free delivery'][pathinfo($product['badge'], PATHINFO_FILENAME)] ?? ''; @endphp
+                    <div class="overlay-wrapper"><img src="{{ $product['badge'] }}" alt="{{ $badgeAlt }}" width="130" height="130"></div>
+                @endif
+                @if ($product['size_guide'])
+                    <button type="button" class="demo-size-guide-open" onclick="document.getElementById('size-guide-dialog').showModal()">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2.5 8h19v8h-19zM6.5 8v3.5M10 8v2.5M13.5 8v3.5M17 8v2.5"/></svg>
+                        <span>Size guide</span>
+                    </button>
+                @endif
 
                 @if ($product['reviews'])
                 <div class="feefo-rating" id="feefo-rating">
@@ -196,6 +206,8 @@
                                             <span class="sku">- SKU {{ $variant['display_sku'] ?? $variant['sku'] }}</span>
                                             @if ($isOos)
                                                 <span><span class="dash"> - </span> Out of Stock</span>
+                                            @elseif (! empty($variant['despatch']))
+                                                <span class="preorder-msg"><span class="dash"> - </span>Despatched from <strong>{{ $variant['despatch'] }}</strong></span>
                                             @endif
                                         </div>
                                         <div class="price">
@@ -266,12 +278,12 @@
                     <div id="buy-button-wrapper">
                         <button
                             type="button"
-                            class="buy-button"
+                            class="buy-button{{ $product['preorder'] && empty($defaultVariant['out_of_stock']) ? ' pre-order-msg' : '' }}"
                             id="demo-add-to-basket"
                             @disabled(! empty($defaultVariant['out_of_stock']))
                             data-pdp-sku="{{ $defaultVariant['sku'] }}"
                             data-pdp-variant="{{ $defaultVariant['label'] }}"
-                        >{{ empty($defaultVariant['out_of_stock']) ? 'Add to basket' : 'Out of stock' }}</button>
+                        >{{ ! empty($defaultVariant['out_of_stock']) ? 'Out of stock' : ($product['preorder'] ? 'Pre order' : 'Add to basket') }}@if ($product['preorder'] && empty($defaultVariant['out_of_stock'])) <span>{{ $product['preorder'] }}</span>@endif</button>
                     </div>
                 </div>
 
@@ -356,6 +368,10 @@
             </div>
         </div>
     </div>
+
+    @if ($product['size_guide'])
+        @include('demo.partials.size-guide')
+    @endif
 
     <div class="demo-pdp-below-wrap">
         @include('demo.partials.pdp-live-below', ['product' => $product])

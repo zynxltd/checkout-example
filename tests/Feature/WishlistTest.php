@@ -16,9 +16,9 @@ class WishlistTest extends TestCase
 
     public function test_header_renders_saved_count_before_javascript_runs(): void
     {
-        $this->get('/')->assertOk()->assertSee('data-wish-link hidden', false);
+        $this->get('/')->assertOk()->assertSee('data-wish-link title', false);
         $this->withUnencryptedCookie('yg_wishlist', '511603.PA021..invalid!')
-            ->get('/')->assertOk()->assertDontSee('data-wish-link hidden', false)
+            ->get('/')->assertOk()
             ->assertSee('data-wish-count>2</span>', false);
     }
 

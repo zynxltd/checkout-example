@@ -67,11 +67,11 @@
 @media (min-width: 1001px) and (max-width: 1239.98px) { /* all four fit: words only, after the Feefo logo */
     .nav-photo .yh__promises p + p::before, .nav-photo .yh__promises p + p img, .nav-photo .yh__club-star { display: none; }
 }
-/* Homepage: the bar sits half over the full-width hero */
+/* Homepage: the hero starts just below the bar. Once scrolled, the stone ends half way down it, as on every page */
 @media (min-width: 1280px) {
     .nav-photo body.demo-home-argos:has(.ms--hero-full) .yh { margin-bottom: -4px; padding-bottom: 0; background: linear-gradient(var(--yh-stone) calc(100% - 3px), transparent 0); }
     .nav-photo body.demo-home-argos:has(.ms--hero-full) .yh.is-scrolled { background: none; }
-    .nav-photo body.demo-home-argos:has(.ms--hero-full) .yh.is-scrolled::before { bottom: 4px; }
+    .nav-photo body.demo-home-argos:has(.ms--hero-full) .yh.is-scrolled::before { bottom: 26px; }
     .nav-photo .ms--hero-full .ms-big__copy { padding-top: 4px; } /* centred in the part of the hero below the bar */
 }
 

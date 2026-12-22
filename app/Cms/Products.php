@@ -125,6 +125,9 @@ class Products
             foreach ($packs as $v) {
                 $price = (float) $v['price'];
                 $club = round($price * 0.85, 2);
+                if (isset($entries[(string) $v['sku']]) && (string) $v['sku'] !== (string) $p['sku']) {
+                    continue; // also sold under a page of its own
+                }
                 $entries[(string) $v['sku']] = [
                     'sku' => (string) $v['sku'], 'name' => $p['name'], 'variant' => $v['label'], 'image' => $p['image'],
                     'price' => $price, 'was_price' => $v['was_price'] ? (float) $v['was_price'] : null,
@@ -141,10 +144,12 @@ class Products
     {
         $main = self::mainPack($p);
         $packs = $p['variants'] ?: [$main];
+        $live = LiveContent::all()[$p['sku']] ?? [];
         $variants = array_map(static fn (array $v): array => [
             'id' => 'ST'.$v['sku'], 'label' => $v['label'] ?: 'Each', 'sku' => (string) $v['sku'], 'display_sku' => (string) $v['sku'],
             'price' => (float) $v['price'], 'was_price' => $v['was_price'] ? (float) $v['was_price'] : null,
             'club_price' => round($v['price'] * 0.85, 2), 'out_of_stock' => ! empty($v['out_of_stock']) || ! $p['in_stock'],
+            'despatch' => $v['despatch'] ?? '',
             'default' => $v['sku'] === $main['sku'],
         ], $packs);
 
@@ -153,8 +158,7 @@ class Products
             'image' => asset($g['image']), 'thumb' => asset(str_replace('/500x500/', '/100x100/', $g['image'])), 'alt' => $g['alt'] ?: $p['name'],
         ], $gallery);
         if ($p['vimeo_id']) {
-            $source = LiveContent::all()[$p['sku']] ?? [];
-            $poster = ($source['vimeo_id'] ?? null) === $p['vimeo_id'] ? ($source['video_poster'] ?? null) : null;
+            $poster = ($live['vimeo_id'] ?? null) === $p['vimeo_id'] ? ($live['video_poster'] ?? null) : null;
             array_splice($gallery, 1, 0, [['image' => $poster ?: $gallery[0]['image'], 'thumb' => $poster ?: $gallery[0]['thumb'], 'alt' => $p['name'].' video', 'type' => 'video', 'vimeo_id' => $p['vimeo_id']]]);
         }
 
@@ -189,6 +193,7 @@ class Products
         return [
             'sku' => $p['sku'], 'title' => $p['name'], 'page_title' => $p['seo_title'] ?: $p['name'], 'seo_description' => $p['seo_description'] ?: $p['tagline'],
             'tagline' => $p['tagline'], 'rating' => $p['rating'], 'reviews' => $p['reviews'], 'popular_views' => $p['popular_views'], 'vimeo_id' => $p['vimeo_id'] ?: null,
+            'badge' => $live['badge'] ?? '', 'preorder' => $live['preorder'] ?? '', 'size_guide' => ! empty($live['size_guide']),
             'variants' => $variants, 'gallery' => $gallery, 'breadcrumb' => $crumb, 'bullet_points' => $points,
             'features' => array_map(static fn (array $f): array => ['label' => $f['label'], 'img' => $f['image'] ? asset($f['image']) : '', 'html' => e($f['label'])], $p['features']),
             'plant_calendar' => $calendar, 'content_sections' => $sections,
@@ -305,7 +310,8 @@ class Products
     }
 
     /**
-     * Fills what the mock-up's own data leaves empty with the words and photos from yougarden.com. Names, prices and ratings stay as they are.
+     * Fills what the mock-up's own data leaves empty with the words, photos and packs from yougarden.com, and brings prices and stars into line with it.
+     * Names stay as they are.
      *
      * @param  array<string, mixed>  $p
      * @param  array<string, mixed>  $live
@@ -319,9 +325,16 @@ class Products
                 $p[$field] = $live[$field];
             }
         }
+        if (! empty($live['reviews']) && $live['reviews'] > (int) $p['reviews']) { // Feefo counts some products by pack and some by range: keep the fuller score
+            $p['rating'] = $live['rating'];
+            $p['reviews'] = $live['reviews'];
+        }
         if (! $p['variants']) {
-            // Not a pack that is a product of its own here
-            $packs = array_values(array_filter($live['variants'] ?? [], static fn (array $v): bool => ($aliases[$v['sku']] ?? $p['sku']) === $p['sku']));
+            if (! isset(LiveContent::STAND_INS[$p['sku']])) {
+                $p = self::livePrice($p, $live);
+            }
+            // A stand-in's packs belong to another product
+            $packs = array_values(array_filter($live['variants'] ?? [], static fn (array $v): bool => ! isset(LiveContent::STAND_INS[$p['sku']]) || ($aliases[$v['sku']] ?? $p['sku']) === $p['sku']));
             if (count($packs) > 1) {
                 // The pack at the advertised price comes first, so cards, page and basket agree
                 usort($packs, static fn (array $a, array $b): int => (! $b['out_of_stock'] && $b['price'] === (float) $p['price']) <=> (! $a['out_of_stock'] && $a['price'] === (float) $p['price']));
@@ -330,7 +343,7 @@ class Products
                     $p['card_price'] ??= $p['price'];
                 }
                 foreach ($packs as $v) {
-                    $aliases[$v['sku']] = $p['sku'];
+                    $aliases[$v['sku']] ??= $p['sku'];
                 }
             } elseif ($packs && $p['variant'] === '') {
                 $p['variant'] = $packs[0]['label'];
@@ -338,6 +351,20 @@ class Products
         }
 
         return $p;
+    }
+
+    /** The live price, when the mock-up's own is not one the live page sells at. @param array<string, mixed> $p @param array<string, mixed> $live @return array<string, mixed> */
+    private static function livePrice(array $p, array $live): array
+    {
+        $packs = array_values(array_filter($live['variants'] ?? [], static fn (array $v): bool => ! $v['out_of_stock']))
+            ?: (empty($live['price']) ? [] : [['price' => $live['price'], 'was_price' => $live['was_price'] ?? null]]);
+        if (! $packs || in_array((float) $p['price'], array_map(floatval(...), array_column($packs, 'price')), true)) {
+            return $p;
+        }
+        $pack = array_values(array_filter($packs, static fn (array $v): bool => abs($v['price'] - $p['price']) < 0.05))[0] ?? $packs[0];
+        $lowest = (float) min(array_column($packs, 'price'));
+
+        return ['price' => (float) $pack['price'], 'was_price' => $pack['was_price'], 'card_discount' => null, 'card_price' => $p['card_price'] && $lowest < (float) $pack['price'] ? $lowest : null] + $p;
     }
 
     /** "/item-s-pa185/imperata" => "PA185" */

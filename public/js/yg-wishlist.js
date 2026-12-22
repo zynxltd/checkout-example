@@ -23,7 +23,6 @@
             if (text) text.textContent = on ? 'Saved to wishlist' : 'Save to wishlist';
         });
         document.querySelectorAll('[data-wish-count]').forEach(function (n) { n.textContent = list.length || ''; });
-        document.querySelectorAll('[data-wish-link]').forEach(function (a) { a.hidden = ! list.length; });
         var box = document.querySelector('[data-wishlist]');
         if (box) {
             box.querySelectorAll('[data-cl-card]').forEach(function (c) { c.hidden = list.indexOf(c.dataset.sku) < 0; });

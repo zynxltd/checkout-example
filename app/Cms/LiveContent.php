@@ -16,6 +16,13 @@ class LiveContent
 {
     private const FILE = 'data/product-content.json';
 
+    /** Mock-up codes that mean something else on the live site => the live page that matches. Its prices are not used. */
+    public const STAND_INS = [
+        '780034' => '/item-p-530211/the-best-ever-hybrid-tea-rose-bush-collection',
+        '510317' => '/item-s-pa680020/sicilian-lemon-4-season-trees',
+        '403891' => '/item-s-pa185/imperata-red-baron-blood-grass',
+    ];
+
     private const TAGS = '<p><br><strong><b><em><i><ul><ol><li><h2><h3><h4><table><thead><tbody><tr><th><td>';
 
     /** sku => content. @return array<array-key, array<string, mixed>> */
@@ -31,13 +38,7 @@ class LiveContent
     /** The live page for one of our SKUs, or null for the mock-up's own made-up codes. */
     public static function url(string $sku): ?string
     {
-        // Several demo codes refer to unrelated items in the live catalogue.
-        $path = match ($sku) {
-            '780034' => '/item-p-530211/the-best-ever-hybrid-tea-rose-bush-collection',
-            '510317' => '/item-s-pa680020/sicilian-lemon-4-season-trees',
-            '403891' => '/item-s-pa185/imperata-red-baron-blood-grass',
-            default => Products::default($sku)['live_path'] ?? '',
-        };
+        $path = self::STAND_INS[$sku] ?? Products::default($sku)['live_path'] ?? '';
         if (str_starts_with($path, '/item-') && Products::code($path)) {
             return 'https://www.yougarden.com'.$path;
         }
@@ -60,7 +61,11 @@ class LiveContent
         if ($response->status() === 404) {
             return null;
         }
-        $found = self::parse($response->throw()->body());
+        $body = $response->throw()->body();
+        $found = self::parse($body);
+        if ($found !== null) {
+            $found += self::stars($body) ?? array_intersect_key(self::all()[$sku] ?? [], ['rating' => 1, 'reviews' => 1]);
+        }
         if ($found !== null && $mediaOnly) {
             $found = array_intersect_key($found, array_flip([
                 'gallery', 'vimeo_id', 'video_poster', 'features', 'planting_months', 'flowering_months', 'fruiting_months',
@@ -75,6 +80,24 @@ class LiveContent
         }
 
         return $found;
+    }
+
+    /** The Feefo score the live page shows, or null if Feefo did not answer. @return array{rating: ?float, reviews: ?int}|null */
+    private static function stars(string $html): ?array
+    {
+        if (! preg_match('~feefo-product-stars-widget"[^>]*data-(parent-)?product-sku="([^"]+)"~', $html, $m)) {
+            return null;
+        }
+        $answer = rescue(static fn () => Http::timeout(15)->get('https://api.feefo.com/widgets-review-service/reviews/summary/product', [
+            ($m[1] ? 'parent_product_sku' : 'product_sku') => $m[2], 'origin' => 'www.yougarden.com', 'merchant_identifier' => 'you-garden',
+            'since_period' => 'ALL', 'feefo_parameters' => 'include', 'importedReviews' => 'true',
+        ])->throw()->json(), null, false);
+        if (! is_array($answer)) {
+            return null;
+        }
+        $count = (int) ($answer['meta']['count'] ?? 0);
+
+        return ['rating' => $count ? (float) $answer['rating']['rating'] : null, 'reviews' => $count ?: null];
     }
 
     /** @param array<string, mixed> $content */
@@ -92,6 +115,9 @@ class LiveContent
     /** @return array<string, mixed>|null */
     public static function parse(string $html): ?array
     {
+        if (! mb_check_encoding($html, 'UTF-8')) { // most live pages are Windows-1252
+            $html = mb_convert_encoding($html, 'UTF-8', 'Windows-1252');
+        }
         $doc = new DOMDocument;
         $before = libxml_use_internal_errors(true);
         $doc->loadHTML('<?xml encoding="utf-8"?>'.$html);
@@ -148,17 +174,19 @@ class LiveContent
         }
 
         $packs = [];
-        foreach ($all('//*[starts-with(@id, "option-row-")]') as $row) {
+        foreach ($all('//*['.$has('option-row').']') as $row) { // out of stock rows have no id
             $title = $text($one('.//*['.$has('title').']', $row));
             $price = $text($one('.//*['.$has('price').']', $row));
             if (! preg_match('~SKU\s*([A-Z0-9]+)~i', $title, $sku) || ! preg_match('~£\s*([\d,]+\.\d\d)~', $price, $now)) {
                 continue;
             }
             preg_match('~RRP\s*£\s*([\d,]+\.\d\d)~', $price, $was);
+            preg_match('~Despatched from\s*(\d\d/\d\d/\d{4})~i', $title, $from);
             $packs[] = [
                 'label' => trim((string) preg_replace('~\s*-\s*SKU.*$~i', '', $title)), 'sku' => strtoupper($sku[1]), 'price' => (float) str_replace(',', '', $now[1]),
                 'was_price' => isset($was[1]) ? (float) str_replace(',', '', $was[1]) : null,
                 'out_of_stock' => str_contains($row->getAttribute('class'), 'discont') || stripos($title, 'out of stock') !== false,
+                'despatch' => $from[1] ?? '',
             ];
         }
 
@@ -179,8 +207,17 @@ class LiveContent
             return '';
         };
 
+        $buy = $one('//*['.$has('buy-button').']');
+        $preorder = $buy && str_contains($buy->getAttribute('class'), 'pre-order-msg') ? $text($one('.//span', $buy)) : '';
+        $overlay = $one('//*['.$has('overlay-wrapper').']//img')?->getAttribute('src') ?? '';
+        $right = $text($one('//*['.$has('price-wrapper').'][.//*['.$has('pno-wrapper').']]'));
+        $money = static fn (string $pattern): ?float => preg_match($pattern, $right, $m) ? (float) str_replace(',', '', $m[1]) : null;
+
         return [
-            'name' => $name, 'tagline' => $text($one('//*['.$has('product-heading-wrapper').']//*['.$has('sub-head').']')),
+            'name' => $name, 'badge' => str_starts_with($overlay, 'https://') ? $overlay : '', 'preorder' => $preorder,
+            'size_guide' => $one('//*['.$has('view-size-guide').']') !== null,
+            'price' => $money('~(?<!RRP )£\s*([\d,]+\.\d\d)~'), 'was_price' => $money('~RRP\s*£\s*([\d,]+\.\d\d)~'),
+            'tagline' => $text($one('//*['.$has('product-heading-wrapper').']//*['.$has('sub-head').']')),
             'variant' => trim(explode('|', $text($one('//*['.$has('pno-wrapper').']')))[0]),
             'gallery' => array_values($gallery), 'vimeo_id' => $vimeo, 'features' => array_values($features),
             'video_poster' => $video ? ($one('.//img', $video)?->getAttribute('src') ?? '') : '',

@@ -13,11 +13,12 @@
 .wish--text { position: static; display: inline-flex; align-items: center; gap: 9px; width: auto; min-height: 44px; margin: 4px 0 8px; padding: 0 2px; border-radius: 8px; background: none; box-shadow: none; font: 700 16px/1.2 var(--yg-body, inherit); }
 .wish--text span { text-decoration: underline; text-underline-offset: 4px; }
 
-.yh__util--wish[hidden] { display: none !important; }
+.yh__util--wish .yh__badge:empty { display: none; }
 .yh__util--wish .yh__ico { position: relative; }
 .yh__util--wish .yh__badge { position: absolute; top: -4px; right: -5px; display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 99px; background: #da1450; color: #fff; font: 700 12px/1 var(--yg-body, sans-serif); }
 .pmm__wish { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 16px; color: #264f1c; font-size: 17px; font-weight: 700; text-decoration: none; }
-@media (max-width: 1000px) { .yh__util--wish { display: none !important; } } /* phones: in the menu */
+@media (max-width: 1000px) { .yh .yh__logo { min-width: 0; } .yh .yh__logo img { max-width: 100%; } .yh .yh__util--wish .yh__util-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@media (max-width: 359.98px) { .yh__util--wish { display: none !important; } } /* smallest phones: in the menu only */
 .demo-account-nav__icon--wish { -webkit-mask-image: var(--i); mask-image: var(--i); --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M12 20.3S3.8 15.2 3.8 9.4A4.5 4.5 0 0 1 12 6.8a4.5 4.5 0 0 1 8.2 2.6c0 5.8-8.2 10.9-8.2 10.9z'/%3E%3C/svg%3E"); }
 
 .wish-toast { position: fixed; z-index: 99999; left: 50%; bottom: 24px; width: max-content; max-width: calc(100vw - 32px); box-sizing: border-box; padding: 14px 20px; border-radius: 12px; background: #1c3d14; color: #fff; font: 600 16px/1.35 var(--yg-body, sans-serif); box-shadow: 0 10px 28px rgb(10 25 5 / .35); transform: translateX(-50%); }

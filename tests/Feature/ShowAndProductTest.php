@@ -47,10 +47,18 @@ class ShowAndProductTest extends TestCase
         $page = Products::page($plant);
         $this->assertCount(8, $page['gallery']);
         $this->assertSame('video', $page['gallery'][1]['type']);
-        $this->assertCount(6, $page['features']);
-        $this->assertSame('flowering', $page['plant_calendar']['seasons'][0]['id']);
+        $this->assertCount(9, $page['features']);
+        $this->assertSame(['planting', 'flowering'], array_column($page['plant_calendar']['seasons'], 'id'));
         $this->get(Products::url($plant))->assertOk()->assertSee('data-live-main-dot="7"', false)
             ->assertSee('yg-club-logo-pill.png')->assertSee('data-live-qty-input');
+    }
+
+    public function test_product_pages_carry_the_live_badge_preorder_size_guide_and_packs(): void
+    {
+        $this->get(Products::url(Products::find('630403')))->assertOk()->assertSee('Go On, Dress Up Your Pots!')->assertSee('Frills upon frills!')
+            ->assertSee('Overlays/Product_Page_Overlay/NEW.png')->assertSee('Late January 2027')->assertDontSee('size-guide-dialog', false);
+        $this->get(Products::url(Products::find('PA255')))->assertOk()->assertSee('id="size-guide-dialog"', false)
+            ->assertSee('option-row-ST400620', false)->assertSee('05/03/2027')->assertSee('id="feefo-rating"', false);
     }
 
     public function test_tv_uses_schedule_and_catalogue(): void

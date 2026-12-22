@@ -37,7 +37,7 @@ class PlantFinderTest extends TestCase
         $expected = PlantCatalogue::all()->filter(fn ($plant) =>
             in_array('jun', $plant->flowering_times) && in_array('pots', $plant->features)
             && in_array('hardy', $plant->features) && in_array('bulb', $plant->categories)
-        )->sortBy(fn ($plant) => $plant->price);
+        )->sort(fn ($a, $b) => $a->price <=> $b->price ?: strnatcasecmp($a->name, $b->name));
         $this->assertNotEmpty($expected);
         $url = '/plant-finder?category=bulb&flowering_time=jun&features[]=hardy&features[]=pots&sort=price_asc';
         $this->getJson($url, ['X-Finder-Partial' => '1'])->assertOk()->assertJsonPath('total', $expected->count())
