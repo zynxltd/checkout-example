@@ -3,7 +3,7 @@
 
 .nav-photo .yh { --yh-stone: #fff; --yh-strip: 46px; --yh-side: 28px; top: calc(-1 * var(--yh-strip)); background: var(--yh-stone); font-family: var(--yg-body); }
 .nav-photo .usp-wrapper { display: none !important; }
-/* Scrolled: the promises go, and solid stone ends half way down the bar, as at the top of the homepage */
+/* Scrolled: the promises go, and the header has a shadow */
 .nav-photo .yh::before { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--yh-stone); box-shadow: 0 6px 16px -6px rgba(20, 30, 16, .3); opacity: 0; transition: opacity .2s; pointer-events: none; }
 .nav-photo .yh.is-scrolled { box-shadow: none; }
 /* White header (22/12/2026): green outline on the search box, stone icon circles. To go back to stone, set --yh-stone above to var(--yg-stone, #f2e7d8) and remove the next three rules */
@@ -32,7 +32,7 @@
 .nav-photo .yh .yh__basket .yh__badge--mobile:not([hidden]) { top: -5px; right: -6px; }
 
 @media (min-width: 1001px) {
-    /* White to the bottom of the menu bar; once scrolled, half way down it */
+    /* White to the bottom of the menu bar, at the top of the page and scrolled */
     .nav-photo .yh { margin-bottom: 8px; padding-bottom: 0; background: var(--yh-stone); }
     .nav-photo .yh__main-inner { height: 98px; padding: 0 var(--yh-side) 8px; gap: 32px; }
     .nav-photo .yh .yh__search { max-width: none; margin: 0; }
@@ -51,8 +51,12 @@
     .nav-photo .yh__nav { background: none; }
     .nav-photo .yh__nav-inner { position: relative; max-width: none; width: min(1440px - 2 * var(--yh-side), 100% - 2 * var(--yh-side)); margin: 0 auto; padding: 0 10px 0 24px; border-radius: 16px; background: var(--yh-green); box-shadow: 0 8px 20px rgba(22, 51, 15, .2); }
     .nav-photo .yh.is-scrolled { background: none; }
-    .nav-photo .yh.is-scrolled::before { bottom: 26px; transition: none; } /* half the bar */
+    .nav-photo .yh.is-scrolled::before { transition: none; }
     .nav-photo .yh__nav-inner:has(.yh__item.is-open) { border-radius: 16px 16px 0 0; }
+    /* Full-width bar, the default (html.nav-wide). Prototype tools, Header: turns it off */
+    .nav-photo.nav-wide .yh__nav { background: var(--yh-green); }
+    .nav-photo.nav-wide .yh__nav-inner { padding: 0; border-radius: 0; box-shadow: none; }
+    .nav-photo.nav-wide .pm .yh__item .yh__panel { left: calc(var(--pm-pad) * -1); right: calc(var(--pm-pad) * -1); }
     .nav-photo .pm .yh__panel, .nav-photo .pm .yh__item.is-open .yh__panel { overflow: hidden; border-radius: 0 0 16px 16px; }
     .nav-photo .pm__in { max-height: calc(100vh - 232px); padding-inline: 24px; }
     .nav-photo .yh.is-scrolled .pm__in { max-height: calc(100vh - 188px); }

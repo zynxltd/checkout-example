@@ -84,6 +84,18 @@
     @endif
 
     <section class="demo-controls__section">
+        <h3 class="demo-controls__heading">Header</h3>
+        <div class="demo-controls__block">
+            <div class="demo-controls__list">
+                <label class="demo-toggle">
+                    <input type="checkbox" autocomplete="off" data-nav-wide checked>
+                    <span>Full-width menu bar</span>
+                </label>
+            </div>
+        </div>
+    </section>
+
+    <section class="demo-controls__section">
         <h3 class="demo-controls__heading">Drawer</h3>
 
         <div class="demo-controls__block">

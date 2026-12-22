@@ -53,6 +53,18 @@
 <script>
 (function (html) {
     html.classList.toggle('nav-photo', ! /[?&]menu=current/.test(location.search));
+    // The menu bar is full width. The switch in Prototype tools turns it into the floating one, remembered in this browser
+    var wide = true;
+    try { wide = localStorage.getItem('yg_nav_floating') !== '1'; } catch (e) {}
+    html.classList.toggle('nav-wide', wide);
+    document.addEventListener('change', function (e) {
+        if (! e.target.matches('[data-nav-wide]')) return;
+        html.classList.toggle('nav-wide', e.target.checked);
+        try { localStorage.setItem('yg_nav_floating', e.target.checked ? '0' : '1'); } catch (err) {}
+    });
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('[data-nav-wide]').forEach(function (box) { box.checked = html.classList.contains('nav-wide'); });
+    });
     // Menu photos load the first time a menu is opened
     var load = function (box) { box.querySelectorAll('img[data-src]').forEach(function (i) { i.src = i.dataset.src; i.removeAttribute('data-src'); }); };
     ['mouseover', 'focusin'].forEach(function (type) {
