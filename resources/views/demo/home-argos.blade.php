@@ -556,18 +556,6 @@ data-favourites-width="full" data-favourites-bg="stone" data-favourites-waves="o
             <button type="button" class="demo-prototype-stack__minimize" data-prototype-minimize aria-label="Minimise prototype tools">Minimise</button>
         </div>
         <div class="demo-prototype-stack__content">
-            @if (! empty($mobile_shop))
-            <aside class="demo-controls" aria-label="Home page controls">
-                <section class="demo-controls__section">
-                    <h3 class="demo-controls__heading">Home page</h3>
-                    <div class="demo-controls__block" role="radiogroup" aria-label="Visitor">
-                        <p class="demo-controls__label">Visitor</p>
-                        <label class="demo-toggle"><input type="radio" name="home-visitor" value="new" autocomplete="off" {{ request('visitor') === 'returning' ? '' : 'checked' }}><span>New visitor</span></label>
-                        <label class="demo-toggle"><input type="radio" name="home-visitor" value="returning" autocomplete="off" {{ request('visitor') === 'returning' ? 'checked' : '' }}><span>Returning visitor</span></label>
-                    </div>
-                </section>
-            </aside>
-            @endif
             @include('demo.partials.prototype-tools-shared')
         </div>
     </div>

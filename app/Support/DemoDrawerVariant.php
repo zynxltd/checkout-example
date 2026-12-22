@@ -25,12 +25,6 @@ class DemoDrawerVariant
     /** Bumped key so existing sessions pick up the new default (Club banner off). */
     public const SESSION_SHOW_CLUB_KEY = 'demo_drawer_club_banner_v3';
 
-    /** Club badge style: 1 = larger (default), 2 = smaller with padding. Bumped key so sessions reset to V1. */
-    public const SESSION_CLUB_STYLE_KEY = 'demo_drawer_club_style_v4';
-
-    /** @var list<string> */
-    public const CLUB_STYLES = ['1', '2'];
-
     public const SESSION_SHOW_SPF_KEY = 'demo_drawer_show_spf';
 
     /** Bumped key so older sessions that defaulted offer-off pick up the new default-on. */
@@ -103,22 +97,6 @@ class DemoDrawerVariant
             : false;
     }
 
-    public static function setClubBannerStyle(string $style): void
-    {
-        if (! in_array($style, self::CLUB_STYLES, true)) {
-            $style = '1';
-        }
-
-        session([self::SESSION_CLUB_STYLE_KEY => $style]);
-    }
-
-    public static function clubBannerStyle(): string
-    {
-        $style = (string) session(self::SESSION_CLUB_STYLE_KEY, '1');
-
-        return in_array($style, self::CLUB_STYLES, true) ? $style : '1';
-    }
-
     public static function setShowRootBoost(bool $enabled): void
     {
         session([self::SESSION_SHOW_SPF_KEY => $enabled]);
@@ -188,7 +166,7 @@ class DemoDrawerVariant
             $classes[] = 'yg-drawer--no-club';
         }
 
-        $classes[] = 'yg-drawer--club-v'.self::clubBannerStyle();
+        $classes[] = 'yg-drawer--club-v1';
 
         $cta = $test['primary_cta'] ?? 'checkout';
         if ($cta === 'basket') {

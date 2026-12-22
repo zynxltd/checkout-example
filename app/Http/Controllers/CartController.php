@@ -172,12 +172,6 @@ class CartController extends Controller
 
         $key = $request->string('key')->toString();
 
-        if ($key === 'drawer_width') {
-            session(['demo_drawer_width' => DemoCart::clampDrawerWidth((int) $request->input('width'))]);
-
-            return $this->fragment($request);
-        }
-
         if ($key === 'reco_variant') {
             $variant = (string) $request->input('variant');
             session(['demo_reco_variant' => $variant === 'tiles' ? 'tiles' : 'rows']);
@@ -187,12 +181,6 @@ class CartController extends Controller
 
         if ($key === 'drawer_test_variant') {
             DemoDrawerVariant::setTestVariant((string) $request->input('variant', '1'));
-
-            return $this->fragment($request);
-        }
-
-        if ($key === 'drawer_club_style') {
-            DemoDrawerVariant::setClubBannerStyle((string) $request->input('variant', '1'));
 
             return $this->fragment($request);
         }

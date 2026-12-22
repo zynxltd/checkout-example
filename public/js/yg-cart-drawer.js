@@ -83,9 +83,7 @@
             this.mount = this.ensureMount();
             this.noteReturnVisit();
             this.bindGlobal();
-            this.bindDrawerWidth();
             this.bindDrawerTestVariant();
-            this.bindClubBannerStyle();
             this.bindVisualViewport();
             if (this.mount) {
                 this.wireDrawer(this.mount);
@@ -335,62 +333,6 @@
             });
         },
 
-        bindDrawerWidth() {
-            const min = 400;
-            const max = 900;
-            const roots = document.querySelectorAll('[data-drawer-width]');
-            if (!roots.length) {
-                return;
-            }
-
-            const sync = (width) => {
-                roots.forEach((root) => {
-                    const value = root.querySelector('[data-drawer-width-value]');
-                    if (value) {
-                        value.textContent = width + 'px';
-                    }
-                    root.querySelectorAll('[data-drawer-width-step]').forEach((btn) => {
-                        const step = parseInt(btn.getAttribute('data-drawer-width-step'), 10) || 0;
-                        btn.disabled = (step < 0 && width <= min) || (step > 0 && width >= max);
-                    });
-                });
-            };
-
-            const current = () => {
-                const label = roots[0].querySelector('[data-drawer-width-value]');
-                return parseInt(label?.textContent || '495', 10) || 495;
-            };
-
-            sync(current());
-
-            roots.forEach((root) => {
-                root.querySelectorAll('[data-drawer-width-step]').forEach((btn) => {
-                    btn.addEventListener('click', async () => {
-                        const step = parseInt(btn.getAttribute('data-drawer-width-step'), 10) || 0;
-                        const width = Math.max(min, Math.min(max, current() + step));
-                        sync(width);
-                        document.getElementById('yg-cart-drawer')?.style.setProperty('--yg-drawer-w', width + 'px');
-
-                        const wasOpen = document.getElementById('yg-cart-drawer')?.classList.contains('is-open');
-                        const preserveExtend = this.preserveExtendOnRefresh();
-
-                        try {
-                            const res = await post(window.YG_DEMO_ROUTES.toggleOption, {
-                                key: 'drawer_width',
-                                width,
-                            });
-                            const data = await res.json().catch(() => ({}));
-                            if (data.html) {
-                                this.applyCartResponse(data, { preserveExtend, keepOpen: wasOpen });
-                            }
-                        } catch (err) {
-                            console.error('[demo] drawer width failed', err);
-                        }
-                    });
-                });
-            });
-        },
-
         bindDrawerTestVariant() {
             const buttons = document.querySelectorAll('[data-drawer-test-variant]');
             if (!buttons.length) {
@@ -420,40 +362,6 @@
                         }
                     } catch (err) {
                         console.error('[demo] drawer test variant failed', err);
-                    }
-                });
-            });
-        },
-
-        bindClubBannerStyle() {
-            const buttons = document.querySelectorAll('[data-club-banner-style]');
-            if (!buttons.length) {
-                return;
-            }
-
-            buttons.forEach((btn) => {
-                btn.addEventListener('click', async () => {
-                    const variant = btn.getAttribute('data-club-banner-style') || '1';
-                    buttons.forEach((el) => {
-                        const active = el === btn;
-                        el.classList.toggle('is-active', active);
-                        el.setAttribute('aria-pressed', active ? 'true' : 'false');
-                    });
-
-                    const wasOpen = document.getElementById('yg-cart-drawer')?.classList.contains('is-open');
-                    const preserveExtend = this.preserveExtendOnRefresh();
-
-                    try {
-                        const res = await post(window.YG_DEMO_ROUTES.toggleOption, {
-                            key: 'drawer_club_style',
-                            variant,
-                        });
-                        const data = await res.json().catch(() => ({}));
-                        if (data.html) {
-                            this.applyCartResponse(data, { preserveExtend, keepOpen: wasOpen });
-                        }
-                    } catch (err) {
-                        console.error('[demo] club banner style failed', err);
                     }
                 });
             });
