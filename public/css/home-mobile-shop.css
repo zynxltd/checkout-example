@@ -173,6 +173,7 @@
 /* Feefo's widget: its space is kept while it loads */
 .ms-reviews .feefo-review-carousel-widget-service { min-height: 413px; }
 @media (min-width: 768px) { .ms-reviews .feefo-review-carousel-widget-service { min-height: 356px; } }
+.ms-month ~ .ms-reviews { padding-top: 0; padding-bottom: clamp(30px, 4vw, 56px); } /* last block above the footer: the tips above already leave the gap */
 
 /* Welcome: one heading, one text size */
 .ms-about { text-align: center; }

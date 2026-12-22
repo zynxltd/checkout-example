@@ -129,15 +129,7 @@
         @endforeach
     </section>
 
-    {{-- Feefo's own service review widget, as on yougarden.com's homepage --}}
-    @if ($ms['reviews']['show'])
-    <section class="ms-section ms-reviews" aria-label="Customer reviews">
-        <div id="feefo-service-review-carousel-widgetId" class="feefo-review-carousel-widget-service"></div>
-        <script src="https://api.feefo.com/api/javascript/you-garden" async></script>
-    </section>
-    @endif
-
-    {{-- Under the Feefo reviews for SEO. Hidden for returning visitors in CSS, so it is always in the page --}}
+    {{-- For SEO. Hidden for returning visitors in CSS, so it is always in the page --}}
     <section class="ms-section ms-about">
         <h2><img src="{{ asset('images/home-preview/philosophy-leaf-left.png') }}" alt="" width="153" height="59" loading="lazy"><span>{{ $ms['welcome']['title'] }} <small>{{ $ms['welcome']['subtitle'] }}</small></span><img src="{{ asset('images/home-preview/philosophy-leaf-right.png') }}" alt="" width="152" height="59" loading="lazy"></h2>
         @foreach (preg_split('/\R\s*\R/', $ms['welcome']['text'], -1, PREG_SPLIT_NO_EMPTY) as $paragraph)
@@ -201,6 +193,14 @@
         </form>
         <p class="ms-signup__done" role="status" data-ms-signup-done></p>
     </section>
+
+    {{-- Feefo's own service review widget, as on yougarden.com's homepage. Last thing above the footer --}}
+    @if ($ms['reviews']['show'])
+    <section class="ms-section ms-reviews" aria-label="Customer reviews">
+        <div id="feefo-service-review-carousel-widgetId" class="feefo-review-carousel-widget-service"></div>
+        <script src="https://api.feefo.com/api/javascript/you-garden" async></script>
+    </section>
+    @endif
 </main>
 
 @push('scripts')

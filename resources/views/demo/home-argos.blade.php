@@ -540,7 +540,7 @@ data-favourites-width="full" data-favourites-bg="stone" data-favourites-waves="o
     </main>
     @endif
 
-    {{-- No Feefo reviews above the footer on the default home page (still on /home-old) --}}
+    {{-- The default home page has its own Feefo widget, at the end of home-mobile-shop. This older reviews block is only for /home-old --}}
     @include('demo.partials.site-shell-footer', empty($mobile_shop) ? ['footer_home' => false] : ['feefo' => null])
 </div>
 
