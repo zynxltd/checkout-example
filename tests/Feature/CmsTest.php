@@ -207,6 +207,7 @@ class CmsTest extends TestCase
         }
         $this->get('/cms/list/products?q=holly')->assertSee('Pair of holly trees')->assertDontSee('Sicilian');
         $this->get('/shop-by-price?max=20')->assertSee('data-per-page="24"', false)->assertDontSee('Quick view');
+        \Illuminate\Support\Facades\Http::fake(['live.luigisbox.com/*' => \Illuminate\Support\Facades\Http::response('', 500)]);
         $this->get('/search/suggest?q=rose')->assertOk()->assertJsonFragment(['label' => 'Roses']);
         $this->get('/search?q=zzzz')->assertOk()->assertSee('could not find anything');
     }

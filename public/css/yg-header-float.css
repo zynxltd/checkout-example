@@ -6,6 +6,9 @@
 /* Scrolled: the promises go, and solid stone ends half way down the bar, as at the top of the homepage */
 .nav-photo .yh::before { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--yh-stone); box-shadow: 0 6px 16px -6px rgba(20, 30, 16, .3); opacity: 0; transition: opacity .2s; pointer-events: none; }
 .nav-photo .yh.is-scrolled { box-shadow: none; }
+/* White once the page has scrolled (a trial, 22/12/2026). Remove these two rules to keep the stone all the way */
+.nav-photo .yh.is-scrolled { --yh-stone: #fff; }
+.nav-photo .yh.is-scrolled :is(.yh__search .demo-header__search-input, .yh__util:not(.yh__util--club, .yh__util--basket) .yh__ico, .yh__burger) { background: var(--yg-stone, #f2e7d8); }
 .nav-photo .yh.is-scrolled::before { opacity: 1; }
 
 /* The promises: the same colour as the words beside the icons, on the header's stone, with fine dividers */

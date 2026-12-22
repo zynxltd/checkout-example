@@ -10,5 +10,5 @@
             <input type="number" name="qty[]" value="{{ old('qty.'.$i, 1) }}" min="1" max="99" aria-label="How many of product {{ $i + 1 }}">
         </div>
     @endfor
-    <button type="submit">Add to basket</button>
+    <button class="cp-btn" type="submit">Add to basket</button>
 </form>

@@ -9,6 +9,8 @@
     <link rel="stylesheet" href="{{ asset('css/yg-drawer-theme.css') }}?v={{ \App\Support\AssetVersion::of('css/yg-drawer-theme.css') }}">
     <link rel="stylesheet" href="{{ asset('css/demo-pdp-reviews-footer.css') }}?v={{ \App\Support\AssetVersion::of('css/demo-pdp-reviews-footer.css') }}">
     <link rel="stylesheet" href="{{ asset('css/demo-listing.css') }}?v={{ \App\Support\AssetVersion::of('css/demo-listing.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/campaign-landing.css') }}?v={{ \App\Support\AssetVersion::of('css/campaign-landing.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/yg-shop-pages.css') }}?v={{ \App\Support\AssetVersion::of('css/yg-shop-pages.css') }}">
     <link rel="stylesheet" href="{{ asset('css/tv-live.css') }}?v={{ \App\Support\AssetVersion::of('css/tv-live.css') }}">
 @endpush
 
@@ -25,7 +27,7 @@
     ])
 
     <main class="tv" id="tv-live-main">
-        {{-- Laid out as yougarden.com/tv-live: words, a large video, then the show's products five across. Added: countdown, reminders, filters, stars and Club prices --}}
+        {{-- Laid out as yougarden.com/tv-live: words, a large video, then the show's products on the category pages' cards. Added: countdown, reminders and filters --}}
         <section class="tv-studio{{ $isLive ? ' is-live' : '' }}" aria-labelledby="tv-title">
             <div class="tv-intro">
                 <img class="tv-logo" src="{{ asset('images/icons/YGTV.png') }}" alt="YouGarden TV">
@@ -84,16 +86,11 @@
         </section>
 
         <div class="tv-in">
-        <dialog class="tv-preview" aria-labelledby="tv-preview-title">
-            <form method="dialog"><button aria-label="Close product preview">×</button></form>
-            <div data-tv-detail></div>
-        </dialog>
-
         {{-- ---------- club strip ---------- --}}
         @if (! empty($club_member))
             <p class="tv-club tv-club--member">
                 <span class="tv-club__star" aria-hidden="true">★</span>
-                <span><strong>Club member prices are showing</strong> — an extra 15% off everything on the show.</span>
+                <span><strong>You save an extra 15%</strong> on every show product. Your Club saving comes off in the basket.</span>
             </p>
         @else
             <a class="tv-club" href="{{ route('demo.club') }}">
@@ -129,42 +126,12 @@
                 @endforeach
             </div>
 
-            <div class="tv-grid" id="tv-live-grid">
+            <div class="cl cl-grid tv-grid" id="tv-live-grid">
+                {{-- The category pages' card --}}
                 @foreach ($lineup as $item)
-                    @php
-                        $price = $club_member ? $item['club_price'] : $item['price'];
-                        $was = $item['was_price'] ?: $item['show_was'];
-                    @endphp
-                    <article
-                        class="tv-card"
-                        data-tv-card
-                        data-code="{{ $item['sku'] }}"
-                        data-price="{{ $price }}"
-                        data-name="{{ $item['name'] }}"
-                        data-category="{{ $item['category'] }}"
-                        data-search="{{ strtolower($item['sku'].' '.$item['name'].' '.$item['category_label']) }}"
-                    >
-                        <div class="tv-card__media">
-                            <img src="{{ $item['image'] }}" alt="" width="500" height="500" loading="lazy" decoding="async">
-                            @if ($item['badge'])<span class="tv-card__flag{{ $item['badge'] === 'New' ? ' tv-card__flag--new' : '' }}">{{ $item['badge'] }}</span>@endif
-                            <button type="button" class="tv-card__qv" data-tv-preview="{{ $item['sku'] }}" aria-label="Quick view {{ $item['name'] }}">Quick view</button>
-                        </div>
-                        <div class="tv-card__body">
-                            <h3 class="tv-card__name">@if ($item['url'])<a href="{{ $item['url'] }}">{{ $item['name'] }}</a>@else{{ $item['name'] }}@endif</h3>
-                            <div class="tv-card__stars">@if ($item['reviews'])@include('demo.partials.feefo-stars', ['rating' => $item['rating'], 'reviews' => $item['reviews']])@endif</div>
-                            <p class="tv-card__variant">{{ $item['variant'] }}</p>
-                            <p class="tv-card__price">
-                                <strong>£{{ number_format($price, 2) }}</strong>
-                                @if ($club_member)<s>£{{ number_format($item['price'], 2) }}</s>@elseif ($was > $price)<s>RRP £{{ number_format($was, 2) }}</s>@endif
-                            </p>
-                            <p class="tv-card__club">{{ $club_member ? 'Your Club price' : 'Club £'.number_format($item['club_price'], 2) }}</p>
-                            @if ($item['available'])
-                                <button type="button" class="tv-card__add" data-tv-add data-sku="{{ $item['sku'] }}" data-variant="{{ $item['variant'] }}" aria-label="Add {{ $item['name'] }} to basket"><span data-tv-add-label>Add to basket</span></button>
-                            @else
-                                <span class="tv-sold">Out of stock</span>
-                            @endif
-                        </div>
-                    </article>
+                    <div class="tv-item" data-tv-card data-price="{{ $item['card']['price'] }}" data-name="{{ $item['card']['name'] }}" data-category="{{ $item['category'] }}" data-search="{{ strtolower($item['sku'].' '.$item['card']['name'].' '.$item['category_label']) }}">
+                        @include('demo.partials.product-card', ['p' => $item['card']])
+                    </div>
                 @endforeach
             </div>
 
@@ -172,23 +139,6 @@
                 <p>Nothing on the show matches that.</p>
                 <button type="button" class="tv-empty__reset" data-tv-reset>Show everything</button>
             </div>
-        </section>
-
-        {{-- ---------- how it works ---------- --}}
-        <section class="tv-how" aria-labelledby="tv-how-title">
-            <h2 class="tv-how__title" id="tv-how-title">How YouGarden TV works</h2>
-            <ol class="tv-how__steps">
-                <li><strong>Tune in</strong><span>Watch here or on YouTube every Thursday at 2pm and Sunday at 11am. It's free.</span></li>
-                <li><strong>Ask the experts</strong><span>Send your gardening questions in the live chat and our hosts answer them on air.</span></li>
-                <li><strong>Shop the show</strong><span>Everything on the show is listed above. Add it to your basket while you watch.</span></li>
-            </ol>
-            @if ($copy['perks'])
-                <ul class="tv-perks">
-                    @foreach ($copy['perks'] as $perk)
-                        <li>{{ $perk }}</li>
-                    @endforeach
-                </ul>
-            @endif
         </section>
         </div>
     </main>

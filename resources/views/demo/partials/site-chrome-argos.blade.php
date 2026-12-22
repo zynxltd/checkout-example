@@ -99,10 +99,8 @@
                     autocomplete="off"
                 >
                 <button type="submit" class="demo-header__search-btn" aria-label="Search"><span class="yh__ico" aria-hidden="true">{!! $yhIcons['search'] !!}</span></button>
-                <div class="yg-search-suggest" id="yg-search-suggest" data-search-suggest-panel hidden>
-                    <p class="yg-search-suggest__label">Recommended searches</p>
-                    <ul class="yg-search-suggest__list" data-search-suggest-list role="listbox" aria-label="Recommended searches"></ul>
-                </div>
+                {{-- The Luigi's Box layout of yougarden.com, filled by js/demo-search-suggest.js --}}
+                <div class="yg-search-suggest" id="yg-search-suggest" data-search-suggest-panel role="region" aria-label="Search suggestions" hidden></div>
             </form>
 
             <div class="yh__utils">

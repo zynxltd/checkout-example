@@ -130,25 +130,11 @@
         @endforeach
     </section>
 
-    {{-- Feefo service score and two real reviews --}}
+    {{-- Feefo's own service review widget, as on yougarden.com's homepage --}}
     @if ($ms['reviews']['show'])
-    <section class="ms-section ms-reviews" aria-labelledby="ms-reviews-title">
-        <div class="ms-reviews__box">
-            <div class="ms-reviews__score">
-                <h2 class="ms-title" id="ms-reviews-title">Rated {{ $ms['reviews']['rating'] }} out of 5</h2>
-                <div class="ms-stars">
-                    @include('demo.partials.feefo-stars-live', ['rating' => $ms['reviews']['rating'], 'reviews' => $ms['reviews']['count'], 'hideCount' => true])
-                    <img src="{{ asset('images/usp_bar/icon_4_YG.png') }}" alt="Feefo" width="78" height="26" loading="lazy">
-                </div>
-                <p>{{ number_format($ms['reviews']['count']) }} service reviews</p>
-            </div>
-            @foreach ($ms['reviews']['quotes'] as $quote)
-                <figure>
-                    <blockquote>&ldquo;{{ $quote['text'] }}&rdquo;</blockquote>
-                    <figcaption>{{ $quote['stars'] }} stars, {{ $quote['date'] }}</figcaption>
-                </figure>
-            @endforeach
-        </div>
+    <section class="ms-section ms-reviews" aria-label="Customer reviews">
+        <div id="feefo-service-review-carousel-widgetId" class="feefo-review-carousel-widget-service"></div>
+        <script src="https://api.feefo.com/api/javascript/you-garden" async></script>
     </section>
     @endif
 

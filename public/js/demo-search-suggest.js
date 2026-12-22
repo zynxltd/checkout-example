@@ -1,197 +1,94 @@
-/**
- * Header search suggestions (stand-in for LuigiBox), from /search/suggest.
- * Farmer Gracy–style rows with image thumbnails + label.
- */
+/** The header's search box: Luigi's Box suggestions in yougarden.com's layout, from /search/suggest (app/Support/LuigisBox.php). */
 (function () {
     var routes = window.YG_DEMO_ROUTES || {};
     var cache = {};
 
-    /** Products and categories from the CMS; nothing typed gives the popular ones. */
-    function fetchSuggestions(query) {
-        var q = String(query || '').trim().toLowerCase();
-        if (q.length === 1) return Promise.resolve([]);
-        if (!cache[q]) {
-            cache[q] = fetch((routes.suggest || '/search/suggest') + '?q=' + encodeURIComponent(q), { headers: { Accept: 'application/json' } })
-                .then(function (r) { return r.ok ? r.json() : []; })
-                .catch(function () { delete cache[q]; return []; });
-        }
+    function load(query) {
+        var q = query.trim().toLowerCase();
+        if (q.length === 1) return Promise.resolve(null);
+        cache[q] = cache[q] || fetch((routes.suggest || '/search/suggest') + '?q=' + encodeURIComponent(q), { headers: { Accept: 'application/json' } })
+            .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+            .catch(function () { delete cache[q]; return null; });
         return cache[q];
     }
 
-    function escapeHtml(value) {
-        return String(value ?? '')
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;')
-            .replace(/'/g, '&#39;');
+    function esc(value) {
+        return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; });
     }
 
-    function highlightMatch(label, query) {
-        var safe = escapeHtml(label);
-        var q = String(query || '').trim();
-        if (!q) return safe;
-        var idx = label.toLowerCase().indexOf(q.toLowerCase());
-        if (idx < 0) return safe;
-        var before = escapeHtml(label.slice(0, idx));
-        var match = escapeHtml(label.slice(idx, idx + q.length));
-        var after = escapeHtml(label.slice(idx + q.length));
-        return before + '<mark>' + match + '</mark>' + after;
+    function mark(label, query) {
+        var words = query.trim().split(/\s+/).filter(Boolean).map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/(.{3,})s$/i, '$1s?'); });
+        if (!words.length) return esc(label);
+        return label.split(new RegExp('(' + words.join('|') + ')', 'i')).map(function (part, i) { return i % 2 ? '<b>' + esc(part) + '</b>' : esc(part); }).join('');
     }
 
-    function initSearchSuggest(root) {
+    function price(p) {
+        return '<span class="lb-price">' + (p.label ? esc(p.label) + ' ' : '') + esc(p.price) + (p.was ? ' <s><span class="lb-sr">was </span>' + esc(p.was) + '</s>' : '') + '</span>';
+    }
+
+    function group(cls, title, html) {
+        return html ? '<div class="' + cls + '"><p class="lb-title">' + title + '</p>' + html + '</div>' : '';
+    }
+
+    var glass = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>';
+
+    function pills(list, query) {
+        return list.map(function (s) { return '<a class="lb-pill" href="' + esc(s.url) + '">' + glass + '<span>' + mark(s.label, query) + '</span></a>'; }).join('');
+    }
+
+    function draw(data, query) {
+        if (data.popular) return '<div class="lb-aside lb-aside--only">' + group('lb-queries', 'Popular searches', pills(data.popular, '')) + '</div>';
+        var aside = group('lb-queries', 'Suggestions', pills(data.queries, query))
+            + group('lb-cats', 'Categories', data.categories.map(function (c) { return '<a href="' + esc(c.url) + '">' + mark(c.label, query) + '</a>'; }).join(''));
+        var top = data.products[0];
+        var rest = data.products.slice(1);
+        if (!aside && !top) return '';
+        return (aside ? '<div class="lb-aside">' + aside + '</div>' : '') + (top ? '<div class="lb-main"><div class="lb-items">'
+            + group('lb-top', 'Top product', '<a href="' + esc(top.url) + '"><img src="' + esc(top.image) + '" alt="" width="150" height="150"><strong>' + mark(top.name, query) + '</strong><span class="lb-text">' + esc(top.text) + '</span>' + price(top) + '</a>')
+            + group('lb-grid', 'Products', rest.map(function (p) { return '<a href="' + esc(p.url) + '"><img src="' + esc(p.image) + '" alt="" width="84" height="84" loading="lazy"><span class="lb-name">' + mark(p.name, query) + '</span>' + price(p) + '</a>'; }).join(''))
+            + '</div><a class="lb-all" href="' + esc(data.all) + '">Show all results</a></div>' : '');
+    }
+
+    function init(root) {
         var input = root.querySelector('.demo-header__search-input');
         var panel = root.querySelector('[data-search-suggest-panel]');
-        var list = root.querySelector('[data-search-suggest-list]');
-        var btn = root.querySelector('.demo-header__search-btn');
-        var label = root.querySelector('.yg-search-suggest__label');
-        if (!input || !panel || !list) return;
+        if (!input || !panel) return;
+        var timer;
 
-        var activeIndex = -1;
-        var currentItems = [];
-
-        function setOpen(open) {
-            panel.hidden = !open;
-            root.classList.toggle('is-suggest-open', open);
-            input.setAttribute('aria-expanded', open ? 'true' : 'false');
-            if (!open) {
-                activeIndex = -1;
-            }
+        function open(on) {
+            panel.hidden = !on;
+            root.classList.toggle('is-suggest-open', on);
+            input.setAttribute('aria-expanded', on ? 'true' : 'false');
         }
 
-        function render(query) {
-            fetchSuggestions(query).then(function (items) {
-                if (input.value === query && root.contains(document.activeElement)) show(items, query);
+        function show() {
+            var query = input.value;
+            load(query).then(function (data) {
+                if (input.value !== query || !root.contains(document.activeElement)) return;
+                panel.innerHTML = data ? draw(data, query) : '';
+                panel.classList.toggle('is-short', !panel.querySelector('.lb-main'));
+                open(panel.innerHTML !== '');
             });
         }
 
-        function show(items, query) {
-            currentItems = items;
-            if (label) label.textContent = String(query || '').trim() ? 'Recommended searches' : 'Popular searches';
-            if (!currentItems.length) {
-                list.innerHTML = '';
-                setOpen(false);
-                return;
-            }
-
-            list.innerHTML = currentItems
-                .map(function (item, index) {
-                    return (
-                        '<li role="option" id="yg-search-opt-' +
-                        index +
-                        '" class="yg-search-suggest__option" data-index="' +
-                        index +
-                        '" aria-selected="false">' +
-                        '<a class="yg-search-suggest__link" href="' +
-                        escapeHtml(item.url) +
-                        '">' +
-                        '<img class="yg-search-suggest__thumb" src="' +
-                        escapeHtml(item.image) +
-                        '" alt="" width="48" height="48" loading="lazy">' +
-                        '<span class="yg-search-suggest__copy">' +
-                        '<span class="yg-search-suggest__text">' +
-                        highlightMatch(item.label, query) +
-                        '</span>' +
-                        (item.meta
-                            ? '<span class="yg-search-suggest__meta">' + escapeHtml(item.meta) + '</span>'
-                            : '') +
-                        '</span>' +
-                        '<span class="yg-search-suggest__chev" aria-hidden="true"></span>' +
-                        '</a></li>'
-                    );
-                })
-                .join('');
-
-            activeIndex = -1;
-            setOpen(true);
-        }
-
-        function setActive(index) {
-            var options = list.querySelectorAll('.yg-search-suggest__option');
-            options.forEach(function (opt, i) {
-                var on = i === index;
-                opt.classList.toggle('is-active', on);
-                opt.setAttribute('aria-selected', on ? 'true' : 'false');
-            });
-            activeIndex = index;
-            if (index >= 0 && options[index]) {
-                input.setAttribute('aria-activedescendant', options[index].id);
-            } else {
-                input.removeAttribute('aria-activedescendant');
-            }
-        }
-
-        function goToActiveOrQuery() {
-            if (activeIndex >= 0 && currentItems[activeIndex]) {
-                window.location.href = currentItems[activeIndex].url;
-                setOpen(false);
-                return;
-            }
-            var q = input.value.trim();
-            if (!q) return;
-            window.location.href = (routes.search || '/search') + '?q=' + encodeURIComponent(q);
-            setOpen(false);
-        }
-
-        input.setAttribute('autocomplete', 'off');
-        input.setAttribute('aria-autocomplete', 'list');
-        input.setAttribute('aria-controls', panel.id || 'yg-search-suggest');
+        input.setAttribute('aria-controls', panel.id);
         input.setAttribute('aria-expanded', 'false');
-        input.setAttribute('role', 'combobox');
+        input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(show, 140); });
+        input.addEventListener('focus', show);
 
-        input.addEventListener('input', function () {
-            render(input.value);
-        });
-
-        input.addEventListener('focus', function () {
-            render(input.value);
-        });
-
-        input.addEventListener('keydown', function (e) {
-            if (panel.hidden && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
-                render(input.value);
-            }
-            if (panel.hidden) {
-                if (e.key === 'Enter') {
-                    e.preventDefault();
-                    goToActiveOrQuery();
-                }
-                return;
-            }
-
-            if (e.key === 'ArrowDown') {
-                e.preventDefault();
-                setActive(Math.min(currentItems.length - 1, activeIndex + 1));
-            } else if (e.key === 'ArrowUp') {
-                e.preventDefault();
-                setActive(Math.max(0, activeIndex - 1));
-            } else if (e.key === 'Enter') {
-                e.preventDefault();
-                goToActiveOrQuery();
-            } else if (e.key === 'Escape') {
-                setOpen(false);
-            }
-        });
-
-        btn?.addEventListener('click', function (e) {
+        // Up and down walk through the links; Enter opens the one in focus
+        root.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && !panel.hidden) { e.preventDefault(); input.focus(); open(false); return; }
+            if (panel.hidden || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) return;
+            var stops = [input].concat(Array.prototype.slice.call(panel.querySelectorAll('a')));
+            var next = stops[stops.indexOf(document.activeElement) + (e.key === 'ArrowDown' ? 1 : -1)];
             e.preventDefault();
-            goToActiveOrQuery();
+            if (next) next.focus();
         });
-
-        document.addEventListener('click', function (e) {
-            if (!root.contains(e.target)) {
-                setOpen(false);
-            }
-        });
+        root.addEventListener('submit', function (e) { if (!input.value.trim()) e.preventDefault(); });
+        root.addEventListener('focusout', function (e) { if (e.relatedTarget && !root.contains(e.relatedTarget)) open(false); });
+        document.addEventListener('click', function (e) { if (!root.contains(e.target)) open(false); });
     }
 
-    function boot() {
-        document.querySelectorAll('[data-search-suggest]').forEach(initSearchSuggest);
-    }
-
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', boot);
-    } else {
-        boot();
-    }
+    document.querySelectorAll('[data-search-suggest]').forEach(init);
 })();

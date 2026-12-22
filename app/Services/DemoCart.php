@@ -42,6 +42,9 @@ class DemoCart
 
     public const DEMO_OFFER_DISCOUNT = 5.50;
 
+    /** The code on yougarden.com/discount-codes.htm: 12% off */
+    public const SITE_OFFER_CODE = 'YGSW12';
+
     /** Demo voucher code — TEST (same as offer) or legacy VOUCHER */
     public const DEMO_VOUCHER_CODE = 'VOUCHER';
 
@@ -67,7 +70,7 @@ class DemoCart
     {
         $normalized = strtoupper(trim($code));
 
-        return in_array($normalized, [self::DEMO_OFFER_CODE, self::DEMO_OFFER_CODE_STATUS], true) || \App\Commerce\Ledger::offer($normalized) !== null;
+        return in_array($normalized, [self::DEMO_OFFER_CODE, self::DEMO_OFFER_CODE_STATUS, self::SITE_OFFER_CODE], true) || \App\Commerce\Ledger::offer($normalized) !== null;
     }
 
     public static function isValidVoucherCode(string $code): bool
@@ -145,6 +148,10 @@ class DemoCart
 
         if ($normalized === self::DEMO_OFFER_CODE) {
             return self::DEMO_OFFER_DISCOUNT;
+        }
+
+        if ($normalized === self::SITE_OFFER_CODE) {
+            return round($subtotal * 0.12, 2);
         }
 
         if ($offer = \App\Commerce\Ledger::offer($normalized)) {
@@ -1351,7 +1358,19 @@ class DemoCart
     /** What the basket can sell: the CMS products, plus Club membership. */
     public static function catalogue(): array
     {
-        return \App\Cms\Products::basketEntries() + self::baseCatalogue();
+        return \App\Cms\Products::basketEntries() + self::baseCatalogue() + self::giftVouchers();
+    }
+
+    /** yougarden.com's eGift vouchers: they go in the basket, and only /pages/egift-vouchers lists them. @return array<array-key, array<string, mixed>> */
+    public static function giftVouchers(): array
+    {
+        $all = [];
+        foreach ([5, 10, 20, 30, 40, 50, 75, 100] as $i => $pounds) {
+            $sku = (string) (220001 + $i);
+            $all[$sku] = ['sku' => $sku, 'name' => 'eGift Voucher', 'variant' => '1 x £'.$pounds.' Voucher', 'image' => 'https://s3.amazonaws.com/YouGarden/Web/500x500/'.$sku.'.jpg', 'price' => (float) $pounds, 'was_price' => null, 'club_price' => (float) $pounds, 'club_saving_per_unit' => 0.0];
+        }
+
+        return $all;
     }
 
     /** The mock-up's own basket data, before the CMS. @return array<array-key, array<string, mixed>> */

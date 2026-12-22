@@ -107,17 +107,12 @@ class TvLiveShow
         ['sku' => '130795', 'title' => 'Honey Pot Planters - Teal', 'display_price' => 14.98, 'category' => 'planters', 'variant' => '2 x planters'],
     ];
 
-    /** @return array{heading: string, intro: string, perks: list<string>} */
+    /** @return array{heading: string, intro: string} */
     public static function pageCopy(): array
     {
         return [
             'heading' => 'Watch our Live Shows every Thursday from 2pm & Sunday from 11am',
             'intro' => 'Join our live and interactive shows every week from the Potting Shed at the YouGarden Nursery. We have special offers not available elsewhere and free gifts for live viewers. Hosted by friendly and familiar faces with all of the expert advice and guidance that you will need to make the most of your garden all year through.',
-            'perks' => [
-                'Show-only prices',
-                'Free gifts for live viewers',
-                'Expert advice from the Potting Shed',
-            ],
         ];
     }
 

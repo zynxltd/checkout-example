@@ -18,12 +18,10 @@ class PrototypeLinks
     private const MAP = [
         '~^/?$~' => ['demo.home', []],
         '~^/item-p-82000\d/~' => ['demo.club', []],
-        '~^/item-[ps]-220001/~' => ['demo.page', ['slug' => 'egift-vouchers']],
+        '~^/item-[ps]-22000[1-8]/~' => ['demo.page', ['slug' => 'egift-vouchers']],
         '~^/item-[ps]-~' => ['demo.pdp', []],
         '~^/blog/category/gardening-calendar~' => ['demo.page', ['slug' => 'jobs-to-do-this-month']],
         '~^/blog/category/plant-care-guides~' => ['demo.page', ['slug' => 'plant-care-instructions']],
-        '~^/blog/gardening-jobs-for-december~' => ['demo.blog.post', ['slug' => 'gardening-jobs-for-december']],
-        '~^/blog/plant-of-the-month-december~' => ['demo.blog.post', ['slug' => 'plant-of-the-month-december']],
         '~^/blog\b~' => ['demo.blog', []],
         '~^/plant-finder~' => ['demo.plant-finder', []],
         '~^/track-order~' => ['demo.account.orders', []],
@@ -55,6 +53,14 @@ class PrototypeLinks
         // /privacy-policy.htm and the like
         if (($page = Pages::find((string) preg_replace('~^/|\.html?$|/$~', '', $path))) && $page['status'] === 'live') {
             return url(Pages::url($page));
+        }
+        // Blog posts; the monthly ones carry a number or a year on yougarden.com
+        if (preg_match('~^/blog/([\w-]+)/?$~', $path, $m)) {
+            foreach ([$m[1], (string) preg_replace('~-(?:20\d\d|\d)$~', '', $m[1])] as $slug) {
+                if (($post = Pages::find($slug)) && $post['type'] === 'blog' && $post['status'] === 'live') {
+                    return url(Pages::url($post));
+                }
+            }
         }
         foreach (self::MAP as $pattern => [$route, $parameters]) {
             if (preg_match($pattern, $path)) {

@@ -1,26 +1,9 @@
 /**
- * YouGarden TV Live — countdown, click-to-play + floating mini player, filters/search, add to basket.
+ * YouGarden TV Live — countdown, click-to-play + floating mini player, filters and search.
  * Markup: resources/views/demo/tv-live.blade.php
  */
 (function () {
     'use strict';
-
-    var csrf = document.querySelector('meta[name="csrf-token"]');
-    csrf = csrf ? csrf.content : '';
-
-    function post(url, body) {
-        return fetch(url, {
-            method: 'POST',
-            credentials: 'same-origin',
-            headers: {
-                'Content-Type': 'application/json',
-                Accept: 'application/json',
-                'X-CSRF-TOKEN': csrf,
-                'X-Requested-With': 'XMLHttpRequest',
-            },
-            body: JSON.stringify(body || {}),
-        });
-    }
 
     function pad(n) {
         return String(n).padStart(2, '0');
@@ -166,52 +149,6 @@
         });
     }
 
-    /* ---------- add to basket ---------- */
-    function initAdd(scope = document) {
-        scope.querySelectorAll('[data-tv-add]').forEach(function (btn) {
-            var label = btn.querySelector('[data-tv-add-label]') || btn;
-            var idle = label.textContent.trim() || 'Add to basket';
-            var compact = idle.length < 6;
-            btn.addEventListener('click', function () {
-                var routes = window.YG_DEMO_ROUTES || {};
-                if (!routes.add || btn.disabled) return;
-                btn.disabled = true;
-                label.textContent = compact ? '…' : 'Adding…';
-                const preview = btn.closest('dialog');
-                var body = { sku: btn.getAttribute('data-sku'), qty: Number(preview?.querySelector('select')?.value || 1) };
-                var variant = btn.getAttribute('data-variant');
-                if (variant) body.variant = variant;
-
-                post(routes.add, body)
-                    .then(function (res) {
-                        return res.json().then(function (data) { return { ok: res.ok, data: data }; });
-                    })
-                    .then(function (r) {
-                        if (!r.ok) throw new Error((r.data && r.data.error) || 'Could not add');
-                        if (preview?.open && btn.isConnected) preview.close();
-                        label.textContent = compact ? '✓' : 'Added ✓';
-                        btn.classList.add('is-added');
-                        var drawer = window.YGCartDrawer;
-                        var done = drawer && drawer.refresh ? Promise.resolve(drawer.refresh()) : Promise.resolve();
-                        return done.then(function () {
-                            if (drawer && drawer.open) drawer.open('tv_live');
-                        });
-                    })
-                    .catch(function (err) {
-                        console.error('[tv-live] add failed', err);
-                        label.textContent = compact ? '!' : 'Try again';
-                    })
-                    .then(function () {
-                        window.setTimeout(function () {
-                            label.textContent = idle;
-                            btn.classList.remove('is-added');
-                            btn.disabled = false;
-                        }, 1800);
-                    });
-            });
-        });
-    }
-
     function initSchedule() {
         const format = date => date.toISOString().replace(/[-:]/g, '').replace('.000', '');
         document.querySelectorAll('[data-tv-calendar]').forEach(button => {
@@ -237,54 +174,12 @@
         });
     }
 
-    function initPreview() {
-        const dialog = document.querySelector('.tv-preview');
-        const cards = new Map(Array.from(document.querySelectorAll('[data-tv-card]'), card => [card.dataset.code, card]));
-        document.querySelectorAll('[data-tv-preview]').forEach(button => {
-            button.addEventListener('click', () => {
-                const card = cards.get(button.dataset.tvPreview);
-                if (!card) return;
-                const photo = card.querySelector('img').cloneNode();
-                photo.loading = 'eager';
-                const details = card.querySelector('.tv-card__body').cloneNode(true);
-                const title = details.querySelector('h3');
-                title.id = 'tv-preview-title';
-                const link = title.querySelector('a');
-                if (link) {
-                    title.textContent = link.textContent;
-                    link.textContent = 'Full product details →';
-                    details.append(link);
-                }
-                const add = details.querySelector('[data-tv-add]');
-                if (add) {
-                    add.disabled = false;
-                    add.classList.remove('is-added');
-                    add.querySelector('[data-tv-add-label]').textContent = 'Add to basket';
-                    const quantity = document.createElement('label');
-                    quantity.textContent = 'Quantity ';
-                    const select = document.createElement('select');
-                    for (let i = 1; i <= 10; i++) select.add(new Option(i, i));
-                    quantity.append(select);
-                    add.before(quantity);
-                    initAdd(details);
-                }
-                dialog.querySelector('[data-tv-detail]').replaceChildren(photo, details);
-                dialog.showModal();
-            });
-        });
-        dialog.addEventListener('click', event => {
-            if (event.target === dialog) dialog.close();
-        });
-    }
-
     function boot() {
         initSchedule();
-        initPreview();
         initCountdown();
         initPlayer();
         initBar();
         initFilters();
-        initAdd();
     }
 
     if (document.readyState === 'loading') {

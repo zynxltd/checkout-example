@@ -146,8 +146,8 @@
                 @endif
                 @if ($product['size_guide'])
                     <button type="button" class="demo-size-guide-open" onclick="document.getElementById('size-guide-dialog').showModal()">
-                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2.5 8h19v8h-19zM6.5 8v3.5M10 8v2.5M13.5 8v3.5M17 8v2.5"/></svg>
-                        <span>Size guide</span>
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2.5 7.5h19v9h-19zM6.5 7.5v3.5M10 7.5v2.5M13.5 7.5v3.5M17 7.5v2.5"/></svg>
+                        <span>What size will they be? <b>Size guide</b></span>
                     </button>
                 @endif
 

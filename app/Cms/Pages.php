@@ -2,7 +2,7 @@
 
 namespace App\Cms;
 
-use App\Support\FeefoScore;
+use Illuminate\Support\Str;
 
 /** Information pages and blog posts, one document each: "page/{slug}". */
 class Pages
@@ -10,7 +10,7 @@ class Pages
     /** Pages with their own address and styling: slug => route */
     public const FIXED = ['about-us' => 'demo.about-us', 'standard-delivery' => 'demo.standard-delivery', 'lifetime-guarantee' => 'demo.lifetime-guarantee'];
 
-    public const BLANK = ['slug' => '', 'type' => 'page', 'status' => 'live', 'title' => '', 'intro' => '', 'image' => '', 'date' => '', 'body' => '', 'seo_title' => '', 'seo_description' => ''];
+    public const BLANK = ['slug' => '', 'type' => 'page', 'status' => 'live', 'title' => '', 'intro' => '', 'image' => '', 'date' => '', 'topic' => '', 'body' => '', 'seo_title' => '', 'seo_description' => ''];
 
     /** @return array<string, array<string, mixed>> */
     public static function all(): array
@@ -66,51 +66,76 @@ class Pages
             $add = static function (string $slug, string $title, string $body, string $intro = '', array $more = []) use (&$all): void {
                 $all[$slug] = ['slug' => $slug, 'title' => $title, 'body' => $body, 'intro' => $intro] + $more + self::BLANK;
             };
-            foreach (['about-us' => ['About us', 'About Us — YouGarden'], 'standard-delivery' => ['Standard delivery', ''], 'lifetime-guarantee' => ['Our Lifetime Guarantee', '']] as $slug => [$title, $seo]) {
-                $data = $slug === 'about-us' ? ['collections' => self::collections()] : [];
-                $html = view('cms.defaults.'.$slug, $data)->render();
-                $add($slug, $title, str_replace(rtrim(url('/'), '/').'/', '/', $html), '', ['seo_title' => $seo]);
+            $info = InfoContent::all();
+            $pic = static fn (string $image): array => ['image' => '/images/home-preview/'.$image];
+            foreach (['about-us' => ['About YouGarden', 'Our philosophy: gardening for everyone.', 'About YouGarden | Gardening for Everyone', 'live/hero-slide-garden-poster.jpg'], 'standard-delivery' => ['Standard delivery', 'Nursery fresh plants, tracked to your door.', 'Standard Delivery | YouGarden', 'live/hero-slide-baskets-poster.jpg'], 'lifetime-guarantee' => ['Our Lifetime Guarantee', 'Great quality plants, and a promise to match. Twice.', 'Our Lifetime Guarantee | YouGarden', 'mobile-shop/fruit-trees.jpg']] as $slug => [$title, $intro, $seo, $image]) {
+                $add($slug, $title, trim(view('cms.defaults.'.$slug)->render()), $intro, ['seo_title' => $seo] + $pic($image));
             }
 
-            $contact = '<p>Email <a href="mailto:cs@yougarden.com">cs@yougarden.com</a> or call <a href="tel:08446569569">0844 6 569 569</a>. If it is about an order, please have your order number ready.</p>';
-            $approved = '<p><strong>To do:</strong> paste the approved wording from the live site here, in the CMS under Information and blog.</p>';
-            $add('customer-services', 'Customer services', '<h2>Your order</h2><ul><li><a href="/account/orders">Track an order</a></li><li><a href="/standard-delivery">Delivery information</a></li><li><a href="/lifetime-guarantee">Our double guarantee</a></li></ul><h2>Get in touch</h2>'.$contact, 'Help with orders, delivery and looking after your plants.');
-            $add('contact-us', 'Contact us', $contact.'<h2>By post</h2><p>YouGarden, Eventus House, Sunderland Road, Market Deeping, Peterborough, PE6 8FD.</p>', 'We are happy to help with your order or your garden.');
-            $add('catalogue-request', 'Request a catalogue', '<p>Our catalogue is free and full of seasonal plants, bulbs and offers.</p><p>To have one posted to you, email your name and address to <a href="mailto:cs@yougarden.com">cs@yougarden.com</a> or call <a href="tel:08446569569">0844 6 569 569</a>.</p>', 'Browse the range at home, then order online, by phone or by post.', ['image' => '/images/home-preview/mobile-shop/catalogue-christmas-winter.jpg']);
-            $add('fast-order', 'Fast order', '<p>The code is next to each product in the catalogue and on the product page.</p>', 'Ordering from the catalogue? Type in the product codes and they go straight into your basket.');
-            $add('join-the-team', 'Join the team', '<p>We are a busy team based at our nursery in Lincolnshire and our office in Market Deeping.</p><p>To ask about current vacancies, email <a href="mailto:cs@yougarden.com">cs@yougarden.com</a>.</p>', 'Love gardening? Come and grow with us.');
-            $add('wholesale-enquiries', 'Wholesale enquiries', '<p>Tell us what you need, how many and when, and we will come back to you.</p>'.$contact, 'Buying plants for a business or in large numbers?');
-            $add('affiliate-programme', 'Affiliate programme', '<p>If you run a gardening website, blog or newsletter, you can earn commission by recommending YouGarden.</p>'.$contact, 'Share plants you love and earn on every sale.');
-            $add('egift-vouchers', 'eGift vouchers', '<p>An eGift voucher lets them choose their own plants, at the right time of year for their garden.</p><p>Got one to spend? Enter the code under Voucher in your <a href="/basket">basket</a>.</p>'.$contact, 'The easy present for anyone with a garden, balcony or windowsill.');
-            $add('discount-codes', 'Discount codes', '<h2>How to use a code</h2><ul><li>Offer codes come with our emails and catalogues. Enter one in your <a href="/basket">basket</a>.</li><li>You can use one offer code per order.</li><li>Gift vouchers are separate: enter those in the Voucher box.</li></ul><h2>Save on every order</h2><p><a href="/discount-club">Join the Club</a> for 15% off plants and accessories all year.</p>', 'Where to find our offer codes and how to use them.');
-            $add('yougarden-reviews', 'YouGarden reviews', '<p><strong>Rated '.FeefoScore::RATING.' out of 5</strong> from '.number_format(FeefoScore::REVIEWS).' service reviews, collected independently by Feefo.</p>'.implode('', array_map(static fn (array $q): string => '<blockquote><p>'.e($q['text']).'</p><p>'.$q['stars'].' stars, '.$q['date'].'</p></blockquote>', FeefoScore::QUOTES)), 'What customers say about ordering from us.');
-            $add('videos', 'Videos', '<p>Join our hosts live from the Potting Shed every Thursday from 2pm and Sunday from 11am, with growing advice and show-only offers.</p><p><a href="/tv-live">Watch YouGarden TV</a></p>', 'Planting advice and new arrivals, on film.');
-            $add('follow-us', 'Follow us', '<p>Find us by searching for these names in each app:</p><ul><li id="youtube">YouTube: YouGarden</li><li id="facebook">Facebook: YouGardenUK</li><li id="instagram">Instagram: yougardenuk</li><li id="pinterest">Pinterest: yougardenltd</li></ul>', 'Growing tips, new plants and what is happening at the nursery.');
-            $add('jobs-to-do-this-month', 'Jobs to do this month', '<h2>In the garden</h2><ul><li>Plant bare root roses, hedging and fruit trees while they are dormant, as long as the ground is not frozen.</li><li>Finish planting tulips.</li><li>Prune apple and pear trees. Leave plums and cherries until summer.</li><li>Raise pots on feet so they drain, and wrap them if a hard frost is due.</li></ul><h2>Indoors</h2><ul><li>Water houseplants less often, and keep them away from radiators and cold draughts.</li><li>Keep cyclamen and Christmas cactus somewhere bright and cool.</li></ul>', 'A short list for December and January.');
-            $add('plant-care-instructions', 'Plant care instructions', '<h2>When your plants arrive</h2><p>Unpack them straight away, stand them somewhere light and sheltered, and water if the compost feels dry.</p><h2>Planting out</h2><ul><li>Dig a hole twice as wide as the pot and just as deep.</li><li>Set the plant level with the soil around it, firm gently and water well.</li><li>Water regularly through the first summer, even plants that like dry soil.</li></ul><h2>Bare roots</h2><p>Soak the roots in a bucket of water for an hour or two, then plant the same day if you can. If the ground is frozen, keep the roots covered in damp compost until it thaws.</p>', 'Simple steps to get new plants off to a good start.');
+            $phones = '<ul class="cp-cards cp-cards--contact">'
+                .'<li><h3>Customer service</h3><p><a class="cp-big" href="tel:03332100099">0333 210 0099</a></p><p>Monday to Saturday, 8am to 6pm. Have your order number or full billing address ready to help us find your order.</p></li>'
+                .'<li><h3>Order by phone</h3><p><a class="cp-big" href="tel:08446569569">0844 6 569 569</a></p><p>Monday to Saturday 8am to 6pm, and Sunday 10am to 4pm in peak season. Calls cost up to 7p per minute plus your network access charge.</p></li>'
+                .'<li><h3>Email</h3><p><a class="cp-big" href="mailto:cs@yougarden.com">cs@yougarden.com</a></p><p>We aim to respond within one working day, but this can increase to three working days during the peak season.</p></li>'
+                .'</ul>';
+            $add('customer-services', 'Customer services', '<h2>Talk to us</h2>'.$phones, 'Find an answer straight away, or get in touch with the team.', $pic('live/79-4.jpg'));
+            $add('contact-us', 'Contact us', $phones, 'We’re always happy to help with an order, a delivery or a question before you buy.', $pic('live/79-1.jpg'));
+            $add('catalogue-request', 'Request a catalogue', '<h2>What’s inside</h2><ul><li>Seasonal plant and bulb collections</li><li>Gardening essentials</li><li>Exclusive offers</li></ul><p>If you’ve recently ordered from us, you may receive a catalogue automatically with your delivery.</p>', 'Our latest catalogue, posted to you free of charge.', $pic('mobile-shop/bulb-clearance-wide.jpg'));
+            $add('fast-order', 'Fast order', '<p>Please note any special prices will be applied at checkout with your offer code.</p>', 'Shopping in a hurry, or ordering straight from the printed catalogue? Simply enter the item numbers.', $pic('live/81-3.jpg'));
+            $add('join-the-team', 'Join the team', '<p>Thank you for your interest in working with us. <strong>Unfortunately, we currently do not have any vacancies</strong> but do please check back again soon.</p><p><a class="cp-video" href="#vimeo-353337624">Watch: see how the nursery works</a></p><p>We firmly believe that gardening really is for everyone however big or small your plot. As a team of keen gardeners ourselves, with over 100 years’ horticultural experience between us, we are totally committed to making sure you receive great quality products, supported by the service you deserve, delivered ‘nursery fresh’ in a timely way and all at great value for money!</p>', 'Keen gardeners, growing together.', $pic('live/hero-slide-hanging-poster.jpg'));
+            $add('wholesale-enquiries', 'YouGarden Wholesale', '<p>We here at YouGarden have you covered, we offer competitive pricing on larger orders to meet the needs of your business. Whether you’re working on a large-scale project or need to restock your inventory, we have what you need.</p><h2>Tell us what you need</h2><p>Email <a href="mailto:wholesale@yougarden.com">wholesale@yougarden.com</a> with:</p><ol class="cp-steps cp-steps--short"><li><h3>The products you’re interested in</h3></li><li><h3>The quantity required</h3></li><li><h3>When you would like them delivered</h3></li><li><h3>Your contact and business details</h3></li></ol><p>We do not offer trade accounts or credit terms: all orders must be paid in full before dispatch.</p><p><a class="cp-video" href="#vimeo-353337624">Watch: see how the nursery works</a></p>', 'Are you a landscaper, member of a local council, or other professional looking for bulk quantities of plants and products?', $pic('live/hero-slide-tulips-poster.jpg'));
+            $add('affiliate-programme', 'Affiliate programme', '<ul class="cp-facts"><li><strong>Free to join</strong> and managed through Affiliate Window</li><li><strong>Unlimited commission</strong> on referred sales to our website</li><li><strong>Merchant 5686</strong> is our number on Affiliate Window</li></ul><p>Thank you for your interest in our affiliate programme. If you publish a website, blog or social media site and think your customers might be interested in the YouGarden product range, you could earn unlimited commission on referred sales to our website.</p><p>For full details and to apply, please look up YouGarden on Affiliate Window.</p><p>Kind regards,<br>Richard Llewellyn<br>Affiliate Relations Manager</p>', 'Share plants you love and earn on every sale.', $pic('live/81-1.jpg'));
+            $add('egift-vouchers', 'eGift vouchers', '<h2>How it works</h2><ol class="cp-steps"><li><h3>Choose an amount</h3><p>From £5 to £100.</p></li><li><h3>We email it to you</h3><p>We will e-mail you a unique voucher code so you can forward it on to the recipient yourself, or print it.</p></li><li><h3>They choose their plants</h3><p>Vouchers are redeemable against all products available on YouGarden.com, and valid for a full 12 months from purchase.</p></li></ol><h2>Good to know</h2><ul><li>Only one voucher can be redeemed per order.</li><li>If you don’t use the full value in one go, the remaining balance stays on the code for future use, within the 12 months.</li><li>Gift vouchers cannot be exchanged for cash.</li><li>Expired vouchers cannot be reissued or extended.</li></ul>', 'Struggling for the perfect gift? An ideal present for any garden lover.', $pic('mobile-shop/rose-best-ever.jpg'));
+            $add('discount-codes', 'YouGarden discount codes', '<p class="cp-code"><strong>12% off</strong> your order <a class="cp-code__copy" href="#copy-YGSW12">YGSW12</a></p><p class="cp-note">Offer Codes are independent to any other promotion and limited to one per household per order. Promotional offers apply across all products (unless stated otherwise at the bottom of their description) except the following categories - Outdoor Living, Instant Hedging, Compost, Christmas, Gifts and Charity Roses. YouGarden reserves the right to cancel or invalidate all offer codes, offers &amp; vouchers.</p>'.$info['pages']['discount-codes']['body'], 'Official codes and offers, verified and regularly updated.', $pic('live/80-3.jpg') + ['seo_title' => $info['pages']['discount-codes']['seo_title'], 'seo_description' => $info['pages']['discount-codes']['seo_description']]);
+            $add('yougarden-reviews', 'YouGarden reviews', '<p>Caring for and delivering millions of live plants has its challenges and one we look to improve every day. Receiving trusted independent reviews is so important at YouGarden, it’s why we partnered with Feefo to ensure we receive customer feedback to help us improve and continue to offer a great service and quality products.</p>', 'What customers say about ordering from us.', $pic('live/80-1.jpg'));
+            $add('videos', 'Videos', '', 'Useful ‘How To’ guides with all of our top tips, as well as planting and care advice.', $pic('mobile-shop/yougarden-tv.jpg'));
+            $add('follow-us', 'Follow us', '', 'Growing tips, new plants and what is happening at the nursery.', $pic('live/80-2.jpg'));
+            $add('jobs-to-do-this-month', 'Jobs to do this month', '', '', $pic('mobile-shop/tip-jobs-december.jpg'));
+            $add('plant-care-instructions', 'Plant care instructions', '', 'Guides from our gardeners to planting, pruning and looking after your plants.', $pic('mobile-shop/plant-care.jpg'));
             foreach (['terms-and-conditions' => 'Terms & conditions', 'privacy-policy' => 'Privacy policy', 'cookie-policy' => 'Cookie policy', 'modern-slavery-policy' => 'Modern slavery policy'] as $slug => $title) {
-                $add($slug, $title, $approved);
+                $add($slug, $title, $info['pages'][$slug]['body'], '', ['seo_description' => $info['pages'][$slug]['seo_description']]);
             }
-
-            $post = static fn (string $image, string $date): array => ['type' => 'blog', 'image' => '/images/home-preview/mobile-shop/'.$image, 'date' => $date];
-            $add('gardening-jobs-for-december', 'Gardening jobs for December', '<p>December is quieter, but a few dry hours outside now will pay off in spring.</p><h2>Plant while it is dormant</h2><p>Bare root roses, hedging and fruit trees settle in well over winter. Plant them on any day the ground is not frozen or waterlogged.</p><h2>Protect what is tender</h2><p>Move citrus and other tender plants somewhere frost free and bright. Wrap pots that have to stay outside, and raise them so water drains away.</p><h2>Tidy, but not too much</h2><p>Clear leaves from lawns and ponds. Leave some seed heads and a corner of leaves for birds and insects.</p>', 'What to plant, protect and tidy this month.', $post('jobs-december.jpg', '2026-12-01'));
-            $add('plant-of-the-month-december', 'Plant of the month: standard holly tree', '<p>Holly is evergreen and hardy, and a trained standard looks smart all year, not only at Christmas.</p><h2>Where to put it</h2><p>Either side of a front door in sun or part shade. In pots, use a heavy container so it does not blow over.</p><h2>Looking after it</h2><p>Water when the top of the compost feels dry, feed in spring, and trim the head lightly in late summer to keep it round.</p><p><a href="/products/511603">See our pair of holly trees</a></p>', 'A smart evergreen for either side of the front door.', $post('plant-of-the-month-december.jpg', '2026-12-01'));
-            $add('plant-care-guides', 'Getting new plants off to a good start', '<p>Most problems with new plants come down to water: too little in summer, too much in winter.</p><p>Read our <a href="/pages/plant-care-instructions">plant care instructions</a> for what to do on the day your plants arrive, or use the <a href="/plant-finder">Plant Finder</a> to choose plants that suit your garden.</p>', 'Simple advice to help your plants thrive.', $post('plant-care.jpg', '2026-11-15'));
+            foreach ($info['posts'] as $slug => $post) {
+                $all[$slug] = ['slug' => $slug, 'type' => 'blog'] + $post + self::BLANK;
+            }
 
             return $all;
         });
     }
 
-    /** @return list<array{title: string, url: string, image: string}> */
-    private static function collections(): array
+    /** The month's post from the blog, for "Jobs to do this month". @return array<string, mixed>|null */
+    public static function monthlyJobs(int $month): ?array
     {
-        $rows = [
-            ['Garden Plants', 'garden-plants', '401842.jpg'], ['Perennial Plants & Flowers', 'garden-plants/perennial-plants-and-flowers', '402156.jpg'],
-            ['Roses', 'garden-plants/roses', '403891.jpg'], ['Climbing Plants', 'garden-plants/climbing-plants', '404220.jpg'],
-            ['Garden Trees', 'trees-and-shrubs/garden-trees', '510317.png'], ['Houseplants', 'houseplants', '402156.jpg'],
-            ['Garden Bulbs', 'garden-plants/garden-bulbs', '403891.jpg'], ['Fruits and Veg', 'grow-your-own-fruit-and-veg', '401842.jpg'],
-        ];
+        $post = self::find('gardening-jobs-for-'.strtolower(date('F', mktime(0, 0, 0, $month, 1))));
 
-        return array_map(static fn (array $r): array => ['title' => $r[0], 'url' => Categories::url($r[1]), 'image' => 'images/products/'.$r[2]], $rows);
+        return $post && $post['status'] === 'live' ? $post : null;
+    }
+
+    /** The footer column a page belongs to: its heading and the other links in it. @return array{title: string, links: list<array{label: string, url: string}>}|null */
+    public static function group(string $url): ?array
+    {
+        foreach (Documents::data('footer')['columns'] as $column) {
+            foreach ($column['links'] as $link) {
+                if (Links::internal($link['url']) === $url) {
+                    return $column;
+                }
+            }
+        }
+
+        return null;
+    }
+
+    /** Gives each h2 an id, for "On this page". @return array{0: string, 1: array<string, string>} the body, and id => heading */
+    public static function contents(string $body): array
+    {
+        $list = [];
+        $body = (string) preg_replace_callback('~<h2>(.*?)</h2>~s', static function (array $m) use (&$list): string {
+            $words = trim(html_entity_decode(strip_tags($m[1]), ENT_QUOTES), " :\n");
+            $id = 'part-'.(Str::slug($words) ?: count($list));
+            $list[$id] = $words;
+
+            return '<h2 id="'.$id.'">'.$m[1].'</h2>';
+        }, $body);
+
+        return [$body, count($list) >= 4 && strlen($body) > 6000 ? $list : []];
     }
 }

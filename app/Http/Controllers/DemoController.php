@@ -26,24 +26,12 @@ class DemoController extends Controller
 
     public function standardDelivery(): View
     {
-        DemoCart::seed();
-
-        return view('demo.standard-delivery', [
-            'page' => self::cmsPage('standard-delivery'),
-            'cart' => DemoCart::state(),
-            'feefo' => self::siteFeefo(),
-        ]);
+        return self::info(self::cmsPage('standard-delivery'));
     }
 
     public function lifetimeGuarantee(): View
     {
-        DemoCart::seed();
-
-        return view('demo.lifetime-guarantee', [
-            'page' => self::cmsPage('lifetime-guarantee'),
-            'cart' => DemoCart::state(),
-            'feefo' => self::siteFeefo(),
-        ]);
+        return self::info(self::cmsPage('lifetime-guarantee'));
     }
 
     /** @return array<string, mixed> */
@@ -912,9 +900,19 @@ class DemoController extends Controller
         if ('/'.ltrim(request()->path(), '/') !== Pages::url($page)) {
             return redirect()->to(Pages::url($page), 301);
         }
-        DemoCart::seed();
 
-        return view('demo.page', ['cart' => DemoCart::state(), 'page' => $page]);
+        return self::info($page);
+    }
+
+    /** An information page or a blog post. @param array<string, mixed> $page */
+    private static function info(array $page): View
+    {
+        DemoCart::seed();
+        [$page['body'], $contents] = $page['type'] === 'blog' ? [$page['body'], []] : Pages::contents($page['body']);
+        $posts = Pages::posts();
+        $related = array_slice(array_values(array_filter($posts, static fn (array $p): bool => $p['slug'] !== $page['slug'] && $p['topic'] === $page['topic'])), 0, 3);
+
+        return view('demo.page', ['cart' => DemoCart::state(), 'page' => $page, 'contents' => $contents, 'posts' => $posts, 'related' => $related, 'group' => $page['type'] === 'page' ? Pages::group(Pages::url($page)) : null]);
     }
 
     public function blog(): View
@@ -964,9 +962,7 @@ class DemoController extends Controller
 
     public function aboutUs(): View
     {
-        DemoCart::seed();
-
-        return view('demo.about-us', ['cart' => DemoCart::state(), 'page' => self::cmsPage('about-us')]);
+        return self::info(self::cmsPage('about-us'));
     }
 
     public function clubPdp(): View

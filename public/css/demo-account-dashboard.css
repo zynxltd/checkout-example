@@ -2,7 +2,7 @@
 
 /* —— Secured account shell (no ecom header/nav) —— */
 body.demo-account--secured {
-    background: #eceae6;
+    background: #fff;
     scrollbar-gutter: stable;
 }
 
@@ -12,7 +12,7 @@ body.demo-account--secured {
     min-height: 100vh;
     min-height: 100dvh;
     padding-bottom: 0; /* override .demo-site padding that left grey under the footer */
-    background: #eceae6;
+    background: #fff;
 }
 
 .demo-account-nav-toggle {

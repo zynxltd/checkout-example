@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Cms\Listings;
 use App\Cms\Search;
+use App\Support\LuigisBox;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -32,7 +33,7 @@ class ListingController extends Controller
     {
         $q = mb_substr(trim($request->string('q')->toString()), 0, 80);
 
-        return response()->json($q === '' ? Search::popular() : Search::suggest($q));
+        return response()->json($q === '' ? ['popular' => Search::popular()] : LuigisBox::suggest($q));
     }
 
     public function gardenPlants(): View
