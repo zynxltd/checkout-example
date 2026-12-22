@@ -164,6 +164,44 @@ class Listings
         ]);
     }
 
+    /** /garden-plants: its category tiles, then every garden plant, best reviewed first. @return array<string, mixed> */
+    public static function gardenPlants(): array
+    {
+        $hub = Documents::data('hub');
+        $l = self::category(Categories::find('garden-plants') ?? Categories::blank('garden-plants', $hub['title']));
+
+        // Popular garden plants is a mix of the other types
+        $types = array_diff_key(array_column($l['cats'], 'label', 'filter'), ['all' => '', 'garden-plants-popular-garden-plants' => '']);
+        $prices = [5, 10, 20];
+
+        // Many 5 star reviews count for more than one. No reviews counts as an average 4
+        $score = static fn (array $p): float => ((float) $p['rating'] * (int) $p['reviews'] + 80) / ((int) $p['reviews'] + 20);
+        usort($l['products'], static fn (array $a, array $b): int => [$a['out_of_stock'], $score($b), $a['price']] <=> [$b['out_of_stock'], $score($a), $b['price']]);
+
+        $products = [];
+        foreach ($l['products'] as $p) {
+            // The same plant can be in the range under several codes: show it once
+            $name = preg_replace('~[^a-z0-9]+~', ' ', strtolower($p['name']));
+            $products[$name] ??= ['order' => count($products), 'attrs' => [
+                'type' => array_values(array_intersect(array_keys($types), $p['tags'])),
+                'price' => array_values(array_filter($prices, static fn (int $max): bool => $p['price'] < $max)),
+            ]] + $p;
+        }
+
+        return [
+            'crumb' => $hub['title'],
+            'hero' => ['kicker' => '', 'title' => $hub['title'], 'lede' => $hub['subtitle'], 'mosaic' => [$hub['banner_image']]],
+            'seo' => ['body' => $hub['seo_intro']],
+            'cats_label' => 'Shop by type', 'cats' => $hub['tiles'],
+            'refine' => [
+                ['id' => 'type', 'label' => 'Type', 'options' => $types],
+                ['id' => 'price', 'label' => 'Price', 'options' => array_combine($prices, array_map(static fn (int $max): string => 'Under £'.$max, $prices))],
+            ],
+            'grid_title' => 'All '.strtolower($hub['title']), 'products' => array_values($products), 'faqs' => $hub['faqs'],
+            'page_title' => $hub['page_title'], 'seo_description' => $hub['seo_description'],
+        ] + $l;
+    }
+
     /** /search @return array<string, mixed> */
     public static function search(string $q): array
     {
