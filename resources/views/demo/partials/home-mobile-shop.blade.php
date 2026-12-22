@@ -27,7 +27,7 @@
                         @isset($offer['wide'])
                             <div class="ms-big__art"><img src="{{ asset($offer['wide']) }}" alt="{{ $offer['alt'] }}" width="1142" height="600" @if ($loop->first) fetchpriority="high" @else loading="lazy" @endif></div>
                         @else
-                            <div class="ms-big__art"><div class="ms-big__one"><img src="{{ asset($offer['photo']) }}" alt="{{ $offer['alt'] }}" width="500" height="500" @if ($loop->first) fetchpriority="high" @else loading="lazy" @endif></div>@if ($save)<p class="ms-roundel" aria-hidden="true">Save <b>£{{ $save }}</b></p>@endif</div>
+                            <div class="ms-big__art"><div class="ms-big__one{{ $offer['close'] ? ' ms-big__one--pair' : '' }}">@if ($offer['close'])<img class="ms-big__close" src="{{ asset($offer['close']) }}" alt="" width="600" height="600" loading="lazy">@endif<img src="{{ asset($offer['photo']) }}" alt="{{ $offer['alt'] }}" width="600" height="600" @if ($loop->first) fetchpriority="high" @else loading="lazy" @endif></div>@if ($save)<p class="ms-roundel" aria-hidden="true">Save <b>£{{ $save }}</b></p>@endif</div>
                         @endisset
                     </div>
                     <a class="ms-tile" href="{{ $offer['product']['url'] }}"><img src="{{ asset($offer['tile']) }}" alt="" width="500" height="500" loading="lazy"><strong>{{ $offer['short'] }}</strong><em>{{ $just }} {{ $money($offer['product']['price']) }}@if ($save)<b>Save £{{ $save }}</b>@endif</em><span>Shop now <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>

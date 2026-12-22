@@ -84,6 +84,7 @@
 /* No ready-made artwork: the same curve and badge, drawn over the product photo */
 .ms-big__one { height: 100%; --curve: radial-gradient(circle at calc(var(--hh) * -.983) 50%, transparent calc(var(--hh) * 1.208), #000 calc(var(--hh) * 1.208 + 1px)); -webkit-mask: var(--curve); mask: var(--curve); }
 .ms-big__one img { object-position: 50% 36%; }
+.ms .ms-big__close { display: none; } /* tablets and desktop */
 .ms .ms-roundel { position: absolute; top: 50%; left: calc(var(--hh) * .005); display: flex; flex-direction: column; align-items: center; justify-content: center; width: calc(var(--hh) * .383); height: calc(var(--hh) * .383); border: 4px solid #fff; border-radius: 50%; background: #e5165c; color: #fff; font-family: var(--yg-heading); font-size: calc(var(--hh) * .083); font-weight: 500; line-height: 1; transform: translateY(-50%); }
 .ms-roundel b { font-size: 1.5em; font-weight: 700; }
 
@@ -264,6 +265,9 @@
 
     .ms-panels { --gap: 14px; }
     .ms-panel { border-radius: 16px; }
+    /* Square photo shown whole, with a close-up filling the rest */
+    .ms-big__one--pair { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) var(--hh); gap: 6px; background: #fff; }
+    .ms .ms-big__one--pair img { display: block; object-position: 50% 50%; }
     .ms-big__copy { justify-content: center; gap: 16px; margin-right: -20px; padding: 0 0 0 28px; }
     .ms .ms-big__line { max-width: 11em; font-size: 17px; }
     /* As on yougarden.com: title, line and button in one block, centred top to bottom, beside the Save badge */

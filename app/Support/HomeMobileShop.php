@@ -17,6 +17,9 @@ class HomeMobileShop
         '530199' => ['Patio standard roses, set of four', 29.96, 79.96, '530199', '/item-p-530199/premium-patio-standard-roses-collection', '4 x bare roots'],
     ];
 
+    /** Close-up beside the main photo in the home banner, for offers whose small-card photo is the main photo. SKU => picture */
+    private const CLOSE_UPS = ['680020' => 'https://s3.amazonaws.com/YouGarden/Web/500x500/PA680020_2.jpg'];
+
     /** @return array<string, array<int, mixed>> */
     private static function products(): array
     {
@@ -54,6 +57,10 @@ class HomeMobileShop
             if ($product = self::product($o['product'])) {
                 $o = array_filter($o, static fn (string $v): bool => $v !== '');
                 $o['photo'] ??= $product['image'];
+                // No wide photo: the whole square photo with a close-up beside it, instead of one photo blown up
+                $close = self::CLOSE_UPS[$o['product']] ?? $o['tile'] ?? '';
+                $o['close'] = $close === $o['photo'] ? '' : str_replace('/Web/500x500/', '/Web/600x600/', $close);
+                $o['photo'] = str_replace('/Web/500x500/', '/Web/600x600/', $o['photo']);
                 $offers[] = ['id' => 'offer-'.$i, 'product' => $product] + $o + ['line' => '', 'alt' => ''];
             }
         }
