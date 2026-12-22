@@ -67,12 +67,6 @@
 </script>
 <div class="yh-spacer" aria-hidden="true"></div>
 <header class="yh" id="yh" role="banner" data-yh>
-    {{-- The promises: CMS, Header. Styles: css/yg-header-float.css --}}
-    <div class="yh__promises" aria-label="Store promises">
-        @foreach ($yhDoc['promises'] as $promise)
-            <p>@if ($promise['image'])<img src="{{ asset($promise['image']) }}" alt="" width="72" height="24">@else<span class="yh__club-star">{!! $yhIcons['star'] !!}</span>@endif{{ $promise['text'] }}</p>
-        @endforeach
-    </div>
     <div class="yh__main">
         <div class="yh__main-inner">
             <button
@@ -236,6 +230,12 @@
     <div class="demo-header__promo" data-header-promo hidden><a data-header-promo-offer href="{{ route('demo.sale') }}" hidden></a></div>
 </header>
 <div class="yh-backdrop" aria-hidden="true"></div>
+{{-- The promises, under the menu bar: CMS, Header. Styles: css/yg-header-float.css --}}
+<div class="yh__promises" aria-label="Store promises">
+    @foreach ($yhDoc['promises'] as $promise)
+        <p>@if ($promise['image'])<img src="{{ asset($promise['image']) }}" alt="" width="72" height="24">@else<span class="yh__club-star">{!! $yhIcons['star'] !!}</span>@endif{{ $promise['text'] }}</p>
+    @endforeach
+</div>
 
 @include('demo.partials.mobile-nav-currys')
 
