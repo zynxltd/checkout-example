@@ -12,10 +12,11 @@
 
 @section('content')
 @php
-    $classic = request('design') === 'live';
     $was = \App\Services\DemoCart::CLUB_WAS_PRICE;
-    $auto = \App\Services\DemoCart::CLUB_PRICE;
-    $manual = \App\Services\DemoCart::CLUB_MANUAL_PRICE;
+    $plans = [
+        ['auto', \App\Services\DemoCart::CLUB_SKU_AUTO, \App\Services\DemoCart::CLUB_PRICE, 'leaf-left.jpg'],
+        ['manual', \App\Services\DemoCart::CLUB_SKU_MANUAL, \App\Services\DemoCart::CLUB_MANUAL_PRICE, 'leaf-right.webp'],
+    ];
 @endphp
 <div class="demo-site demo-site--argos-home">
     @include('demo.partials.site-chrome-argos', [
@@ -26,110 +27,54 @@
         'trending_links' => $trending_links,
     ])
 
-    <main class="demo-club-pdp__main {{ $classic ? 'club-classic' : 'club-new' }}">
-        @unless($classic)
-        <nav class="demo-club-pdp__crumb" aria-label="Breadcrumb">
-            <a href="{{ route('demo.home') }}">Home</a>
-            <span class="demo-club-pdp__crumb-sep" aria-hidden="true">›</span>
-            <span aria-current="page">YG Discount Club Annual Membership</span>
-        </nav>
-
-        @endunless
-        <header class="club-intro">
-            <div class="club-heading">
-                <img src="{{ asset('images/club/discount-club-logo.png') }}" width="205" height="153" alt="YouGarden Discount Club">
-                <div>
-                    <h1>{{ $classic ? ($club['eyebrow'] ?: $club['title']) : $club['title'] }}</h1>
-                    @if($classic)
-                        <div class="club-opening">{!! $club['intro'] !!}</div>
-                    @else
-                        <p>{{ $club['eyebrow'] }}</p>
-                    @endif
-                </div>
+    {{-- Same design and artwork as yougarden.com/item-p-820001 --}}
+    <main class="club-page">
+        <header class="club-top">
+            <img class="club-top__branch" src="{{ asset('images/club/left-hand-branch.png') }}" alt="" width="300" height="300">
+            <img class="club-top__logo" src="{{ asset('images/club/discount-club-logo.png') }}" alt="YouGarden Discount Club" width="1360" height="1012">
+            <div class="club-top__words">
+                <h1>{{ $club['eyebrow'] ?: $club['title'] }}</h1>
+                <p>{{ $club['opening'] }}</p>
             </div>
-            @unless($classic)
-                <div class="club-pitch">
-                    <h2>{{ $club['offer_heading'] }}</h2>
-                    <p>{{ $club['offer_summary'] }}</p>
-                    <a href="#plans">Compare memberships</a>
-                    <a href="#savings">Check your savings</a>
-                </div>
-            @endunless
-            <iframe title="How the YouGarden Discount Club works" src="https://player.vimeo.com/video/1042959854?dnt=1" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
-            @if($classic)
-                <div class="club-caption">{!! $club['intro'] !!}</div>
-            @endif
+            <img class="club-top__branch" src="{{ asset('images/club/right-hand-branch.webp') }}" alt="" width="300" height="300">
         </header>
-        @unless($classic)
-            <h2 class="club-section" id="plans">Choose your membership</h2>
-        @endunless
 
-        <section class="demo-club-pdp__offers" aria-label="Membership options">
-            <article class="demo-club-pdp__offer demo-club-pdp__offer--auto">
-                <h2 class="demo-club-pdp__offer-title">{{ $club['auto_title'] }}</h2>
-                <p class="demo-club-pdp__offer-desc">{{ $club['auto_text'] }}</p>
-                <p class="demo-club-pdp__offer-price">
-                    <span class="demo-club-pdp__was">WAS £{{ number_format($was, 0) }}</span>
-                    <span class="demo-club-pdp__now">Now £{{ number_format($auto, 0) }} Per Year</span>
-                </p>
-                <button
-                    type="button"
-                    class="demo-club-pdp__btn demo-club-pdp__btn--pink"
-                    data-club-pdp-add
-                    data-club-sku="{{ \App\Services\DemoCart::CLUB_SKU_AUTO }}"
-                    aria-label="Add {{ $club['auto_title'] }} to basket">Add to Basket</button>
-            </article>
-
-            <article class="demo-club-pdp__offer demo-club-pdp__offer--manual">
-                <h2 class="demo-club-pdp__offer-title">{{ $club['manual_title'] }}</h2>
-                <p class="demo-club-pdp__offer-desc">{{ $club['manual_text'] }}</p>
-                <p class="demo-club-pdp__offer-price demo-club-pdp__offer-price--single">
-                    <span class="demo-club-pdp__now demo-club-pdp__now--purple">£{{ number_format($manual, 0) }} Per Year</span>
-                </p>
-                <button
-                    type="button"
-                    class="demo-club-pdp__btn demo-club-pdp__btn--purple"
-                    data-club-pdp-add
-                    data-club-sku="{{ \App\Services\DemoCart::CLUB_SKU_MANUAL }}"
-                    aria-label="Add {{ $club['manual_title'] }} to basket">Add to Basket</button>
-            </article>
+        <section class="club-video" aria-label="About the Club">
+            <iframe title="How the YouGarden Discount Club works" src="https://player.vimeo.com/video/1042959854?dnt=1" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+            <div class="club-video__words">{!! $club['intro'] !!}</div>
         </section>
 
-        <p class="demo-club-pdp__status" data-club-pdp-status hidden role="status"></p>
-        @unless($classic)
-            <section id="savings" class="club-calc" aria-labelledby="calc-title">
-                <div>
-                    <h2 id="calc-title">How much could you save?</h2>
-                    <label for="annual-spend">Yearly spend on plants and accessories</label>
-                    <input id="annual-spend" type="range" min="0" max="1000" step="10" value="150">
-                    <output for="annual-spend" id="spend-value"></output>
-                </div>
-                <div aria-live="polite">
-                    <strong id="net-saving"></strong>
-                    <p id="saving-detail"></p>
-                    <small>Estimate for auto-renewal. Excludes vouchers, delivery and other discounts.</small>
-                </div>
-            </section>
-        @endunless
-        <section class="demo-club-pdp__benefits" aria-labelledby="demo-club-benefits-title">
-            <h2 class="demo-club-pdp__benefits-title" id="demo-club-benefits-title">{{ $club['benefits_title'] }}</h2>
-            <p class="demo-club-pdp__benefits-intro">{{ $club['benefits_intro'] }}</p>
+        <section class="club-plans" id="plans" aria-label="Membership options">
+            <div class="club-plans__in">
+                @foreach ($plans as [$plan, $sku, $price, $leaf])
+                    <article class="club-plan club-plan--{{ $plan }}">
+                        <img class="club-plan__leaf" src="{{ asset('images/club/'.$leaf) }}" alt="" width="97" height="283" loading="lazy">
+                        <h2>{{ $club[$plan.'_title'] }}</h2>
+                        <p>{{ $club[$plan.'_text'] }}</p>
+                        <p class="club-plan__price">
+                            @if ($price < $was)<s>Was £{{ number_format($was) }}</s> Now @endif£{{ number_format($price) }} per year
+                        </p>
+                        <button type="button" data-club-pdp-add data-club-sku="{{ $sku }}" aria-label="Add {{ $club[$plan.'_title'] }} to basket">Add to basket</button>
+                    </article>
+                @endforeach
+            </div>
+            <p class="club-status" data-club-pdp-status hidden role="status"></p>
+        </section>
 
-            <ul class="demo-club-pdp__benefit-grid">
+        <section class="club-benefits" aria-labelledby="club-benefits-title">
+            <h2 id="club-benefits-title">{{ $club['benefits_title'] }}</h2>
+            <div class="club-benefits__intro">{!! $club['benefits_intro'] !!}</div>
+            <ul>
                 @foreach ($club['benefits'] as $benefit)
-                    <li class="demo-club-pdp__benefit">
-                        <img class="demo-club-pdp__benefit-icon" src="{{ asset($benefit['image']) }}" alt="" width="72" height="72" loading="lazy">
-                        <h3 class="demo-club-pdp__benefit-title">{{ $benefit['title'] }}</h3>
-                        <div class="demo-club-pdp__benefit-text">{!! $benefit['text'] !!}</div>
+                    <li>
+                        <img src="{{ asset($benefit['image']) }}" alt="" width="165" height="175" loading="lazy">
+                        <h3>{{ $benefit['title'] }}</h3>
+                        {!! $benefit['text'] !!}
                     </li>
                 @endforeach
             </ul>
+            <div class="club-benefits__note">{!! $club['note'] !!}</div>
         </section>
-
-        @unless($classic)
-            <details class="club-more"><summary>About the Discount Club</summary>{!! $club['intro'] !!}</details>
-            <a class="club-return" href="#plans">Back to membership options ↑</a>
-        @endunless
     </main>
 
     @include('demo.partials.site-shell-footer')
@@ -142,23 +87,6 @@
 @push('scripts')
 <script>
 (function () {
-    const spend = document.getElementById('annual-spend');
-    if (spend) {
-        const fee = @json($auto);
-        const money = new Intl.NumberFormat('en-GB', {style: 'currency', currency: 'GBP'});
-        function estimate() {
-            const discount = Number(spend.value) * 0.15;
-            const net = discount - fee;
-            spend.setAttribute('aria-valuetext', '£' + spend.value);
-            document.getElementById('spend-value').value = '£' + spend.value;
-            document.getElementById('net-saving').textContent = net >= 0
-                ? 'Save ' + money.format(net) + ' a year after the fee'
-                : money.format(-net) + ' short of covering the fee';
-            document.getElementById('saving-detail').textContent = money.format(discount) + ' discount less the ' + money.format(fee) + ' annual fee.';
-        }
-        spend.addEventListener('input', estimate);
-        estimate();
-    }
     var buttons = document.querySelectorAll('[data-club-pdp-add]');
     var status = document.querySelector('[data-club-pdp-status]');
     if (!buttons.length || !window.YG_DEMO_ROUTES || !window.YG_DEMO_ROUTES.club) return;
@@ -197,13 +125,9 @@
                     return;
                 }
                 setStatus('Membership added to basket.', false);
-                if (window.YGCartDrawer && typeof window.YGCartDrawer.applyCartResponse === 'function') {
-                    window.YGCartDrawer.applyCartResponse(data, { keepOpen: true });
-                } else if (data.html && document.querySelector('[data-cart-drawer]')) {
-                    location.reload();
-                } else {
-                    location.href = window.YG_DEMO_ROUTES.checkout || '/checkout';
-                }
+                btn.disabled = false;
+                await window.YGCartDrawer?.refresh();
+                window.YGCartDrawer?.open('add_to_basket');
             } catch (err) {
                 setStatus('Could not add membership. Please try again.', true);
                 btn.disabled = false;

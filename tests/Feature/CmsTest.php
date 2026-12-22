@@ -24,14 +24,10 @@ class CmsTest extends TestCase
     {
         $this->signIn();
         $this->get('/cms')->assertOk()->assertSee('Header and USPs')->assertSee('Discount Club');
-        $this->get('/cms/edit/club')->assertOk()->assertSee('Jump to field')->assertSee('Compare live layout');
-        foreach (['new', 'live'] as $layout) {
-            $page = $this->get(route('demo.club', $layout === 'live' ? ['design' => 'live'] : []));
-            $page->assertOk()->assertSee('player.vimeo.com/video/1042959854')
-                ->assertSee('Now £10 Per Year')->assertSee('£20 Per Year');
-            $this->assertSame(2, substr_count($page->getContent(), 'data-club-sku="'));
-            $this->assertSame($layout === 'new', str_contains($page->getContent(), 'id="annual-spend"'));
-        }
+        $this->get('/cms/edit/club')->assertOk()->assertSee('Jump to field');
+        $page = $this->get(route('demo.club'))->assertOk()->assertSee('player.vimeo.com/video/1042959854')->assertSee('images/club/leaf-left.jpg', false)
+            ->assertSee('Now £10 per year')->assertSee('£20 per year');
+        $this->assertSame(2, substr_count($page->getContent(), 'data-club-sku="'));
     }
 
     private function signIn(): void

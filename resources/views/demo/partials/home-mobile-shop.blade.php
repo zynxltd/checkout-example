@@ -3,7 +3,6 @@
     $ms = $mobile_shop;
     $money = fn (float $v): string => '£'.number_format($v, 2);
     $hideClub = ! empty($cart['club_member']) || ! empty($cart['club_in_cart']);
-    $clubSave = $hideClub ? 0 : (float) ($cart['club_savings'] ?? 0);
 @endphp
 {{-- Full-width hero (desktop). ?hero=boxed in the link shows the boxed one --}}
 <main class="ms{{ request('hero') === 'boxed' ? '' : ' ms--hero-full' }}{{ request('visitor') === 'returning' ? ' ms--returning' : '' }}" data-ms>
@@ -163,17 +162,15 @@
 
     {{-- Club and catalogue, side by side on desktop --}}
     <div class="ms-banners">
-    {{-- Same banner as yougarden.com; hidden for Club members and when Club is in the basket.
-         With plants in the basket it shows the saving in pounds. yg-cart-drawer.js keeps [data-club-saving] up to date --}}
+    {{-- Same banner as yougarden.com; hidden for Club members and when Club is in the basket --}}
     @if ($ms['club']['image'] === '/images/home-preview/mobile-shop/club-banner.webp')
         <a class="ms-club-banner" href="{{ $ms['club']['url'] }}" data-ms-club @if ($hideClub) hidden @endif>
             <img src="{{ asset($ms['club']['image']) }}" alt="{{ $ms['club']['title'] }} {{ $ms['club']['offer'] }} {{ $ms['club']['line'] }}. {{ $ms['club']['button'] }}" width="1300" height="510" loading="lazy">
-            <span data-club-saving data-club-default="" data-club-saved="Save {save} on this basket">{{ $clubSave ? 'Save '.$money($clubSave).' on this basket' : '' }}</span>
         </a>
     @else
         <a class="ms-club" href="{{ $ms['club']['url'] }}" data-ms-club @if ($hideClub) hidden @endif>
             <img class="ms-club__photo" src="{{ asset($ms['club']['image']) }}" alt="" width="813" height="510" loading="lazy">
-            <span class="ms-club__copy"><strong>{{ $ms['club']['title'] }}</strong><b class="{{ $clubSave ? 'is-saved' : '' }}" data-club-saving data-club-default="{{ $ms['club']['offer'] }}" data-club-saved="Save {save}">{{ $clubSave ? 'Save '.$money($clubSave) : $ms['club']['offer'] }}</b><span data-club-saving data-club-default="{{ $ms['club']['line'] }}" data-club-saved="on this basket">{{ $clubSave ? 'on this basket' : $ms['club']['line'] }}</span><em>{{ $ms['club']['button'] }}</em></span>
+            <span class="ms-club__copy"><strong>{{ $ms['club']['title'] }}</strong><b>{{ $ms['club']['offer'] }}</b><span>{{ $ms['club']['line'] }}</span><em>{{ $ms['club']['button'] }}</em></span>
         </a>
     @endif
 

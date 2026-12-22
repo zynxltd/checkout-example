@@ -18,9 +18,6 @@
     <label for="jump-field">Jump to field</label>
     <select id="jump-field"><option value="">Choose a field…</option></select>
     <a href="{{ $doc['preview'] }}" target="_blank" rel="noopener">View saved page ↗</a>
-    @if($doc['key'] === 'club')
-        <a href="{{ route('demo.club', ['design' => 'live']) }}" target="_blank" rel="noopener">Compare live layout ↗</a>
-    @endif
 </div>
 <form data-editor novalidate><noscript>The editor needs JavaScript.</noscript></form>
 <div class="foot">

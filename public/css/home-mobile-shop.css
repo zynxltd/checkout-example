@@ -194,7 +194,6 @@
 .ms-banners:has(.ms-club-banner) { --shape: 2.54902; }
 .ms-club-banner { text-align: center; color: #822880; font-weight: 700; text-decoration: none; }
 .ms .ms-club-banner img { display: block; width: 100%; height: auto; border-radius: 0 0 14px 14px; }
-.ms-club-banner span:not(:empty) { display: block; margin-top: 8px; }
 .ms-club, .ms-catalogue { display: block; overflow: hidden; height: calc(var(--w) / var(--shape)); border-radius: 0 0 14px 14px; }
 .ms .ms-catalogue img { width: 100%; height: 100%; object-fit: cover; object-position: 54% 50%; }
 /* Club: same artwork and words as yougarden.com, with live text so it stays sharp. --ch = banner height.
@@ -205,7 +204,6 @@
 .ms-club__copy { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; height: 100%; padding: calc(var(--ch) * .08) 0 0 calc(var(--ch) * .07); font-size: max(11px, calc(var(--ch) * .054)); line-height: 1.2; white-space: nowrap; }
 .ms-club__copy strong { font-family: var(--yg-heading); font-size: calc(var(--ch) * .094); font-weight: 600; line-height: 1.1; }
 .ms-club__copy b { font-family: var(--yg-heading); font-size: calc(var(--ch) * .158); font-weight: 600; line-height: 1.05; }
-.ms-club__copy b.is-saved { font-size: calc(var(--ch) * .108); line-height: 1.2; white-space: nowrap; } /* "Save £120.23" fits beside the photo */
 .ms-club__copy em { margin-top: calc(var(--ch) * .06); padding: .6em 1.1em; border-radius: 10px; background: #fff; color: #822880; font-size: clamp(12px, calc(var(--ch) * .05), 17px); font-style: normal; font-weight: 700; }
 
 /* Garden tips. Phones: swipe. Tablets: lead card, then two by two. Desktop: lead card left, four small ones right */

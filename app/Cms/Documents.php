@@ -36,7 +36,7 @@ class Documents
         'menu-v2' => ['Menu buttons' => ['items'], 'New and Sale buttons' => ['buttons']],
         'footer' => ['Links' => ['columns'], 'Guarantee' => ['guarantee_title', 'guarantee_points', 'guarantee_link', 'guarantee_url', 'guarantee_image'], 'Social and company' => ['social', 'payments_title', 'legal']],
         'hub' => ['Top of the page' => ['title', 'subtitle', 'seo_intro', 'banner_image'], 'Category tiles' => ['tiles'], 'Questions' => ['faqs'], 'Google' => ['page_title', 'seo_description']],
-        'club' => ['Top of the page' => ['title', 'eyebrow', 'offer_heading', 'offer_summary', 'intro'], 'Memberships' => ['auto_title', 'auto_text', 'manual_title', 'manual_text'], 'Benefits' => ['benefits_title', 'benefits_intro', 'benefits'], 'Google' => ['page_title', 'seo_description']],
+        'club' => ['Top of the page' => ['title', 'eyebrow', 'opening', 'intro'], 'Memberships' => ['auto_title', 'auto_text', 'manual_title', 'manual_text'], 'Benefits' => ['benefits_title', 'benefits_intro', 'benefits', 'note'], 'Google' => ['page_title', 'seo_description']],
         'tv' => ['Content' => ['title', 'heading', 'intro', 'perks'], 'Google' => ['page_title', 'seo_description']],
         'texts' => ['Basket' => ['basket_title', 'basket_empty'], 'Plant Finder' => ['finder_title', 'finder_intro'], 'Sign in' => ['login_title', 'login_intro'], 'Blog' => ['blog_title', 'blog_intro']],
     ];
@@ -123,7 +123,7 @@ class Documents
     {
         $data = Cms::make()->doc($key, static fn (): array => self::default($key));
 
-        // Older Club documents predate the editable savings headline and summary.
+        // Older Club documents predate some of its fields
         return match ($key) {
             'club' => $data + Club::defaults(),
             'hub' => $data + ['banner_image' => self::HUB_BANNER], // and older Garden plants ones its banner
