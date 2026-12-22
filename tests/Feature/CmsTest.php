@@ -114,7 +114,7 @@ class CmsTest extends TestCase
         $this->travelTo(now()->parse('2027-06-01 22:59:59 UTC'));
         $this->get('/')->assertOk()->assertDontSee('data-ms-panel=', false);
         $this->travelTo(now()->parse('2027-06-01 23:00:00 UTC'));
-        $this->get('/')->assertOk()->assertSee('data-ms-panel=', false)->assertDontSee('data-ms-pause', false)
+        $this->get('/')->assertOk()->assertSee('data-ms-panel=', false)
             ->assertDontSee('hero-patio-roses-wide.webp?v=', false);
         $this->travelTo(now()->parse('2027-06-02 22:59:59 UTC'));
         $this->get('/')->assertSee('data-ms-panel=', false);

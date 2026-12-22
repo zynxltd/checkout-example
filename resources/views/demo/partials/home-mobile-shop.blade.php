@@ -8,7 +8,7 @@
 {{-- Full-width hero (desktop). ?hero=boxed in the link shows the boxed one --}}
 <main class="ms{{ request('hero') === 'boxed' ? '' : ' ms--hero-full' }}{{ request('visitor') === 'returning' ? ' ms--returning' : '' }}" data-ms>
     {{-- New visitor is the default. Returning visitor: add ?visitor=returning to the link. Live: a returning cookie or a signed-in customer --}}
-    {{-- Three offers, moving on every 6 seconds (not on phones: swipe only); the button pauses them, and they hold still under the mouse, a finger or keyboard focus.
+    {{-- Three offers, moving on every 6 seconds (not on phones: swipe only). They hold still under the mouse, a finger or keyboard focus.
          Phones and tablets: a slider, swipe or use the dots. Desktop (from 1180px): the arrows, a swipe or a drag open the next one; the small cards link straight to their product. --}}
     @if ($ms['offers'])
     <section class="ms-hero" aria-label="Featured offers">
@@ -50,7 +50,6 @@
                     <button type="button" data-ms-dot="{{ $offer['id'] }}" aria-label="Offer {{ $loop->iteration }}: {{ $offer['title'] }}"></button>
                 @endforeach
             </div>
-            <button type="button" class="ms-pause" data-ms-pause aria-label="Pause the offers"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ms-pause__on" d="M8 5v14M16 5v14"/><path class="ms-pause__off" d="M8 5l11 7-11 7z"/></svg></button>
         </div>
         @endif
         </div>
@@ -231,13 +230,13 @@
     var all = function (s, el) { return Array.prototype.slice.call((el || root).querySelectorAll(s)); };
 
     var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var phone = matchMedia('(max-width: 767.98px)'); // no dots or pause button here: the hero goes round once, then stops. A swipe stops it too
+    var phone = matchMedia('(max-width: 767.98px)'); // no dots here: the hero goes round once, then stops. A swipe stops it too
     var flat = matchMedia('(min-width: 1180px)'); // desktop: one wide offer, two tiles. Below that: a slider
 
     @if (count($ms['offers']) > 1)
-    // Hero: moves on every 6 seconds. Mouse over, touch, keyboard focus or the button holds it; hovering a card does not open it
+    // Hero: moves on every 6 seconds. Mouse over, touch or keyboard focus holds it; hovering a card does not open it
     var box = root.querySelector('[data-ms-panels]'), dots = all('[data-ms-dot]'), panels = all('[data-ms-panel]'), home = box.dataset.open;
-    var EVERY = 6000, timer, held = false, focused = false, stage = root.querySelector('[data-ms-stage]'), pauseBtn = stage.querySelector('[data-ms-pause]'), paused = calm || stage.hasAttribute('data-ms-still'), turns = 0;
+    var EVERY = 6000, timer, held = false, focused = false, stage = root.querySelector('[data-ms-stage]'), paused = calm || stage.hasAttribute('data-ms-still'), turns = 0;
     // Desktop: the open offer is always on the left, where its stone panel runs into the header. It fades over the last one, so the curve
     // and badge seem to stay put while the photo and words change; the small cards move along. --o is each card's place in the row
     var place = function (id) {
@@ -352,11 +351,6 @@
     stage.addEventListener('focusin', function (e) { focused = e.target.matches(':focus-visible'); play(); });
     stage.addEventListener('focusout', function () { focused = false; play(); });
     document.addEventListener('visibilitychange', play);
-    var showPause = function () {
-        pauseBtn.classList.toggle('is-paused', paused);
-        pauseBtn.setAttribute('aria-label', paused ? 'Play the offers' : 'Pause the offers');
-    };
-    pauseBtn.addEventListener('click', function () { paused = !paused; showPause(); play(); });
     // Slider: follow the swipe
     var settle;
     box.addEventListener('scroll', function () {
@@ -369,7 +363,7 @@
         }, 120);
     }, { passive: true });
     dots.forEach(function (d) { d.addEventListener('click', function () { go(d.dataset.msDot); play(); }); });
-    var reset = function () { box.scrollLeft = 0; go(home, true); showPause(); play(); };
+    var reset = function () { box.scrollLeft = 0; go(home, true); play(); };
     flat.addEventListener('change', reset);
     phone.addEventListener('change', play);
     reset();

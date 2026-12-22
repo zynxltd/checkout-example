@@ -77,9 +77,6 @@
 .ms-dots button { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; background: none; }
 .ms-dots button::before { content: ''; width: 10px; height: 10px; border: 2px solid var(--ms-forest); border-radius: 99px; transition: width .25s; }
 .ms-dots button[aria-current='true']::before { width: 26px; background: var(--ms-forest); }
-.ms-pause { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ms-forest); }
-.ms-pause svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.ms-pause:not(.is-paused) .ms-pause__off, .is-paused .ms-pause__on { display: none; }
 .ms-hero__arrow { display: none; } /* desktop only, below */
 /* No ready-made artwork: the same curve and badge, drawn over the product photo */
 .ms-big__one { height: 100%; --curve: radial-gradient(circle at calc(var(--hh) * -.983) 50%, transparent calc(var(--hh) * 1.208), #000 calc(var(--hh) * 1.208 + 1px)); -webkit-mask: var(--curve); mask: var(--curve); }
@@ -112,7 +109,6 @@
 .ms .ms-big__promise { display: none; } /* desktop */
 .ms-roundel--promo b { font-size: 1.75em; }
 .ms-tile__tag { display: none; }
-.ms-stage--still .ms-pause { display: none; }
 
 /* Categories */
 .ms-cathead { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
@@ -244,13 +240,12 @@
 @media (hover: hover) {
     .ms-btn--rose:hover, .ms-card__view:hover, .ms-cat:hover .ms-cat__big, .ms-price:hover .ms-price__btn { filter: brightness(.88); }
     .ms-cat:hover > span:last-child { text-decoration: underline; text-underline-offset: 3px; }
-    .ms-pause:hover { filter: brightness(.7); }
     .ms-btn--line:hover { background: #eef4ea; }
     .ms-card__name a:hover { text-decoration: underline; text-underline-offset: 3px; }
     .ms-tips a:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgb(22 51 15 / .16); }
 }
 
-/* Phones: the hero runs edge to edge, swipe only (no dots, no pause button, no moving by itself), with the edge of the next offer showing.
+/* Phones: the hero runs edge to edge, swipe only (no dots, no moving by itself), with the edge of the next offer showing.
    Six category tiles, three across, so all of them are in view at once: Sale first */
 @media (max-width: 767.98px) {
     .ms-cat:nth-child(n + 7) { display: none; }
@@ -400,10 +395,7 @@
     .ms .ms-panel > .ms-big { display: grid; grid-template-columns: minmax(0, 1fr) var(--art); width: var(--big); opacity: 0; }
     .ms .ms-panel.is-open > .ms-big { opacity: 1; }
     .ms-panel:not(.is-open)::after { content: none; }
-    .ms-hero__nav { position: absolute; z-index: 5; right: 12px; bottom: 10px; margin: 0; }
-    .ms-dots { display: none; } /* phones and tablets */
-    .ms .ms-pause { width: 28px; height: 28px; border: 1.5px solid currentColor; background: none; color: var(--ms-forest); } /* sits beside Shop now, under the product name */
-    .ms .ms-pause svg { width: 14px; height: 14px; }
+    .ms-hero__nav { display: none; } /* dots: phones and tablets */
     /* Faint see-through tabs against the left and right edges; solid on hover */
     .ms-hero__arrow { position: absolute; z-index: 5; top: 50%; display: grid; place-items: center; width: 22px; height: 72px; padding: 0; border: 0; background: rgb(255 255 255 / .5); color: rgb(22 51 15 / .75); cursor: pointer; transform: translateY(-50%); transition: background .18s, color .18s, box-shadow .18s; }
     .ms-hero__arrow--prev { left: 0; border-radius: 0 8px 8px 0; }
@@ -465,7 +457,7 @@
 }
 
 @media (min-width: 1421px) and (max-width: 1679.98px) {
-    .ms-tile span { gap: 6px; font-size: 21px; } /* clear of the pause button */
+    .ms-tile span { gap: 6px; font-size: 21px; }
 }
 
 /* Laptops: shallower category cards as well, so the banner keeps its height */
