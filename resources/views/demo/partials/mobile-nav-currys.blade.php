@@ -24,7 +24,7 @@
                         foreach ($mobileDepartments as $index => $department) {
                             $mobileDepartments[$index]['label'] = match ($department['label']) {
                                 'All plants' => 'Garden Plants',
-                                'Pots & garden' => 'Outdoor Living',
+                                'Pots & garden' => \App\Support\PhotoMenu::isV2() ? 'Pots & garden' : 'Outdoor Living',
                                 default => $department['label'],
                             };
                         }

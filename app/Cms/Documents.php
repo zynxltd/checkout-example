@@ -7,6 +7,7 @@ use App\Services\DemoCart;
 use App\Services\TvLiveShow;
 use App\Support\FeefoScore;
 use App\Support\PhotoMenu;
+use App\Support\PhotoMenuV2;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -19,7 +20,7 @@ class Documents
         'texts' => ['Basket, account and search', 'Pages'],
         'listing/sale' => ['Sale', 'Shop'], 'listing/new' => ['New in', 'Shop'], 'listing/christmas' => ['Christmas', 'Shop'],
         'listing/perennials' => ['Perennials', 'Shop'], 'listing/price' => ['Shop by price', 'Shop'],
-        'menu' => ['Menu bar', 'On every page'], 'header' => ['Header', 'On every page'], 'footer' => ['Footer', 'On every page'], 'settings' => ['Settings', 'On every page'],
+        'menu' => ['Menu bar', 'On every page'], 'menu-v2' => ['Menu bar, version 2', 'On every page'], 'header' => ['Header', 'On every page'], 'footer' => ['Footer', 'On every page'], 'settings' => ['Settings', 'On every page'],
     ];
 
     private const HUB_BANNER = '/images/home-preview/live/hero-slide-garden-poster.jpg';
@@ -32,6 +33,7 @@ class Documents
         'category' => ['Name and banner' => ['title', 'status', 'intro', 'image', 'read_more'], 'Products' => ['match', 'products'], 'Google' => ['seo_title', 'seo_description']],
         'listing' => ['Top of the page' => ['title', 'kicker', 'lede', 'read_more', 'banner_image'], 'Products' => ['grid_title', 'products'], 'Filter buttons' => ['filters_label', 'filters'], 'Google' => ['page_title', 'seo_description']],
         'menu' => ['Menu buttons' => ['items'], 'New and Sale buttons' => ['buttons']],
+        'menu-v2' => ['Menu buttons' => ['items'], 'New and Sale buttons' => ['buttons']],
         'footer' => ['Links' => ['columns'], 'Guarantee' => ['guarantee_title', 'guarantee_points', 'guarantee_link', 'guarantee_url', 'guarantee_image'], 'Social and company' => ['social', 'payments_title', 'legal']],
         'hub' => ['Top of the page' => ['title', 'subtitle', 'seo_intro', 'banner_image'], 'Category tiles' => ['tiles'], 'Questions' => ['faqs'], 'Google' => ['page_title', 'seo_description']],
         'club' => ['Top of the page' => ['title', 'eyebrow', 'offer_heading', 'offer_summary', 'intro'], 'Memberships' => ['auto_title', 'auto_text', 'manual_title', 'manual_text'], 'Benefits' => ['benefits_title', 'benefits_intro', 'benefits'], 'Google' => ['page_title', 'seo_description']],
@@ -169,7 +171,8 @@ class Documents
     }
 
     private const HELP = [
-        'home' => 'Each banner and tab can show all year, only before Christmas, or only after it. Christmas content goes at midnight on 20 December.',
+        'home' => 'Set dates on each banner or leave both blank to use its seasonal setting. If no banners are active, the homepage skips the hero.',
+        'menu-v2' => 'The test version, ordered by GA4 views and sales. See it with ?menu=v2 at the end of a link, or in Prototype tools > Menu.',
         'menu' => 'Each row is one button on the green bar. Open one to change its photos, offer and columns of links.',
         'listing/sale' => 'Words in "Filters" link a product to the round filter buttons, for example: garden clearance.',
         'listing/price' => 'Products are added by themselves, from their prices. Use {price} where the amount should go.',
@@ -183,6 +186,7 @@ class Documents
 
         return match ($key) {
             'menu' => PhotoMenu::defaults(),
+            'menu-v2' => PhotoMenuV2::defaults(),
             'header' => [
                 'promises' => [
                     ['image' => '/images/usp_bar/icon_4_YG.png', 'text' => 'Rated '.FeefoScore::RATING.'/5 From '.FeefoScore::roundedReviews().' Reviews'],
@@ -246,7 +250,7 @@ class Documents
                 'logo' => S::field('image', 'Logo', ['required' => true]),
                 'search_placeholder' => S::field('text', 'Words in the search box', ['max' => 80]),
             ],
-            'menu' => [
+            'menu', 'menu-v2' => [
                 'items' => S::list('Menu buttons', 'Menu button', [
                     'label' => S::field('text', 'Name', ['required' => true, 'max' => 40]),
                     'url' => S::field('url', 'Link', ['required' => true]),

@@ -53,6 +53,9 @@
 <script>
 (function (html) {
     html.classList.toggle('nav-photo', ! /[?&]menu=current/.test(location.search));
+    // ?menu=v2 shows version 2 and ?menu=v1 goes back; the choice is kept in this browser (App\Support\PhotoMenu::isV2)
+    var menu = /[?&]menu=(v[12])\b/.exec(location.search);
+    if (menu) document.cookie = '{{ \App\Support\PhotoMenu::COOKIE }}=' + menu[1] + '; path=/; max-age=' + (menu[1] === 'v2' ? 31536000 : 0) + '; samesite=lax';
     // Menu photos load the first time a menu is opened
     var load = function (box) { box.querySelectorAll('img[data-src]').forEach(function (i) { i.src = i.dataset.src; i.removeAttribute('data-src'); }); };
     ['mouseover', 'focusin'].forEach(function (type) {
@@ -107,7 +110,7 @@
 
             <div class="yh__utils">
                 <a class="yh__util yh__util--tv" href="{{ route('demo.tv-live') }}" aria-label="YouGarden TV, watch live">
-                    <span class="yh__ico" aria-hidden="true">{!! $yhIcons['play'] !!}</span>
+                    <span class="yh__ico" aria-hidden="true"><img src="{{ asset('images/icons/icon-yg-tv.png') }}" alt="" width="34" height="34"></span>
                     <span class="yh__util-text"><span class="yh__util-label"><span class="yh__long">YouGarden </span>TV</span></span>
                 </a>
 

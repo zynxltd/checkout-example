@@ -1,3 +1,4 @@
+@php($v2 = \App\Support\PhotoMenu::isV2())
 @foreach ($mobileDepartments as $item)
     <div class="demo-mobile-nav__view" data-nav-view="{{ $item['id'] }}" hidden>
         <header class="demo-mobile-nav__head demo-mobile-nav__head--sub">
@@ -6,13 +7,13 @@
             <button type="button" class="demo-mobile-nav__close" data-nav-close aria-label="Close menu">@include('demo.partials.icon', ['name' => 'close'])</button>
         </header>
         <div class="demo-mobile-nav__scroll">
-            <a href="{{ $item['url'] }}" class="demo-mobile-nav__view-all">View all {{ $item['label'] }}</a>
+            <a href="{{ $item['url'] }}" class="demo-mobile-nav__view-all">{{ $v2 ? 'Shop all '.($item['label'] === 'More plants' ? 'garden plants' : lcfirst($item['label'])) : 'View all '.$item['label'] }}</a>
             <ul class="demo-mobile-nav__list demo-mobile-nav__list--plain" role="list">
                 @foreach ($item['photos'] as $p)
                     <li><a href="{{ $p['url'] }}" class="demo-mobile-nav__row demo-mobile-nav__row--link pmm__row"><img data-src="{{ $p['image'] }}" alt="" width="52" height="52"><span class="demo-mobile-nav__label">{{ $p['label'] }}</span><span class="demo-mobile-nav__chev" aria-hidden="true"></span></a></li>
                 @endforeach
             </ul>
-            @if ($item['url'] === route('demo.listing.garden-plants', [], false))
+            @if (! $v2 && $item['url'] === route('demo.listing.garden-plants', [], false))
                 <details class="pmm__group" open>
                     <summary class="demo-mobile-nav__row">Shop by plant type<span class="pmm__plus" aria-hidden="true"></span></summary>
                     <ul>
