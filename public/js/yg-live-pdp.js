@@ -199,6 +199,62 @@
         setOptionsOpen(false);
     });
 
+    /* —— Club pop-up, from the purple Club price —— */
+    var clubPrice = document.querySelector('[data-live-club-price]');
+    var clubPop = document.querySelector('[data-club-pop]');
+
+    if (clubPrice && clubPop) {
+        var join = clubPop.querySelector('[data-club-pop-join]');
+        var joined = clubPop.querySelector('[data-club-pop-in]');
+        var openClub = function () {
+            var amount = selectedAmount && selectedAmount.querySelector('.price-text');
+            clubPop.querySelector('[data-club-pop-price]').textContent = clubAmount.textContent;
+            clubPop.querySelector('[data-club-pop-was]').textContent = amount ? amount.textContent : '';
+            // It may have been added or removed in the basket drawer
+            var inBasket = !! document.querySelector('#yg-drawer-mount .yg-item--club');
+            joined.textContent = 'Club membership is in your basket. Your Club prices are on.';
+            joined.hidden = ! inBasket;
+            join.hidden = inBasket;
+            clubPop.showModal();
+        };
+        clubPrice.addEventListener('click', openClub);
+        clubPrice.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openClub();
+            }
+        });
+        clubPop.addEventListener('click', function (e) {
+            if (e.target === clubPop || e.target.closest('[data-club-pop-close]')) {
+                clubPop.close();
+            }
+        });
+        join.addEventListener('click', async function () {
+            join.disabled = true;
+            try {
+                var res = await fetch(window.YG_DEMO_ROUTES.club, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json', Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest',
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content || '',
+                    },
+                    body: JSON.stringify({ sku: join.dataset.clubSku }),
+                });
+                var data = await res.json();
+                if (!res.ok) {
+                    throw new Error(data.error);
+                }
+                clubPop.close();
+                await window.YGCartDrawer?.refresh();
+                window.YGCartDrawer?.open('add_to_basket');
+            } catch (err) {
+                joined.textContent = err.message || 'Could not add membership. Please try again.';
+                joined.hidden = false;
+            }
+            join.disabled = false;
+        });
+    }
+
     /* —— Qty —— */
     var qtyInput = document.querySelector('[data-live-qty-input]');
     var qtyMirror = document.querySelector('[data-live-qty-mirror]');

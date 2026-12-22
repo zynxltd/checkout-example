@@ -68,6 +68,12 @@ class ShowAndProductTest extends TestCase
         $this->get(Products::url($plant))->assertOk()->assertSee('Out of stock</button>', false);
     }
 
+    public function test_the_club_price_opens_the_club_popup(): void
+    {
+        $this->get(Products::url(Products::find('PA255')))->assertOk()->assertSee('id="club-popup"', false)->assertSee('Add membership to basket')
+            ->assertSee('Just £10')->assertSee('renewed automatically');
+    }
+
     public function test_tv_uses_schedule_and_catalogue(): void
     {
         $show = $this->get('/tv-live')->assertOk()->assertSee('data-tv-calendar')

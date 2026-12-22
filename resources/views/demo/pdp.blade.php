@@ -247,7 +247,7 @@
                         data-live-club-price
                         role="button"
                         tabindex="0"
-                        aria-label="Club member price"
+                        aria-haspopup="dialog"
                     >
                         <div class="club-price">
                             Club <span class="member-text">Member </span>Price: <span data-live-club-amount>£{{ number_format($defaultVariant['club_price'] ?? round($defaultVariant['price'] * 0.85, 2), 2) }}</span>
@@ -369,6 +369,7 @@
         </div>
     </div>
 
+    @include('demo.partials.club-popup')
     @if ($product['size_guide'])
         @include('demo.partials.size-guide')
     @endif
