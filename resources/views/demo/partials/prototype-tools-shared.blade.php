@@ -1,4 +1,4 @@
-{{-- Category menu: version 1, or version 2 from GA4 (App\Support\PhotoMenuV2) --}}
+{{-- Category menu: version 2 from GA4 (the default), or version 1 (App\Support\PhotoMenuV2) --}}
 @php($menuV2 = \App\Support\PhotoMenu::isV2())
 <section class="demo-controls demo-controls__section">
     <h3 class="demo-controls__heading">Menu</h3>

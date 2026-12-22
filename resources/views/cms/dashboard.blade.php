@@ -18,7 +18,7 @@
         ['Homepage banners', 'Edit images, links and schedules', route('cms.edit', 'home').'#banners'],
         ['Prices and stock', 'View prices and update stock', route('cms.list', 'products')],
         ['Categories', 'Organise the product catalogue', route('cms.list', 'categories')],
-        ['Navigation menu', 'Buttons, photos, offers and links', route('cms.edit', 'menu')],
+        ['Navigation menu', 'Buttons, photos, offers and links', route('cms.edit', 'menu-v2')],
         ['Sale products', 'Products, order and badges', route('cms.edit', 'listing/sale').'#products'],
         ['Write a blog post', 'Or add an information page', route('cms.list', 'pages').'#add'],
         ['Header and USPs', 'Edit the promises above the logo', route('cms.edit', 'header')],

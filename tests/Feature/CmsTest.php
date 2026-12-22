@@ -125,10 +125,10 @@ class CmsTest extends TestCase
     public function test_menu_footer_and_home_edits_show_on_the_site(): void
     {
         $this->signIn();
-        $menu = Documents::data('menu');
+        $menu = Documents::data('menu-v2');
         $menu['items'][3]['label'] = 'Rose garden';
         $menu['items'][3]['photos'][0]['image'] = '/media/new-rose.jpg';
-        $this->save('menu', $menu)->assertOk();
+        $this->save('menu-v2', $menu)->assertOk();
         $this->get('/pages/contact-us')->assertSee('Rose garden')->assertSee('/media/new-rose.jpg', false);
 
         $footer = Documents::data('footer');

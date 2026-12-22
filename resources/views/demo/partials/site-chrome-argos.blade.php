@@ -53,9 +53,9 @@
 <script>
 (function (html) {
     html.classList.toggle('nav-photo', ! /[?&]menu=current/.test(location.search));
-    // ?menu=v2 shows version 2 and ?menu=v1 goes back; the choice is kept in this browser (App\Support\PhotoMenu::isV2)
+    // Version 2 is the default. ?menu=v1 shows version 1 and ?menu=v2 goes back; the choice is kept in this browser (App\Support\PhotoMenu::isV2)
     var menu = /[?&]menu=(v[12])\b/.exec(location.search);
-    if (menu) document.cookie = '{{ \App\Support\PhotoMenu::COOKIE }}=' + menu[1] + '; path=/; max-age=' + (menu[1] === 'v2' ? 31536000 : 0) + '; samesite=lax';
+    if (menu) document.cookie = '{{ \App\Support\PhotoMenu::COOKIE }}=' + menu[1] + '; path=/; max-age=' + (menu[1] === 'v1' ? 31536000 : 0) + '; samesite=lax';
     // Menu photos load the first time a menu is opened
     var load = function (box) { box.querySelectorAll('img[data-src]').forEach(function (i) { i.src = i.dataset.src; i.removeAttribute('data-src'); }); };
     ['mouseover', 'focusin'].forEach(function (type) {

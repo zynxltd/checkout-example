@@ -709,7 +709,7 @@
         // Not part of this page: say where it is edited
         var go = function (key, name) { if (key === cms.key) return; e.preventDefault(); say('That is in ' + name + '.', cms.editBase + '/' + key, 'Edit it there'); };
         var product = link && /\/products\/([A-Za-z0-9]+)/.exec(link.pathname);
-        if (t.closest('.yh__nav, .demo-mobile-nav')) return go('menu', 'the menu bar');
+        if (t.closest('.yh__nav, .demo-mobile-nav')) return go(t.ownerDocument.querySelector('.pm--v2') ? 'menu-v2' : 'menu', 'the menu bar');
         if (t.closest('.yh')) return go('header', 'the header');
         if (t.closest('#site-footer')) return go('footer', 'the footer');
         if (product) return go('product/' + product[1], 'the product');
