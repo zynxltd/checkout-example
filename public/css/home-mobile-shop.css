@@ -451,7 +451,7 @@
     .ms-tile span { gap: 6px; font-size: 21px; }
 }
 
-/* Laptops: category cards stay square but go eight to a row, so they are smaller and the banner keeps its height */
+/* Laptops: category cards stay square but go eight to a row, so they are smaller */
 @media (min-width: 1180px) and (max-width: 1679.98px) and (max-height: 900px) {
     .ms { --ms-cat-n: 8; }
 }
@@ -459,9 +459,7 @@
     .ms-hero + .ms-section { padding-top: 24px; }
     .ms-cathead { margin-bottom: 6px; }
     .ms-panels { --least: 256px; --above: 334px; }
-    .ms-big__copy { gap: 6px; }
-    .ms .ms-stage .ms-big__copy > .ms-big__price { margin-top: 4px; }
-    .ms .ms-stage .ms-big__copy > .ms-btn { min-height: 44px; margin-top: 8px; }
+    .ms-big__copy { gap: 10px; }
 }
 
 /* Wide screens: the page opens out to 1600px. The offers get wider, not taller */
@@ -486,10 +484,11 @@
    --w = width of the page content, so the height does not grow with the window. The open offer's words line up with it */
 @media (min-width: 1180px) {
     .ms--hero-full .ms-hero { max-width: none; padding: 0; }
-    .ms--hero-full .ms-panels { --gap: 6px; --w: calc(min(100cqw, var(--ms-max)) - 2 * var(--ms-side)); --full: calc(var(--w) * .294); --art: calc(var(--hh) * 1.9035); --above: 306px; --small: 15cqw; --cat: calc((var(--w) - (var(--ms-cat-n) - 1) * 16px) / var(--ms-cat-n)); --edge: calc((100cqw - var(--w)) / 2); }
+    .ms--hero-full .ms-panels { --gap: 6px; --w: calc(min(100cqw, var(--ms-max)) - 2 * var(--ms-side)); --full: calc(var(--w) * .294); --least: calc(var(--w) * .27); --art: calc(var(--hh) * 1.9035); --above: 306px; --small: 15cqw; --cat: calc((var(--w) - (var(--ms-cat-n) - 1) * 16px) / var(--ms-cat-n)); --edge: calc((100cqw - var(--w)) / 2); }
     .ms--hero-full .ms-panel { border-radius: 0; }
     .ms--hero-full .ms-panel::after { border-width: 0 0 1px; }
     .ms--hero-full .ms-tile strong { font-size: max(15px, calc(var(--small) * .086)); }
+    /* --least: on short laptop windows the banner keeps its shape, and the category row runs on below the screen instead */
     /* --art: the wide photos are 1142 x 600, shown whole so nothing at the sides is cut off */
     .ms .ms-panel .ms-big__copy { padding-left: max(var(--edge), 30px); }
     .ms .ms-big h2 { font-size: clamp(24px, 2.5vw, 42px); }
