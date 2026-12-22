@@ -80,9 +80,12 @@ class ShowAndProductTest extends TestCase
     public function test_tv_uses_schedule_and_catalogue(): void
     {
         $show = $this->get('/tv-live')->assertOk()->assertSee('data-tv-calendar')
-            ->assertSee('data-tv-sort')->assertSee('data-tv-preview="800362"', false);
+            ->assertSee('data-tv-sort')->assertSee('data-tv-preview="540376"', false)
+            ->assertSee('youtube.com/embed/', false)->assertSee('Watch our Live Shows every Thursday');
+        $this->assertSame(32, substr_count($show->getContent(), 'data-tv-card'));
+        $this->get(Products::url(Products::find('540376')))->assertOk()->assertSee('Art Deco');
         if (! TvLiveShow::schedule()['is_live']) {
-            $show->assertSee('Show replay')->assertDontSee('> On air</span>', false);
+            $show->assertSee('Watch the latest show')->assertDontSee('On air now');
         }
         $this->assertSame('live', Products::find('800362')['status']);
     }

@@ -134,7 +134,7 @@
             var shown = 0;
             cards.forEach(function (card) {
                 var okCat = active === 'all'
-                    || (active === 'on-air' ? card.getAttribute('data-on-air') === '1' : card.getAttribute('data-category') === active);
+                    || card.getAttribute('data-category') === active;
                 var okQ = q === '' || (card.getAttribute('data-search') || '').indexOf(q) !== -1;
                 card.hidden = !(okCat && okQ);
                 if (okCat && okQ) shown += 1;
@@ -237,22 +237,7 @@
         });
     }
 
-    function initPicks() {
-        const rail = document.querySelector('.tv-rail');
-        if (rail) {
-            const controls = document.querySelectorAll('[data-tv-step]');
-            function update() {
-                controls[0].disabled = rail.scrollLeft < 1;
-                controls[1].disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 1;
-            }
-            controls.forEach(button => button.addEventListener('click', () => {
-                const step = rail.children[1] ? rail.children[1].offsetLeft - rail.children[0].offsetLeft : 0;
-                rail.scrollBy({left: step * Number(button.dataset.tvStep), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
-            }));
-            rail.addEventListener('scroll', update, {passive:true});
-            window.addEventListener('resize', update);
-            update();
-        }
+    function initPreview() {
         const dialog = document.querySelector('.tv-preview');
         const cards = new Map(Array.from(document.querySelectorAll('[data-tv-card]'), card => [card.dataset.code, card]));
         document.querySelectorAll('[data-tv-preview]').forEach(button => {
@@ -294,7 +279,7 @@
 
     function boot() {
         initSchedule();
-        initPicks();
+        initPreview();
         initCountdown();
         initPlayer();
         initBar();

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Cms\LiveContent;
 use App\Cms\Products;
 use App\Services\DemoAccount;
 use App\Services\DemoCart;
@@ -29,7 +30,10 @@ class TvLiveController extends Controller
             $pack = $page ? collect($page['variants'])->firstWhere('sku', $sku) : null;
             $item['available'] = ! $page || (Products::inStock($page) && empty($pack['out_of_stock']));
             $item['url'] = $page ? Products::url($page) : null;
-            $lineup[] = array_replace($item, array_intersect_key($catalogue[$sku], array_flip(['price', 'club_price', 'name', 'variant'])));
+            $item['rating'] = $page['rating'] ?? null;
+            $item['reviews'] = $page['reviews'] ?? null;
+            $item['badge'] = ['NEW' => 'New', 'FREEPP' => 'Free delivery', 'BESTSELLER' => 'Best seller'][pathinfo(LiveContent::all()[$sku]['badge'] ?? '', PATHINFO_FILENAME)] ?? null;
+            $lineup[] = array_replace(['show_was' => $item['was_price']] + $item, array_intersect_key($catalogue[$sku], array_flip(['price', 'was_price', 'club_price', 'name', 'variant'])));
         }
 
         return view('demo.tv-live', [

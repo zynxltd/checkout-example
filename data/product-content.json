@@ -4305,6 +4305,118 @@
         "reviews": 150,
         "feefo": "product:300165"
     },
+    "300315": {
+        "name": "Edible Pineapple Plant",
+        "sold_out": false,
+        "badge": "",
+        "preorder": "",
+        "feefo": "parent:PA403",
+        "size_guide": false,
+        "price": null,
+        "was_price": null,
+        "tagline": "Amazing! Grow Your Own Pineapple! A Perfect Houseplant, Delivered With Fruit Already Growing - Ready To Pick In Weeks!",
+        "variant": "",
+        "gallery": [
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/PA403.jpg",
+                "alt": "Edible Pineapple Plant"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/PA403_1.jpg",
+                "alt": "Edible Pineapple Plant"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/PA403_2.jpg",
+                "alt": "Edible Pineapple Plant"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/PA403_3.jpg",
+                "alt": "Edible Pineapple Plant"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/PA403_4.jpg",
+                "alt": "Edible Pineapple Plant"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/PA403_5.jpg",
+                "alt": "Edible Pineapple Plant"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/PA403_6.jpg",
+                "alt": "Edible Pineapple Plant"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/PA403_7.jpg",
+                "alt": "Edible Pineapple Plant"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/PA403_8.jpg",
+                "alt": "Edible Pineapple Plant"
+            }
+        ],
+        "vimeo_id": "1043082274",
+        "features": [
+            {
+                "label": "Perfect In Pots",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/pots.png"
+            },
+            {
+                "label": "Plant In Sunshine",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/sun.png"
+            },
+            {
+                "label": "Protect From Frost",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/frost.png"
+            },
+            {
+                "label": "Edible",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/edible.png"
+            },
+            {
+                "label": "Width: 50cm Height: 100cm",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/growsize.png"
+            }
+        ],
+        "video_poster": "https://i.vimeocdn.com/video/1966207275-1e4439ded6bbb8753bc5f13838cb5ddf7a2c2a649a8d034423f36bd91eac9196-d_640?region=us",
+        "bullet_points": [
+            "Delivered in fruit, ready to pick and enjoy within weeks!",
+            "Sweet, juicy and delicious - the same variety as used by professional growers",
+            "Perfect for a sunny windowsill or conservatory",
+            "An impactful houseplant that will look great too!",
+            "An offset will grow once the pineapple has been removed, which may fruit in years to come"
+        ],
+        "description": "<p>Not to be confused with tiny decorative, non-edible plants available elsewhere, these large specimens are delivered with fruit already growing - exactly the same delicious variety as the pineapples you see in your local supermarket, so you can be assured of the very best tasting fruit!</p> <p>In just a few weeks' time, your pineapple will be plump, ripe and ready to eat - about the size of an orange, simply remove it and enjoy! An offset will then appear which can fruit in following years and an entirely new plant can even be raised by cutting the leaf crown from your fruit and planting in compost.</p> <p>Incredibly easy to grow on a sunny windowsill, this really is the perfect indoor plant! For best results water the compost keeping it moist and also keep a little water in the cups of the leaf rosette.</p>",
+        "care": "<ul> <li>Pineapples prefer full sun, so give them plenty of light.</li> <li>Water your plant regularly and don't allow it to dry out. Being tropical, pineapples will not grow in cooler, drier weather, although never allow them to sit in water. Your pineapple should be watered from the top like other bromeliads.</li> <li>Feed with a weak (1/4 strength) liquid fertilizer throughout the growing season.</li></ul>",
+        "tips": "<p>As your plant matures, it may begin sending offshoots from the base. These can be carefully removed and potted up individually.</p>",
+        "delivery": "<p>Please allow us 3-5 working days to dispatch your order. Pre-ordered items will be sent as soon as possible after the date quoted and we'll generally ship your entire order with your pre-ordered items. When your order is dispatched, we'll send you another email with how to track it.</p><p>Most orders are delivered by our two main courier partners, InPost and Royal Mail. We also use DHL for Light &amp; Large items. To avoid perishable items being stuck at depots and deteriorating, no signature is required, and our courier is asked to leave your order in a safe place on your property.</p><p>We'll send a tracking link when we dispatch your order, so you know when it's due to arrive. Please note, once delivered we cannot be held responsible for loss or theft from your property. If you have any specific delivery instructions, please let us know - there's an option to enter a short message for the courier at the checkout.</p><p>Our experienced nursery team will always send your plants nursery fresh and in the best possible condition to thrive when you plant them. Although most plants are hardy and will not be affected by anything other than the most extreme frosts or heatwaves, we avoid dispatching our most perishable plants when extreme weather is forecast or over Bank Holiday weekends.</p><p>Please note, we cannot guarantee delivery on a certain day or time. Delivery to outlying postcode areas may take 1–2 days longer, depending on your location.</p>",
+        "planting_months": [
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct",
+            "Nov"
+        ],
+        "flowering_months": [],
+        "fruiting_months": [],
+        "variants": [
+            {
+                "label": "1 x 12cm Pot",
+                "sku": "300315",
+                "price": 22.99,
+                "was_price": 24.99,
+                "out_of_stock": false,
+                "despatch": ""
+            }
+        ],
+        "also_bought": [],
+        "rating": 4.5,
+        "reviews": 188
+    },
     "300321": {
         "name": "Mini Patio Mango Tree",
         "badge": "https://s3.us-east-1.amazonaws.com/YouGarden/Web/Overlays/Product_Page_Overlay/NEW.png",
@@ -4607,6 +4719,104 @@
         "rating": null,
         "reviews": null,
         "feefo": "product:300333"
+    },
+    "330062": {
+        "name": "All Season Raspberry Collection",
+        "sold_out": false,
+        "badge": "",
+        "preorder": "",
+        "feefo": "product:330062",
+        "size_guide": false,
+        "price": 24.99,
+        "was_price": 34.99,
+        "tagline": "Summer garden-filling raspberry plants for months of sweet treats",
+        "variant": "15 x Canes",
+        "gallery": [
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/330062.jpg",
+                "alt": "All Season Raspberry Collection"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/330062_1.jpg",
+                "alt": "All Season Raspberry Collection"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/330062_2.jpg",
+                "alt": "All Season Raspberry Collection"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/330062_3.jpg",
+                "alt": "All Season Raspberry Collection"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/330062_4.jpg",
+                "alt": "All Season Raspberry Collection"
+            }
+        ],
+        "vimeo_id": "",
+        "features": [
+            {
+                "label": "Perfect In Pots",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/pots.png"
+            },
+            {
+                "label": "Plant In Sunshine",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/sun.png"
+            },
+            {
+                "label": "Winter Hardy",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/hardy.png"
+            },
+            {
+                "label": "Edible",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/edible.png"
+            },
+            {
+                "label": "Easy To Grow",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/easyGrow.png"
+            },
+            {
+                "label": "Wildlife Friendly",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/wildlife.png"
+            },
+            {
+                "label": "Width: 50cm Height: 150cm",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/growsize.png"
+            }
+        ],
+        "video_poster": "",
+        "bullet_points": [
+            "Fresh and juicy raspberries are ready to pick across many months of summer",
+            "Sample tastebud-tingling berries straight from the plants or transform them into desserts or preserves",
+            "Three varieties brought together for their varied cropping time, including Raspberry 'Glen Lyon', 'Malling Jewel' and 'Octavia'",
+            "Patio-perfect short canes, ideal for growing in containers to make your yearly harvests as easy as they can be!",
+            "Supplied as a set of 15 short cane raspberries, ready to plant, including five of each named variety"
+        ],
+        "description": "<p>Enjoy a continuous summer supply of delicious raspberries for your tastebuds, kitchen stores, and recipes with the 'All Season Raspberry Collection'. Three varieties have been brought together, hand-picked for their differing cropping times to ensure a constant flow of fruit from June to August.</p> <p>Raspberries are delectable when sampled straight from the plant, but also freeze incredibly well for a treat in the future and feature in many recipes for desserts and preserves.</p> <p>Supplied as a set of 15 short cane raspberry plants, ready to plant, including five each of the following:</p> <p><strong>Early Season Raspberry 'Glen Lyon' -</strong> Fruiting in June and July, this is the earliest variety of the collection. Enjoy heavy crops of glossy, moderately sized fruit from early summer on this spine-free variety. The raspberries produced are an orange to red shade, firm to touch, and boast a good acidic raspberry flavour. 'Glen Lyon' plants also have a good resistance to disease and common viruses.</p> <p><strong>Mid Season Raspberry 'Malling Jewel' -</strong> A raspberry-grower classic. 'Malling Jewel' fills the height of summer with delicious raspberries. Get yearly crops of dark red berries, all rich in flavour and texture. This is a compact variety with short thorns, ideal for containers and beds, and is once again greatly resistant to disease and infection. 'Malling Jewel' raspberries are ready to pick from July.</p> <p><strong>Late Season Raspberry 'Octavia' -</strong> The go-to raspberry for ending the summer season - enjoy tasty fruit for as long as possible! Get crops of big, juicy fruit from July to August, with a firm texture and a sweet flavour. The berries grow prolifically in clusters along the full length of the canes, making them so simple to pluck. What's more, 'Octavia' berries are known for a long shelf-life.</p>",
+        "care": "<p><strong>Planting Advice for Raspberries:</strong></p> <ul> <li>Plant raspberries roughly 50cm apart in rows, along walls or fences or in beds where further support from posts can be used.</li> <li>They can also be grown in large pots (40cm+ diameter) on your patio, balcony, terrace and more.</li> <li>Select an appropriate spot for your plants, making sure that you give them enough space to grow to their full size.</li> <li>For best results, plant in a sunny, but sheltered position.</li> <li>Soak canes in water for a couple of hours before planting to wake them from dormancy.</li> <li>Dig a hole with enough room for the roots to spread. If you’re planting multiple bushes, it’s easiest to dig a trench.</li> <li>Whether you’re planting bare-root or potted plants, keep the crown of the plant 1 or 2 inches above the ground - raspberries hate to be buried too deeply.</li> <li>Fork over the bottom to loosen the soil and add some good quality fertiliser such as Blood Fish &amp; Bone.</li> <li>Holding the plant upright in position with one hand, slowly backfill the hole with soil, and gently shake the plant, so the soil falls back around the roots.</li> <li>Firm in and water well.</li></ul> <p><strong>Aftercare Advice:</strong></p> <ul> <li>A thick mulch will conserve moisture and suffocate weeds. Keep a thick layer of mulch around the plants at all times.</li> <li>Water daily from spring until after harvest. Regular watering is better than infrequent deep soaking.</li> <li>Remove any suckers (canes that grow well away from the rows) to prevent them taking valuable nutrients away from the main plant.</li></ul>",
+        "tips": "<li>Cut down any raspberry canes that have already fruited in November, leaving long canes for the following year's bigger crops.</li> <li>Summer-fruiting varieties crop in July on last year's growth</li>",
+        "delivery": "<p>Please allow us 3-5 working days to dispatch your order. Pre-ordered items will be sent as soon as possible after the date quoted and we'll generally ship your entire order with your pre-ordered items. When your order is dispatched, we'll send you another email with how to track it.</p><p>Most orders are delivered by our two main courier partners, InPost and Royal Mail. We also use DHL for Light &amp; Large items. To avoid perishable items being stuck at depots and deteriorating, no signature is required, and our courier is asked to leave your order in a safe place on your property.</p><p>We'll send a tracking link when we dispatch your order, so you know when it's due to arrive. Please note, once delivered we cannot be held responsible for loss or theft from your property. If you have any specific delivery instructions, please let us know - there's an option to enter a short message for the courier at the checkout.</p><p>Our experienced nursery team will always send your plants nursery fresh and in the best possible condition to thrive when you plant them. Although most plants are hardy and will not be affected by anything other than the most extreme frosts or heatwaves, we avoid dispatching our most perishable plants when extreme weather is forecast or over Bank Holiday weekends.</p><p>Please note, we cannot guarantee delivery on a certain day or time. Delivery to outlying postcode areas may take 1–2 days longer, depending on your location.</p>",
+        "planting_months": [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "Dec"
+        ],
+        "flowering_months": [
+            "Jun",
+            "Jul",
+            "Aug"
+        ],
+        "fruiting_months": [
+            "Jun",
+            "Jul",
+            "Aug"
+        ],
+        "variants": [],
+        "also_bought": [],
+        "rating": 4,
+        "reviews": 12
     },
     "340027": {
         "name": "Avocado Tree 'Hass'",
@@ -4945,6 +5155,110 @@
         "rating": 3.5,
         "reviews": 22,
         "feefo": "product:340105"
+    },
+    "350063": {
+        "name": "Complete Patio Potato Kit - With Green Grow Bags",
+        "sold_out": false,
+        "badge": "",
+        "preorder": "",
+        "feefo": "product:350063",
+        "size_guide": false,
+        "price": 24.95,
+        "was_price": 38.95,
+        "tagline": "Taste Potatoes The Way They're Meant To Be",
+        "variant": "18 x Tubers, 1 x 1kg Fertiliser, 3 x Grow Pods",
+        "gallery": [
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/350063.jpg",
+                "alt": "Complete Patio Potato Kit - With Green Grow Bags"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/350063_1.jpg",
+                "alt": "Complete Patio Potato Kit - With Green Grow Bags"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/350063_2.jpg",
+                "alt": "Complete Patio Potato Kit - With Green Grow Bags"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/350063_3.jpg",
+                "alt": "Complete Patio Potato Kit - With Green Grow Bags"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/350063_4.jpg",
+                "alt": "Complete Patio Potato Kit - With Green Grow Bags"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/350063_5.jpg",
+                "alt": "Complete Patio Potato Kit - With Green Grow Bags"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/350063_6.jpg",
+                "alt": "Complete Patio Potato Kit - With Green Grow Bags"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/350063_7.jpg",
+                "alt": "Complete Patio Potato Kit - With Green Grow Bags"
+            }
+        ],
+        "vimeo_id": "901210080",
+        "features": [
+            {
+                "label": "Perfect In Pots",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/pots.png"
+            },
+            {
+                "label": "Plant In Sunshine",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/sun.png"
+            },
+            {
+                "label": "Protect From Frost",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/frost.png"
+            },
+            {
+                "label": "Edible",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/edible.png"
+            },
+            {
+                "label": "Easy To Grow",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/easyGrow.png"
+            },
+            {
+                "label": "Width: 50cm Height: 50cm",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/growsize.png"
+            }
+        ],
+        "video_poster": "https://i.vimeocdn.com/video/1779980282-030acd19c04e72bc985f1f3415412059d4a467b5d867f9760ec8f00ce8dacb03-d_640?region=us",
+        "bullet_points": [
+            "Now anyone can grow delicious, fresh potatoes. And you don't even need a huge, expansive garden!",
+            "The simplest ever way to grow your own incredibly tasty new potatoes",
+            "Get tubers of three popular varieties, including 'Charlotte', 'Rocket', and 'Desiree'",
+            "Prime-quality seed potatoes, with six tubers of each named variety (varieties may change as the season progresses)",
+            "Kit contains; 18 x Tubers, 3 x 'Grow-Pods' and 1kg Organic Potato Fertiliser. Not frost hardy so keep protected from winter cold"
+        ],
+        "description": "<p>Freshly Harvested Potatoes Taste Incredible – Grow Three Specially Chosen Varieties For Harvests All Summer Long, Right On Your Patio With No Digging!</p> <p>There’s something rather special about growing your own potatoes – and this clever collection makes it remarkably simple. Growing potatoes traditionally means digging four times: preparing, planting, earthing up, then harvesting.</p> <p>This patio method changes everything tubers, add more compost as they grow – then tip the bag and pick your potatoes. No digging. No backache.</p> <p>And the flavour is quite extraordinary – incomparably tastier than anything from the supermarket.</p> <p><strong>Why These Three Varieties?</strong></p> <p>These varieties have been thoughtfully chosen for successional cropping - you won’t have everything ready at once.</p> <p><strong>‘Rocket arrives first’</strong> - gorgeous early new potatoes perfect for buttering. Then <strong>‘Charlotte’</strong> - the classic salad potato with wonderful waxy texture. Finally, <strong>‘Desiree’</strong> provides your main crop with beautiful red-skinned potatoes for roasting.</p> <p>Three different harvests from June through autumn – from just three bags on your patio. Taste potatoes fresh from the earth, the way they’re meant to be!</p> <p>These special seed potatoes have been held in cold storage and will grow quickly once planted. This is the perfect way to grow potatoes, and it requires no back-breaking digging whatsoever!</p> <p>The 'Grow-Pods' can be used again and again and the Organic Potato Fertiliser can be used all around your vegetable garden.</p> <p>Kit contains; 18 x Tubers, 3 x 'Grow-Pods' and 1kg Organic Potato Fertiliser. These varieties are not frost hardy so keep protected from winter cold.</p>",
+        "care": "<ul> <li>Start with a little compost in the base of your 'Grow-Pod', about 6-7in (15-17cm). Place the tubers onto the compost and half fill the pot. Keep some horticultural fleece handy, should cold nights threaten.</li> <li>The green shoots will eventually poke up through the compost, and when they do, cover them with another layer of compost, water and feed. Keep on adding as the plants grow until you reach the top of the pod.<br>First and second earlies will grow quicker than maincrop potatoes which are in the pots for longer, so require more regular watering.</li> <li>In the ground, first earlies will take around 10 weeks to mature, second earlies around 14 weeks, but in warm containers you can knock a couple of weeks off that, particularly if you like to eat them small and tender.</li> <li>New potatoes are at their best eaten immediately, so pull out only what you want for one meal, leaving the rest to grow on.</li></ul>",
+        "tips": "<p><strong>Note:</strong> Your seed potatoes will need chitting prior to planting. On receipt, stand them in an egg box in a cool, light room so they can begin chitting (shooting). Leave for 3-4 weeks, and short dark shoots (chits) will emerge. Take care not to damage these when handling or planting.</p> <p>Keep your potatoes well watered as they grow - dry conditions will result in a considerably reduced crop.</p>",
+        "delivery": "<p>Please allow us 3-5 working days to dispatch your order. Pre-ordered items will be sent as soon as possible after the date quoted and we'll generally ship your entire order with your pre-ordered items. When your order is dispatched, we'll send you another email with how to track it.</p><p>Most orders are delivered by our two main courier partners, InPost and Royal Mail. We also use DHL for Light &amp; Large items. To avoid perishable items being stuck at depots and deteriorating, no signature is required, and our courier is asked to leave your order in a safe place on your property.</p><p>We'll send a tracking link when we dispatch your order, so you know when it's due to arrive. Please note, once delivered we cannot be held responsible for loss or theft from your property. If you have any specific delivery instructions, please let us know - there's an option to enter a short message for the courier at the checkout.</p><p>Our experienced nursery team will always send your plants nursery fresh and in the best possible condition to thrive when you plant them. Although most plants are hardy and will not be affected by anything other than the most extreme frosts or heatwaves, we avoid dispatching our most perishable plants when extreme weather is forecast or over Bank Holiday weekends.</p><p>Please note, we cannot guarantee delivery on a certain day or time. Delivery to outlying postcode areas may take 1–2 days longer, depending on your location.</p>",
+        "planting_months": [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May"
+        ],
+        "flowering_months": [],
+        "fruiting_months": [
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct"
+        ],
+        "variants": [],
+        "also_bought": [],
+        "rating": 4.5,
+        "reviews": 392
     },
     "370144": {
         "name": "Basil 'Bonsai'",
@@ -6194,6 +6508,113 @@
         "reviews": 48,
         "feefo": "product:500073"
     },
+    "500080": {
+        "name": "Hibiscus 'Blue Chiffon' Standard",
+        "sold_out": false,
+        "badge": "",
+        "preorder": "",
+        "feefo": "product:500080",
+        "size_guide": false,
+        "price": 39.99,
+        "was_price": 44.99,
+        "tagline": "Big blue blooms await with this flowering standard - even perfect for the patio!",
+        "variant": "1 x 3 Litre Pot",
+        "gallery": [
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/500080.jpg",
+                "alt": "Hibiscus Blue Chiffon Standard"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/500080_1.jpg",
+                "alt": "Hibiscus Blue Chiffon Standard"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/500080_2.jpg",
+                "alt": "Hibiscus Blue Chiffon Standard"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/500080_3.jpg",
+                "alt": "Hibiscus Blue Chiffon Standard"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/500080_4.jpg",
+                "alt": "Hibiscus Blue Chiffon Standard"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/500080_5.jpg",
+                "alt": "Hibiscus Blue Chiffon Standard"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/500080_6.jpg",
+                "alt": "Hibiscus Blue Chiffon Standard"
+            }
+        ],
+        "vimeo_id": "103322939",
+        "features": [
+            {
+                "label": "RHS Garden Merit",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/RHSAGM.png"
+            },
+            {
+                "label": "Perfect In Pots",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/pots.png"
+            },
+            {
+                "label": "Plant In Sunshine",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/sun.png"
+            },
+            {
+                "label": "Winter Hardy",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/hardy.png"
+            },
+            {
+                "label": "Easy To Grow",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/easyGrow.png"
+            },
+            {
+                "label": "Wildlife Friendly",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/wildlife.png"
+            },
+            {
+                "label": "Width: 200cm Height: 300cm",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/growsize.png"
+            }
+        ],
+        "video_poster": "https://i.vimeocdn.com/video/513161397-5d3e25b64af07dbc28a777c0cb1542623434c4bee5f6cea0d6ab0b3e8365191d-d_640?region=us",
+        "bullet_points": [
+            "This remarkable Hibiscus ‘Blue Chiffon’ patio standard produces an abundance of massive, multi-layered blooms - each reaching up to 5 inches across and in an exquisite, powdery blue colour!",
+            "Despite exotic good looks, this tree hollyhock is very hardy and incredibly easy to care for too",
+            "Blooms are thankfully weather resistant, so is a great variety for withstanding typical UK conditions!",
+            "Perfect either in a large pot or garden border, it will flower all summer long from around July and into October",
+            "Supplied as an established standard plant in a 3L pot, at approximately 90cm tall, ready to plant"
+        ],
+        "description": "<p>Create a fabulous exotic look in your garden or on your patio, with our glorious hardy Hibiscus 'Blue Chiffon' standard lollipop-form tree. See years of fabulous late summer floral displays from this ever so easy to grow tree.</p> <p>Despite looking very exotic, with the huge multi-layered powdery blue flowers, they are actually very tough and hardy indeed. Grow it in a warm, sunny spot for the longest lasting and biggest displays - they can be hungry feeders, so give them plenty of feed as they come back into leaf and set buds.</p> <p>Fully deserving its coveted RHS Award of Garden Merit, you can be sure this is a proven garden performer, guaranteed to be suitable for UK gardeners at every level of experience. You can therefore plant this in the garden with confidence, for stunning displays for many years to come.</p> <p>Supplied as an established lollipop-like standard tree, approximately 90cm tall, in a 3L pot, ready to plant.</p>",
+        "care": "<ul> <li>Grow in a sheltered spot in full sun with a humus-rich moist soil, keep well-watered as these plants don't like to dry out.</li> <li>Happy in a large container as long as you keep it well-watered.</li> <li>Protect the crown with a dry mulch through the winter months.</li> <li>Trim any dead or damaged growth each year in mid spring and remove faded flowers. Hibiscus flower on the current season's growth, so pruning encourages them to flower prolifically.</li> <li>Hibiscus can be bare of leaves right up until May, so don't think that your plant has expired - keep it well watered and it will burst into life when ready!</li></ul>",
+        "tips": "<p>To ensure plenty of flowers, Hibiscus appreciates being planted in a sunny position, sheltered from strong winds.</p>",
+        "delivery": "<p>Please allow us 3-5 working days to dispatch your order. Pre-ordered items will be sent as soon as possible after the date quoted and we'll generally ship your entire order with your pre-ordered items. When your order is dispatched, we'll send you another email with how to track it.</p><p>Most orders are delivered by our two main courier partners, InPost and Royal Mail. We also use DHL for Light &amp; Large items. To avoid perishable items being stuck at depots and deteriorating, no signature is required, and our courier is asked to leave your order in a safe place on your property.</p><p>We'll send a tracking link when we dispatch your order, so you know when it's due to arrive. Please note, once delivered we cannot be held responsible for loss or theft from your property. If you have any specific delivery instructions, please let us know - there's an option to enter a short message for the courier at the checkout.</p><p>Our experienced nursery team will always send your plants nursery fresh and in the best possible condition to thrive when you plant them. Although most plants are hardy and will not be affected by anything other than the most extreme frosts or heatwaves, we avoid dispatching our most perishable plants when extreme weather is forecast or over Bank Holiday weekends.</p><p>Please note, we cannot guarantee delivery on a certain day or time. Delivery to outlying postcode areas may take 1–2 days longer, depending on your location.</p>",
+        "planting_months": [
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct",
+            "Nov"
+        ],
+        "flowering_months": [
+            "Aug",
+            "Sep",
+            "Oct"
+        ],
+        "fruiting_months": [],
+        "variants": [],
+        "also_bought": [],
+        "rating": 4.2,
+        "reviews": 55
+    },
     "500461": {
         "name": "The Ultimate Winter Hardy Shrub Collection",
         "badge": "https://s3.us-east-1.amazonaws.com/YouGarden/Web/Overlays/Product_Page_Overlay/NEW.png",
@@ -6752,6 +7173,127 @@
         "reviews": 8,
         "feefo": "parent:PA510183"
     },
+    "510198": {
+        "name": "Tricolour Buddleia Butterfly Bush",
+        "sold_out": false,
+        "badge": "",
+        "preorder": "",
+        "feefo": "parent:PA510198",
+        "size_guide": false,
+        "price": null,
+        "was_price": null,
+        "tagline": "A unique spectacle - yes, three blooming colours on one Butterfly Bush!",
+        "variant": "",
+        "gallery": [
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/PA510198.jpg",
+                "alt": "Tricolour Buddleia Butterfly Bush"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/PA510198_1.jpg",
+                "alt": "Tricolour Buddleia Butterfly Bush"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/PA510198_2.jpg",
+                "alt": "Tricolour Buddleia Butterfly Bush"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/PA510198_3.jpg",
+                "alt": "Tricolour Buddleia Butterfly Bush"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/PA510198_4.jpg",
+                "alt": "Tricolour Buddleia Butterfly Bush"
+            }
+        ],
+        "vimeo_id": "1097906799",
+        "features": [
+            {
+                "label": "Scented / Fragrant",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/fragrant.png"
+            },
+            {
+                "label": "Perfect In Pots",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/pots.png"
+            },
+            {
+                "label": "Plant In Sunshine",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/sun.png"
+            },
+            {
+                "label": "Plant Part Shade",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/partshade.png"
+            },
+            {
+                "label": "Winter Hardy",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/hardy.png"
+            },
+            {
+                "label": "Easy To Grow",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/easyGrow.png"
+            },
+            {
+                "label": "Wildlife Friendly",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/wildlife.png"
+            },
+            {
+                "label": "Width: 100cm Height: 120cm",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/growsize.png"
+            }
+        ],
+        "video_poster": "https://i.vimeocdn.com/video/2032364066-4ce5fb3bd94ee96cdcceea5cf8e17cf40f3f4b805c1673978eaa0e7378342a9d-d_640?region=us",
+        "bullet_points": [
+            "Everyone knows and loves a buddleia - now this really is different and a talking point",
+            "Our skilful growers have selected and planted 3 separate colours in one pot to create a tricolour bush",
+            "They mix beautifully to create a natural mix of white, pink and blue in one 'bush'",
+            "Very hardy and easy to grow - reaches 1.5m in 10 years - choose a big pot or plant directly in the soil in a sunny spot",
+            "Each 2 litre potted plant is supplied 40-45cm tall, including the pot"
+        ],
+        "description": "<p>Everyone knows and loves a Buddleia for the sheer flower power and magnetic allure they hold for butterflies - hence the common name of 'The Butterfly Bush'.</p> <p>But, now we have a new twist on this much-loved favourite - three separate colours on one plant! Our clever growers have skilfully matched three varieties, including one white, one pink and one purple. These three have been grown together in a single pot, so as the plant develops, the stems intermingle, creating an intriguing mixed colour effect that will get the neighbours talking!</p> <p>Retaining their magical attraction to butterflies, you can look forward to peacock and tortoiseshell butterflies aplenty this summer - and for years beyond. Buddleia is one of the most robust and easy-care shrubs to grow requiring almost no maintenance - we suggest a simple hack back to about 30cm each spring before new leaves appear, but hey, if you forget, it will be just as fine. Very hardy, and disease-free, grow in sunny spots or large pots.</p>",
+        "care": "<ul> <li>Plant Buddleia in garden borders in any moist, well drained garden soil, in full sun or semi-shade.</li> <li>Alternatively grow buddleja plants in patio containers using soil-based compost such as John Innes No.3.</li> <li>Prune Buddleia in March, once the hardest frosts are over, as the new growth begins to show.</li> <li>Firstly, remove any dead, diseased, damaged, or weak stems, before pruning all off the remaining stems back to form a low framework. </li> <li>Drought tolerant once established.</li></ul>",
+        "tips": "<p>Buddleia plants are low maintenance, but they do benefit from pruning in early spring to maintain a nice compact plant.</p>",
+        "delivery": "<p>Please allow us 3-5 working days to dispatch your order. Pre-ordered items will be sent as soon as possible after the date quoted and we'll generally ship your entire order with your pre-ordered items. When your order is dispatched, we'll send you another email with how to track it.</p><p>Most orders are delivered by our two main courier partners, InPost and Royal Mail. We also use DHL for Light &amp; Large items. To avoid perishable items being stuck at depots and deteriorating, no signature is required, and our courier is asked to leave your order in a safe place on your property.</p><p>We'll send a tracking link when we dispatch your order, so you know when it's due to arrive. Please note, once delivered we cannot be held responsible for loss or theft from your property. If you have any specific delivery instructions, please let us know - there's an option to enter a short message for the courier at the checkout.</p><p>Our experienced nursery team will always send your plants nursery fresh and in the best possible condition to thrive when you plant them. Although most plants are hardy and will not be affected by anything other than the most extreme frosts or heatwaves, we avoid dispatching our most perishable plants when extreme weather is forecast or over Bank Holiday weekends.</p><p>Please note, we cannot guarantee delivery on a certain day or time. Delivery to outlying postcode areas may take 1–2 days longer, depending on your location.</p>",
+        "planting_months": [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct",
+            "Nov",
+            "Dec"
+        ],
+        "flowering_months": [
+            "Jul",
+            "Aug"
+        ],
+        "fruiting_months": [],
+        "variants": [
+            {
+                "label": "1 x 2L Pot",
+                "sku": "510198",
+                "price": 17.99,
+                "was_price": 19.99,
+                "out_of_stock": false,
+                "despatch": ""
+            },
+            {
+                "label": "2 x 2L Pot",
+                "sku": "510201",
+                "price": 29.98,
+                "was_price": 39.98,
+                "out_of_stock": false,
+                "despatch": ""
+            }
+        ],
+        "also_bought": [],
+        "rating": 4.4,
+        "reviews": 25
+    },
     "510199": {
         "name": "Hardy Ceanothus Standard Californian Lilac Tree",
         "badge": "",
@@ -6876,6 +7418,114 @@
         "rating": 4.8,
         "reviews": 13,
         "feefo": "parent:PA060"
+    },
+    "510220": {
+        "name": "Magnolia stellata Standard",
+        "sold_out": false,
+        "badge": "",
+        "preorder": "",
+        "feefo": "product:510220",
+        "size_guide": false,
+        "price": 34.99,
+        "was_price": 39.99,
+        "tagline": "A spring-garden favourite and so easy to look after!",
+        "variant": "1 x 3 Litre Pot",
+        "gallery": [
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/510220.jpg",
+                "alt": "Magnolia stellata Standard"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/510220_1.jpg",
+                "alt": "Magnolia stellata Standard"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/510220_2.jpg",
+                "alt": "Magnolia stellata Standard"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/510220_3.jpg",
+                "alt": "Magnolia stellata Standard"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/510220_4.jpg",
+                "alt": "Magnolia stellata Standard"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/510220_5.jpg",
+                "alt": "Magnolia stellata Standard"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/510220_6.jpg",
+                "alt": "Magnolia stellata Standard"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/510220_7.jpg",
+                "alt": "Magnolia stellata Standard"
+            }
+        ],
+        "vimeo_id": "244797692",
+        "features": [
+            {
+                "label": "Scented / Fragrant",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/fragrant.png"
+            },
+            {
+                "label": "Perfect In Pots",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/pots.png"
+            },
+            {
+                "label": "Plant In Shade",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/shade.png"
+            },
+            {
+                "label": "Plant In Sunshine",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/sun.png"
+            },
+            {
+                "label": "Winter Hardy",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/hardy.png"
+            },
+            {
+                "label": "Width: 200cm Height: 250cm",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/growsize.png"
+            }
+        ],
+        "video_poster": "https://i.vimeocdn.com/video/669290111-d798dc8fc7d6933e18406d9d1716580519ae26e215e64c17d318e17f837e73eb-d_640?region=us",
+        "bullet_points": [
+            "The classic early spring flowering 'Star Magnolia' tree, supplied to you in a standard lollipop style",
+            "The perfect addition to smaller gardens, a slow growing small tree or large shrub",
+            "Will reach just 2.5M tall in 10 years or so, so is easily managed",
+            "Smothered in pure white star-shaped flowers every spring",
+            "Supplied as an established plant in a 3L pot, in a standard form and approximately 70cm tall. Dormant in winter"
+        ],
+        "description": "<p>Create incredible spring displays each year with this stunning Magnolia stellata.</p> <p>Breathe in deeply! The large white flowers that burst out of the silky, silvery buds that cover the bare branches of the aptly named Star Magnolia during March and April are deliciously fragrant.</p> <p>A classic early spring flowering plant, Magnolia 'stellata' is slow-growing and compact (3m/10ft in height and 4m/12ft across) that makes the perfect addition to smaller gardens. </p> <p>Easy to grow and manage, this is a magnolia that will thrive in most soils and is reliably smothered in pure white star-shaped flowers every spring.</p> <p>Supplied as an established plant in a 3L pot, in a standard form approx. 70cm tall, ready to be planted up into a large pot or into the garden – dormant in winter so no leaves until the spring.</p>",
+        "care": "<ul> <li>When planting, choose your site carefully as magnolias dislike being moved.</li> <li>Dig a hole twice the width of the roots, forking over the bottom to loosen the soil, and add some good quality fertiliser such as Blood Fish &amp; Bone.</li> <li>Aim to plant at the same depth as it was in the pot.</li> <li>Holding the tree or plant upright in position with one hand, slowly backfill the hole with soil</li> <li>Use your heel to compact the soil around the plant to ensure good contact around the roots.</li> <li>If you're planting into pots, place some old rocks, stones or gravel in the bottom of the pot for drainage and ballast and use the best compost you can buy - an equal mix of ericaceous compost with John Innes No. 3 is ideal.</li> <li>For tall trees and shrubs, we highly recommend using our Tree Planting Kit. You only need to support the bottom half of each trunk, so push 40cm of each stake into the soil next to each tree.</li> <li>With the soft tie, make a figure of eight around both the trunk and stake, and fasten it off - your tree will now be better protected from strong winds.</li> <li>Spread the Mycorrhizal fungi on the roots and in the soil when planting and ensure that it is in close contact with the roots.</li> <li>Water the plants weekly - especially in dry weather - for the first 8 weeks or so - do not allow plants to dry out in the first four months after planting.</li> <li>When the soil and air warm up from late March onwards, you should see the plant burst into life.</li></ul>",
+        "tips": "<ul> <li>When planting, choose your site carefully as magnolias dislike being moved.</li> <li>Magnolia plants establish quicker when their roots are shaded so apply a mulch of rotted bark chips, manure or garden compost after planting, taking care not to mound it around the stem of the plant.</li></ul>",
+        "delivery": "<p>Please allow us 3-5 working days to dispatch your order. Pre-ordered items will be sent as soon as possible after the date quoted and we'll generally ship your entire order with your pre-ordered items. When your order is dispatched, we'll send you another email with how to track it.</p><p>Most orders are delivered by our two main courier partners, InPost and Royal Mail. We also use DHL for Light &amp; Large items. To avoid perishable items being stuck at depots and deteriorating, no signature is required, and our courier is asked to leave your order in a safe place on your property.</p><p>We'll send a tracking link when we dispatch your order, so you know when it's due to arrive. Please note, once delivered we cannot be held responsible for loss or theft from your property. If you have any specific delivery instructions, please let us know - there's an option to enter a short message for the courier at the checkout.</p><p>Our experienced nursery team will always send your plants nursery fresh and in the best possible condition to thrive when you plant them. Although most plants are hardy and will not be affected by anything other than the most extreme frosts or heatwaves, we avoid dispatching our most perishable plants when extreme weather is forecast or over Bank Holiday weekends.</p><p>Please note, we cannot guarantee delivery on a certain day or time. Delivery to outlying postcode areas may take 1–2 days longer, depending on your location.</p>",
+        "planting_months": [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct",
+            "Nov",
+            "Dec"
+        ],
+        "flowering_months": [
+            "Mar",
+            "Apr"
+        ],
+        "fruiting_months": [],
+        "variants": [],
+        "also_bought": [],
+        "rating": 4.7,
+        "reviews": 50
     },
     "510317": {
         "name": "Sicilian Lemon '4-Season' Trees",
@@ -8374,6 +9024,105 @@
         "reviews": 342,
         "feefo": "product:511603"
     },
+    "511631": {
+        "name": "Golden Indian Bean Tree",
+        "sold_out": false,
+        "badge": "",
+        "preorder": "",
+        "feefo": "product:511631",
+        "size_guide": false,
+        "price": 24.99,
+        "was_price": 29.99,
+        "tagline": "Rich and classy. Enviable foliage colour stretches across this tree",
+        "variant": "1 x 5 Litre Pot",
+        "gallery": [
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/511631.jpg",
+                "alt": "Golden Indian Bean Tree"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/511631_1.jpg",
+                "alt": "Golden Indian Bean Tree"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/511631_2.jpg",
+                "alt": "Golden Indian Bean Tree"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/511631_3.jpg",
+                "alt": "Golden Indian Bean Tree"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/511631_4.jpg",
+                "alt": "Golden Indian Bean Tree"
+            }
+        ],
+        "vimeo_id": "1047187225",
+        "features": [
+            {
+                "label": "RHS Garden Merit",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/RHSAGM.png"
+            },
+            {
+                "label": "RHS Perfect Pollinators",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/RHSPOL.png"
+            },
+            {
+                "label": "Plant In Sunshine",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/sun.png"
+            },
+            {
+                "label": "Winter Hardy",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/hardy.png"
+            },
+            {
+                "label": "Easy To Grow",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/easyGrow.png"
+            },
+            {
+                "label": "Wildlife Friendly",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/wildlife.png"
+            },
+            {
+                "label": "Width: 400cm Height: 500cm",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/growsize.png"
+            }
+        ],
+        "video_poster": "https://i.vimeocdn.com/video/1971094391-8da00b6bee212d67d5c97712f0a5568b5f297a75ce6342d7cb264b66e87e19f0-d_640?region=us",
+        "bullet_points": [
+            "Enjoy evolving shades from yellow to green on the striking foliage of the Golden Indian Bean Tree",
+            "Young foliage emerges golden yellow, growing paler green in summer, only to return to rich yellow before falling in autumn",
+            "See further interest in summer as bell-like white flowers emerge, followed by autumn to winter bean-like seed pods",
+            "An award-winning variety, holding the RHS Award of Garden Merit and labelled as a 'Plant for Pollinators'",
+            "Supplied as an established plant in a 5 litre pot, ready to plant"
+        ],
+        "description": "<p>An inescapably beautiful hardy tree coated in big, buttery yellow leaves, evolving in colour through the seasons - your garden's pollinators will adore it!</p> <p>Also known as Catalpa bignonioides ‘Aurea’, the foliage of the Golden Indian Bean Tree first appears golden yellow in spring, taking on a subtly paler shade of yellowish green in summer, returning to the rich yellow, before dropping in early autumn to make way for fresh growth in the new year. Take a close look at the leaves, they’re big and impressive, ovate in shape, and each up to 30cm long.</p> <p>Once mature, summertime brings a scattering of bell-like white flowerings, fascinatingly marked with hints of orange and purple, gathering in clusters across the tree, and followed by autumn to winter bean-like seed pods.</p> <p>Fully deserving its coveted RHS Award of Garden Merit, you can be sure this is a proven garden performer, guaranteed to be suitable for UK gardeners at every level of experience. You can therefore plant this in the garden with confidence, for stunning displays for many years to come. Plus, this variety has even been recommended by the RHS as a ‘Plant for Pollinators’.</p> <p>Supplied as an established plant in a 5 litre pot, ready to plant.</p>",
+        "care": "<p><strong>Planting Advice:</strong></p> <ul> <li>Select an appropriate spot with enough space to allow your tree to grow. Slightly acidic soils will promote better leaf colour.</li> <li>Dig a hole twice the width of the roots, forking over the bottom to loosen the soil, then add some good quality fertiliser, compost, or well-rotted manure. We've found that a square hole is better than a round one as the new roots, once they reach the edges tend to grow in a circle round the circumference of the hole whereas when they reach the corners of a square hole, they find it easier to grow through.</li> <li>Plant at the same depth as the tree was in its pot.</li> <li>For all trees, use our Tree Planting Kits - including stakes, rubber ties and Mycorrhizal fungi, which is proven to aid tree growth and development.</li> <li>Push 40cm of each stake into the soil next to each tree. Make a figure of eight around both the trunk and stake with a tie and fasten it off. Spread Mycorrhizal granules in contact with the roots when planting.</li> <li>Holding the tree upright in position with one hand, slowly backfill the hole with soil, so the soil falls back around the roots.</li> <li>Compact the soil around the plant with your heel to ensure good contact around the roots and water in well.</li> <li>Mulch around the base of the plant with a collar, compost, gravel, bark etc. </li></ul> <p><strong>Aftercare Advice:</strong></p> <ul> <li>Established trees are largely trouble free.</li> <li>Apply a balanced fertiliser, such as Fish Blood and Bone in late February.</li> <li>Keep plants well-watered for at least 4 years and remove all competing vegetation.</li> <li>A mulch of well-rotted compost around the base of the tree will help to retain moisture.</li></ul>",
+        "tips": "<p>For best growth, plant in full sun in well-drained, fertile, and slightly acidic soil conditions.</p>",
+        "delivery": "<p>Please allow us 3-5 working days to dispatch your order. Pre-ordered items will be sent as soon as possible after the date quoted and we'll generally ship your entire order with your pre-ordered items. When your order is dispatched, we'll send you another email with how to track it.</p><p>Most orders are delivered by our two main courier partners, InPost and Royal Mail. We also use DHL for Light &amp; Large items. To avoid perishable items being stuck at depots and deteriorating, no signature is required, and our courier is asked to leave your order in a safe place on your property.</p><p>We'll send a tracking link when we dispatch your order, so you know when it's due to arrive. Please note, once delivered we cannot be held responsible for loss or theft from your property. If you have any specific delivery instructions, please let us know - there's an option to enter a short message for the courier at the checkout.</p><p>Our experienced nursery team will always send your plants nursery fresh and in the best possible condition to thrive when you plant them. Although most plants are hardy and will not be affected by anything other than the most extreme frosts or heatwaves, we avoid dispatching our most perishable plants when extreme weather is forecast or over Bank Holiday weekends.</p><p>Please note, we cannot guarantee delivery on a certain day or time. Delivery to outlying postcode areas may take 1–2 days longer, depending on your location.</p>",
+        "planting_months": [
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct",
+            "Nov"
+        ],
+        "flowering_months": [
+            "Jun",
+            "Jul",
+            "Aug"
+        ],
+        "fruiting_months": [],
+        "variants": [],
+        "also_bought": [],
+        "rating": 5,
+        "reviews": 4
+    },
     "511746": {
         "name": "Philadelphus 'Petite Perfume Pink'",
         "badge": "",
@@ -8593,6 +9342,114 @@
         "rating": 5,
         "reviews": 1,
         "feefo": "product:511778"
+    },
+    "530011": {
+        "name": "Garden Glamour Rose Collection",
+        "sold_out": false,
+        "badge": "",
+        "preorder": "",
+        "feefo": "product:530011",
+        "size_guide": false,
+        "price": 19.95,
+        "was_price": 49.95,
+        "tagline": "Simply Stunning! Fully Fragrant Flowers For Non-Stop Summer Colour, Every Year!",
+        "variant": "5 x Bare Roots",
+        "gallery": [
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/530011.jpg",
+                "alt": "Garden Glamour Rose Collection"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/530011_1.jpg",
+                "alt": "Garden Glamour Rose Collection"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/530011_2.jpg",
+                "alt": "Garden Glamour Rose Collection"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/530011_3.jpg",
+                "alt": "Garden Glamour Rose Collection"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/530011_4.jpg",
+                "alt": "Garden Glamour Rose Collection"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/530011_5.jpg",
+                "alt": "Garden Glamour Rose Collection"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/530011_6.jpg",
+                "alt": "Garden Glamour Rose Collection"
+            }
+        ],
+        "vimeo_id": "",
+        "features": [
+            {
+                "label": "Scented / Fragrant",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/fragrant.png"
+            },
+            {
+                "label": "Perfect In Pots",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/pots.png"
+            },
+            {
+                "label": "Plant In Sunshine",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/sun.png"
+            },
+            {
+                "label": "Winter Hardy",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/hardy.png"
+            },
+            {
+                "label": "Cut Flower",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/cutFlowers.png"
+            },
+            {
+                "label": "Easy To Grow",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/easyGrow.png"
+            },
+            {
+                "label": "Width: 100cm Height: 120cm",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/growsize.png"
+            }
+        ],
+        "video_poster": "",
+        "bullet_points": [
+            "Incredible fragrance from five bushes, and an eye-catching range of colour",
+            "Repeat displays, with masses of blooms from May to October, spanning three season!",
+            "Stretching 90cm and taller - perfect for decorating your patios, beds and borders",
+            "All disease resistant, proven performers in British gardens",
+            "Supplied as a set of five bare root roses, including one each of five named varieties, all ready to plant"
+        ],
+        "description": "<p>This Sensational Garden Glamour Collection Has Been Specially Selected!</p> <p>It features five multiple award-winning varieties, two of which have been honoured with the prestigious title - 'World's Favourite Rose'; 'Queen Elizabeth' and 'Peace'!</p> <p>All are proven performers, guaranteed to produce masses of fragrant classic-style flowers. Each bush repeat flowers from May to October for a non-stop display of spectacular colour and scent - plant now for the best flowering displays next year!</p> <p>This set includes five bare roots, including one each of: </p> <ul> <li><strong>Rose 'Arthur Bell' -</strong> Bright yellow bush rose with a strong fragrance. Grows up to H105cm x W60cm. </li> <li><strong>Rose 'Queen Elizabeth' -</strong> Soft pink bush rose with a moderate fragrance. Grows up to H105cm x W60cm. </li> <li><strong>Rose 'Peace' -</strong> Primrose-yellow Hybrid Tea with a gentle fragrance. Grows up to H120cm x W90cm. </li> <li><strong>Rose 'True Love' -</strong> Creamy-white bush rose with a moderate fragrance. Grows up to H105cm x W60cm.</li> <li><strong>Rose 'Happy Wanderer' -</strong> Red bush rose with a slight fragrance. Grows up to H100cm x 100cm.</li></ul> <p>Supplied as five dormant, bare root roses in autumn and winter, ready to plant straight out, and they will shoot away the following spring as temperatures warm up - will flower in the first year after planting.</p>",
+        "care": "<ul> <li>Roses can be planted at any time of the year, as long as the soil is not frozen, waterlogged or drought-dry. Plant your rose where it can get plenty of sun for at least half of the day, and where it will be sheltered from the wind.</li> <li>Before planting, plunge bare root plants into a bucket of water for half an hour to rehydrate.</li> <li>Add plenty of well-rotted manure into the hole and plant so that the graft union (the swollen are when the stems meet the roots) is just below soil level. Water well every other day - daily if the weather is hot and dry.</li> <li>Established roses can be watered around once a week through spring and summer - more if the weather is hot.</li> <li>For best results, feed roses in late-March/April and again in late July.</li> <li>To prune, just remove any dead, dying, damaged and diseased stems. Traditionally, you would cut just above a leaf joint with a sloping cut away from the bud, however, this isn't necessary, and don’t worry about pruning too much - roses are very resilient and will grow back.</li> <li>When pruning, make sure that your secateurs are clean and sharp to prevent squashing stems and introducing disease.</li></ul>",
+        "tips": "<p>Add mycorrhizal fungi to the roots when planting to help the plant establish quicker.</p>",
+        "delivery": "<p>Please allow us 3-5 working days to dispatch your order. Pre-ordered items will be sent as soon as possible after the date quoted and we'll generally ship your entire order with your pre-ordered items. When your order is dispatched, we'll send you another email with how to track it.</p><p>Most orders are delivered by our two main courier partners, InPost and Royal Mail. We also use DHL for Light &amp; Large items. To avoid perishable items being stuck at depots and deteriorating, no signature is required, and our courier is asked to leave your order in a safe place on your property.</p><p>We'll send a tracking link when we dispatch your order, so you know when it's due to arrive. Please note, once delivered we cannot be held responsible for loss or theft from your property. If you have any specific delivery instructions, please let us know - there's an option to enter a short message for the courier at the checkout.</p><p>Our experienced nursery team will always send your plants nursery fresh and in the best possible condition to thrive when you plant them. Although most plants are hardy and will not be affected by anything other than the most extreme frosts or heatwaves, we avoid dispatching our most perishable plants when extreme weather is forecast or over Bank Holiday weekends.</p><p>Please note, we cannot guarantee delivery on a certain day or time. Delivery to outlying postcode areas may take 1–2 days longer, depending on your location.</p>",
+        "planting_months": [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Oct",
+            "Nov",
+            "Dec"
+        ],
+        "flowering_months": [
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct"
+        ],
+        "fruiting_months": [],
+        "variants": [],
+        "also_bought": [
+            "540413"
+        ],
+        "rating": 4.4,
+        "reviews": 621
     },
     "530022": {
         "name": "Classic 'Old English' Shrub Rose Collection",
@@ -9037,6 +9894,290 @@
         "rating": 4.5,
         "reviews": 216,
         "feefo": "product:530316"
+    },
+    "540281": {
+        "name": "Rose of the Year 2025 'You're My Everything'",
+        "sold_out": false,
+        "badge": "",
+        "preorder": "",
+        "feefo": "product:540281",
+        "size_guide": false,
+        "price": 19.99,
+        "was_price": null,
+        "tagline": "Discover What Made Judges Crown This Beauty 'Rose of the Year'",
+        "variant": "1 x Bare Root",
+        "gallery": [
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/540281.jpg",
+                "alt": "Rose of the Year 2025 Youre My Everything"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/540281_1.jpg",
+                "alt": "Rose of the Year 2025 Youre My Everything"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/540281_2.jpg",
+                "alt": "Rose of the Year 2025 Youre My Everything"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/540281_3.jpg",
+                "alt": "Rose of the Year 2025 Youre My Everything"
+            }
+        ],
+        "vimeo_id": "",
+        "features": [
+            {
+                "label": "Scented / Fragrant",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/fragrant.png"
+            },
+            {
+                "label": "Perfect In Pots",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/pots.png"
+            },
+            {
+                "label": "Plant In Sunshine",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/sun.png"
+            },
+            {
+                "label": "Winter Hardy",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/hardy.png"
+            },
+            {
+                "label": "Cut Flower",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/cutFlowers.png"
+            },
+            {
+                "label": "Easy To Grow",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/easyGrow.png"
+            },
+            {
+                "label": "Wildlife Friendly",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/wildlife.png"
+            },
+            {
+                "label": "Width: 60cm Height: 90cm",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/growsize.png"
+            }
+        ],
+        "video_poster": "",
+        "bullet_points": [
+            "'Rose of the Year' for 2025, ‘You’re My Everything’ produces big and creamy Hybrid Tea flowers, each edged in a dark shade of pink. The repeat flowering double blooms of this shrub rose emerge across summer and into early autumn",
+            "New spring leaves are deep red in colour, evolving across the season to a dark and glossy shade of green, before dropping in autumn",
+            "Fragrant flowers stretch across the compact Rose ‘You’re My Everything’, impressing whether grown in a patio pot, border, or bed",
+            "Supplied as a bare root rose, ready to plant",
+            "Fragrance: Medium, Grows to: 90cm x 60cm, Type: Hybrid Tea Shrub Rose"
+        ],
+        "description": "<p>Introducing the newly crowned ‘Rose of the Year’ for 2025… Rose 'You're My Everything', and what an incredible variety! Get growing now before you see them everywhere!</p> <p>You’re bound to adore the excellent blend of colourful Hybrid Tea blooms produced by this shrub rose. Large and loud, the double flowers each display scores of creamy white curled petals, rich pink at the edges and forming around a yellow-tinged centre. The attractive flowers open from pink-to-cream buds, revealing a hum of yellow at the very base, with buttery yellow stamens that draw the attention of pollinators.</p> <p>The sweet shop colour combination is a treat for the summer garden, with dark pink edges growing paler with age. A perfect rose for quaint garden settings, producing a captivating floral fragrance that drifts on any warm summer breeze.</p> <p>Bright blooms repeat flower through summer and into early autumn, stretching across the plant of glossy and dark green foliage. Leaves drop in autumn, making way for fresh spring growth, when the foliage takes on a deep red hue.</p> <p>Thankfully, this compact variety boasts an excellent disease resistance and is easy to grow, whether planted in mixed borders, beds, or patio pots.</p> <p>Supplied as a bare root rose, ready to plant.</p>",
+        "care": "<ul> <li>Grow in fertile, moist, well-drained soil in full sun or partial shade. </li> <li>Roses can be planted at any time of the year, as long as the soil is not frozen, waterlogged or drought-dry.</li> <li>Plant your rose where it can get plenty of sun for at least half of the day, and where it will be sheltered from the wind.</li> <li>Roses tolerate wide range of soils but thrive in deep, humus-rich, moist but well-drained soil, so add plenty of well-rotted manure into the hole if necessary.</li> <li>Water well every other day - daily if the weather is hot and dry.</li> <li>Established roses can be watered around once a week through spring and summer - more if the weather is hot.</li> <li>Provide good air circulation and remove fallen leaves and faded flowers to keep plants in tip-top condition.</li> <li>In late winter or early spring, prune hard (back to 10 -18 inches) and reduce sideshoots to 2 or 3 buds.</li> <li>To renovate out of condition plants, or to add renewed vigour, prune one in three stems close to the base.</li> <li>To prune, you would traditionally cut just above a leaf joint with a sloping cut away from the bud, however, this isn't necessary, and don’t worry about pruning too much - roses are very resilient and will grow back.</li></ul>",
+        "tips": "<ul> <li>For best results, feed roses in in late-March/April and again late July.</li></ul>",
+        "delivery": "<p>Please allow us 3-5 working days to dispatch your order. Pre-ordered items will be sent as soon as possible after the date quoted and we'll generally ship your entire order with your pre-ordered items. When your order is dispatched, we'll send you another email with how to track it.</p><p>Most orders are delivered by our two main courier partners, InPost and Royal Mail. We also use DHL for Light &amp; Large items. To avoid perishable items being stuck at depots and deteriorating, no signature is required, and our courier is asked to leave your order in a safe place on your property.</p><p>We'll send a tracking link when we dispatch your order, so you know when it's due to arrive. Please note, once delivered we cannot be held responsible for loss or theft from your property. If you have any specific delivery instructions, please let us know - there's an option to enter a short message for the courier at the checkout.</p><p>Our experienced nursery team will always send your plants nursery fresh and in the best possible condition to thrive when you plant them. Although most plants are hardy and will not be affected by anything other than the most extreme frosts or heatwaves, we avoid dispatching our most perishable plants when extreme weather is forecast or over Bank Holiday weekends.</p><p>Please note, we cannot guarantee delivery on a certain day or time. Delivery to outlying postcode areas may take 1–2 days longer, depending on your location.</p>",
+        "planting_months": [
+            "Jan",
+            "Feb",
+            "Nov",
+            "Dec"
+        ],
+        "flowering_months": [
+            "Jul",
+            "Aug",
+            "Sep"
+        ],
+        "fruiting_months": [],
+        "variants": [],
+        "also_bought": [],
+        "rating": 4.4,
+        "reviews": 7
+    },
+    "540301": {
+        "name": "Rose of the Year 2026 'Coral Gardens'",
+        "sold_out": false,
+        "badge": "",
+        "preorder": "",
+        "feefo": "product:540301",
+        "size_guide": false,
+        "price": 19.99,
+        "was_price": null,
+        "tagline": "Breathtaking Scent, Non-Stop Blooms And Unbeatable Disease Resistance",
+        "variant": "1 x Bare Root",
+        "gallery": [
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/540301.jpg",
+                "alt": "Rose of the Year 2026 Coral Gardens"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/540301_1.jpg",
+                "alt": "Rose of the Year 2026 Coral Gardens"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/540301_2.jpg",
+                "alt": "Rose of the Year 2026 Coral Gardens"
+            }
+        ],
+        "vimeo_id": "1156064093",
+        "features": [
+            {
+                "label": "RHS Perfect Pollinators",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/RHSPOL.png"
+            },
+            {
+                "label": "Scented / Fragrant",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/fragrant.png"
+            },
+            {
+                "label": "Perfect In Pots",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/pots.png"
+            },
+            {
+                "label": "Plant In Sunshine",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/sun.png"
+            },
+            {
+                "label": "Winter Hardy",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/hardy.png"
+            },
+            {
+                "label": "Cut Flower",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/cutFlowers.png"
+            },
+            {
+                "label": "Easy To Grow",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/easyGrow.png"
+            },
+            {
+                "label": "Wildlife Friendly",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/wildlife.png"
+            },
+            {
+                "label": "Width: 60cm Height: 80cm",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/growsize.png"
+            }
+        ],
+        "video_poster": "https://i.vimeocdn.com/video/2109019350-a0ba4e196bcfdf19dca9aa3f4b5975af00ed9eba458c5dfafc1d4aeeea00528d-d_640?region=us",
+        "bullet_points": [
+            "Rich, intoxicating, fruity fragrance from every bloom - for clouds of perfume throughout your garden",
+            "Repeat flowering from May to October - from early summer right through to the first frosts",
+            "Unbeatable disease resistance in any weather - glossy foliage, totally winter-hardy. Compact, perfect for borders, pots or patios; height 70cm x spread 60cm",
+            "Coral-orange blooms that colour-shift beautifully through apricot and pink",
+            "Supplied as a bare root rose, ready to plant"
+        ],
+        "description": "<p>This stunning Floribunda rose combines intoxicating fragrance, continuous colour, and outstanding health into one irresistible package - hence being awarded this coveted accolade!</p> <p>Each bloom releases a rich, fruity scent that fills the air, while vibrant coral buds open into apricot-pink petals in flush after flush of flowers from summer to autumn.</p> <p>But it’s not just a looker - 'Coral Gardens' is tough and reliable, with exceptional resistance to black spot, mildew, and rust, so you get lush, glossy foliage with no fuss. A neat, upright habit makes it ideal for pots, borders, or tighter spots where space is precious.</p> <p>Low maintenance, high impact, and absolutely garden-ready - this is the modern rose for modern gardeners.</p> <p>Don’t miss out on this award-winning showstopper - Stock is limited - get yours now!</p> <p>Supplied as a bare root rose, ready to plant.</p>",
+        "care": "<ul> <li>Grow in fertile, moist, well-drained soil in full sun or partial shade. </li> <li>Roses can be planted at any time of the year, as long as the soil is not frozen, waterlogged or drought-dry.</li> <li>Plant your rose where it can get plenty of sun for at least half of the day, and where it will be sheltered from the wind.</li> <li>Roses tolerate wide range of soils but thrive in deep, humus-rich, moist but well-drained soil, so add plenty of well-rotted manure into the hole if necessary.</li> <li>Water well every other day - daily if the weather is hot and dry.</li> <li>Established roses can be watered around once a week through spring and summer - more if the weather is hot.</li> <li>Provide good air circulation and remove fallen leaves and faded flowers to keep plants in tip-top condition.</li> <li>In late winter or early spring, prune hard (back to 10 -18 inches) and reduce sideshoots to 2 or 3 buds.</li> <li>To renovate out of condition plants, or to add renewed vigour, prune one in three stems close to the base.</li> <li>To prune, you would traditionally cut just above a leaf joint with a sloping cut away from the bud, however, this isn't necessary, and don’t worry about pruning too much - roses are very resilient and will grow back.</li></ul>",
+        "tips": "<ul> <li>For best results, feed roses in in late-March/April and again late July.</li></ul>",
+        "delivery": "<p>Please allow us 3-5 working days to dispatch your order. Pre-ordered items will be sent as soon as possible after the date quoted and we'll generally ship your entire order with your pre-ordered items. When your order is dispatched, we'll send you another email with how to track it.</p><p>Most orders are delivered by our two main courier partners, InPost and Royal Mail. We also use DHL for Light &amp; Large items. To avoid perishable items being stuck at depots and deteriorating, no signature is required, and our courier is asked to leave your order in a safe place on your property.</p><p>We'll send a tracking link when we dispatch your order, so you know when it's due to arrive. Please note, once delivered we cannot be held responsible for loss or theft from your property. If you have any specific delivery instructions, please let us know - there's an option to enter a short message for the courier at the checkout.</p><p>Our experienced nursery team will always send your plants nursery fresh and in the best possible condition to thrive when you plant them. Although most plants are hardy and will not be affected by anything other than the most extreme frosts or heatwaves, we avoid dispatching our most perishable plants when extreme weather is forecast or over Bank Holiday weekends.</p><p>Please note, we cannot guarantee delivery on a certain day or time. Delivery to outlying postcode areas may take 1–2 days longer, depending on your location.</p>",
+        "planting_months": [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Sep",
+            "Oct",
+            "Nov",
+            "Dec"
+        ],
+        "flowering_months": [
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep"
+        ],
+        "fruiting_months": [],
+        "variants": [],
+        "also_bought": [],
+        "rating": 3.5,
+        "reviews": 6
+    },
+    "540376": {
+        "name": "Rose of the Year 2027 'Art Deco'",
+        "sold_out": false,
+        "badge": "https://s3.us-east-1.amazonaws.com/YouGarden/Web/Overlays/Product_Page_Overlay/NEW.png",
+        "preorder": "",
+        "feefo": "parent:PA540376",
+        "size_guide": false,
+        "price": null,
+        "was_price": null,
+        "tagline": "Award-Winning Two-Tone Flowers! Pure White Petals Dipped In Vivid Pink... Excellent Disease Resistance + Pollinator-Friendly",
+        "variant": "",
+        "gallery": [
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/PA540376.jpg",
+                "alt": "Rose of the Year 2027 Art Deco"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/PA540376_1.jpg",
+                "alt": "Rose of the Year 2027 Art Deco"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/PA540376_2.jpg",
+                "alt": "Rose of the Year 2027 Art Deco"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/PA540376_3.jpg",
+                "alt": "Rose of the Year 2027 Art Deco"
+            }
+        ],
+        "vimeo_id": "",
+        "features": [
+            {
+                "label": "Perfect In Pots",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/pots.png"
+            },
+            {
+                "label": "Plant In Sunshine",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/sun.png"
+            },
+            {
+                "label": "Winter Hardy",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/hardy.png"
+            },
+            {
+                "label": "Wildlife Friendly",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/wildlife.png"
+            },
+            {
+                "label": "Width: 60cm Height: 80cm",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/growsize.png"
+            }
+        ],
+        "video_poster": "",
+        "bullet_points": [
+            "Exciting new Floribunda crowned Rose of the Year for 2027!",
+            "Pure white, semi-double petals are edged in bright pink, for a crisp two-tone look. Each generous bloom measures approximately 6-7cm across",
+            "Very attractive to bees, butterflies and other pollinators, with a succession of open-centred flowers",
+            "Highly disease resistant and easy to grow, growing up to 80cm tall, clothed in glossy, dark green foliage",
+            "Versatile enough for rose beds, mixed borders and large patio containers, where you can enjoy the sharply defined flowers up close"
+        ],
+        "description": "<p>A breathtaking new Floribunda - crowned Rose of the Year for 2027 - with the hardiness, ease of growing, and long-flowering to match its striking appearance!</p> <p>Each semi-double 'Art Deco' bloom measures approximately 6-7cm across. Pure white petals are a delicate two-tone with vibrant pink edges. Set against glossy, dark green foliage, the flowers appear especially fresh and luminous.</p> <p>The open character of the blooms also makes them highly attractive to bees, butterflies and other pollinating insects. It is a rose that does more than decorate the garden, helping to fill it with movement and activity.</p> <p>Reaching up to 80cm tall, 'Art Deco' offers plenty of flower power without becoming difficult to place. Plant it among complementary perennials in a sunny border, use it to brighten a dedicated rose bed or give it pride of place in a large decorative container.</p> <p>Its Floribunda habit, strong disease resistance and straightforward nature make it a reassuring choice for gardeners who want award-winning impact without demanding maintenance.</p>",
+        "care": "<ul> <li>Roses can be planted at any time of the year, as long as the soil is not frozen, waterlogged or drought-dry.</li> <li>Plant your rose where it can get plenty of sun for at least half the day, and where it will be sheltered from the wind.</li> <li>Roses tolerate a wide range of soils but thrive in deep, humus-rich, moist but well-drained soil, so add plenty of well-rotted manure into the hole if necessary and plant so that the graft union (the swollen area when the stems meet the roots) is around 3cm below soil level. Water well every other day - daily if the weather is hot and dry.</li> <li>Established roses can be watered around once a week through spring and summer - more if the weather is hot.</li> <li>For best results, feed roses in late-March/April and again in late July.</li></ul> <p><strong>Pruning Advice: </strong></p> <ul> <li>To prune, just remove any dead, dying, damaged and diseased stems and also deadhead regularly.</li> <li>Traditionally, you would cut just above a leaf joint with a sloping cut away from the bud, however, this isn't necessary, and don’t worry about pruning too much - roses are very resilient and will grow back.</li> <li>When pruning, make sure that your secateurs are clean and sharp to prevent squashing stems and introducing disease.</li></ul>",
+        "tips": "<p>Add mycorrhizal fungi to the roots when planting to help the plant establish quicker.<br></p>",
+        "delivery": "<p>Please allow us 3-5 working days to dispatch your order. Pre-ordered items will be sent as soon as possible after the date quoted and we'll generally ship your entire order with your pre-ordered items. When your order is dispatched, we'll send you another email with how to track it.</p><p>Most orders are delivered by our two main courier partners, InPost and Royal Mail. We also use DHL for Light &amp; Large items. To avoid perishable items being stuck at depots and deteriorating, no signature is required, and our courier is asked to leave your order in a safe place on your property.</p><p>We'll send a tracking link when we dispatch your order, so you know when it's due to arrive. Please note, once delivered we cannot be held responsible for loss or theft from your property. If you have any specific delivery instructions, please let us know - there's an option to enter a short message for the courier at the checkout.</p><p>Our experienced nursery team will always send your plants nursery fresh and in the best possible condition to thrive when you plant them. Although most plants are hardy and will not be affected by anything other than the most extreme frosts or heatwaves, we avoid dispatching our most perishable plants when extreme weather is forecast or over Bank Holiday weekends.</p><p>Please note, we cannot guarantee delivery on a certain day or time. Delivery to outlying postcode areas may take 1–2 days longer, depending on your location.</p>",
+        "planting_months": [
+            "Jan",
+            "Feb",
+            "Nov",
+            "Dec"
+        ],
+        "flowering_months": [
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct"
+        ],
+        "fruiting_months": [],
+        "variants": [
+            {
+                "label": "1 x Bare Root",
+                "sku": "540376",
+                "price": 19.99,
+                "was_price": null,
+                "out_of_stock": false,
+                "despatch": ""
+            }
+        ],
+        "also_bought": [],
+        "rating": null,
+        "reviews": null
     },
     "540385": {
         "name": "Rose 'Iceberg'",
@@ -12520,6 +13661,217 @@
         "reviews": 160,
         "feefo": "product:580004"
     },
+    "580023": {
+        "name": "Perennial Agapanthus Blue 'African Lily'",
+        "sold_out": false,
+        "badge": "",
+        "preorder": "",
+        "feefo": "parent:PA036",
+        "size_guide": false,
+        "price": null,
+        "was_price": null,
+        "tagline": "Bold Garden Favourites With Tall Sculptural Stems, Dazzling Blue Flowers, And Years Of Reliable Summer Colour",
+        "variant": "",
+        "gallery": [
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/PA036.jpg",
+                "alt": "Perennial Agapanthus Blue African Lily"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/PA036_1.jpg",
+                "alt": "Perennial Agapanthus Blue African Lily"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/PA036_2.jpg",
+                "alt": "Perennial Agapanthus Blue African Lily"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/PA036_3.jpg",
+                "alt": "Perennial Agapanthus Blue African Lily"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/PA036_4.jpg",
+                "alt": "Perennial Agapanthus Blue African Lily"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/PA036_5.jpg",
+                "alt": "Perennial Agapanthus Blue African Lily"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/PA036_6.jpg",
+                "alt": "Perennial Agapanthus Blue African Lily"
+            }
+        ],
+        "vimeo_id": "",
+        "features": [
+            {
+                "label": "Perfect In Pots",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/pots.png"
+            },
+            {
+                "label": "Plant In Sunshine",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/sun.png"
+            },
+            {
+                "label": "Winter Hardy",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/hardy.png"
+            },
+            {
+                "label": "Cut Flower",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/cutFlowers.png"
+            },
+            {
+                "label": "Easy To Grow",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/easyGrow.png"
+            },
+            {
+                "label": "Width: 50cm Height: 90cm",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/growsize.png"
+            }
+        ],
+        "video_poster": "",
+        "bullet_points": [
+            "Dazzling sky-blue blooms rise on tall stems to deliver stunning colour, height and structure throughout the summer season",
+            "A proven low-maintenance perennial that returns reliably each year and thrives with minimal care, even in dry conditions once established",
+            "Perfect for patios, borders or decorative containers, offering a compact footprint with towering flower power that fits anywhere",
+            "Keeps on giving with attractive seed heads after flowering, plus neat, glossy foliage that stays fresh and vibrant all season",
+            "Ideal for gardens of all sizes, this hardy Mediterranean beauty is a brilliant long-term investment for continuous summer impact"
+        ],
+        "description": "<p>Breathtaking! Agapanthus Blue bursts into summer with bold, architectural blooms in vivid, Mediterranean blue, guaranteed to turn heads. Towering flower stems rise above graceful, strap-like foliage, adding height, drama and structure to your garden.</p> <p>Season after season, this African Lily puts on a truly spectacular show with very little input. It thrives in UK gardens, it's fully hardy, and once established, it's incredibly drought tolerant. Whether you plant it into a decorative container or pop it into your borders, it settles in and takes care of itself.</p> <p>The blooms appear in midsummer, and even once the petals fade, the seed heads continue to add interest and form. What's more, the foliage is neat, compact and a lovely feature in its own right, acting as the perfect foil for summer bedding or contrasting perennials.</p>",
+        "care": "<ul> <li>Feed with a general-purpose fertiliser monthly from spring until flowering, then, from the end of September reduce watering and feeding to allow the foliage to harden. </li> <li>In colder parts of the UK, cover the crown of the plant with a deep, dry mulch to protect the plants from hard frosts, or grow in a pot so they can be overwintered in an unheated greenhouse.</li></ul>",
+        "tips": "<p>You will often get more flowers when the roots are restricted, so definitely a plant that does better in a pot (plus it can be moved out of the worst of the winter weather).</p>",
+        "delivery": "<p>Please allow us 3-5 working days to dispatch your order. Pre-ordered items will be sent as soon as possible after the date quoted and we'll generally ship your entire order with your pre-ordered items. When your order is dispatched, we'll send you another email with how to track it.</p><p>Most orders are delivered by our two main courier partners, InPost and Royal Mail. We also use DHL for Light &amp; Large items. To avoid perishable items being stuck at depots and deteriorating, no signature is required, and our courier is asked to leave your order in a safe place on your property.</p><p>We'll send a tracking link when we dispatch your order, so you know when it's due to arrive. Please note, once delivered we cannot be held responsible for loss or theft from your property. If you have any specific delivery instructions, please let us know - there's an option to enter a short message for the courier at the checkout.</p><p>Our experienced nursery team will always send your plants nursery fresh and in the best possible condition to thrive when you plant them. Although most plants are hardy and will not be affected by anything other than the most extreme frosts or heatwaves, we avoid dispatching our most perishable plants when extreme weather is forecast or over Bank Holiday weekends.</p><p>Please note, we cannot guarantee delivery on a certain day or time. Delivery to outlying postcode areas may take 1–2 days longer, depending on your location.</p>",
+        "planting_months": [
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct",
+            "Nov"
+        ],
+        "flowering_months": [
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep"
+        ],
+        "fruiting_months": [],
+        "variants": [
+            {
+                "label": "5 x Bare Root",
+                "sku": "580023",
+                "price": 12.99,
+                "was_price": 14.99,
+                "out_of_stock": false,
+                "despatch": ""
+            },
+            {
+                "label": "1 x 9cm Pot",
+                "sku": "560002",
+                "price": 9.99,
+                "was_price": null,
+                "out_of_stock": true,
+                "despatch": ""
+            },
+            {
+                "label": "3 x 9cm Pot",
+                "sku": "560882",
+                "price": 14.97,
+                "was_price": 29.97,
+                "out_of_stock": true,
+                "despatch": ""
+            }
+        ],
+        "also_bought": [],
+        "rating": 5,
+        "reviews": 4
+    },
+    "580039": {
+        "name": "'Festival Mix' Geranium & Potentilla",
+        "sold_out": false,
+        "badge": "",
+        "preorder": "",
+        "feefo": "product:580039",
+        "size_guide": false,
+        "price": 12.99,
+        "was_price": 14.99,
+        "tagline": "Rarely available vibrant blooms that mix, match, and impress in your garden",
+        "variant": "6 x Bare Roots",
+        "gallery": [
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/580039.jpg",
+                "alt": "Festival Mix Geranium & Potentilla"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/580039_1.jpg",
+                "alt": "Festival Mix Geranium & Potentilla"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/580039_2.jpg",
+                "alt": "Festival Mix Geranium & Potentilla"
+            }
+        ],
+        "vimeo_id": "1031588861",
+        "features": [
+            {
+                "label": "Perfect In Pots",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/pots.png"
+            },
+            {
+                "label": "Plant Part Shade",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/partshade.png"
+            },
+            {
+                "label": "Winter Hardy",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/hardy.png"
+            },
+            {
+                "label": "Easy To Grow",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/easyGrow.png"
+            },
+            {
+                "label": "Width: 45cm Height: 40cm",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/growsize.png"
+            }
+        ],
+        "video_poster": "https://i.vimeocdn.com/video/1952355883-2c605671456c3114c951d26c1d7c8c40b180ed107d2fd1cd5d018f124e27e0ae-d_640?region=us",
+        "bullet_points": [
+            "A long-flowering collection of potentillas and garden geraniums for months of astonishing summer colour",
+            "These hardy perennials return year upon year, giving you bigger and better displays",
+            "Easy to grow and care for, they're also suitable for growing in large pots and planters on the patio",
+            "This potentilla and geranium 'Colour Festival' mix is rarely available so get your collection now",
+            "Supplied as six bare roots, grade 1"
+        ],
+        "description": "<p>Add something a little different to your garden this year with this delightful mix of vibrant flowers.</p> <p>When we saw the wonderful colour mix of 'Colour Festival' we knew that we had to bring these amazing plants to you.<br>A long-flowering collection of various colours of potentillas and garden geraniums this mix of hardy perennials will flower from May into October, giving you months of astonishing summer colour.</p> <p>Also known as cinquefoil (potentilla) and cranesbill (geraniums), they're not to be confused with tender bedding plants, and these hardy perennials will naturalise easily, returning year upon year, giving you bigger and better displays.</p> <p>Suitable for growing in large pots and planters on the patio, decking or terrace, they're easy to grow in flower beds too, and being low maintenance, they provide hassle-free, long-lasting interest to your garden.</p> <p>This potentilla and geranium 'Colour Festival' mix is rarely available so get your collection now before they're gone.<br>Supplied as a collection of 6 bare root plants in mixed colours.</p> <p>NB This is a preselected mix and we cannot guarantee the colours or varieties that you will receive.<br></p>",
+        "care": "<p><strong>Planting advice for your potentilla and geraniums:</strong></p> <ul> <li>On receipt, soak the roots in water for at least two hours (overnight is better). If you can't plant straight away, they should be fine for up to a week if left in a cool, dark, frost-free place - keep the bag around the roots moist on the inside. Don't worry if the roots have been cut quite harshly - this is done to encourage the plant to grow.</li> <li>Select an appropriate spot for your plants, making sure that you give them enough space to grow to their full size. Dig a hole twice the width of the roots, forking over the bottom to loosen the soil, and add some good quality fertiliser.</li> <li>Aim to plant at the same depth as the soil mark on the stem. Holding it upright in position with one hand, slowly backfill the hole with soil, and gently shake the plant, so the soil falls back around the roots. Use your heel to compact the soil around the plant to ensure good contact around the roots.</li> <li>If you're planting into pots, use the best compost you can buy - our Premium Professional Compost mix is particularly good - and some sand or grit to aid drainage. You are again aiming to plant to the depth of the top growth bud. Firm down as you fill and press down hard with your hand when the pot is full.</li></ul> <p><strong>Aftercare Advice for your bare root potentilla and geranium collection:</strong></p> <ul> <li>Water the plants weekly - especially in dry weather - for the first 8 weeks or so. When the soil and air warm up from late March onwards, you should see the plant burst into life. Do not allow plants to dry out in the first year after planting. Once established for one season, they will become much more tolerant to a lack of water, as the root system develops.</li></ul> <p><strong>Pruning Advice for potentilla and hardy geraniums:</strong></p> <ul> <li>Plants can be tidied by trimming back in autumn when they have finished flowering, or as necessary in the summer if they get leggy and unmanageable.</li></ul>",
+        "tips": "<p>Both types prefer a little shade during the heat of the day to keep them blooming for longer. They will also tolerate most soil types.</p>",
+        "delivery": "<p>Please allow us 3-5 working days to dispatch your order. Pre-ordered items will be sent as soon as possible after the date quoted and we'll generally ship your entire order with your pre-ordered items. When your order is dispatched, we'll send you another email with how to track it.</p><p>Most orders are delivered by our two main courier partners, InPost and Royal Mail. We also use DHL for Light &amp; Large items. To avoid perishable items being stuck at depots and deteriorating, no signature is required, and our courier is asked to leave your order in a safe place on your property.</p><p>We'll send a tracking link when we dispatch your order, so you know when it's due to arrive. Please note, once delivered we cannot be held responsible for loss or theft from your property. If you have any specific delivery instructions, please let us know - there's an option to enter a short message for the courier at the checkout.</p><p>Our experienced nursery team will always send your plants nursery fresh and in the best possible condition to thrive when you plant them. Although most plants are hardy and will not be affected by anything other than the most extreme frosts or heatwaves, we avoid dispatching our most perishable plants when extreme weather is forecast or over Bank Holiday weekends.</p><p>Please note, we cannot guarantee delivery on a certain day or time. Delivery to outlying postcode areas may take 1–2 days longer, depending on your location.</p>",
+        "planting_months": [
+            "Feb",
+            "Mar",
+            "Sep",
+            "Oct",
+            "Nov",
+            "Dec"
+        ],
+        "flowering_months": [
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct"
+        ],
+        "fruiting_months": [],
+        "variants": [],
+        "also_bought": [],
+        "rating": 3.8,
+        "reviews": 67
+    },
     "580049": {
         "name": "Hosta Bare Root Collection",
         "badge": "https://s3.us-east-1.amazonaws.com/YouGarden/Web/Overlays/Product_Page_Overlay/NEW.png",
@@ -12622,6 +13974,394 @@
         "rating": 4.4,
         "reviews": 120,
         "feefo": "product:580049"
+    },
+    "580050": {
+        "name": "Lily of the Valley",
+        "sold_out": false,
+        "badge": "",
+        "preorder": "",
+        "feefo": "product:580050",
+        "size_guide": false,
+        "price": 12.99,
+        "was_price": 14.99,
+        "tagline": "A timeless and artistic favourite",
+        "variant": "10 x Pips",
+        "gallery": [
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/580050.jpg",
+                "alt": "Lily of the Valley"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/580050_1.jpg",
+                "alt": "Lily of the Valley"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/580050_2.jpg",
+                "alt": "Lily of the Valley"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/580050_3.jpg",
+                "alt": "Lily of the Valley"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/580050_4.jpg",
+                "alt": "Lily of the Valley"
+            }
+        ],
+        "vimeo_id": "912621227",
+        "features": [
+            {
+                "label": "RHS Garden Merit",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/RHSAGM.png"
+            },
+            {
+                "label": "Scented / Fragrant",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/fragrant.png"
+            },
+            {
+                "label": "Perfect In Pots",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/pots.png"
+            },
+            {
+                "label": "Plant In Shade",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/shade.png"
+            },
+            {
+                "label": "Plant Part Shade",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/partshade.png"
+            },
+            {
+                "label": "Winter Hardy",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/hardy.png"
+            },
+            {
+                "label": "Cut Flower",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/cutFlowers.png"
+            },
+            {
+                "label": "Easy To Grow",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/easyGrow.png"
+            },
+            {
+                "label": "Width: 30cm Height: 25cm",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/growsize.png"
+            }
+        ],
+        "video_poster": "https://i.vimeocdn.com/video/1797978091-18dac740e618e18aebbac72364b65064e3fe28beb3e62d53f4e534f673925b4b-d_640?region=us",
+        "bullet_points": [
+            "Masses of tiny white bell-shaped flowers with sweet scent in late spring",
+            "Rising up to 20cm on arching stems, which contrast with its clumps of dark green foliage",
+            "Ideal for brightening up a shady border",
+            "Will flourish for many more years, coming back bigger and better each year!",
+            "Supplied as 10 pips, size 1. Ready to plant out from October to April"
+        ],
+        "description": "<p>A cottage garden staple, the perfumed bell-flowers of 'Lily of the Valley' open in April and May and are a welcome addition to any border or patio pot.</p> <p>Ideal in light or even full shade, 'Lily of the Valley' is blessed with masses of tiny white bell-shaped flowers that possess a sweet, intoxicating scent in late spring.</p> <p>Growing up to 20cm on arching stems, which contrast beautifully with its clumps of dark green foliage, this hardy perennial is native to alpine meadows and does best in moist soil where it will happily naturalise and gradually spread.</p> <p>A great cut flower to bring into your home and ideal for brightening up a shady border and making a perfumed carpet of colour under trees and shrubs.</p> <p>Spreading via a network of underground roots, the spring shoots are referred to as 'pips' and sit just beneath the surface of the soil before bursting into bloom.</p> <p>Fully deserving its coveted RHS Award of Garden Merit, you can be sure that this is a proven garden performer, guaranteed to be suitable for UK gardeners at every level of experience. You can therefore plant this in the garden with confidence, for stunning displays for many years to come.</p> <p>Supplied as 10 pips, size 1. Ready to plant out from October to April. The foliage of these deciduous plants will die back in winter, before erupting with fresh growth come spring.</p>",
+        "care": "<ul> <li>Despite having a temperamental reputation, lily of the valley is easy to grow if you buy it ready potted in spring.</li> <li>Before planting, prepare the soil by digging over and removing any weeds. Incorporate some well-rotted manure to enrich the soil if necessary.</li> <li>Use a trowel to create a hole just deep and wide enough to set in the roots.</li> <li>Spread out any underground stems and cover with just a couple of inches of the planting mixture.</li> <li>Firm back around the soil, using your hand for small clumps and your heel on larger areas.</li> <li>Mulch well with leafmould or well-rotted compost.</li> <li>Water in well to settle the soil and prevent desiccation.</li> <li>If you find that flowering is poor, an occasional dose of high-potash organic liquid feed may help.</li> <li>The foliage of this deciduous variety will naturally die back underground in winter, before erupting into fresh growth come spring.</li></ul>",
+        "tips": "<ul> <li>Lily of the Valley does best when grown on in a pot before planting out into the garden from May - it dislikes being planted directly into cold, wet soil.</li></ul>",
+        "delivery": "<p>Please allow us 3-5 working days to dispatch your order. Pre-ordered items will be sent as soon as possible after the date quoted and we'll generally ship your entire order with your pre-ordered items. When your order is dispatched, we'll send you another email with how to track it.</p><p>Most orders are delivered by our two main courier partners, InPost and Royal Mail. We also use DHL for Light &amp; Large items. To avoid perishable items being stuck at depots and deteriorating, no signature is required, and our courier is asked to leave your order in a safe place on your property.</p><p>We'll send a tracking link when we dispatch your order, so you know when it's due to arrive. Please note, once delivered we cannot be held responsible for loss or theft from your property. If you have any specific delivery instructions, please let us know - there's an option to enter a short message for the courier at the checkout.</p><p>Our experienced nursery team will always send your plants nursery fresh and in the best possible condition to thrive when you plant them. Although most plants are hardy and will not be affected by anything other than the most extreme frosts or heatwaves, we avoid dispatching our most perishable plants when extreme weather is forecast or over Bank Holiday weekends.</p><p>Please note, we cannot guarantee delivery on a certain day or time. Delivery to outlying postcode areas may take 1–2 days longer, depending on your location.</p>",
+        "planting_months": [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "Oct",
+            "Nov",
+            "Dec"
+        ],
+        "flowering_months": [
+            "Apr",
+            "May"
+        ],
+        "fruiting_months": [],
+        "variants": [],
+        "also_bought": [],
+        "rating": 4.3,
+        "reviews": 71
+    },
+    "580059": {
+        "name": "Oriental Poppy Papaver Orientale 'Patty's Plum'",
+        "sold_out": false,
+        "badge": "",
+        "preorder": "",
+        "feefo": "parent:PA244",
+        "size_guide": false,
+        "price": null,
+        "was_price": null,
+        "tagline": "Easy-Grow Gem That Saves Your Border From Boring With Astonishing Silk-Crepe Plum Blooms",
+        "variant": "",
+        "gallery": [
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/PA244.jpg",
+                "alt": "Oriental Poppy Papaver Orientale Pattys Plum"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/PA244_1.jpg",
+                "alt": "Oriental Poppy Papaver Orientale Pattys Plum"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/PA244_2.jpg",
+                "alt": "Oriental Poppy Papaver Orientale Pattys Plum"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/PA244_3.jpg",
+                "alt": "Oriental Poppy Papaver Orientale Pattys Plum"
+            }
+        ],
+        "vimeo_id": "919500902",
+        "features": [
+            {
+                "label": "RHS Perfect Pollinators",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/RHSPOL.png"
+            },
+            {
+                "label": "Perfect In Pots",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/pots.png"
+            },
+            {
+                "label": "Plant In Sunshine",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/sun.png"
+            },
+            {
+                "label": "Winter Hardy",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/hardy.png"
+            },
+            {
+                "label": "Cut Flower",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/cutFlowers.png"
+            },
+            {
+                "label": "Easy To Grow",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/easyGrow.png"
+            },
+            {
+                "label": "Wildlife Friendly",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/wildlife.png"
+            },
+            {
+                "label": "Width: 60cm Height: 90cm",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/growsize.png"
+            }
+        ],
+        "video_poster": "https://i.vimeocdn.com/video/1809023060-cca8b70219227edfe582b4fdaa494b54e34565574afe5fbbc352d6a82348e0b3-d_640?region=us",
+        "bullet_points": [
+            "A stunning show-stopper with silky, crepe-papery plum blooms and dramatic dark blotches that wow the beginner gardener and instantly bring pollinator-friendly flair to any border or cottage garden style",
+            "Proven, easy-grow performer with a robust habit that returns bigger each year, offers a possible second flush with a trim, and delivers striking seed head interest after flowering",
+            "Fully hardy and wildlife resistant, this low-maintenance beauty resists deer, rabbits and rodents while thriving in well-drained soils in sunny, sheltered spots and looking superb as a cut flower",
+            "Architecturally elegant at roughly 70-90cm tall and 60cm wide, it brings both vertical drama and a textured backdrop to other perennials without overwhelming or crowding companions",
+            "A uniquely enchanting cultivar that blends cottage-garden romance, pollinator appeal and season-long structure, making it a must-have for gardeners seeking something truly distinctive and enduring"
+        ],
+        "description": "<p>An iconic, cottage garden perennials, yet with origins far away, the classic large flowered poppy with its characteristic black blotch in the centre is followed by statuesque seed heads that add longer season interest.</p> <p>One of the more unusual, yet eye-catching varieties, 'Patty's Plum' is noted for its blousy, pinkish purple ruffled blooms that look like antique silk and its coarse, bristly leaves that provide a great backdrop for other plants.</p> <p>A real low maintenance, easy plant to grow, these poppies make a bold statement when planted as a group or as individual specimens.</p> <p>A very tough, hardy and robust perennial, the Oriental Poppy dies back underground each winter, and emerges bigger and better for years to come.</p>",
+        "care": "<p><strong>Planting Advice for Oriental Poppy 'Patty's Plum':</strong></p> <ul> <li>Best planted in a well-drained soil in full sun, Oriental Poppies can sprawl, so do appreciate a little support from other plants or stakes.</li> <li>Well-drained soil is essential and add plenty of humus to poor soils to retain moisture. Remember to allow plenty of room for growth as these poppies may reach a metre or so in height.</li> <li>Plant in a sheltered site to prevent wind damage to the blooms.</li> <li>Water your potted plant well.</li> <li>Dig a hole a little deeper and 3 x wider than the nursery pot.</li> <li>Add a soil conditioner such as well-rotted manure to the earth removed from the hole if necessary.</li> <li>Remove the plant from its pot and tease out a few of the roots.</li> <li>Dig a planting hole and sprinkle mycorrhizal fungi (Rootgrow) into the base.</li> <li>Place your plant in the hole at the same level at the pot.</li> <li>Refill the hole with the earth removed (backfilling).</li> <li>Firm in the soil with your heel, avoiding the root ball.</li> <li>Water well and mulch around the base of the plant with a collar, compost, gravel, bark etc.</li></ul> <p><strong>Aftercare Advice:</strong></p> <ul> <li>Keep newly planted poppies well-watered until established.</li> <li>Give plants a dressing of fish blood and bone in the autumn.</li> <li>Provide support before the flowers appear.</li> <li>Mulch with well-rotted manure or compost in autumn and keep well-watered.</li></ul> <p><strong></strong> </p> <p><strong>Pruning Advice for Patty's Plum:</strong></p> <ul> <li>Cut back to ground level after flowering. Lift and divide large clumps in autumn.</li> <li>If cut back after flowering, they may even produce a second flush.</li></ul>",
+        "tips": "<p>Untidy leaves can be cut back after flowering to stimulate now, fresh foliage.</p>",
+        "delivery": "<p>Please allow us 3-5 working days to dispatch your order. Pre-ordered items will be sent as soon as possible after the date quoted and we'll generally ship your entire order with your pre-ordered items. When your order is dispatched, we'll send you another email with how to track it.</p><p>Most orders are delivered by our two main courier partners, InPost and Royal Mail. We also use DHL for Light &amp; Large items. To avoid perishable items being stuck at depots and deteriorating, no signature is required, and our courier is asked to leave your order in a safe place on your property.</p><p>We'll send a tracking link when we dispatch your order, so you know when it's due to arrive. Please note, once delivered we cannot be held responsible for loss or theft from your property. If you have any specific delivery instructions, please let us know - there's an option to enter a short message for the courier at the checkout.</p><p>Our experienced nursery team will always send your plants nursery fresh and in the best possible condition to thrive when you plant them. Although most plants are hardy and will not be affected by anything other than the most extreme frosts or heatwaves, we avoid dispatching our most perishable plants when extreme weather is forecast or over Bank Holiday weekends.</p><p>Please note, we cannot guarantee delivery on a certain day or time. Delivery to outlying postcode areas may take 1–2 days longer, depending on your location.</p>",
+        "planting_months": [],
+        "flowering_months": [
+            "May",
+            "Jun"
+        ],
+        "fruiting_months": [],
+        "variants": [
+            {
+                "label": "3 x Bare Root",
+                "sku": "580059",
+                "price": 12.99,
+                "was_price": 14.99,
+                "out_of_stock": false,
+                "despatch": ""
+            },
+            {
+                "label": "1 x 9cm Pot",
+                "sku": "560638",
+                "price": 9.99,
+                "was_price": null,
+                "out_of_stock": false,
+                "despatch": ""
+            },
+            {
+                "label": "3 x 9cm Pot",
+                "sku": "560644",
+                "price": 14.97,
+                "was_price": 29.97,
+                "out_of_stock": false,
+                "despatch": ""
+            }
+        ],
+        "also_bought": [],
+        "rating": 3.6,
+        "reviews": 98
+    },
+    "580067": {
+        "name": "Red Hot Poker",
+        "sold_out": false,
+        "badge": "",
+        "preorder": "",
+        "feefo": "product:580067",
+        "size_guide": false,
+        "price": 9.99,
+        "was_price": 12.99,
+        "tagline": "Firework-like erupting flowers, like nothing you've seen before!",
+        "variant": "5 x Bare Roots",
+        "gallery": [
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/580067.jpg",
+                "alt": "Red Hot Poker"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/580067_1.jpg",
+                "alt": "Red Hot Poker"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/580067_2.jpg",
+                "alt": "Red Hot Poker"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/580067_3.jpg",
+                "alt": "Red Hot Poker"
+            }
+        ],
+        "vimeo_id": "1057490997",
+        "features": [
+            {
+                "label": "Perfect In Pots",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/pots.png"
+            },
+            {
+                "label": "Plant In Sunshine",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/sun.png"
+            },
+            {
+                "label": "Winter Hardy",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/hardy.png"
+            },
+            {
+                "label": "Easy To Grow",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/easyGrow.png"
+            },
+            {
+                "label": "Wildlife Friendly",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/wildlife.png"
+            },
+            {
+                "label": "Width: 60cm Height: 120cm",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/growsize.png"
+            }
+        ],
+        "video_poster": "https://i.vimeocdn.com/video/1983452353-564f1cd92966df4f94956f56dd83c6e790b82a5886d4f01675feee19f9d3122b-d_640?region=us",
+        "bullet_points": [
+            "Dramatic Red Hot Poker blooms. There really are few other garden beauties quite like them!",
+            "Visually arresting fiery rockets of flowers packed with tiny, nectar-rich tubes, creating a magnet for wildlife",
+            "Easy to grow and drought-tolerant",
+            "Get growing in the middle of your sun-soaked, dry borders. They'll thrive, even if many other plants don't!",
+            "Supplied as five bare roots, grade 1"
+        ],
+        "description": "<p>Dramatic flower colour and form for your garden. There’s virtually nothing like a Red Hot Poker! So visually arresting!</p> <p>These hardy herbaceous summer-flowering perennials, also known as Kniphofia Uvaria, are widely grown for their unique look, creating a real talking point in the garden. Fiery rockets of bright flowers rise skywards from grass-like foliage.</p> <p>Each flower boasts hundreds of tiny tubes, filled to the brim with nectar. Pollinators will swarm to them, leaving your space teeming with the buzz of bees and butterflies. A great addition for fruit and berry growers!</p> <p>A real problem-solver, growing up to around 1m tall and thriving in those sunnier, dry spots in the middle of a border, where many others may struggle.</p> <p>Easy to grow and terrific drought-tolerant garden plants, Red Hot Pokers are an excellent addition to city and coastal gardens and look great in the middle of wildlife borders and gravel gardens - as well as traditional cottage-garden style plantings.</p> <p>Supplied as a set of five bare roots, ready to plant.</p>",
+        "care": "<p><strong>Planting Advice:</strong></p> <ul> <li>Best grown in a well-drained, but not over-fertile soil, plants bloom best in full sun.</li> <li>Water your potted plant well.</li> <li>Dig a hole a little deeper and 3 x wider than the nursery pot.</li> <li>Add a soil conditioner such as well-rotted manure to the earth removed from the hole if necessary.</li> <li>Remove the plant from its pot and tease out a few of the roots.</li> <li>Place your plant in the hole at the same level at the pot.</li> <li>Refill the hole with the earth removed (backfilling).</li> <li>Firm in the soil with your heel, avoiding the root ball.</li> <li>Water well and mulch around the base of the plant with a collar, compost, gravel, bark etc.</li></ul> <p><strong>Aftercare Advice:</strong></p> <ul> <li>Mulch young plants with straw or leaves or cover with fleece for their first winter. </li> <li>Taking Care of Kniphofia.</li> <li>Water container-grown plants regularly over the summer. Apply a light fertilizer in spring or early summer.</li></ul> <p><br><strong>Pruning Advice:</strong></p> <ul> <li>Deadhead after flowering. Leave the old foliage on the plant to protect the crown over winter. Tidy plants in spring by pulling away dead and damaged leaves from the base, which will also allow you to check for slugs and snails.<br></li></ul>",
+        "tips": "<p>Incorporate horticultural grit to the planting hole if your soil is heavy clay, to open it up and improve drainage.</p>",
+        "delivery": "<p>Please allow us 3-5 working days to dispatch your order. Pre-ordered items will be sent as soon as possible after the date quoted and we'll generally ship your entire order with your pre-ordered items. When your order is dispatched, we'll send you another email with how to track it.</p><p>Most orders are delivered by our two main courier partners, InPost and Royal Mail. We also use DHL for Light &amp; Large items. To avoid perishable items being stuck at depots and deteriorating, no signature is required, and our courier is asked to leave your order in a safe place on your property.</p><p>We'll send a tracking link when we dispatch your order, so you know when it's due to arrive. Please note, once delivered we cannot be held responsible for loss or theft from your property. If you have any specific delivery instructions, please let us know - there's an option to enter a short message for the courier at the checkout.</p><p>Our experienced nursery team will always send your plants nursery fresh and in the best possible condition to thrive when you plant them. Although most plants are hardy and will not be affected by anything other than the most extreme frosts or heatwaves, we avoid dispatching our most perishable plants when extreme weather is forecast or over Bank Holiday weekends.</p><p>Please note, we cannot guarantee delivery on a certain day or time. Delivery to outlying postcode areas may take 1–2 days longer, depending on your location.</p>",
+        "planting_months": [
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct",
+            "Nov"
+        ],
+        "flowering_months": [
+            "Aug",
+            "Sep"
+        ],
+        "fruiting_months": [],
+        "variants": [],
+        "also_bought": [],
+        "rating": 4.3,
+        "reviews": 96
+    },
+    "580103": {
+        "name": "Delphinium Mix",
+        "sold_out": false,
+        "badge": "",
+        "preorder": "",
+        "feefo": "product:580103",
+        "size_guide": false,
+        "price": 12.99,
+        "was_price": 14.99,
+        "tagline": "Your Borders Transformed With Grand, Towering Blooms... Height, Cool Colours And Incredible Value In Every Plant",
+        "variant": "5 x Bare Roots",
+        "gallery": [
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/580103.jpg",
+                "alt": "Delphinium Mix"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/580103_1.jpg",
+                "alt": "Delphinium Mix"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/580103_2.jpg",
+                "alt": "Delphinium Mix"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/580103_3.jpg",
+                "alt": "Delphinium Mix"
+            }
+        ],
+        "vimeo_id": "1156044993",
+        "features": [
+            {
+                "label": "Plant In Sunshine",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/sun.png"
+            },
+            {
+                "label": "Winter Hardy",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/hardy.png"
+            },
+            {
+                "label": "Cut Flower",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/cutFlowers.png"
+            },
+            {
+                "label": "Wildlife Friendly",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/wildlife.png"
+            },
+            {
+                "label": "Width: 75cm Height: 150cm",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/growsize.png"
+            }
+        ],
+        "video_poster": "https://i.vimeocdn.com/video/2108991022-9ca632dd8f516ca7f56bb2a158548ec07040cdec9f0a19e2af0af608368942b6-d_640?region=us",
+        "bullet_points": [
+            "Striking upright delphiniums for your borders, with spires of flowers soaring to 150cm tall and providing weeks of colour in beautiful shades ranging from purple and blue, to white",
+            "This mix is ideal for adding instant cottage garden charm, delivering a cool and calming colour palette that blends effortlessly with roses, foxgloves and lupins",
+            "Hardy and reliable, delphiniums return year after year with ever-stronger growth, producing taller, fuller spikes that make a lasting impact in any planting scheme",
+            "These blooms are a favourite with pollinators, drawing bees and butterflies into the garden and keeping borders alive with movement, sound and activity throughout summer",
+            "Supplied as a set of five bare root plants, ready to plant"
+        ],
+        "description": "<p>Majestic delphiniums with towering flower spikes rising like pillars of colour, instantly creating height and elegance at the back of a border. This Delphinium Mix delivers an extraordinary combination of cool blues through to creamy whites, producing a display that feels both bold and soothing at the same time.</p> <p>These are the kings of the cottage garden. Few plants provide such instant architecture, reaching heights of up to 150cm, each spire is cloaked in densely packed flowers that open in succession to prolong the show from June to early August.</p> <p>While they are outstanding in borders, delphiniums also provide excellent cut flowers, lending their elegant spikes to bouquets that last beautifully in a vase. These bare roots establish quickly, sending up lush green foliage before shooting skywards with those magnificent blooms.</p> <p>These hardy perennials are straightforward to grow, with just decent soil and a sunny spot needed. Once established, they reliably return year after year, often with stronger spires than the season before. Bees and pollinators are naturally drawn to the flowers, ensuring your garden hums with life as well as colour.</p> <p>Supplied as a set of five bare root plants, ready to plant.</p>",
+        "care": "<p><strong>On Arrival:</strong></p> <ul> <li>Open your package straight away and check the bare roots.</li> <li>Soak the roots in a bucket of clean, cool water for 2-3 hours to rehydrate them.</li> <li>If you can't plant immediately, keep the roots wrapped in damp newspaper or covered in moist compost, stored in a cool, frost-free spot for a few days at most.</li></ul> <p><strong>Planting:</strong></p> <ul> <li>Choose a sunny, sheltered location with fertile, well-drained soil. Delphiniums thrive with a bit of shelter from strong winds because of their tall flower spikes.</li> <li>Enrich the planting area with garden compost or well-rotted manure to give them a strong start.</li> <li>Dig a hole wide enough to spread out the roots. Place the crown (where the shoots meet the roots) at soil level, backfill with soil, and firm in gently.</li> <li>Space plants about 60-75cm apart, allowing them room to develop tall clumps.</li> <li>Water thoroughly after planting.</li></ul> <p><strong>Aftercare:</strong></p> <ul> <li>Keep the soil evenly moist while the plants establish in their first year.</li> <li>Once established, water during dry spells, especially in summer when the tall flower spikes are developing. Avoid waterlogging, which delphiniums dislike.</li> <li>When flowers start to emerge until the end of August, feed once per week with a potassium-rich liquid fertiliser.</li> <li>Deadhead faded flower spikes promptly to encourage a possible second flush of blooms later in the season.</li> <li>In late autumn, cut stems back to ground level once the foliage has died down.</li> <li>Mulch around the crowns in winter with compost or well-rotted manure to protect the roots and feed the soil.</li> <li>Taller stems may need staking during the growing season to keep them upright in windy weather.</li></ul>",
+        "tips": "<p>Delphiniums are hungry feeders. A spring mulch of well-rotted manure not only protects the crown but also keeps them vigorous and ready to send up even taller, fuller flower spikes year after year.</p>",
+        "delivery": "<p>Please allow us 3-5 working days to dispatch your order. Pre-ordered items will be sent as soon as possible after the date quoted and we'll generally ship your entire order with your pre-ordered items. When your order is dispatched, we'll send you another email with how to track it.</p><p>Most orders are delivered by our two main courier partners, InPost and Royal Mail. We also use DHL for Light &amp; Large items. To avoid perishable items being stuck at depots and deteriorating, no signature is required, and our courier is asked to leave your order in a safe place on your property.</p><p>We'll send a tracking link when we dispatch your order, so you know when it's due to arrive. Please note, once delivered we cannot be held responsible for loss or theft from your property. If you have any specific delivery instructions, please let us know - there's an option to enter a short message for the courier at the checkout.</p><p>Our experienced nursery team will always send your plants nursery fresh and in the best possible condition to thrive when you plant them. Although most plants are hardy and will not be affected by anything other than the most extreme frosts or heatwaves, we avoid dispatching our most perishable plants when extreme weather is forecast or over Bank Holiday weekends.</p><p>Please note, we cannot guarantee delivery on a certain day or time. Delivery to outlying postcode areas may take 1–2 days longer, depending on your location.</p>",
+        "planting_months": [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "Oct",
+            "Nov",
+            "Dec"
+        ],
+        "flowering_months": [
+            "Jun",
+            "Jul"
+        ],
+        "fruiting_months": [],
+        "variants": [],
+        "also_bought": [],
+        "rating": 4.1,
+        "reviews": 11
     },
     "580104": {
         "name": "Echinacea 'Breeders' Mix",
@@ -16675,6 +18415,130 @@
         "rating": 4.5,
         "reviews": 20,
         "feefo": "parent:PA680020"
+    },
+    "680234": {
+        "name": "Standard Bay Tree",
+        "sold_out": false,
+        "badge": "",
+        "preorder": "",
+        "feefo": "parent:PA038",
+        "size_guide": false,
+        "price": null,
+        "was_price": null,
+        "tagline": "Easy To Grow And Enjoy... Year-Round Aroma, Style And Incredible Patio Presence",
+        "variant": "",
+        "gallery": [
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/PA038.jpg",
+                "alt": "Standard Bay Tree"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/PA038_1.jpg",
+                "alt": "Standard Bay Tree"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/PA038_2.jpg",
+                "alt": "Standard Bay Tree"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/PA038_3.jpg",
+                "alt": "Standard Bay Tree"
+            },
+            {
+                "image": "https://s3.amazonaws.com/YouGarden/Web/500x500/PA038_4.jpg",
+                "alt": "Standard Bay Tree"
+            }
+        ],
+        "vimeo_id": "736533989",
+        "features": [
+            {
+                "label": "RHS Garden Merit",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/RHSAGM.png"
+            },
+            {
+                "label": "RHS Perfect Pollinators",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/RHSPOL.png"
+            },
+            {
+                "label": "Perfect In Pots",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/pots.png"
+            },
+            {
+                "label": "Plant In Sunshine",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/sun.png"
+            },
+            {
+                "label": "Plant Part Shade",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/partshade.png"
+            },
+            {
+                "label": "Winter Hardy",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/hardy.png"
+            },
+            {
+                "label": "Edible",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/edible.png"
+            },
+            {
+                "label": "Easy To Grow",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/easyGrow.png"
+            },
+            {
+                "label": "Width: 75cm Height: 150cm",
+                "image": "https://s3.amazonaws.com/YouGarden/Web/Icons/test/growsize.png"
+            }
+        ],
+        "video_poster": "https://i.vimeocdn.com/video/1481995954-e6ef7e40215dda1d62b82a9a386cad7b4a6fc5cd5b0712a26893aefb2c88731f-d_640?region=us",
+        "bullet_points": [
+            "Neatly clipped and beautifully shaped, evergreen bay trees add instant structure, charm and all-season greenery to patios, doorways, paths or courtyards without any gardening fuss",
+            "Fragrant, glossy leaves offer culinary value as well as ornamental beauty, perfect for flavouring soups, stews, sauces and home cooking year-round straight from your doorstep",
+            "Ideal for small spaces, patio pots or front gardens, this standard bay creates an elegant, formal look that works brilliantly in both contemporary and traditional garden styles",
+            "Easy to care for, bay trees are slow growing, naturally tidy and thrive with occasional watering and light clipping - brilliant for beginner gardeners",
+            "Each standard Bay Tree is supplied approximately 70-80cm tall from the base of the pot, ready to be planted and displayed"
+        ],
+        "description": "<p>Here's a stately plant that looks stylish, smells heavenly, and tastes even better. This Bay Tree has been fashioned into a neat lollipop shape, with glossy evergreen leaves.</p> <p>Bring a touch of classic structure to your garden, whether flanking a doorway, lining a path or sitting pride of place in a courtyard pot. Plus, this is one of the few ornamental plants you can snip and eat. The aromatic leaves bring a rich, savoury depth to soups, stews and marinades, straight from garden to kitchen.</p> <p>These are carefully grown, clipped and trained over time to form a robust, well-shaped standard tree shape, and they'll continue to perform beautifully for years with very little fuss.</p> <p>Bay trees are evergreen and hardy, so they keep their shape and colour all year round. Clip them once or twice a year and they’ll reward you with lush, dark foliage and a smart silhouette that works in any garden style, from modern to Mediterranean.</p>",
+        "care": "<ul> <li>Bay trees will grow in any well-drained soil in a sunny position, and thrive in containers, as long as they are kept well-watered.</li> <li>Use a soil-based compost with extra grit added to improve stability of the post and help drainage as bay roots dislike sitting in wet.</li> <li>Add controlled-release fertiliser granules to the pot or use a liquid feed every two week from mid-spring to late summer.</li> <li>Check plants and repot every two years in spring so that the soil does not become exhausted and stale.</li> <li>Bay can withstand freezing temperatures, but frost and cold winter winds can damage the foliage so protect plants with fleece if temperatures are likely to fall below this. Similarly, pots can be wrapped in bubble wrap to protect them.</li> <li>Any damage caused by winter cold can be pruned out in the spring.</li></ul>",
+        "tips": "<ul> <li>Topiary is best trimmed with secateurs during summer to encourage a dense habit and to maintain a balanced shape. </li> <li>Prune new shoots to a bud facing in the direction of the desired growth.</li></ul>",
+        "delivery": "<p>Please allow us 3-5 working days to dispatch your order. Pre-ordered items will be sent as soon as possible after the date quoted and we'll generally ship your entire order with your pre-ordered items. When your order is dispatched, we'll send you another email with how to track it.</p><p>Most orders are delivered by our two main courier partners, InPost and Royal Mail. We also use DHL for Light &amp; Large items. To avoid perishable items being stuck at depots and deteriorating, no signature is required, and our courier is asked to leave your order in a safe place on your property.</p><p>We'll send a tracking link when we dispatch your order, so you know when it's due to arrive. Please note, once delivered we cannot be held responsible for loss or theft from your property. If you have any specific delivery instructions, please let us know - there's an option to enter a short message for the courier at the checkout.</p><p>Our experienced nursery team will always send your plants nursery fresh and in the best possible condition to thrive when you plant them. Although most plants are hardy and will not be affected by anything other than the most extreme frosts or heatwaves, we avoid dispatching our most perishable plants when extreme weather is forecast or over Bank Holiday weekends.</p><p>Please note, we cannot guarantee delivery on a certain day or time. Delivery to outlying postcode areas may take 1–2 days longer, depending on your location.</p>",
+        "planting_months": [
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct",
+            "Nov"
+        ],
+        "flowering_months": [
+            "Mar",
+            "Apr",
+            "May"
+        ],
+        "fruiting_months": [],
+        "variants": [
+            {
+                "label": "1 x Standard Tree",
+                "sku": "680234",
+                "price": 39.99,
+                "was_price": null,
+                "out_of_stock": false,
+                "despatch": ""
+            },
+            {
+                "label": "2 x Standard Trees",
+                "sku": "680235",
+                "price": 69.98,
+                "was_price": 79.98,
+                "out_of_stock": false,
+                "despatch": ""
+            }
+        ],
+        "also_bought": [],
+        "rating": 4,
+        "reviews": 2
     },
     "680295": {
         "name": "Cordyline 'Charlie Boy'",
