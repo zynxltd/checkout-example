@@ -11,10 +11,10 @@ data-favourites-width="full" data-favourites-bg="stone" data-favourites-waves="o
 
 @push('head')
     @php
-        $heroPreload = empty($mobile_shop) ? ($hero_slides[0]['image'] ?? $hero_slides[0]['poster'] ?? null) : ($mobile_shop['offers'][0]['wide'] ?? null);
+        $heroPreload = empty($mobile_shop) ? ($hero_slides[0]['image'] ?? $hero_slides[0]['poster'] ?? null) : ($mobile_shop['offers'][0]['wide'] ?? $mobile_shop['offers'][0]['photo'] ?? null);
     @endphp
     @if ($heroPreload)
-        <link rel="preload" as="image" href="{{ asset($heroPreload) }}?v={{ \App\Support\AssetVersion::of($heroPreload) }}" fetchpriority="high">
+        <link rel="preload" as="image" href="{{ asset($heroPreload) }}@if(empty($mobile_shop))?v={{ \App\Support\AssetVersion::of($heroPreload) }}@endif" fetchpriority="high">
     @endif
     <link rel="stylesheet" href="{{ asset('css/yg-drawer-theme.css') }}?v={{ \App\Support\AssetVersion::of('css/yg-drawer-theme.css') }}">
     <link rel="stylesheet" href="{{ asset('css/demo-pdp-reviews-footer.css') }}?v={{ \App\Support\AssetVersion::of('css/demo-pdp-reviews-footer.css') }}">

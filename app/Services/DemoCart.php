@@ -67,7 +67,7 @@ class DemoCart
     {
         $normalized = strtoupper(trim($code));
 
-        return in_array($normalized, [self::DEMO_OFFER_CODE, self::DEMO_OFFER_CODE_STATUS], true);
+        return in_array($normalized, [self::DEMO_OFFER_CODE, self::DEMO_OFFER_CODE_STATUS], true) || \App\Commerce\Ledger::offer($normalized) !== null;
     }
 
     public static function isValidVoucherCode(string $code): bool
@@ -139,12 +139,16 @@ class DemoCart
         return self::looksLikeClubVoucher($normalized);
     }
 
-    public static function offerCodeDiscount(?string $code): float
+    public static function offerCodeDiscount(?string $code, float $subtotal = 0): float
     {
         $normalized = strtoupper(trim((string) $code));
 
         if ($normalized === self::DEMO_OFFER_CODE) {
             return self::DEMO_OFFER_DISCOUNT;
+        }
+
+        if ($offer = \App\Commerce\Ledger::offer($normalized)) {
+            return min($subtotal, round(($offer->kind === 'Percent' ? $subtotal : 1) * $offer->amount / 100, 2));
         }
 
         return 0.0;
@@ -2171,7 +2175,7 @@ class DemoCart
             $voucherCode = null;
         }
 
-        $offerDiscount = self::offerCodeDiscount($offerCode);
+        $offerDiscount = self::offerCodeDiscount($offerCode, $subtotal);
         $voucherDiscount = self::voucherCodeDiscount($voucherCode);
         $delivery = self::DELIVERY;
         // Basket drawer total should exclude delivery (delivery is chosen/confirmed at checkout)
@@ -2332,6 +2336,7 @@ class DemoCart
             'club_in_cart' => $cart['club_in_cart'],
         ];
 
+        \App\Commerce\Ledger::capture($order);
         session(['demo_last_order' => $order]);
         session([
             'demo_cart_items' => [],

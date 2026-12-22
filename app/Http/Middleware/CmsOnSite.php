@@ -15,7 +15,7 @@ class CmsOnSite
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if (! $request->isMethod('GET') || $request->is('cms', 'cms/*', 'media/*') || ! CmsAuth::allowed()) {
+        if (! $request->isMethod('GET') || $request->is('cms', 'cms/*', 'admin', 'admin/*', 'media/*') || ! CmsAuth::allowed()) {
             return $next($request);
         }
 

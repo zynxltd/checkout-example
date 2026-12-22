@@ -44,15 +44,18 @@ class HomeMobileShop
         $cards = static fn (array $skus): array => array_values(array_filter(array_map(self::product(...), $skus)));
 
         $offers = [];
-        foreach (array_filter($doc['offers'], $now) as $i => $o) {
+        $today = now('Europe/London')->toDateString();
+        foreach ($doc['offers'] as $i => $o) {
+            $start = $o['start_date'] ?? '';
+            $end = $o['end_date'] ?? '';
+            if ($start === '' && $end === '' ? ! $now($o) : ($today < $start || ($end !== '' && $today > $end))) {
+                continue;
+            }
             if ($product = self::product($o['product'])) {
                 $o = array_filter($o, static fn (string $v): bool => $v !== '');
                 $o['photo'] ??= $product['image'];
                 $offers[] = ['id' => 'offer-'.$i, 'product' => $product] + $o + ['line' => '', 'alt' => ''];
             }
-        }
-        if (! $offers && ($p = Products::live()) && ($first = self::product((string) array_key_first($p)))) {
-            $offers[] = ['id' => 'offer-0', 'title' => $first['name'], 'line' => '', 'short' => $first['name'], 'cta' => 'Shop now', 'alt' => '', 'photo' => $first['image'], 'tile' => $first['image'], 'product' => $first];
         }
         $tabs = [];
         foreach (array_filter($doc['tabs'], $now) as $t) {

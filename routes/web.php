@@ -126,3 +126,11 @@ Route::prefix('cms')->name('cms.')->group(function () {
         Route::post('quick/{sku}', [CmsController::class, 'quick'])->where('sku', '[A-Za-z0-9]+')->name('quick');
     });
 });
+
+Route::prefix('admin')->controller(\App\Http\Controllers\CommerceController::class)->group(function () {
+    Route::get('/', 'index');
+    Route::post('login', 'login')->middleware('throttle:6,1');
+    Route::post('logout', 'logout');
+    Route::get('{space}/{page?}/{id?}', 'show')->whereIn('space',['demo','store']);
+    Route::post('{space}/{action}', 'save')->whereIn('space',['demo','store']);
+});

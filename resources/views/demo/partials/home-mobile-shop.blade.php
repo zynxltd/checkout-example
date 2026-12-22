@@ -12,9 +12,10 @@
     <script>try { if (! /[?&]visitor=/.test(location.search) && localStorage.getItem('yg-home-visitor') === 'returning') document.currentScript.parentNode.classList.add('ms--returning'); } catch (e) {}</script>
     {{-- Three offers, moving on every 6 seconds (not on phones: swipe only); the button pauses them, and they hold still under the mouse, a finger or keyboard focus.
          Phones and tablets: a slider, swipe or use the dots. Desktop (from 1180px): the arrows open the next one; the small cards link straight to their product. --}}
+    @if ($ms['offers'])
     <section class="ms-hero" aria-label="Featured offers">
         <div class="ms-stage" data-ms-stage>
-        <div class="ms-panels" data-ms-panels data-open="{{ $ms['offers'][0]['id'] }}">
+        <div class="ms-panels ms-panels--{{ count($ms['offers']) }}" data-ms-panels data-open="{{ $ms['offers'][0]['id'] }}">
             @foreach ($ms['offers'] as $offer)
                 @php($save = max(0, round($offer['product']['was'] - $offer['product']['price'])))
                 <article class="ms-panel ms-panel--{{ $offer['id'] }}{{ $loop->first ? ' is-open' : '' }}" data-ms-panel="{{ $offer['id'] }}" data-sku="{{ $offer['product']['sku'] }}">
@@ -27,13 +28,14 @@
                         @isset($offer['wide'])
                             <div class="ms-big__art"><img src="{{ asset($offer['wide']) }}" alt="{{ $offer['alt'] }}" width="1142" height="600" @if ($loop->first) fetchpriority="high" @else loading="lazy" @endif></div>
                         @else
-                            <div class="ms-big__art"><div class="ms-big__one"><img src="{{ asset($offer['photo']) }}" alt="{{ $offer['alt'] }}" width="500" height="500" loading="lazy"></div>@if ($save)<p class="ms-roundel" aria-hidden="true">Save <b>£{{ $save }}</b></p>@endif</div>
+                            <div class="ms-big__art"><div class="ms-big__one"><img src="{{ asset($offer['photo']) }}" alt="{{ $offer['alt'] }}" width="500" height="500" @if ($loop->first) fetchpriority="high" @else loading="lazy" @endif></div>@if ($save)<p class="ms-roundel" aria-hidden="true">Save <b>£{{ $save }}</b></p>@endif</div>
                         @endisset
                     </div>
                     <a class="ms-tile" href="{{ $offer['product']['url'] }}" target="_blank" rel="noopener"><img src="{{ asset($offer['tile']) }}" alt="" width="500" height="500" loading="lazy"><strong>{{ $offer['short'] }}</strong><span>Shop now <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
                 </article>
             @endforeach
         </div>
+        @if (count($ms['offers']) > 1)
         {{-- Desktop only. Phones and tablets swipe, or use the dots --}}
         <button type="button" class="ms-hero__arrow ms-hero__arrow--prev" data-ms-hero-step="-1" aria-label="Previous offer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         <button type="button" class="ms-hero__arrow ms-hero__arrow--next" data-ms-hero-step="1" aria-label="Next offer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -45,8 +47,10 @@
             </div>
             <button type="button" class="ms-pause" data-ms-pause aria-label="Pause the offers"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ms-pause__on" d="M8 5v14M16 5v14"/><path class="ms-pause__off" d="M8 5l11 7-11 7z"/></svg></button>
         </div>
+        @endif
         </div>
     </section>
+    @endif
 
     <section class="ms-section" aria-labelledby="ms-cats-title" data-ms-carousel>
         <div class="ms-cathead">
@@ -225,6 +229,7 @@
     var phone = matchMedia('(max-width: 767.98px)'); // no dots or pause button here: the hero goes round once, then stops. A swipe stops it too
     var flat = matchMedia('(min-width: 1180px)'); // desktop: one wide offer, two tiles. Below that: a slider
 
+    @if (count($ms['offers']) > 1)
     // Hero: moves on every 6 seconds. Mouse over, touch, keyboard focus or the button holds it; hovering a card does not open it
     var box = root.querySelector('[data-ms-panels]'), dots = all('[data-ms-dot]'), panels = all('[data-ms-panel]'), home = box.dataset.open;
     var EVERY = 6000, timer, held = false, focused = false, stage = root.querySelector('[data-ms-stage]'), pauseBtn = stage.querySelector('[data-ms-pause]'), paused = calm, turns = 0;
@@ -328,6 +333,7 @@
     flat.addEventListener('change', reset);
     phone.addEventListener('change', play);
     reset();
+    @endif
 
     // Recently viewed, for returning visitors. Opening a product here or on a category page adds it (yg-recent-products: product codes, newest first)
     // The cards are copies of the ones in the other tabs, plus the spare ones in the template
