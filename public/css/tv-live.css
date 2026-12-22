@@ -13,7 +13,7 @@
 
 /* ---------- the show ---------- */
 .tv-studio { position: relative; isolation: isolate; overflow: hidden; margin-top: 4px; padding: 30px var(--side) 40px; background: var(--stone); scroll-margin-top: 150px; }
-.nav-photo .tv-studio { margin-top: -34px; padding-top: 58px; } /* the stone carries on from the header */
+.nav-photo .tv-studio { margin-top: -8px; padding-top: 32px; } /* right at the bottom of the menu bar */
 .tv-studio::before { content: ''; position: absolute; z-index: -1; right: -10%; bottom: 0; left: -10%; height: 430px; background: var(--green); clip-path: ellipse(75% 100% at 50% 100%); }
 .tv-intro { max-width: 900px; margin: 0 auto 26px; text-align: center; }
 .tv-logo { display: block; width: 194px; height: auto; margin: 0 auto 12px; padding: 4px 18px 4px 4px; border-radius: 99px; background: var(--green); } /* its lettering is white */

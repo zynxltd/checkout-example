@@ -1,9 +1,9 @@
 /* Header with the floating green menu bar. Only with the photo menu (html.nav-photo); ?menu=current shows the previous header untouched */
 .yh__promises, .yh__my { display: none; }
 
-.nav-photo .yh { --yh-stone: #fff; --yh-side: 28px; background: var(--yh-stone); font-family: var(--yg-body); }
+.nav-photo .yh { --yh-stone: #fff; --yh-strip: 46px; --yh-side: 28px; top: calc(-1 * var(--yh-strip)); background: var(--yh-stone); font-family: var(--yg-body); }
 .nav-photo .usp-wrapper { display: none !important; }
-/* Scrolled: solid white ends half way down the bar */
+/* Scrolled: the promises go, and solid stone ends half way down the bar, as at the top of the homepage */
 .nav-photo .yh::before { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--yh-stone); box-shadow: 0 6px 16px -6px rgba(20, 30, 16, .3); opacity: 0; transition: opacity .2s; pointer-events: none; }
 .nav-photo .yh.is-scrolled { box-shadow: none; }
 /* White header (22/12/2026): green outline on the search box, stone icon circles. To go back to stone, set --yh-stone above to var(--yg-stone, #f2e7d8) and remove the next three rules */
@@ -12,8 +12,8 @@
 .nav-photo .yh .yh__util--tv .yh__ico { box-shadow: inset 0 0 0 1.5px #cfd8c8; }
 .nav-photo .yh.is-scrolled::before { opacity: 1; }
 
-/* The promises: the same colour as the words beside the icons, on a stone strip under the menu bar. They scroll away with the page */
-.nav-photo .yh__promises { --yh-strip: 46px; --yh-side: 28px; position: relative; box-sizing: border-box; font-family: var(--yg-body); display: flex; align-items: center; justify-content: space-between; height: var(--yh-strip); padding: 0 max(var(--yh-side), calc((100% - 1440px) / 2 + var(--yh-side))); background: var(--yg-stone, #f2e7d8); color: #23301f; }
+/* The promises: the same colour as the words beside the icons, on a stone strip */
+.nav-photo .yh__promises { position: relative; display: flex; align-items: center; justify-content: space-between; height: var(--yh-strip); padding: 0 max(var(--yh-side), calc((100% - 1440px) / 2 + var(--yh-side))); background: var(--yg-stone, #f2e7d8); color: #23301f; }
 .yh__promises p { display: flex; align-items: center; justify-content: center; gap: 9px; margin: 0; font-size: 14.5px; font-weight: 700; line-height: 1; white-space: nowrap; }
 .yh__promises img { width: auto; height: 23px; }
 .yh__club-star { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #812881; }
@@ -46,9 +46,6 @@
     .nav-photo .yh .yh__basket .yh__util--basket .yh__util-text { flex-direction: column; align-items: flex-start; gap: 0; text-align: left; } /* total under the word */
     .nav-photo .yh .yh__util:hover .yh__util-label { text-decoration: underline; text-underline-offset: 4px; }
     .nav-photo .yh__my { display: inline; }
-    /* The strip starts exactly at the bottom of the menu bar: up by the header's own margin */
-    .nav-photo .yh__promises { margin-top: -8px; }
-    .nav-photo .yh__promises ~ .tv .tv-studio { margin-top: 0; padding-top: 28px; }
 
     /* Floating menu bar */
     .nav-photo .yh__nav { background: none; }
@@ -61,7 +58,7 @@
     .nav-photo .yh.is-scrolled .pm__in { max-height: calc(100vh - 188px); }
 }
 @media (min-width: 1001px) and (max-width: 1279.98px) {
-    .nav-photo :is(.yh, .yh__promises) { --yh-side: 18px; }
+    .nav-photo .yh { --yh-side: 18px; }
     .nav-photo .yh__promises p { gap: 6px; font-size: clamp(12.5px, 1.2vw, 14px); }
     .nav-photo .yh__promises img { height: 19px; }
     .nav-photo .yh__main-inner { gap: 20px; }
@@ -72,10 +69,15 @@
 @media (min-width: 1001px) and (max-width: 1239.98px) { /* all four fit: words only, after the Feefo logo */
     .nav-photo .yh__promises p + p img, .nav-photo .yh__club-star { display: none; }
 }
+/* Homepage: the hero starts right at the bottom of the bar */
+@media (min-width: 1280px) {
+    .nav-photo body.demo-home-argos:has(.ms--hero-full) .yh { margin-bottom: 0; }
+    .nav-photo .ms--hero-full .ms-big__copy { padding-top: 4px; } /* centred in the part of the hero below the bar */
+}
+
 /* Phones and tablets */
 @media (max-width: 1000px) {
-    .nav-photo .yh__promises { --yh-strip: 40px; --yh-side: 16px; }
-    .nav-photo .yh { --yh-side: 16px; padding-bottom: 6px; border-bottom: 0; }
+    .nav-photo .yh { --yh-strip: 40px; --yh-side: 16px; padding-bottom: 6px; border-bottom: 0; }
     .nav-photo .yh__main-inner { padding: 12px var(--yh-side) 4px; row-gap: 12px; }
     .nav-photo .yh .yh__burger { width: 44px; height: 44px; border-radius: 50%; background: #fff; }
     .nav-photo .yh__burger-txt { display: none; }
