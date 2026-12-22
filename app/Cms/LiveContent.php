@@ -82,14 +82,21 @@ class LiveContent
         return $found;
     }
 
+    /** What the live page's Feefo widgets ask for: "parent:PA255" for a range, "product:630403" for one product, or "" */
+    private static function feefoCode(string $html): string
+    {
+        return preg_match('~feefo-product-stars-widget"[^>]*data-(parent-)?product-sku="([^"]+)"~', $html, $m) ? ($m[1] ? 'parent' : 'product').':'.$m[2] : '';
+    }
+
     /** The Feefo score the live page shows, or null if Feefo did not answer. @return array{rating: ?float, reviews: ?int}|null */
     private static function stars(string $html): ?array
     {
-        if (! preg_match('~feefo-product-stars-widget"[^>]*data-(parent-)?product-sku="([^"]+)"~', $html, $m)) {
+        [$kind, $code] = explode(':', self::feefoCode($html)) + [1 => ''];
+        if ($code === '') {
             return null;
         }
         $answer = rescue(static fn () => Http::timeout(15)->get('https://api.feefo.com/widgets-review-service/reviews/summary/product', [
-            ($m[1] ? 'parent_product_sku' : 'product_sku') => $m[2], 'origin' => 'www.yougarden.com', 'merchant_identifier' => 'you-garden',
+            ($kind === 'parent' ? 'parent_product_sku' : 'product_sku') => $code, 'origin' => 'www.yougarden.com', 'merchant_identifier' => 'you-garden',
             'since_period' => 'ALL', 'feefo_parameters' => 'include', 'importedReviews' => 'true',
         ])->throw()->json(), null, false);
         if (! is_array($answer)) {
@@ -214,7 +221,7 @@ class LiveContent
         $money = static fn (string $pattern): ?float => preg_match($pattern, $right, $m) ? (float) str_replace(',', '', $m[1]) : null;
 
         return [
-            'name' => $name, 'sold_out' => ! $buy || stripos($text($buy), 'out of stock') !== false, 'badge' => str_starts_with($overlay, 'https://') ? $overlay : '', 'preorder' => $preorder,
+            'name' => $name, 'sold_out' => ! $buy || stripos($text($buy), 'out of stock') !== false, 'badge' => str_starts_with($overlay, 'https://') ? $overlay : '', 'preorder' => $preorder, 'feefo' => self::feefoCode($html),
             'size_guide' => $one('//*['.$has('view-size-guide').']') !== null,
             'price' => $money('~(?<!RRP )£\s*([\d,]+\.\d\d)~'), 'was_price' => $money('~RRP\s*£\s*([\d,]+\.\d\d)~'),
             'tagline' => $text($one('//*['.$has('product-heading-wrapper').']//*['.$has('sub-head').']')),

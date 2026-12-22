@@ -129,6 +129,12 @@
             @endforeach
         </div>
     @endforeach
+    @if ($product['feefo_widget'])
+        <div class="tab-heading" id="reviews" role="button" tabindex="0" data-live-tab="reviews" aria-expanded="false" aria-controls="tab-content-reviews">Reviews <span class="arrow" aria-hidden="true">⌄</span></div>
+        <div class="tab-content" id="tab-content-reviews" data-live-tab-panel="reviews" hidden>
+            <div id="feefo-product-review-widgetId" class="feefo-review-widget-product" data-{{ $product['feefo_widget']['kind'] === 'parent' ? 'parent-' : '' }}product-sku="{{ $product['feefo_widget']['code'] }}"></div>
+        </div>
+    @endif
 </div>
 
 @if (count($handpicked) > 0)

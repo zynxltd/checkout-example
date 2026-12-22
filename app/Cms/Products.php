@@ -193,7 +193,8 @@ class Products
         return [
             'sku' => $p['sku'], 'title' => $p['name'], 'page_title' => $p['seo_title'] ?: $p['name'], 'seo_description' => $p['seo_description'] ?: $p['tagline'],
             'tagline' => $p['tagline'], 'rating' => $p['rating'], 'reviews' => $p['reviews'], 'popular_views' => $p['popular_views'], 'vimeo_id' => $p['vimeo_id'] ?: null,
-            'badge' => $live['badge'] ?? '', 'preorder' => $live['preorder'] ?? '', 'size_guide' => ! empty($live['size_guide']),
+            'badge' => $live['badge'] ?? '', 'preorder' => $live['preorder'] ?? '', 'size_guide' => ! empty($live['size_guide']) || self::isYoungPlant($p),
+            'feefo_widget' => empty($live['reviews']) || empty($live['feefo']) ? null : array_combine(['kind', 'code'], explode(':', $live['feefo'])) + ['reviews' => (int) $live['reviews']],
             'variants' => $variants, 'gallery' => $gallery, 'breadcrumb' => $crumb, 'bullet_points' => $points,
             'features' => array_map(static fn (array $f): array => ['label' => $f['label'], 'img' => $f['image'] ? asset($f['image']) : '', 'html' => preg_replace('~\s+(?=(?:Height|Width|Spread|Depth):)~', '<br>', e($f['label']))], $p['features']),
             'plant_calendar' => $calendar, 'content_sections' => $sections,
@@ -208,6 +209,13 @@ class Products
                 return ['name' => $r['name'], 'image' => $r['image'], 'url' => self::url($r), 'badge' => null, 'label' => $c['label'], 'price' => '£'.number_format($c['price'], 2), 'save' => $c['off'] ? $c['off'].'%' : ''];
             }, $picks),
         ];
+    }
+
+    /** Bedding, and anything sold as plugs or garden ready plants: these get the size guide. Not the hyacinth gift baskets. @param array<string, mixed> $p */
+    private static function isYoungPlant(array $p): bool
+    {
+        return preg_match('~\bplugs?\b|garden ready~i', implode(' ', [$p['variant'], ...array_column($p['variants'], 'label')])) === 1
+            || (! in_array('christmas', $p['categories'], true) && in_array((string) $p['sku'], Categories::skus('garden-plants/bedding-plants'), true));
     }
 
     /** Products that share a category, for "Handpicked for your garden". @param array<string, mixed> $p @return list<array<string, mixed>> */

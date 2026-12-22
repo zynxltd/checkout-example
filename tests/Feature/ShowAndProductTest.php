@@ -56,9 +56,12 @@ class ShowAndProductTest extends TestCase
     public function test_product_pages_carry_the_live_badge_preorder_size_guide_and_packs(): void
     {
         $this->get(Products::url(Products::find('630403')))->assertOk()->assertSee('Go On, Dress Up Your Pots!')->assertSee('Frills upon frills!')
-            ->assertSee('Overlays/Product_Page_Overlay/NEW.png')->assertSee('Late January 2027')->assertDontSee('size-guide-dialog', false);
+            ->assertSee('Overlays/Product_Page_Overlay/NEW.png')->assertSee('Late January 2027')->assertSee('size-guide-dialog', false)->assertDontSee('api.feefo.com', false);
+        $this->get(Products::url(Products::find('160718')))->assertOk()->assertDontSee('size-guide-dialog', false);
         $this->get(Products::url(Products::find('PA255')))->assertOk()->assertSee('id="size-guide-dialog"', false)
-            ->assertSee('option-row-ST400620', false)->assertDontSee('Out of stock</button>', false)->assertSee('05/03/2027')->assertSee('id="feefo-rating"', false);
+            ->assertSee('option-row-ST400620', false)->assertDontSee('Out of stock</button>', false)->assertSee('05/03/2027')
+            ->assertSee('class="feefo-product-stars-widget" data-parent-product-sku="PA255"', false)->assertSee('class="feefo-review-widget-product" data-parent-product-sku="PA255"', false)
+            ->assertSee('api.feefo.com/api/javascript/you-garden', false);
     }
 
     public function test_products_sold_out_on_the_live_site_cannot_be_bought(): void

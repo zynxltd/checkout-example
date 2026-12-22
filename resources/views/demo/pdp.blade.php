@@ -151,7 +151,13 @@
                     </button>
                 @endif
 
-                @if ($product['reviews'])
+                @if ($product['feefo_widget'])
+                {{-- Feefo's own widget, as on yougarden.com. The count is read by js/yg-pdp-601.js for the Reviews heading --}}
+                <div class="feefo-rating feefo-rating--live" id="feefo-rating">
+                    <div class="feefo-product-stars-widget" data-{{ $product['feefo_widget']['kind'] === 'parent' ? 'parent-' : '' }}product-sku="{{ $product['feefo_widget']['code'] }}"></div>
+                    <button type="button" class="read" data-scroll-to-reviews>Read all ({{ number_format($product['feefo_widget']['reviews']) }} reviews)</button>
+                </div>
+                @elseif ($product['reviews'])
                 <div class="feefo-rating" id="feefo-rating">
                     @include('demo.partials.feefo-stars', [
                         'rating' => $product['rating'],
@@ -379,7 +385,7 @@
     </div>
 
     {{-- Reviews, then the same footer as every other page --}}
-    @include('demo.partials.pdp-reviews-footer', ['product' => ['feefo' => $product['feefo'] ?? null, 'footer' => null]])
+    @include('demo.partials.pdp-reviews-footer', ['product' => ['feefo' => $product['feefo_widget'] ? null : ($product['feefo'] ?? null), 'footer' => null]])
     {{-- yg-pdp-601.js copies these card logos into the Secure checkout row --}}
     <div class="footerMiddle" hidden>
         <div class="footerCards">
@@ -410,6 +416,9 @@
 @endsection
 
 @push('scripts')
+    @if ($product['feefo_widget'])
+        <script src="https://api.feefo.com/api/javascript/you-garden" async></script>
+    @endif
     <script src="{{ asset('js/yg-live-pdp.js') }}?v={{ \App\Support\AssetVersion::of('js/yg-live-pdp.js') }}" defer></script>
     <script src="{{ asset('js/yg-pdp-601.js') }}?v={{ \App\Support\AssetVersion::of('js/yg-pdp-601.js') }}" defer></script>
     <script src="{{ asset('js/demo-prototype-stack.js') }}?v={{ \App\Support\AssetVersion::of('js/demo-prototype-stack.js') }}" defer></script>

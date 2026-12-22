@@ -142,7 +142,7 @@ html.yg601 body.demo-pdp--yg-live :is(.product-top-wrapper .centralWrapper, .yg6
     width:100% !important; max-width:var(--sp-max) !important; margin-inline:auto !important; padding-inline:var(--sp-side) !important; box-sizing:border-box;
 }
 html.yg601 body.demo-pdp--yg-live #breadCrumbWrapper { padding-inline:0 !important }
-html.yg601 body.demo-pdp--yg-live .product-heading-wrapper h1 { color:#1f4d2b !important; font-weight:700 !important; letter-spacing:normal; line-height:1.15 !important }
+html.yg601 body.demo-pdp--yg-live .product-heading-wrapper h1 { color:#000 !important; font-weight:700 !important; letter-spacing:normal; line-height:1.15 !important }
 html.yg601 body.demo-pdp--yg-live .sub-head { color:#333 !important; font-size:17px !important; line-height:1.45 !important }
 html.yg601 .feefo-rating .read { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
 html.yg601 .feefo-rating .read:focus { position:static; width:auto; height:auto; clip-path:none }
@@ -184,7 +184,7 @@ html.yg601 .demo-live-popular { display:none }
     html.yg601 body.demo-pdp--yg-live :is(.product-right-wrapper,.yg601-thumbcol) { padding-inline:0 !important }
 }
 @media (max-width:599px) {
-    html.yg601 body.demo-pdp--yg-live .product-heading-wrapper h1 { font-size:24px !important; color:#111 !important }
+    html.yg601 body.demo-pdp--yg-live .product-heading-wrapper h1 { font-size:24px !important }
     html.yg601 #selected-item-price-wrapper .price { font-size:24px }
     html.yg601 #selected-item-price-wrapper :is(.rrp,.pno-wrapper) { font-size:14px }
     html.yg601 #selected-item-price-wrapper .saving { font-size:17px }
@@ -319,8 +319,8 @@ html.yg601 .demo-size-guide-open { clear: both; display: flex; align-items: cent
 .club-pop::backdrop { background: rgb(20 30 16 / .6); }
 .club-pop :is(h2, p, ul) { margin: 0; padding: 0; }
 .club-pop__close { position: absolute; z-index: 1; top: 10px; right: 10px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: #264f1c; cursor: pointer; }
-.club-pop__top { display: grid; grid-template-columns: 132px 1fr; align-items: center; gap: 20px; padding: 24px 62px 24px 28px; background: #f2e7d8; }
-.club-pop__top img { display: block; width: 100%; height: auto; }
+.club-pop__top { display: grid; justify-items: center; gap: 12px; padding: 22px 28px 24px; background: #f2e7d8; text-align: center; }
+.club-pop__top img { display: block; width: 132px; height: auto; }
 .club-pop h2 { color: #17330f; font: 700 28px/1.15 var(--yg-heading); }
 .club-pop__top p { margin-top: 8px; font-size: 17px; line-height: 1.4; }
 .club-pop__top strong { color: #812881; }
@@ -329,6 +329,7 @@ html.yg601 .demo-size-guide-open { clear: both; display: flex; align-items: cent
 .club-pop li img { width: 44px; height: 44px; object-fit: contain; }
 .club-pop li strong { color: #812881; }
 .club-pop__foot { padding: 0 28px 24px; }
+.club-pop :is(.club-pop__fee, .club-pop__in, .club-pop__note) { text-align: center; }
 .club-pop__fee { font-size: 17px; }
 .club-pop__fee strong { color: #17330f; font: 700 26px/1.2 var(--yg-heading); }
 .club-pop__fee s { margin-left: 8px; color: #5c6957; }
@@ -341,7 +342,8 @@ html.yg601 .demo-size-guide-open { clear: both; display: flex; align-items: cent
 .club-pop__note a { color: #264f1c; text-decoration: underline; text-underline-offset: 3px; }
 .club-pop [hidden] { display: none; }
 @media (max-width: 480px) {
-  .club-pop__top { grid-template-columns: 88px 1fr; gap: 14px; padding: 20px 54px 18px 18px; }
+  .club-pop__top { gap: 8px; padding: 16px 18px 18px; }
+  .club-pop__top img { width: 100px; }
   .club-pop h2 { font-size: 23px; }
   .club-pop__top p, .club-pop li { font-size: 16px; }
   .club-pop ul { gap: 11px; padding: 18px; }
@@ -349,3 +351,6 @@ html.yg601 .demo-size-guide-open { clear: both; display: flex; align-items: cent
 }
 /* Key features: the size may wrap on phones rather than be cut off */
 @media (max-width: 599px) { html.yg601 body.demo-pdp--yg-live .yg601-feature--size span { white-space: normal; } }
+/* Product page: Feefo's own widgets. The space is kept while they load */
+html.yg601 body.demo-pdp--yg-live .feefo-rating--live { width: auto; min-height: 30px; }
+html.yg601 .feefo-review-widget-product { min-height: 200px; }
