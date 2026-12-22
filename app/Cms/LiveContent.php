@@ -214,7 +214,7 @@ class LiveContent
         $money = static fn (string $pattern): ?float => preg_match($pattern, $right, $m) ? (float) str_replace(',', '', $m[1]) : null;
 
         return [
-            'name' => $name, 'badge' => str_starts_with($overlay, 'https://') ? $overlay : '', 'preorder' => $preorder,
+            'name' => $name, 'sold_out' => ! $buy || stripos($text($buy), 'out of stock') !== false, 'badge' => str_starts_with($overlay, 'https://') ? $overlay : '', 'preorder' => $preorder,
             'size_guide' => $one('//*['.$has('view-size-guide').']') !== null,
             'price' => $money('~(?<!RRP )£\s*([\d,]+\.\d\d)~'), 'was_price' => $money('~RRP\s*£\s*([\d,]+\.\d\d)~'),
             'tagline' => $text($one('//*['.$has('product-heading-wrapper').']//*['.$has('sub-head').']')),

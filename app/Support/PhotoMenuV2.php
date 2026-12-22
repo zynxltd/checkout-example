@@ -83,7 +83,7 @@ class PhotoMenuV2
                 self::item('Bulbs', $gp.'garden-bulbs', [
                     ['Tulips', $spring.'tulip-bulbs', '600004'], ['Daffodils', $spring.'daffodil-and-narcissi-bulbs', '600569'], ['Alliums', $spring.'allium-bulbs', 'PA021'],
                     ['Dahlias', $summer.'dahlia-tubers', '630405'], ['Drop in bulb pods', $gp.'garden-bulbs/drop-in-bulb-pods', '630187'],
-                ], ['300 spring bulbs', '630050'], [
+                ], ['Complete allium collection', '630126'], [
                     [['Spring flowering', rtrim($spring, '/'), [$spring.'tulip-bulbs' => 'Tulips', $spring.'daffodil-and-narcissi-bulbs' => 'Daffodils and narcissi', $spring.'spring-bulb-collections' => 'Spring bulb collections', $spring.'allium-bulbs' => 'Alliums']]],
                     [['More spring bulbs', null, [$spring.'snowdrop-bulbs' => 'Snowdrops', $spring.'crocus-bulbs' => 'Crocus', $spring.'hyacinth-bulbs' => 'Hyacinths', $spring.'fritillaria-bulbs' => 'Fritillaria', $spring.'other-spring-flowering-bulbs' => 'Other spring bulbs']]],
                     [['Summer flowering', rtrim($summer, '/'), [$summer.'dahlia-tubers' => 'Dahlias', $summer.'lily-bulbs' => 'Lilies', $summer.'begonia-tubers' => 'Begonias', $summer.'other-summer-flowering-bulbs' => 'Other summer bulbs']]],

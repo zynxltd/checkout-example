@@ -58,7 +58,14 @@ class ShowAndProductTest extends TestCase
         $this->get(Products::url(Products::find('630403')))->assertOk()->assertSee('Go On, Dress Up Your Pots!')->assertSee('Frills upon frills!')
             ->assertSee('Overlays/Product_Page_Overlay/NEW.png')->assertSee('Late January 2027')->assertDontSee('size-guide-dialog', false);
         $this->get(Products::url(Products::find('PA255')))->assertOk()->assertSee('id="size-guide-dialog"', false)
-            ->assertSee('option-row-ST400620', false)->assertSee('05/03/2027')->assertSee('id="feefo-rating"', false);
+            ->assertSee('option-row-ST400620', false)->assertDontSee('Out of stock</button>', false)->assertSee('05/03/2027')->assertSee('id="feefo-rating"', false);
+    }
+
+    public function test_products_sold_out_on_the_live_site_cannot_be_bought(): void
+    {
+        $plant = Products::find('160452');
+        $this->assertFalse(Products::inStock($plant));
+        $this->get(Products::url($plant))->assertOk()->assertSee('Out of stock</button>', false);
     }
 
     public function test_tv_uses_schedule_and_catalogue(): void

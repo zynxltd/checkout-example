@@ -329,6 +329,9 @@ class Products
             $p['rating'] = $live['rating'];
             $p['reviews'] = $live['reviews'];
         }
+        if (! empty($live['sold_out']) && ! isset(LiveContent::STAND_INS[$p['sku']])) {
+            $p['in_stock'] = false;
+        }
         if (! $p['variants']) {
             if (! isset(LiveContent::STAND_INS[$p['sku']])) {
                 $p = self::livePrice($p, $live);

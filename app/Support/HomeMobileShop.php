@@ -99,6 +99,7 @@ class HomeMobileShop
         $tabs = [];
         foreach (array_filter($doc['tabs'], $now) as $t) {
             if ($products = $cards($t['products'])) {
+                usort($products, static fn (array $a, array $b): int => $a['sold_out'] <=> $b['sold_out']); // sold out last
                 $id = Str::slug($t['label']) ?: 'tab';
                 $tabs[] = ['id' => in_array($id, array_column($tabs, 'id'), true) ? $id.'-'.count($tabs) : ($id === 'new-in' ? 'new' : $id), 'products' => $products] + $t;
             }
@@ -128,7 +129,7 @@ class HomeMobileShop
         return [
             'sku' => $p['sku'], 'name' => $p['name'], 'price' => (float) $pack['price'], 'was' => (float) $pack['was_price'],
             'card' => Products::cardPrice($p) + ['rating' => $p['rating'], 'reviews' => $p['reviews']],
-            'image' => asset($p['image']), 'url' => Products::url($p),
+            'image' => asset($p['image']), 'url' => Products::url($p), 'sold_out' => ! Products::inStock($p),
         ];
     }
 

@@ -2,7 +2,9 @@
 <article class="ms-card" data-sku="{{ $p['sku'] }}">
     <a class="ms-card__photo" href="{{ $p['url'] }}" tabindex="-1" aria-hidden="true">
         <img src="{{ $p['image'] }}" alt="" width="500" height="500" loading="lazy">
-        @if ($p['card']['off'])
+        @if ($p['sold_out'])
+            <span class="ms-card__off ms-card__off--out">Out of<br>stock</span>
+        @elseif ($p['card']['off'])
             <span class="ms-card__off"><span>{{ $p['card']['off'] }}<small>%</small></span>OFF</span>
         @endif
     </a>
